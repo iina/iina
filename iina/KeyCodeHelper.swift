@@ -305,10 +305,12 @@ class KeyCodeHelper {
     var keyChar: String
     let keyCode = event.keyCode
     var modifiers = event.modifierFlags
-    // Check if the NFKC form of the character without modifies is allowed in mpv input
-    // configuration files.
-    if let char = event.charactersIgnoringModifiers?.precomposedStringWithCanonicalMapping,
-       isAllowedInConfFile(char) {
+
+    // Keypad digits and decimal share their printable characters with other keys (#4898).
+    if modifiers.contains(.numericPad), let keyName = keyMap[keyCode]?.0, keyName.hasPrefix("KP") {
+      keyChar = keyName
+    } else if let char = event.charactersIgnoringModifiers?.precomposedStringWithCanonicalMapping,
+              isAllowedInConfFile(char) {
       keyChar = char
       /// The char in `charactersIgnoringModifiers` will be either uppercase or lowercase,
       /// so remove the redundant modifier flag so we don't print an extra "SHIFT+"
@@ -442,6 +444,28 @@ class KeyCodeHelper {
       return mpvKeystrokes
     }
     return normalizeSingleMpvKeystroke(mpvKeystrokes)
+  }
+
+  private static let numpadKeyTwins: [String: String] = {
+    var twins = ["KP_DEC": ".", "KP_ENTER": "ENTER"]
+    for digit in 0...9 {
+      twins["KP\(digit)"] = "\(digit)"
+    }
+    for (kpKey, plainKey) in twins {
+      twins[plainKey] = kpKey
+    }
+    return twins
+  }()
+
+  /** Returns the given keystroke with its key swapped for the twin numpad / non-numpad key
+   (e.g. `"Alt+KP9"` -> `"Alt+9"`, `"9"` -> `"KP9"`), or `nil` if the key has no twin.
+   Used to let a binding for either key in the pair match the other when only one is bound (#4898).
+   IMPORTANT: `normalizedKeystroke` must be normalized first! Use `KeyCodeHelper.normalizeMpv()`. */
+  static func numpadAlternative(for normalizedKeystroke: String) -> String? {
+    var keys = normalizedKeystroke.components(separatedBy: "+")
+    guard let key = keys.last, let twin = numpadKeyTwins[key] else { return nil }
+    keys[keys.count - 1] = twin
+    return keys.joined(separator: "+")
   }
 
   /** Converts an mpv-formatted key string to a (key, modifiers) pair suitable for assignment to a MacOS menu item.

@@ -887,8 +887,21 @@ class MainWindowController: PlayerWindowController {
   }
 
   private func configureQuickTimeOSC(_ enabled: Bool) {
+    muteButton.setQuickTimeStyle(enabled)
+    (leftArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
+    (playButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .primary)
+    (rightArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
     playSlider.setQuickTimeStyle(enabled)
     (volumeSlider as? VolumeSlider)?.setQuickTimeStyle(enabled)
+    oscVolumeSliderWidthConstraint?.constant = enabled ? 80 : 70
+    oscPlaySliderTopConstraint?.constant = enabled ? 4 : 6
+    oscPlaySliderBottomConstraint?.constant = enabled ? 4 : 6
+
+    let labelColor = enabled ? NSColor.white.withAlphaComponent(0.68) : NSColor.secondaryLabelColor
+    leftLabel.textColor = labelColor
+    rightLabel.textColor = labelColor
+    oscSpeedLabelLeft.textColor = labelColor
+    oscSpeedLabelRight.textColor = labelColor
 
     if enabled {
       playButton.image = quickTimePlayButtonImage(paused: player.info.state != .playing)

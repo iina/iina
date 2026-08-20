@@ -24,6 +24,11 @@ fileprivate let layoutSides: [NSLayoutConstraint.Attribute] = [.top, .bottom, .l
 fileprivate let ui = UIHelper.shared
 
 class MainWindowController: PlayerWindowController {
+  private enum DockedOSCLayout {
+    static let volumeSliderWidth: CGFloat = 70
+    static let playSliderInset: CGFloat = 6
+    static let transportSpacing: CGFloat = 16
+  }
 
   override func makeWindow() -> NSWindow {
     let window = MainWindow(
@@ -893,9 +898,9 @@ class MainWindowController: PlayerWindowController {
     (rightArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
     playSlider.setQuickTimeStyle(enabled)
     (volumeSlider as? VolumeSlider)?.setQuickTimeStyle(enabled)
-    oscVolumeSliderWidthConstraint?.constant = enabled ? 80 : 70
-    oscPlaySliderTopConstraint?.constant = enabled ? 4 : 6
-    oscPlaySliderBottomConstraint?.constant = enabled ? 4 : 6
+    oscVolumeSliderWidthConstraint?.constant = enabled ? 80 : DockedOSCLayout.volumeSliderWidth
+    oscPlaySliderTopConstraint?.constant = enabled ? 4 : DockedOSCLayout.playSliderInset
+    oscPlaySliderBottomConstraint?.constant = enabled ? 4 : DockedOSCLayout.playSliderInset
 
     let labelColor = enabled ? NSColor.white.withAlphaComponent(0.68) : NSColor.secondaryLabelColor
     leftLabel.textColor = labelColor
@@ -977,7 +982,14 @@ class MainWindowController: PlayerWindowController {
     if Logger.isEmitting(.verbose) {
       log("MainWindow mouseDown @ \(event.locationInWindow)", level: .verbose)
     }
-    // do nothing if it's related to floating OSC
+    if oscPosition == .floating,
+       !oscFloatingView.isHiddenOrHasHiddenAncestor,
+       event.inAnyOf([oscFloatingView]),
+       oscFloatingView.routeMouseDown(event) {
+      mousePosRelatedToWindow = nil
+      return
+    }
+    // do nothing if it's related to floating OSC dragging
     guard !oscFloatingView.isDragging else { return }
     mousePosRelatedToWindow = event.locationInWindow
     let consumedBySidebar = sidebars.handleMouseDown(event, at: event.locationInWindow)

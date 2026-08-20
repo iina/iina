@@ -886,6 +886,23 @@ class MainWindowController: PlayerWindowController {
     showUI()
   }
 
+  private func configureQuickTimeOSC(_ enabled: Bool) {
+    playSlider.setQuickTimeStyle(enabled)
+    (volumeSlider as? VolumeSlider)?.setQuickTimeStyle(enabled)
+
+    if enabled {
+      playButton.image = quickTimePlayButtonImage(paused: player.info.state != .playing)
+    } else {
+      playButton.image = NSImage(named: player.info.state == .playing ? "pause" : "play")
+    }
+    updateArrowButtons()
+  }
+
+  private func quickTimePlayButtonImage(paused: Bool) -> NSImage? {
+    .sf(paused ? "play.fill" : "pause.fill",
+        withConfiguration: .init(pointSize: 24, weight: .medium))
+  }
+
   // MARK: - Mouse / Trackpad events
 
   override func keyDown(with event: NSEvent) {
@@ -2632,6 +2649,9 @@ class MainWindowController: PlayerWindowController {
 
   override func updatePlayButtonState(paused: Bool) {
     super.updatePlayButtonState(paused: paused)
+    if oscPosition == .floating {
+      playButton.image = quickTimePlayButtonImage(paused: paused)
+    }
     if paused {
       speedValueIndex = AppData.availableSpeedValues.count / 2
     }

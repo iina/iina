@@ -538,7 +538,9 @@
 "permissions.video-overlay.name" = "Add overlays on videos";
 "permissions.video-overlay.desc" = "This plugin can render additional content on the top of the video.";
 "permissions.file-system.name" = "Access the file system";
-"permissions.file-system.desc" = "This plugin can read or write files on your disk, which may include sensitive information. It can also execute other programs or applications that can harm your computer. So be sure to verify the source.";
+"permissions.file-system.desc" = "This plugin can read or write files on your disk, which may include sensitive information. So be sure to verify the source.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Install";
 "plugin.local" = "Installed locally";

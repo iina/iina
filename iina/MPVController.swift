@@ -717,8 +717,16 @@ class MPVController: NSObject {
     mpv_render_context_set_update_callback(mpvRenderContext, nil, nil)
     mpv_render_context_free(mpvRenderContext)
     self.mpvRenderContext = nil
-    mpv_destroy(mpv)
-    mpv = nil
+    // Destroy the core on the reader `queue` so it is serialized with `readEvents()`. The
+    // reader loop checks `self.mpv != nil` and then calls `mpv_wait_event(self.mpv)`;
+    // destroying the core from this (main/GL) thread in between would leave the reader
+    // calling into a freed handle — a use-after-free. `queue` is serial, so the destroy runs
+    // strictly before or after an entire reader pass, never interleaved with one. No code on
+    // the reader queue acquires the OpenGL lock synchronously, so this sync is deadlock-free.
+    queue.sync {
+      mpv_destroy(mpv)
+      mpv = nil
+    }
   }
 
   func mpvReportSwap() {
@@ -832,19 +840,19 @@ class MPVController: NSObject {
   func setFlag(_ name: String, _ flag: Bool, level: Logger.Level = .debug) {
     log("Set property: \(name)=\(flag)", level: level)
     var data: Int32 = flag ? 1 : 0
-    mpv_set_property(mpv, name, MPV_FORMAT_FLAG, &data)
+    logPropertyError(mpv_set_property(mpv, name, MPV_FORMAT_FLAG, &data), property: name, "set")
   }
 
   func setInt(_ name: String, _ value: Int, level: Logger.Level = .debug) {
     log("Set property: \(name)=\(value)", level: level)
     var data = Int64(value)
-    mpv_set_property(mpv, name, MPV_FORMAT_INT64, &data)
+    logPropertyError(mpv_set_property(mpv, name, MPV_FORMAT_INT64, &data), property: name, "set")
   }
 
   func setDouble(_ name: String, _ value: Double, level: Logger.Level = .debug) {
     log("Set property: \(name)=\(value)", level: level)
     var data = value
-    mpv_set_property(mpv, name, MPV_FORMAT_DOUBLE, &data)
+    logPropertyError(mpv_set_property(mpv, name, MPV_FORMAT_DOUBLE, &data), property: name, "set")
   }
 
   @discardableResult
@@ -872,19 +880,19 @@ class MPVController: NSObject {
 
   func getInt(_ name: String) -> Int {
     var data = Int64()
-    mpv_get_property(mpv, name, MPV_FORMAT_INT64, &data)
+    logPropertyError(mpv_get_property(mpv, name, MPV_FORMAT_INT64, &data), property: name, "get")
     return Int(data)
   }
 
   func getDouble(_ name: String) -> Double {
     var data = Double()
-    mpv_get_property(mpv, name, MPV_FORMAT_DOUBLE, &data)
+    logPropertyError(mpv_get_property(mpv, name, MPV_FORMAT_DOUBLE, &data), property: name, "get")
     return data
   }
 
   func getFlag(_ name: String) -> Bool {
     var data = Int32()
-    mpv_get_property(mpv, name, MPV_FORMAT_FLAG, &data)
+    logPropertyError(mpv_get_property(mpv, name, MPV_FORMAT_FLAG, &data), property: name, "get")
     return data > 0
   }
 
@@ -902,14 +910,22 @@ class MPVController: NSObject {
     var result: [MPVFilter] = []
     var node = mpv_node()
     mpv_get_property(mpv, name, MPV_FORMAT_NODE, &node)
-    guard let filters = (try? MPVNode.parse(node)!) as? [[String: Any?]] else { return result }
+    defer { mpv_free_node_contents(&node) }
+    // `MPVNode.parse` may return nil; the old `parse(node)!` trapped on that (uncatchable by
+    // `try?`, since the force-unwrap is not a thrown error).
+    guard let parsed = try? MPVNode.parse(node),
+          let filters = parsed as? [[String: Any?]] else { return result }
     filters.forEach { f in
-      let filter = MPVFilter(name: f["name"] as! String,
+      // A filter map with no String "name" is malformed; skip it rather than trapping `as!`.
+      guard let filterName = f["name"] as? String else {
+        log("Skipping \(name) filter with missing/invalid name in mpv node", level: .warning)
+        return
+      }
+      let filter = MPVFilter(name: filterName,
                              label: f["label"] as? String,
                              params: f["params"] as? [String: String])
       result.append(filter)
     }
-    mpv_free_node_contents(&node)
     return result
   }
 
@@ -952,7 +968,13 @@ class MPVController: NSObject {
     defer { mpv_free_node_contents(&oldNode) }
     mpv_get_property(mpv, name, MPV_FORMAT_NODE, &oldNode)
 
-    let oldList = oldNode.u.list!.pointee
+    // If the property read failed or did not return a list node, `u.list` is nil; the old
+    // `u.list!` trapped. Bail out instead of crashing.
+    guard let oldListPtr = oldNode.u.list else {
+      log("Could not read \(name) filter list from mpv; not removing filter", level: .error)
+      return false
+    }
+    let oldList = oldListPtr.pointee
 
     // If the user uses mpv's JSON-based IPC protocol to make changes to mpv's filters behind IINA's
     // back then there is a very small window of vulnerability where the list of filters displayed
@@ -1076,8 +1098,12 @@ class MPVController: NSObject {
   // Read event and handle it async
   private func readEvents() {
     queue.async {
-      while ((self.mpv) != nil) {
-        let event = mpv_wait_event(self.mpv, 0)!
+      // Runs on the serial reader `queue`. Core teardown (`mpv_destroy`) is dispatched onto
+      // this same queue (see `mpvUninitRendering`), so the handle cannot be freed mid-pass.
+      // Bind it once per iteration and pass the local to `mpv_wait_event`, so the nil-check
+      // and the use are atomic rather than two separate reads of `self.mpv`.
+      while let mpv = self.mpv {
+        let event = mpv_wait_event(mpv, 0)!
         let eventId = event.pointee.event_id
         // Do not deal with mpv-event-none
         if eventId == MPV_EVENT_NONE {
@@ -1775,6 +1801,20 @@ class MPVController: NSObject {
     DispatchQueue.main.async {
       Logger.fatal("mpv API error: \"\(String(cString: mpv_error_string(status)))\", Return value: \(status!).")
     }
+  }
+
+  /// Non-fatal counterpart to `chkErr` for property access. libmpv returns a negative
+  /// error code when a get/set fails (for example when the property is not available for
+  /// the current file). These codes were previously discarded, making such failures
+  /// invisible; log them at `warning` instead of crashing. Unlike `chkErr`, this does not
+  /// abort — a failed property read/write is recoverable, so the caller keeps its default.
+  @discardableResult
+  private func logPropertyError(_ status: Int32, property name: String, _ operation: String) -> Int32 {
+    if status < 0 {
+      log("Failed to \(operation) property \"\(name)\": \(String(cString: mpv_error_string(status))) (code \(status))",
+          level: .warning)
+    }
+    return status
   }
 
   private func log(_ message: @autoclosure () -> String, level: Logger.Level = .debug) {

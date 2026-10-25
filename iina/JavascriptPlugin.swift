@@ -20,10 +20,14 @@ class JavascriptPlugin: NSObject {
     case showAlert = "show-alert"
     case displayVideoOverlay = "video-overlay"
     case accessFileSystem = "file-system"
+    /// Run external programs via `iina.utils.exec`. Kept separate from `accessFileSystem`
+    /// so that granting a plugin file access does not implicitly grant arbitrary code
+    /// execution (least privilege).
+    case executeProcess = "execute"
 
     var isDangerous: Bool {
       switch self {
-      case .networkRequest, .accessFileSystem:
+      case .networkRequest, .accessFileSystem, .executeProcess:
         return true
       default:
         return false
@@ -181,6 +185,28 @@ class JavascriptPlugin: NSObject {
     UserDefaults.standard.set((values ?? plugins).map({ $0.identifier }), forKey: "PluginOrder")
   }
 
+  /// Move the entries of `sourceDir` into `destDir` without invoking a shell.
+  ///
+  /// When `descendingIntoSingleDirectory` is true (GitHub source archives wrap every
+  /// file in a single `<repo>-<branch>/` folder), the contents of that one wrapper
+  /// directory are moved instead of the wrapper itself.
+  private static func moveContents(of sourceDir: URL, into destDir: URL,
+                                   descendingIntoSingleDirectory: Bool) throws {
+    let fm = FileManager.default
+    var source = sourceDir
+    if descendingIntoSingleDirectory {
+      let entries = try fm.contentsOfDirectory(at: sourceDir, includingPropertiesForKeys: [.isDirectoryKey])
+      let dirs = entries.filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true }
+      guard dirs.count == 1, let wrapper = dirs.first else {
+        throw PluginError.cannotUnpackage("", "Unexpected archive layout: expected a single top-level directory")
+      }
+      source = wrapper
+    }
+    for item in try fm.contentsOfDirectory(at: source, includingPropertiesForKeys: nil) {
+      try fm.moveItem(at: item, to: destDir.appendingPathComponent(item.lastPathComponent))
+    }
+  }
+
   @discardableResult
   static func create(fromPackageURL url: URL) throws -> JavascriptPlugin {
     guard FileManager.default.fileExists(atPath: url.path) else {
@@ -189,34 +215,47 @@ class JavascriptPlugin: NSObject {
 
     Logger.log("Installing plugin from file: \(url.path)", level: .debug)
 
+    let fm = FileManager.default
     let pluginsRoot = Utility.pluginsURL
     let tempFolder = ".temp.\(UUID().uuidString)"
-    let tempZipFile = "\(tempFolder).zip"
-    let tempDecompressDir = "\(tempFolder)-1"
+    let tempFolderURL = pluginsRoot.appendingPathComponent(tempFolder)
+    let tempDecompressURL = pluginsRoot.appendingPathComponent("\(tempFolder)-1")
 
     defer {
-      [tempZipFile, tempDecompressDir].forEach { item in
-        try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(item))
-      }
+      try? fm.removeItem(at: tempDecompressURL)
     }
 
     func removeTempPluginFolder() {
-      try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(tempFolder))
+      try? fm.removeItem(at: tempFolderURL)
     }
 
-    let cmd = [
-      "cp '\(url.path)' '\(tempZipFile)'",
-      "mkdir '\(tempFolder)' '\(tempDecompressDir)'",
-      "unzip '\(tempZipFile)' -d '\(tempDecompressDir)'",
-      "mv '\(tempDecompressDir)'/* '\(tempFolder)'/"
-    ].joined(separator: " && ")
-    let (process, stdout, stderr) = Process.run(["/bin/sh", "-c", cmd], at: pluginsRoot)
+    do {
+      try fm.createDirectory(at: tempFolderURL, withIntermediateDirectories: true)
+      try fm.createDirectory(at: tempDecompressURL, withIntermediateDirectories: true)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotUnpackage("", "Cannot create temporary directories: \(error.localizedDescription)")
+    }
+
+    // Unpack without a shell: the package path is a literal argv argument to `unzip`,
+    // so a filename containing shell metacharacters (quotes, `$(...)`, `;`, …) is treated
+    // as data, never interpreted. This closes the command-injection vector that existed
+    // when the path was interpolated into a `/bin/sh -c` string.
+    let (process, stdout, stderr) = Process.run(
+      ["/usr/bin/unzip", "-q", "-o", url.path, "-d", tempDecompressURL.path])
 
     guard process.terminationStatus == 0 else {
       let outText = String(data: stdout.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       let errText = String(data: stderr.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       removeTempPluginFolder()
       throw PluginError.cannotUnpackage(outText, errText)
+    }
+
+    do {
+      try moveContents(of: tempDecompressURL, into: tempFolderURL, descendingIntoSingleDirectory: false)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotUnpackage("", "Cannot move plugin files: \(error.localizedDescription)")
     }
 
     guard let plugin = JavascriptPlugin(filename: tempFolder) else {
@@ -250,16 +289,17 @@ class JavascriptPlugin: NSObject {
 
     Logger.log("Installing plugin from GitHub URL: \(url)", level: .debug)
 
+    let fm = FileManager.default
     let pluginsRoot = Utility.pluginsURL
     let tempFolder = ".temp.\(UUID().uuidString)"
-    let tempZipFile = "\(tempFolder).zip"
-    let tempDecompressDir = "\(tempFolder)-1"
+    let tempFolderURL = pluginsRoot.appendingPathComponent(tempFolder)
+    let tempZipURL = pluginsRoot.appendingPathComponent("\(tempFolder).zip")
+    let tempDecompressURL = pluginsRoot.appendingPathComponent("\(tempFolder)-1")
     let githubMasterURL = url.appendingPathComponent("archive/main.zip").absoluteString
 
     defer {
-      [tempZipFile, tempDecompressDir].forEach { item in
-        try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(item))
-      }
+      try? fm.removeItem(at: tempZipURL)
+      try? fm.removeItem(at: tempDecompressURL)
     }
     
     // If there is a iinaplgz file inside the latest release, use the plgz file
@@ -287,22 +327,40 @@ class JavascriptPlugin: NSObject {
     Logger.log("Installing from source", level: .debug)
 
     func removeTempPluginFolder() {
-      try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(tempFolder))
+      try? fm.removeItem(at: tempFolderURL)
     }
 
-    let cmd = [
-      "curl -fsSL '\(githubMasterURL)' > '\(tempZipFile)'",
-      "mkdir '\(tempFolder)' '\(tempDecompressDir)'",
-      "unzip '\(tempZipFile)' -d '\(tempDecompressDir)'",
-      "mv '\(tempDecompressDir)'/*/* '\(tempFolder)'/"
-    ].joined(separator: " && ")
-    let (process, stdout, stderr) = Process.run(["/bin/sh", "-c", cmd], at: pluginsRoot)
+    // Download and unpack without a shell. `Just.get` fetches the archive (no `curl`
+    // subprocess, no `>` redirect) and the paths are passed to `unzip` as literal argv
+    // arguments, so neither the URL nor the temp paths can be interpreted by a shell.
+    let downloadResponse = Just.get(githubMasterURL)
+    guard downloadResponse.ok, let content = downloadResponse.content else {
+      throw PluginError.cannotDownload("None", "Failed to download \(githubMasterURL)")
+    }
+    do {
+      try fm.createDirectory(at: tempFolderURL, withIntermediateDirectories: true)
+      try fm.createDirectory(at: tempDecompressURL, withIntermediateDirectories: true)
+      try content.write(to: tempZipURL)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotDownload("None", "Cannot prepare download: \(error.localizedDescription)")
+    }
+
+    let (process, stdout, stderr) = Process.run(
+      ["/usr/bin/unzip", "-q", "-o", tempZipURL.path, "-d", tempDecompressURL.path])
 
     guard process.terminationStatus == 0 else {
       let outText = String(data: stdout.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       let errText = String(data: stderr.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       removeTempPluginFolder()
       throw PluginError.cannotDownload(outText, errText)
+    }
+
+    do {
+      try moveContents(of: tempDecompressURL, into: tempFolderURL, descendingIntoSingleDirectory: true)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotDownload("None", "Cannot move plugin files: \(error.localizedDescription)")
     }
 
     guard let plugin = JavascriptPlugin(filename: tempFolder) else {

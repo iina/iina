@@ -536,6 +536,8 @@
 "permissions.video-overlay.desc" = "이 플러그인은 화면에 다른 콘텐츠를 표시할 수 있습니다.";
 "permissions.file-system.name" = "파일 시스템에 접근합니다.";
 "permissions.file-system.desc" = "이 플러그인은 민감한 정보를 포함하여 디스크의 파일을 읽거나 쓸 수 있습니다. 또한 컴퓨터에 해를 끼칠 수 있는 다른 프로그램이나 애플리케이션을 호출할 수도 있습니다. 따라서 출처를 반드시 확인하세요.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "설치";
 "plugin.local" = "로컬에 설치되었습니다";

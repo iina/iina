@@ -536,6 +536,8 @@
 "permissions.video-overlay.desc" = "Denne tilføjelse må vise yderligere indhold ovenpå på videoen.";
 "permissions.file-system.name" = "Adgang til fil systemet";
 "permissions.file-system.desc" = "Denne tilføjelse må læse og skrive filer på dit drev, hvilket kan inkludere følsom information. Den kan også køre andre programmer eller applikationer der kan skade din computer. Sørg for at verificere kilden.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Installer";
 "plugin.local" = "Installeret lokalt";

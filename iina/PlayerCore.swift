@@ -1355,7 +1355,9 @@ class PlayerCore: NSObject {
   }
 
   func setVideoRotate(_ degree: Int) {
-    if AppData.rotations.firstIndex(of: degree)! >= 0 {
+    // Only accept a whitelisted rotation. `firstIndex(of:)!` trapped on any other value
+    // (e.g. a rotate requested from a plugin or restored from stale state).
+    if AppData.rotations.contains(degree) {
       mpv.setInt(MPVOption.Video.videoRotate, degree)
     }
   }

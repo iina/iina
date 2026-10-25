@@ -536,6 +536,8 @@
 "permissions.video-overlay.desc" = "Ez a bővítmény képes további tartalmakat megjeleníteni a videó tetején.";
 "permissions.file-system.name" = "Hozzáférés a fájlrendszerhez";
 "permissions.file-system.desc" = "Ez a bővítmény képes olvasni vagy írni a lemezen lévő fájlokat, beleértve az érzékeny információkat is. Más programokat vagy alkalmazásokat is meghívhat, amelyek kárt tehetnek a számítógépében. Ezért mindenképpen ellenőrizze a forrást.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Telepítés";
 "plugin.local" = "Helyben telepítve";

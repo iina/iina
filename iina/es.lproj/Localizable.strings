@@ -536,6 +536,8 @@
 "permissions.video-overlay.desc" = "Este plugin puede representar contenido adicional en la parte superior del vídeo.";
 "permissions.file-system.name" = "Acceder al sistema de archivos";
 "permissions.file-system.desc" = "Este plugin puede leer o escribir archivos en su disco, incluyendo información confidencial. También puede llamar a otros programas o aplicaciones que pueden dañar su sistema, asegúrese de verificar la fuente.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Instalar";
 "plugin.local" = "Instalado localmente";

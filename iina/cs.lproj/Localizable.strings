@@ -536,6 +536,8 @@
 "permissions.video-overlay.desc" = "Tento plug-in může vykreslovat přes video další obsah.";
 "permissions.file-system.name" = "Přístup k souborovému systému";
 "permissions.file-system.desc" = "Tento plug-in může číst nebo zapisovat soubory na disk, které mohou obsahovat citlivé informace. Může také spouštět jiné programy nebo aplikace, které mohou poškodit váš počítač. Ujistěte se, že jste ověřili jeho zdroj.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Instalovat";
 "plugin.local" = "Nainstalován místně";

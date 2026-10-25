@@ -1,0 +1,44 @@
+# SwiftLint configuration for IINA.
+#
+# Introduced with F9 (CI was build-only). The goal here is signal without a red wall on a
+# large pre-existing codebase that has never been linted: rules run at WARNING level (CI is
+# NOT invoked with --strict), so violations are reported but do not fail the build. The
+# noisiest size/naming heuristics are disabled outright; tighten this over time.
+
+excluded:
+  - Build            # xcodebuild -derivedDataPath . output in CI
+  - .build
+  - deps             # vendored prebuilt libs / plugins from download_libs.sh
+  - other
+  - Carthage
+  - Pods
+
+disabled_rules:
+  - line_length
+  - file_length
+  - type_body_length
+  - function_body_length
+  - cyclomatic_complexity
+  - function_parameter_count
+  - large_tuple
+  - identifier_name
+  - type_name
+  - todo
+  - nesting
+  - for_where
+  - trailing_comma
+
+# High-signal correctness-leaning rules we DO want flagged.
+opt_in_rules:
+  - empty_count
+  - empty_string
+  - force_unwrapping
+  - overridden_super_call
+  - redundant_nil_coalescing
+
+# Rules that only run under `swiftlint analyze` (compiler-log backed).
+analyzer_rules:
+  - unused_import
+
+# force_cast / force_try are enabled by default and stay on — they catch the F1/F10 class
+# of trap-on-bad-input bugs. Keep them as warnings for now.

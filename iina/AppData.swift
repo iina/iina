@@ -274,9 +274,13 @@ extension AppData {
     // window
     "fullscreen", "geometry", "ontop", "keep-open", "keep-open-pause", "image-display-duration", "stop-screensaver",
     // network
-    "user-agent", "referrer", "network-timeout", "tls-verify", "rtsp-transport", "hls-bitrate",
+    // NOTE: `tls-verify`, `http-header-fields`, and `cookies` are deliberately excluded. A
+    // crafted `iina://` link is untrusted input, and these would let it disable TLS
+    // certificate verification (enabling MITM), inject arbitrary outbound HTTP headers
+    // (e.g. Cookie/Authorization), or toggle cookie handling — each a way to downgrade
+    // transport security or exfiltrate data.
+    "user-agent", "referrer", "network-timeout", "rtsp-transport", "hls-bitrate",
     "cache", "cache-secs", "cache-pause", "cache-pause-wait", "cache-pause-initial", "force-seekable",
-    "http-header-fields", "cookies",
     // demuxer, audio resampler, others
     "demuxer-readahead-secs", "demuxer-mkv-subtitle-preroll", "demuxer-mkv-subtitle-preroll-secs",
     "demuxer-lavf-analyzeduration", "demuxer-lavf-probescore", "demuxer-lavf-probesize",

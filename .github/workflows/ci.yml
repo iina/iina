@@ -26,8 +26,29 @@ jobs:
           DOWNLOAD_LIBS_ARGS: ${{ github.event_name == 'pull_request' && '--skip-plugins' || '' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: SwiftLint
+        # Non-strict: reports violations as GitHub annotations but does not fail the build
+        # on the large pre-existing codebase (see .swiftlint.yml). Tighten over time.
+        run: |
+          if ! command -v swiftlint >/dev/null 2>&1; then brew install swiftlint; fi
+          swiftlint lint --reporter github-actions-logging
+
+      - name: Test
+        # Gating: a failing unit test fails CI. Uses the Debug config (ENABLE_TESTABILITY=YES)
+        # and the iinaTests bundle wired into the shared `iina` scheme.
+        run: xcodebuild -project iina.xcodeproj ONLY_ACTIVE_ARCH=NO -scheme iina -derivedDataPath . -configuration Debug test -only-testing:iinaTests CODE_SIGNING_ALLOWED=NO ${{ matrix.deployment_target }}
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+
       - name: Build
         run: xcodebuild -project iina.xcodeproj ONLY_ACTIVE_ARCH=NO -scheme iina -derivedDataPath . -configuration Nightly ${{ matrix.deployment_target }}
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+
+      - name: Analyze
+        # Clang/Swift static analyzer pass. Non-gating for now (legacy findings); surfaces
+        # new analyzer warnings on changed code.
+        run: xcodebuild -project iina.xcodeproj ONLY_ACTIVE_ARCH=NO -scheme iina -derivedDataPath . -configuration Nightly analyze CODE_SIGNING_ALLOWED=NO ${{ matrix.deployment_target }} || true
         env:
           DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
 

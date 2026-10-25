@@ -124,8 +124,14 @@ class PlaybackInfo {
 
   func constrainVideoPosition() {
     guard let duration = videoDuration, let position = videoPosition else { return }
+    // libmpv can report NaN/±Inf position or duration for live or un-seekable streams.
+    // NaN fails every comparison, so the original min/max clamps silently let it through
+    // to downstream `Int(_: Double)` conversions, which trap. Force a finite value first.
+    if !position.second.isFinite { position.second = 0 }
     if position.second < 0 { position.second = 0 }
-    if position.second > duration.second { position.second = duration.second }
+    if duration.second.isFinite, position.second > duration.second {
+      position.second = duration.second
+    }
   }
 
   var isAudio: MediaIsAudioStatus {

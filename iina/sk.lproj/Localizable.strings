@@ -537,6 +537,8 @@ Nočné zostavy sa neodporúčajú používať ako denný ovládač. V súčasno
 "permissions.video-overlay.desc" = "Tento plug-in môže vykresľovať cez video ďalší obsah.";
 "permissions.file-system.name" = "Prístup k súborovému systému";
 "permissions.file-system.desc" = "Tento plug-in môže čítať alebo zapisovať súbory na disk, vrátane citlivých informácií. Môže tiež využívať iné programy alebo aplikácie, ktoré môžu poškodiť váš počítač. Uistite sa teda, že ste overili jeho zdroj.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Inštalovať";
 "plugin.local" = "Nainštalované lokálne";

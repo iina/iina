@@ -537,6 +537,8 @@
 "permissions.video-overlay.desc" = "このプラグインは、ビデオの上部に追加コンテンツを表示できます。";
 "permissions.file-system.name" = "ファイルシステムにアクセス";
 "permissions.file-system.desc" = "このプラグインは、ストレージ上のファイルを読み書きできますが、その中には機密情報が含まれている可能性があります。コンピュータに損害を与える可能性がある、ほかのプログラムやアプリケーションを実行することもできます。必ずソースを確認してください。";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "インストール";
 "plugin.local" = "ローカルにインストール済み";

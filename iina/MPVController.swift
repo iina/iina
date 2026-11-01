@@ -802,7 +802,7 @@ class MPVController: NSObject {
     }
     let returnValue = mpv_command(self.mpv, &cargs)
     if checkError {
-      chkErr(returnValue)
+      logCommandError(returnValue, command: command)
     } else if let cb = returnValueCallback {
       cb(returnValue)
     }
@@ -828,7 +828,7 @@ class MPVController: NSObject {
     }
     let returnValue = mpv_command_async(self.mpv, replyUserdata, &cargs)
     if checkError {
-      chkErr(returnValue)
+      logCommandError(returnValue, command: command)
     }
   }
 
@@ -858,7 +858,7 @@ class MPVController: NSObject {
   @discardableResult
   func setString(_ name: String, _ value: String, level: Logger.Level = .debug) -> Int32 {
     log("Set property: \(name)=\(value)", level: level)
-    return mpv_set_property_string(mpv, name, value)
+    return logPropertyError(mpv_set_property_string(mpv, name, value), property: name, "set")
   }
 
   @discardableResult
@@ -868,7 +868,7 @@ class MPVController: NSObject {
       return MPV_ERROR_OPTION_NOT_FOUND.rawValue
     }
     log("Set property to default: \(name)=\(value)", level: level)
-    return mpv_set_property_string(mpv, name, value)
+    return logPropertyError(mpv_set_property_string(mpv, name, value), property: name, "set")
   }
 
   func getEnum<T: MPVOptionValue>(_ name: String) -> T {
@@ -1813,6 +1813,20 @@ class MPVController: NSObject {
     if status < 0 {
       log("Failed to \(operation) property \"\(name)\": \(String(cString: mpv_error_string(status))) (code \(status))",
           level: .warning)
+    }
+    return status
+  }
+
+  /// Non-fatal counterpart to `chkErr` for runtime commands. A command that fails at runtime
+  /// (for example a seek on an un-seekable stream, or cycling a property that is unavailable
+  /// for the current file) is recoverable. The previous `chkErr` aborted the whole app via
+  /// `Logger.fatal`, turning a transient mpv error into a hard crash; log it at `.error` and
+  /// carry on instead. `chkErr` remains fatal for genuine initialization/option-setup paths.
+  @discardableResult
+  private func logCommandError(_ status: Int32, command: MPVCommand) -> Int32 {
+    if status < 0 {
+      log("mpv command \"\(command.rawValue)\" failed: \(String(cString: mpv_error_string(status))) (code \(status))",
+          level: .error)
     }
     return status
   }

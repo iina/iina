@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Неверный формат адреса.";
 
 "alert.error_open" = "Не удается открыть файл или поток!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Не удается найти файл %@!";
 "alert.error_loading_script" = "Не удается загрузить скрипт %@!";
 "alert.error_saving_file" = "Ошибка при сохранении %@: %@";

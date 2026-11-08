@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Verkeerde URL-structuur.";
 
 "alert.error_open" = "Kan bestand of stream niet openen.";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Kan bestand %@ niet vinden.";
 "alert.error_loading_script" = "Kan script %@ niet laden.";
 "alert.error_saving_file" = "Fout bij het bewaren van %@: %@";

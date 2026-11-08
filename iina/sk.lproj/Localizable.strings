@@ -317,6 +317,7 @@ Nočné zostavy sa neodporúčajú používať ako denný ovládač. V súčasno
 "alert.wrong_url_format" = "Zlý formát URL.";
 
 "alert.error_open" = "Nemožno otvoriť súbor alebo stream!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Nemožno nájst súbor %@!";
 "alert.error_loading_script" = "Nemožno načítať skript %@!";
 "alert.error_saving_file" = "Nastala chyba pri ukladaní %@: %@";

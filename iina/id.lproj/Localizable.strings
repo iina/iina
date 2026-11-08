@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Format URL salah.";
 
 "alert.error_open" = "Tidak dapat membuka file atau tautan!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "File %@ tidak dapat ditemukan!";
 "alert.error_loading_script" = "Tidak dapat memuat skrip %@!";
 "alert.error_saving_file" = "Terjadi kesalahan saat menyimpan %@: %@";

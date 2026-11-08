@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Verkeerde bronadresformaat.";
 
 "alert.error_open" = "Kan nie lêer of stroom open nie!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Kan nie %@ lêer vind nie!";
 "alert.error_loading_script" = "Kan nie skrip %@ laai nie!";
 "alert.error_saving_file" = "Fout by die bewaar van %@: %@";

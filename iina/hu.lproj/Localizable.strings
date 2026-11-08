@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Hibás URL formátum.";
 
 "alert.error_open" = "Fájl vagy közvetítés megnyitás sikertelen!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "A fájl %@ nem található!";
 "alert.error_loading_script" = "A szkript %@ nem tölthetõ be!";
 "alert.error_saving_file" = "Hiba történt mentéskor %@: %@";

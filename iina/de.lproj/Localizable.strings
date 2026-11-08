@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Falsches Adressformat.";
 
 "alert.error_open" = "Datei oder Stream konnte nicht geöffnet werden.";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Die Datei „%@“ konnte nicht gefunden werden.";
 "alert.error_loading_script" = "Das Skript „%@“ konnte nicht geladen werden.";
 "alert.error_saving_file" = "Fehler beim Sichern von %@: %@";

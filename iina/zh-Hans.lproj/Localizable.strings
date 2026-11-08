@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "URL 格式错误。";
 
 "alert.error_open" = "无法打开文件或流媒体！";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "无法找到文件 %@！";
 "alert.error_loading_script" = "无法加载脚本 %@！";
 "alert.error_saving_file" = "保存 %@时出错： %@";

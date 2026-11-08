@@ -317,6 +317,7 @@
 "alert.wrong_url_format" = "Format d'enllaç erroni.";
 
 "alert.error_open" = "No es pot obrir el fitxer!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "No es pot trobar el fitxer %@!";
 "alert.error_loading_script" = "No es pot carregar l'script %@!";
 "alert.error_saving_file" = "S'ha produït un error al desar %@: %@";

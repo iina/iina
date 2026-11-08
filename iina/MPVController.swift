@@ -1211,8 +1211,18 @@ class MPVController: NSObject {
       }
 
     case MPV_EVENT_END_FILE:
-      let reason = event.pointee.data.load(as: mpv_end_file_reason.self)
+      // The event data is a full `mpv_event_end_file`; the previous code read only its first
+      // field (`reason`) and discarded `error`, collapsing every load failure (not found,
+      // timeout, unknown format, HTTP 4xx) into one generic alert. Carry the mpv error reason
+      // through so the user is told why the file would not open.
+      let endFile = event.pointee.data.load(as: mpv_event_end_file.self)
+      let reason = endFile.reason
       let dueToStopCommand = reason == MPV_END_FILE_REASON_STOP
+      var endFileErrorReason: String? = nil
+      if reason == MPV_END_FILE_REASON_ERROR {
+        endFileErrorReason = String(cString: mpv_error_string(endFile.error))
+        log("File ended with error: \(endFileErrorReason!) (code \(endFile.error))", level: .error)
+      }
       // When the IINA "Pause" setting is enabled under "When media is opened" IINA must tell mpv to
       // pause playback ASAP. Events are delivered asynchronously. If the IINA
       // "Play next item automatically" setting is enabled mpv will currently be loading the next
@@ -1228,7 +1238,7 @@ class MPVController: NSObject {
         // condition, playback must be paused as soon as possible, so logging is done afterward.
         log("Pausing playback because \"pause when media is opened\" is enabled")
       }
-      DispatchQueue.main.async { self.player.fileEnded(dueToStopCommand) }
+      DispatchQueue.main.async { self.player.fileEnded(dueToStopCommand, errorReason: endFileErrorReason) }
 
     case MPV_EVENT_COMMAND_REPLY:
       let reply = event.pointee.reply_userdata

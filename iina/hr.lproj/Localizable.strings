@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Pogrešan format URL adrese.";
 
 "alert.error_open" = "Neuspjelo otvaranje datoteke ili prijenosa!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Nije moguće pronaći datoteku %@!";
 "alert.error_loading_script" = "Nije moguće učitati skripta %@!";
 "alert.error_saving_file" = "Došlo je do greške prilikom spremanja %@: %@";

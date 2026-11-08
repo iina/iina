@@ -218,6 +218,9 @@ class PlayerCore: NSObject {
   var mpv: MPVController!
 
   var receivedEndFileWhileLoading: Bool = false
+  /// Human-readable mpv error reason from the most recent end-file-while-loading event, when it
+  /// was an actual error (otherwise nil). Used to tell the user *why* a file failed to open.
+  var receivedEndFileErrorReason: String? = nil
 
   var plugins: [JavascriptPluginInstance] = []
   private var pluginMap: [String: JavascriptPluginInstance] = [:]
@@ -2279,12 +2282,13 @@ class PlayerCore: NSObject {
     }
   }
 
-  func fileEnded(_ dueToStopCommand: Bool) {
+  func fileEnded(_ dueToStopCommand: Bool, errorReason: String? = nil) {
     // if receive end-file when loading file, might be error
     // wait for idle
     if info.state == .loading || info.state == .starting {
       if !dueToStopCommand {
         receivedEndFileWhileLoading = true
+        receivedEndFileErrorReason = errorReason
       }
     } else {
       info.shouldAutoLoadFiles = false
@@ -2372,10 +2376,13 @@ class PlayerCore: NSObject {
 
   func idleActiveChanged() {
     if receivedEndFileWhileLoading && info.state == .starting {
+      let errorReason = receivedEndFileErrorReason
       DispatchQueue.main.async { [unowned self] in
         currentController.close()
         if AppDelegate.shared.openURLWindow.window?.isVisible == true {
           AppDelegate.shared.openURLWindow.failedToLoadURL()
+        } else if let errorReason {
+          Utility.showAlert("error_open.detailed", arguments: [errorReason])
         } else {
           Utility.showAlert("error_open")
         }
@@ -2384,6 +2391,7 @@ class PlayerCore: NSObject {
       info.isNetworkResource = false
     }
     receivedEndFileWhileLoading = false
+    receivedEndFileErrorReason = nil
     // close the window if stopped
     if info.state.loaded ||  // stopped by mpv
         (info.state == .stopping && (currentWindow?.isVisible ?? false)) {  // user sent stop command

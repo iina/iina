@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "URL 格式錯誤";
 
 "alert.error_open" = "無法打開檔案或媒體串流";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "找不到 %@";
 "alert.error_loading_script" = "無法載入工序指令：%@";
 "alert.error_saving_file" = "儲存檔案 %@ 時發生錯誤：%@";

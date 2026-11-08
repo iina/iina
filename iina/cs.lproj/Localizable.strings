@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Chybný formát URL.";
 
 "alert.error_open" = "Nelze otevřít soubor nebo stream!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Soubor %@ nelze nalézt!";
 "alert.error_loading_script" = "Skript %@ nelze načíst!";
 "alert.error_saving_file" = "Při ukládání %@ došlo k chybě: %@";

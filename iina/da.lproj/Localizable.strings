@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Forkert URL-format.";
 
 "alert.error_open" = "Kan ikke åbne arkiv eller stream!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Kan ikke finde %@!";
 "alert.error_loading_script" = "Kan ikke loade script %@!";
 "alert.error_saving_file" = "Fejl under forsøg på at gemme %@: %@";

@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "פורמט כתובת אתר שגוי.";
 
 "alert.error_open" = "שגיאה בפתיחת קובץ/זרם!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "הקובץ %@ לא נמצא!";
 "alert.error_loading_script" = "טעינת הסקריפט %@ נכשלה!";
 "alert.error_saving_file" = "אירעה שגיאה בעת שמירת %@: %@";

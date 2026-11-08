@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Yanlış URL biçimi.";
 
 "alert.error_open" = "Dosya veya akış açılamıyor!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "%@ dosyası bulunamıyor!";
 "alert.error_loading_script" = "%@ betiği yüklenemiyor!";
 "alert.error_saving_file" = "%@: %@ kaydedilirken hata oluştu!";

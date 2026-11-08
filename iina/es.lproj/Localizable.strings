@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Formato de URL incorrecto.";
 
 "alert.error_open" = "¡No se puede abrir el archivo o la secuencia!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "¡No se puede encontrar el archivo %@!";
 "alert.error_loading_script" = "¡No se puede cargar el script %@!";
 "alert.error_saving_file" = "Se ha producido un error al guardar %@: %@";

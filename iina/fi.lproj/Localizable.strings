@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Virheellinen URL-osoitteen muoto.";
 
 "alert.error_open" = "Tiedostoa tai suoratoistoa ei voida avata!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Tiedostoa %@ ei löydy!";
 "alert.error_loading_script" = "Skriptiä %@ ei voida ladata!";
 "alert.error_saving_file" = "Virhe tallennettaessa kohdetta %@: %@";

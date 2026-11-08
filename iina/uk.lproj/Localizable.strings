@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Неправильний формат URL.";
 
 "alert.error_open" = "Не можу відкрити файл або потік!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Не можу знайти файл %@!";
 "alert.error_loading_script" = "Не можу завантажити сценарій %@!";
 "alert.error_saving_file" = "Помилка при збереженні %@: %@";

@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Fel URL-format.";
 
 "alert.error_open" = "Kan ej öppna fil eller ström!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Kan ej hitta filen %@!";
 "alert.error_loading_script" = "Kan ej hitta skript %@!";
 "alert.error_saving_file" = "Fel uppstod när %@ skulle sparas: %@";

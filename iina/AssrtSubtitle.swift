@@ -276,19 +276,33 @@ class Assrt {
             return
           }
 
-          sub.url = URL(string: subArray[0]["url"] as! String)
+          sub.url = Fetcher.httpsURL(subArray[0]["url"] as? String)
           sub.filename = subArray[0]["filename"] as? String
 
           if let fileList = subArray[0]["filelist"] as? [[String: String]] {
-            sub.fileList = fileList.map { info in
-              Subtitle.File(url: URL(string: info["url"]!)!,
-                                 filename: info["f"]!)
+            // compactMap + guard: a malformed filelist entry is skipped rather than trapping
+            // the previous `info["url"]!` / `URL(string:)!` force-unwraps.
+            sub.fileList = fileList.compactMap { info in
+              guard let url = Fetcher.httpsURL(info["url"]), let filename = info["f"] else { return nil }
+              return Subtitle.File(url: url, filename: filename)
             }
           }
 
           resolver.fulfill(sub)
         })
       }
+    }
+
+    /// Upgrade an assrt-provided download URL to HTTPS. assrt serves subtitle files over TLS,
+    /// and IINA no longer carries a cleartext ATS exception for assrt.net, so an `http://` URL
+    /// in the API response must be upgraded rather than loaded insecurely (otherwise a MITM
+    /// could swap in a malicious .ass/.srt fed straight into libass/ffmpeg).
+    static func httpsURL(_ string: String?) -> URL? {
+      guard var string = string else { return nil }
+      if string.hasPrefix("http://") {
+        string = "https://" + string.dropFirst("http://".count)
+      }
+      return URL(string: string)
     }
 
     private var header: [String: String] {

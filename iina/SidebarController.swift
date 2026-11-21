@@ -37,7 +37,7 @@ class SidebarController: NSObject {
     let view: SideBarContainer
     var widthConstraint: NSLayoutConstraint!
     var edgeConstraint: NSLayoutConstraint!
-    var videoWidthConstraint: NSLayoutConstraint?
+    var videoWidthConstraintForAnimation: NSLayoutConstraint?
     var status: ViewType = .hidden
     var animationState: MainWindowController.UIAnimationState = .hidden {
       didSet {
@@ -260,37 +260,44 @@ class SidebarController: NSObject {
     !Preference.bool(for: .edgeToEdgeVideo)
   }
 
+  /// Fixes video view's width and attaches the sidebar only to the video view, so the layout is stable during animation.
   private func beginWindowResize(for panel: Panel) {
-    guard panel.videoWidthConstraint == nil else { return }
+    guard panel.videoWidthConstraintForAnimation == nil else { return }
     let container = mainWindow.videoViewContainer!
     panel.edgeConstraint.isActive = false
-    panel.videoWidthConstraint = container.widthAnchor.constraint(equalToConstant: container.frame.width)
-    panel.videoWidthConstraint!.isActive = true
+    panel.videoWidthConstraintForAnimation = container.widthAnchor.constraint(equalToConstant: container.frame.width)
+    panel.videoWidthConstraintForAnimation!.isActive = true
   }
 
   private func endWindowResize(for panel: Panel, edgeConstant: CGFloat) {
-    guard let constraint = panel.videoWidthConstraint else { return }
+    guard let constraint = panel.videoWidthConstraintForAnimation else { return }
     constraint.isActive = false
-    panel.videoWidthConstraint = nil
+    panel.videoWidthConstraintForAnimation = nil
     panel.edgeConstraint.constant = edgeConstant
     panel.edgeConstraint.isActive = true
   }
 
-  private func resizeWindow(for panel: Panel, by delta: CGFloat) -> NSRect? {
+  
+  /// Checks if showing or hiding a sidebar will cause a window frame change.
+  /// This can happen when edge-to-edge video is disabled.
+  /// - Parameters:
+  ///   - panel: the sidebar panel being animated
+  ///   - delta: the changing width, typically the sidebar's width
+  /// - Returns: the new window frame with the sidebar showing or hidden, or nil if the current window should not resize.
+  private func prepareWindowResize(for panel: Panel, by delta: CGFloat) -> NSRect? {
     guard shouldResizeWindowForSidebar, let window = mainWindow.window else { return nil }
     let fromLeft = visuallyOnLeft(panel.side)
-    guard mainWindow.fsState == .windowed else {
-      if let prior = mainWindow.fsState.priorWindowedFrame {
-        mainWindow.fsState.priorWindowedFrame = prior.horizontallyResized(by: delta, fromLeft: fromLeft)
-      }
-      return nil
-    }
-    var newFrame = window.frame.horizontallyResized(by: delta, fromLeft: fromLeft)
+    let frame = mainWindow.fsState.priorWindowedFrame ?? window.frame
+    var newFrame = frame.horizontallyResized(by: delta, fromLeft: fromLeft)
     if delta > 0 {
       let screenFrame = (window.screen ?? NSScreen.main!).visibleFrame
       // too wide for the screen; fall back to laying out the sidebar inside the window
       guard newFrame.width <= screenFrame.width else { return nil }
       newFrame.origin.x = newFrame.origin.x.clamped(to: screenFrame.minX...(screenFrame.maxX - newFrame.width))
+    }
+    guard mainWindow.fsState == .windowed else {
+      mainWindow.fsState.priorWindowedFrame = newFrame
+      return nil
     }
     return newFrame
   }
@@ -344,7 +351,7 @@ class SidebarController: NSObject {
 
     panel.animationState = .willShow
     panel.widthConstraint.constant = width
-    let windowFrame = resizeWindow(for: panel, by: width)
+    let windowFrame = prepareWindowResize(for: panel, by: width)
     // Position the sidebar before animation: fade-in starts at the visible position with
     // `isHidden=true`; slide-in starts off-screen with `isHidden=false`.
     // When the window grows, the sidebar starts off-screen and is revealed by the moving window edge.
@@ -405,7 +412,7 @@ class SidebarController: NSObject {
     panel.status = .hidden
     panel.animationState = .willHide
     mainWindow.setWindowToolbar()
-    let windowFrame = resizeWindow(for: panel, by: -currWidth)
+    let windowFrame = prepareWindowResize(for: panel, by: -currWidth)
     if windowFrame != nil {
       beginWindowResize(for: panel)
     }

@@ -1888,7 +1888,13 @@ class MPVController: NSObject {
     var components: [String] = []
     for offset in stride(from: 1, to: color.count, by: 2) {
       let range = color.index(color.startIndex, offsetBy: offset)...color.index(color.startIndex, offsetBy: offset + 1)
-      let value = Double(Int(color[range], radix: 16)!)
+      // The length check above does not guarantee the characters are hex digits; a string like
+      // "#GGGGGG" would reach here and trap on the force-unwrap. Bail out on any non-hex pair.
+      guard let intValue = Int(color[range], radix: 16) else {
+        log("Invalid mpv hex color component in: \(color)", level: .error)
+        return color
+      }
+      let value = Double(intValue)
       components.append(String(value / 255))
     }
     guard components.count == 4 else {

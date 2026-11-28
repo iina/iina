@@ -478,10 +478,24 @@ extension VideoView {
     }
     let edrEnabled: Bool?
     if isHDRVideo() {
+      player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, false)
       edrEnabled = requestEdrMode()
       setToneMappingForHDR()
+    } else if let gamma = player.mpv.getString(MPVProperty.videoParamsGamma), gamma != "pq", gamma != "hlg" {
+      edrEnabled = requestEdrMode(outputPrimaries: "bt.2020")
+      let convertToHDR = edrEnabled == true
+      player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, convertToHDR)
+      if convertToHDR {
+        player.mpv.setString(MPVOption.GPURendererOptions.targetPeak, "600")
+        player.mpv.setString(MPVOption.GPURendererOptions.toneMapping, "bt.2446a")
+        player.mpv.setString(MPVOption.GPURendererOptions.toneMappingParam, "default")
+        logHDR("SDR to HDR conversion enabled")
+      } else {
+        setToneMappingForSDR()
+      }
     } else {
       edrEnabled = false
+      player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, false)
       setToneMappingForSDR()
     }
     let edrAvailable = edrEnabled != false
@@ -520,17 +534,17 @@ extension VideoView {
     }
   }
 
-  func requestEdrMode() -> Bool? {
+  private func requestEdrMode(outputPrimaries: String? = nil) -> Bool? {
     guard let mpv = player.mpv else { return false }
 
     guard (window?.screen?.maximumPotentialExtendedDynamicRangeColorComponentValue ?? 1.0) > 1.0 else {
-      logHDR("HDR video was found but the display does not support EDR mode")
+      logHDR("The display does not support EDR mode")
       return false
     }
 
     guard player.info.hdrEnabled else { return nil }
 
-    guard let primaries = mpv.getString(MPVProperty.videoParamsPrimaries) else { return false }
+    guard let primaries = outputPrimaries ?? mpv.getString(MPVProperty.videoParamsPrimaries) else { return false }
     let name: CFString
     switch primaries {
     case "display-p3":

@@ -18,6 +18,12 @@
     "id": "com.yorkyang2333.AnimeEnhancer"
   },
   {
+    "name": "AudioBoost",
+    "url": "https://github.com/Mo-Shakib/iina-audioboost",
+    "desc": "Offline dialogue clarity, dynamic compression, volume gain, bass adjustment, and peak limiting.",
+    "id": "org.audioboost.iina"
+  },
+  {
     "name": "Auto Crop",
     "url": "https://github.com/roody102/iina-auto-crop",
     "desc": "Remove top and bottom black bars in local videos for ultrawide viewing, with optional manual Forced Crop; requires FFmpeg/FFprobe.",

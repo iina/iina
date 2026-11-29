@@ -478,10 +478,29 @@ extension VideoView {
     }
     let edrEnabled: Bool?
     if isHDRVideo() {
+      player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, false)
       edrEnabled = requestEdrMode()
       setToneMappingForHDR()
+    }else if let gamma = player.mpv.getString(MPVProperty.videoParamsGamma), gamma != "pq",gamma != "hlg" {
+      edrEnabled = player.info.currentTrack(.video)?.isImage == true ? false : requestEdrMode(outputPrimaries: "bt.2020")
+      let convertToHDR = edrEnabled == true
+      player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, convertToHDR)
+      if convertToHDR {
+        var targetPeak = 600
+        if Preference.bool(for: .enableToneMapping),
+           Preference.bool(for: .enableToneMappingTargetPeakOverride) {
+          targetPeak = Preference.integer(for: .toneMappingTargetPeakOverride)
+        }
+        player.mpv.setString(MPVOption.GPURendererOptions.targetPeak, String(targetPeak))
+        player.mpv.setString(MPVOption.GPURendererOptions.toneMapping, "bt.2446a")
+        player.mpv.setString(MPVOption.GPURendererOptions.toneMappingParam, "default")
+        logHDR("SDR to HDR conversion enabled: target-peak=\(targetPeak)")
+      } else {
+        setToneMappingForSDR()
+      }
     } else {
       edrEnabled = false
+      player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, false)
       setToneMappingForSDR()
     }
     let edrAvailable = edrEnabled != false
@@ -520,7 +539,7 @@ extension VideoView {
     }
   }
 
-  func requestEdrMode() -> Bool? {
+  func requestEdrMode(outputPrimaries: String? = nil) -> Bool? {
     guard let mpv = player.mpv else { return false }
 
     guard (window?.screen?.maximumPotentialExtendedDynamicRangeColorComponentValue ?? 1.0) > 1.0 else {
@@ -530,7 +549,7 @@ extension VideoView {
 
     guard player.info.hdrEnabled else { return nil }
 
-    guard let primaries = mpv.getString(MPVProperty.videoParamsPrimaries) else { return false }
+    guard let primaries = outputPrimaries ?? mpv.getString(MPVProperty.videoParamsPrimaries) else { return false }
     let name: CFString
     switch primaries {
     case "display-p3":

@@ -657,10 +657,16 @@ class PlayerCore: NSObject {
     setenv("PATH", path, 1)
     log("Set path to \(path)")
 
-    // set http proxy
+    // Keep the scheme when the value has one (socks5://host:port), else prefix http://
+    // so legacy host:port settings keep working.
     if let proxy = Preference.string(for: .httpProxy), !proxy.isEmpty {
-      setenv("http_proxy", "http://" + proxy, 1)
-      log("Set http_proxy to \(proxy)")
+      let knownSchemes = ["http", "https", "socks4", "socks4a", "socks5", "socks5h"]
+      let hasKnownScheme = knownSchemes.contains { proxy.lowercased().hasPrefix("\($0)://") }
+      let fullProxy = hasKnownScheme ? proxy : "http://" + proxy
+      setenv("http_proxy", fullProxy, 1)
+      // yt-dlp reads all_proxy and honors SOCKS schemes, unlike FFmpeg's http demuxer.
+      setenv("all_proxy", fullProxy, 1)
+      log("Set http_proxy and all_proxy to \(fullProxy)")
     }
 
     mpv.mpvInit()

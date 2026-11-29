@@ -24,7 +24,7 @@ class SettingsPageNetwork: SettingsPage {
     let view = NSView()
     view.translatesAutoresizingMaskIntoConstraints = false
     view.addSubview(proxyStatusLabel)
-    proxyStatusLabel.padding(.leading(30))
+    proxyStatusLabel.padding(.leading(30), .vertical(4), .trailing(8))
     return view
   }()
 

@@ -840,8 +840,10 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "Esimerkki: palvelin:portti, socks5://palvelin:portti. Edellyttää IINA:n uudelleenkäynnistämistä.";
+"settings.httpProxy.desc" = "Esimerkki: palvelin:portti, socks5://palvelin:portti.";
 "settings.httpProxy.label" = "Välityspalvelin";
+"settings.httpProxy.status.applied" = "Käytössä uudelle toistolle: %@";
+"settings.httpProxy.status.disabled" = "Välityspalvelinta ei ole asetettu.";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Sekuntia ennen hakua";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

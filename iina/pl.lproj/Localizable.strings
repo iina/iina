@@ -841,8 +841,10 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Rozmiar bufora pamięci podręcznej (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "Przykład: host:port, socks5://host:port. Program IINA musi zostać zrestartowany.";
+"settings.httpProxy.desc" = "Przykład: host:port, socks5://host:port.";
 "settings.httpProxy.label" = "Proxy";
+"settings.httpProxy.status.applied" = "Zastosowane dla nowego odtwarzania: %@";
+"settings.httpProxy.status.disabled" = "Nie ustawiono proxy.";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Sekundy do preselekcji";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

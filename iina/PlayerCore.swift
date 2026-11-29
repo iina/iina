@@ -647,6 +647,30 @@ class PlayerCore: NSObject {
     }
   }
 
+  /// Keep the scheme when the value has one (socks5://host:port), else prefix http://
+  /// so legacy host:port settings keep working.
+  ///
+  /// curl (mpv's http(s) backend) and yt-dlp read these env vars for each new connection or
+  /// subprocess, so a change here takes effect for new playback without restarting IINA.
+  static func normalizedProxyAddress(_ proxy: String) -> String {
+    let knownSchemes = ["http", "https", "socks4", "socks4a", "socks5", "socks5h"]
+    let hasKnownScheme = knownSchemes.contains { proxy.lowercased().hasPrefix("\($0)://") }
+    return hasKnownScheme ? proxy : "http://" + proxy
+  }
+
+  /// Set or clear the proxy env vars from the current preference value.
+  static func syncProxyEnvironment() {
+    if let proxy = Preference.string(for: .httpProxy), !proxy.isEmpty {
+      let fullProxy = normalizedProxyAddress(proxy)
+      setenv("http_proxy", fullProxy, 1)
+      // yt-dlp reads all_proxy and honors SOCKS schemes, unlike FFmpeg's http demuxer.
+      setenv("all_proxy", fullProxy, 1)
+    } else {
+      unsetenv("http_proxy")
+      unsetenv("all_proxy")
+    }
+  }
+
   func startMPV() {
     // set path for youtube-dl
     let oldPath = String(cString: getenv("PATH")!)
@@ -657,16 +681,9 @@ class PlayerCore: NSObject {
     setenv("PATH", path, 1)
     log("Set path to \(path)")
 
-    // Keep the scheme when the value has one (socks5://host:port), else prefix http://
-    // so legacy host:port settings keep working.
+    PlayerCore.syncProxyEnvironment()
     if let proxy = Preference.string(for: .httpProxy), !proxy.isEmpty {
-      let knownSchemes = ["http", "https", "socks4", "socks4a", "socks5", "socks5h"]
-      let hasKnownScheme = knownSchemes.contains { proxy.lowercased().hasPrefix("\($0)://") }
-      let fullProxy = hasKnownScheme ? proxy : "http://" + proxy
-      setenv("http_proxy", fullProxy, 1)
-      // yt-dlp reads all_proxy and honors SOCKS schemes, unlike FFmpeg's http demuxer.
-      setenv("all_proxy", fullProxy, 1)
-      log("Set http_proxy and all_proxy to \(fullProxy)")
+      log("Set http_proxy and all_proxy to \(PlayerCore.normalizedProxyAddress(proxy))")
     }
 
     mpv.mpvInit()

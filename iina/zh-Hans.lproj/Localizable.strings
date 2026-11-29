@@ -840,8 +840,10 @@
 "settings.defaultCacheSize.desc" = "默认值：153,600";
 "settings.defaultCacheSize.label" = "缓存缓冲大小（KiB）";
 "settings.enableCache.label" = "预取和缓冲网络数据";
-"settings.httpProxy.desc" = "示例：host:port、socks5://host:port。重启 IINA 后生效。";
+"settings.httpProxy.desc" = "示例：host:port、socks5://host:port。";
 "settings.httpProxy.label" = "代理";
+"settings.httpProxy.status.applied" = "已应用于新打开的播放：%@";
+"settings.httpProxy.status.disabled" = "未设置代理。";
 "settings.secPrefech.desc" = "默认值：36,000";
 "settings.secPrefech.label" = "预读取秒数";
 "settings.showBufferingThrobber.label" = "缓冲时显示加载图标";

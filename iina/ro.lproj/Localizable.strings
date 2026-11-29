@@ -840,8 +840,10 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "Exemplu: host:port, socks5://host:port. Necesită repornirea IINA pentru a avea efect.";
+"settings.httpProxy.desc" = "Exemplu: host:port, socks5://host:port.";
 "settings.httpProxy.label" = "Proxy";
+"settings.httpProxy.status.applied" = "Aplicat pentru redarea nouă: %@";
+"settings.httpProxy.status.disabled" = "Nu este definit niciun proxy.";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Secunde pentru preîncărcare";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

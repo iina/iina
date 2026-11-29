@@ -840,8 +840,10 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "Eksempel: host:port, socks5://host:port. Kræver genstart af IINA for at træde i kraft.";
+"settings.httpProxy.desc" = "Eksempel: host:port, socks5://host:port.";
 "settings.httpProxy.label" = "Proxy";
+"settings.httpProxy.status.applied" = "Anvendt for ny afspilning: %@";
+"settings.httpProxy.status.disabled" = "Ingen proxy er angivet.";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Sekunder at forudhente";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

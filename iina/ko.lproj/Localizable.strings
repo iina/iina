@@ -840,8 +840,8 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "설정을 적용하려면 IINA를 종료한 후 다시 실행해야 합니다.";
-"settings.httpProxy.label" = "HTTP 프록시";
+"settings.httpProxy.desc" = "예: host:port, socks5://host:port. 설정을 적용하려면 IINA를 종료한 후 다시 실행해야 합니다.";
+"settings.httpProxy.label" = "프록시";
 "settings.secPrefech.desc" = "기본값: 36,000";
 "settings.secPrefech.label" = "미리 읽어오기 (초)";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

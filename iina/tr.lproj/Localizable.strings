@@ -840,8 +840,8 @@
 "settings.defaultCacheSize.desc" = "Saptanmış: 153.600";
 "settings.defaultCacheSize.label" = "Arabellek boyutu (KiB)";
 "settings.enableCache.label" = "Ağ verisini önden al ve arabelleğe koy";
-"settings.httpProxy.desc" = "Etkili olabilmesi için IINA’nın yeniden başlatılması gerekir.";
-"settings.httpProxy.label" = "HTTP vekil sunucusu";
+"settings.httpProxy.desc" = "Örnek: host:port, socks5://host:port. Etkili olabilmesi için IINA’nın yeniden başlatılması gerekir.";
+"settings.httpProxy.label" = "Vekil sunucusu";
 "settings.secPrefech.desc" = "Saptanmış: 36.000";
 "settings.secPrefech.label" = "Önceden getirilecek saniyeler";
 "settings.showBufferingThrobber.label" = "Arabelleğe alırken yükleme göstergesini göster";

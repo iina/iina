@@ -840,8 +840,8 @@
 "settings.defaultCacheSize.desc" = "Défaut : 153,600";
 "settings.defaultCacheSize.label" = "Taille du tampon de cache (KiB)";
 "settings.enableCache.label" = "Préchargement et tampon des données réseau";
-"settings.httpProxy.desc" = "Requiert un redémarrage de IINA.";
-"settings.httpProxy.label" = "Proxy HTTP";
+"settings.httpProxy.desc" = "Exemple : hôte:port, socks5://hôte:port. Requiert un redémarrage de IINA.";
+"settings.httpProxy.label" = "Proxy";
 "settings.secPrefech.desc" = "Défaut : 36,000";
 "settings.secPrefech.label" = "Secondes à pré-charger";
 "settings.showBufferingThrobber.label" = "Afficher le voleur lors de la mise en mémoire tampon";

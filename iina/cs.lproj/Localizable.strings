@@ -840,8 +840,8 @@
 "settings.defaultCacheSize.desc" = "Výchozí: 153600";
 "settings.defaultCacheSize.label" = "Velikost vyrovnávací paměti (KB)";
 "settings.enableCache.label" = "Načítat dopředu a ukládat síťová data do vyrovnávací paměti";
-"settings.httpProxy.desc" = "Vyžaduje restartování IINA.";
-"settings.httpProxy.label" = "HTTP proxy";
+"settings.httpProxy.desc" = "Příklad: host:port, socks5://host:port. Vyžaduje restartování IINA.";
+"settings.httpProxy.label" = "Proxy";
 "settings.secPrefech.desc" = "Výchozí: 36000";
 "settings.secPrefech.label" = "Načtených sekund předem";
 "settings.showBufferingThrobber.label" = "Zobrazovat ikonu načítání při ukládání do vyrovnávací paměti";

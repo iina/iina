@@ -840,8 +840,8 @@
 "settings.defaultCacheSize.desc" = "Standardno: 153.600";
 "settings.defaultCacheSize.label" = "Veličina predmemorije (KiB)";
 "settings.enableCache.label" = "Prethodno učitaj i spremi mrežne podatke u međuspremnik";
-"settings.httpProxy.desc" = "Za primjenu se IINA mora ponovo pokrenuti.";
-"settings.httpProxy.label" = "HTTP proxy";
+"settings.httpProxy.desc" = "Primjer: host:port, socks5://host:port. Za primjenu se IINA mora ponovo pokrenuti.";
+"settings.httpProxy.label" = "Proxy";
 "settings.secPrefech.desc" = "Standardno: 36.000";
 "settings.secPrefech.label" = "Broj sekundi predučitavanja";
 "settings.showBufferingThrobber.label" = "Prikaži animiranu ikonu tijekom spremanja u međuspremnik";

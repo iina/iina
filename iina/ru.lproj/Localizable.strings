@@ -840,8 +840,8 @@
 "settings.defaultCacheSize.desc" = "По умолчанию: 153,600";
 "settings.defaultCacheSize.label" = "Размер буфера кэша (KiB)";
 "settings.enableCache.label" = "Предварительно загружать и буферизовать данные из сети";
-"settings.httpProxy.desc" = "Эта настройка вступит в силу после перезапуска IINA.";
-"settings.httpProxy.label" = "HTTP-прокси";
+"settings.httpProxy.desc" = "Пример: host:port, socks5://host:port. Эта настройка вступит в силу после перезапуска IINA.";
+"settings.httpProxy.label" = "Прокси";
 "settings.secPrefech.desc" = "По умолчанию: 36,000";
 "settings.secPrefech.label" = "Длина предзагружаемых данных, с";
 "settings.showBufferingThrobber.label" = "Показывать индикатор при буферизации";

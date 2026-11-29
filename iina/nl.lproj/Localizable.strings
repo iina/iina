@@ -840,8 +840,8 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "IINA moet opnieuw opstarten voor deze optie.";
-"settings.httpProxy.label" = "HTTP-proxy";
+"settings.httpProxy.desc" = "Voorbeeld: host:port, socks5://host:port. IINA moet opnieuw opstarten voor deze optie.";
+"settings.httpProxy.label" = "Proxy";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Seconden inladen";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

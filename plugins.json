@@ -18,6 +18,12 @@
     "id": "com.yorkyang2333.AnimeEnhancer"
   },
   {
+    "name": "Auto Crop",
+    "url": "https://github.com/roody102/iina-auto-crop",
+    "desc": "Remove top and bottom black bars in local videos for ultrawide viewing, with optional manual Forced Crop; requires FFmpeg/FFprobe.",
+    "id": "pl.roody102.iina.autocrop-ultrawide"
+  },
+  {
     "name": "Auto Skip",
     "url": "https://github.com/pangziqiang/iina-auto-skip",
     "desc": "Automatically skip intro and outro sections with visual drag-to-set overlay.",

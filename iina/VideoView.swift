@@ -478,11 +478,14 @@ extension VideoView {
     }
     let edrEnabled: Bool?
     if isHDRVideo() {
+      player.info.hdrSwitchControlsSDR = false
       player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, false)
       edrEnabled = requestEdrMode()
       setToneMappingForHDR()
     }else if let gamma = player.mpv.getString(MPVProperty.videoParamsGamma), gamma != "pq",gamma != "hlg" {
-      edrEnabled = player.info.currentTrack(.video)?.isImage == true ? false : requestEdrMode(outputPrimaries: "bt.2020")
+      player.info.hdrSwitchControlsSDR = true
+      edrEnabled = player.info.currentTrack(.video)?.isImage == true ? false
+        : requestEdrMode(outputPrimaries: "bt.2020", enabled: player.info.sdrToHdrEnabled)
       let convertToHDR = edrEnabled == true
       player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, convertToHDR)
       if convertToHDR {
@@ -500,14 +503,14 @@ extension VideoView {
       }
     } else {
       edrEnabled = false
+      player.info.hdrSwitchControlsSDR = false
       player.mpv.setFlag(MPVOption.GPURendererOptions.inverseToneMapping, false)
       setToneMappingForSDR()
     }
-    let edrAvailable = edrEnabled != false
-    if player.info.hdrAvailable != edrAvailable {
-      player.info.hdrAvailable = edrAvailable
-      player.postNotification(.iinaHDRChanged)
-    }
+    // Always notify, as the state shown by the HDR switch may change while hdrAvailable does not,
+    // such as when another file is opened in the same window.
+    player.info.hdrAvailable = edrEnabled != false
+    player.postNotification(.iinaHDRChanged)
     if edrEnabled != true { setICCProfile() }
   }
 
@@ -539,7 +542,7 @@ extension VideoView {
     }
   }
 
-  func requestEdrMode(outputPrimaries: String? = nil) -> Bool? {
+  func requestEdrMode(outputPrimaries: String? = nil, enabled: Bool? = nil) -> Bool? {
     guard let mpv = player.mpv else { return false }
 
     guard (window?.screen?.maximumPotentialExtendedDynamicRangeColorComponentValue ?? 1.0) > 1.0 else {
@@ -547,7 +550,7 @@ extension VideoView {
       return false
     }
 
-    guard player.info.hdrEnabled else { return nil }
+    guard enabled ?? player.info.hdrEnabled else { return nil }
 
     guard let primaries = outputPrimaries ?? mpv.getString(MPVProperty.videoParamsPrimaries) else { return false }
     let name: CFString

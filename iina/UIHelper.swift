@@ -192,9 +192,9 @@ class UIHelper {
     return imageView
   }
 
-  func localized(_ key: String) -> String {
+  func localized(_ key: String, _ args: String...) -> String {
     let key = if let scope { "\(scope).\(key)" } else { key }
-    let val = NSLocalizedString(key, tableName: table, comment: key)
+    let val = String(format: NSLocalizedString(key, tableName: table, comment: key), arguments: args)
     if val == key {
       let verbatimVal = NSLocalizedString(key, tableName: "VerbatimStrings", comment: key)
       if verbatimVal != key {

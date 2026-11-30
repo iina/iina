@@ -179,17 +179,17 @@ fileprivate class PluginUpdateView: SettingsContainer {
   func update(_ status: Status) {
     switch status {
     case .error:
-      checkUpdateLabel.stringValue = "Error checking for updates."
+      checkUpdateLabel.stringValue = ui.localized("$ErrorCheckingUpdates")
       checkUpdateButton.isHidden = false
     case .foundUpdate(let numOfUpdates):
       if numOfUpdates == 0 {
-        checkUpdateLabel.stringValue = "All plugins are up to date."
+        checkUpdateLabel.stringValue = ui.localized("$PluginUpToDate")
       } else {
-        checkUpdateLabel.stringValue = "Plugin updates available: \(numOfUpdates)"
+        checkUpdateLabel.stringValue = ui.localized("$UpdateAvailable", "\(numOfUpdates)")
       }
       checkUpdateButton.isHidden = false
     case .refreshing:
-      checkUpdateLabel.stringValue = "Checking for updates…"
+      checkUpdateLabel.stringValue = ui.localized("$CheckForUpdates")
       checkUpdateButton.isHidden = true
     }
   }

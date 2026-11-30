@@ -232,8 +232,10 @@ fileprivate class SubtitlesASSView: SettingsAccessory.Base {
   private let secondarySelection: SettingsAccessory.Selection
 
   override init() {
+    let labelKeys = ["sidebar.primary", "sidebar.secondary"]
+    let labels = labelKeys.map { UIHelper.shared.localized($0) }
     self.segmentControl = NSSegmentedControl(
-      labels: ["Primary", "Secondary"],
+      labels: labels,
       trackingMode: .selectOne, target: nil, action: nil)
 
     self.primarySelection = SettingsAccessory.Selection(topPadding: 0)

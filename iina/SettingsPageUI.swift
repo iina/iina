@@ -111,6 +111,13 @@ class SettingsPageUI: SettingsPage {
       }
 
       SettingsList {
+        SettingsItem.PopupButton()
+          .image(name: "arrow.up.and.down")
+          .bindTo(.fullScreenVideoAlignment, ofType: Preference.FullScreenVideoAlignment.self)
+          .hasDescription()
+      }
+
+      SettingsList {
         SettingsItem.Switch()
           .image(name: "square.2.layers.3d.top.filled")
           .bindTo(.alwaysFloatOnTop)

@@ -53,7 +53,8 @@ IINA uses mpv for media playback. To build IINA, you can either fetch copies of 
 > [!TIP]
 > - By default the shell script downloads universal binaries. You can download arch-specific binaries using `--arch <ARCH>` (`universal`, `arm64` or `x86_64`)
 > - Files are downloaded in parallel (5 concurrent downloads by default). You can change this using `--parallel <N>` (from 1 to...)
-> - If you want to build an older IINA version you must change `DYLIBS_DOWNLOAD_PATH` in the script to download the corresponding dylibs. For example, `https://iina.io/dylibs/1.2.0/universal/fileList.txt`.
+> - By default the script downloads the latest dylibs. Use `--version <VERSION>` to download a specific version, for example `--version 1.5.2`.
+> - The script moves the existing `deps/lib` folder to the Trash and creates a fresh folder before downloading the dylibs.
 
 2. Open iina.xcodeproj in the [latest public version of Xcode](https://apps.apple.com/app/xcode/id497799835). *IINA may not build if you use any other version.*
 

@@ -686,6 +686,11 @@
 "settings.defaultRepeatMode.items.0" = "循環播放所有檔案";
 "settings.defaultRepeatMode.items.1" = "循環播放單一檔案";
 "settings.fullScreenWhenOpen.label" = "進入全螢幕";
+"settings.fullScreenVideoAlignment.label" = "全螢幕畫面垂直對齊";
+"settings.fullScreenVideoAlignment.desc" = "全螢幕播放時，若畫面未填滿螢幕，可選擇畫面的垂直位置；視窗模式則一律置中。";
+"settings.fullScreenVideoAlignment.items.0" = "靠上";
+"settings.fullScreenVideoAlignment.items.1" = "置中";
+"settings.fullScreenVideoAlignment.items.2" = "靠下";
 "settings.groupSimultaneousOpensInPlaylist.label" = "開啟多個檔案時群組化播放清單";
 "settings.keepOpenOnFileEnd.label" = "檔案播放完後，不要自動關閉視窗";
 "settings.pauseWhenGoesToSleep.label" = "電腦進入睡眠時暫停";

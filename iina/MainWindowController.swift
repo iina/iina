@@ -280,6 +280,7 @@ class MainWindowController: PlayerWindowController {
     .pinchAction,
     .blackOutMonitor,
     .useLegacyFullScreen,
+    .fullScreenVideoAlignment,
     .displayTimeAndBatteryInFullScreen,
     .controlBarToolbarButtons,
     .alwaysShowOnTopIcon,
@@ -332,6 +333,13 @@ class MainWindowController: PlayerWindowController {
       }
     case PK.useLegacyFullScreen.rawValue:
       resetCollectionBehavior()
+    case PK.fullScreenVideoAlignment.rawValue:
+      updateFullScreenVideoAlignment()
+      if fsState.isFullscreen {
+        videoView.needsLayout = true
+        videoView.layoutSubtreeIfNeeded()
+        forceDraw("full screen video alignment changed")
+      }
     case PK.displayTimeAndBatteryInFullScreen.rawValue:
       if let newValue = change[.newKey] as? Bool {
         displayTimeAndBatteryInFullScreen = newValue
@@ -1528,6 +1536,7 @@ class MainWindowController: PlayerWindowController {
   func windowDidEnterFullScreen(_ notification: Notification) {
     log("Entered full screen mode")
     fsState.finishAnimating()
+    updateFullScreenVideoAlignment()
 
     titleTextField?.alphaValue = 1
     for view in standardWindowButtons {
@@ -1594,6 +1603,7 @@ class MainWindowController: PlayerWindowController {
     // will correctly set the state to windowed.
     fsState = .animating(toFullscreen: false, legacy: legacy, priorWindowedFrame: priorWindowedFrame)
     fsState.finishAnimating()
+    updateFullScreenVideoAlignment()
 
     titleBarView.update(hasOSC: oscPosition == .top, inFullScreen: false)
     setWindowToolbar()
@@ -1685,6 +1695,7 @@ class MainWindowController: PlayerWindowController {
     window?.titlebarAppearsTransparent = true
 
     fsState.finishAnimating()
+    updateFullScreenVideoAlignment()
     setWindowToolbar()
     fadeableViews.update()
 
@@ -1749,6 +1760,7 @@ class MainWindowController: PlayerWindowController {
     // will correctly set the state to  full screen mode.
     fsState = .animating(toFullscreen: true, legacy: legacy, priorWindowedFrame: priorWindowedFrame)
     fsState.finishAnimating()
+    updateFullScreenVideoAlignment()
 
     titleBarView.update(hasOSC: oscPosition == .top, inFullScreen: true)
     setWindowToolbar()
@@ -1765,6 +1777,21 @@ class MainWindowController: PlayerWindowController {
     if player.info.state.active {
       updateWindowParametersForMPV()
     }
+  }
+
+  /// Align the video vertically while in full screen mode.
+  ///
+  /// mpv centers the video inside the video view by default, leaving equal black bars above and
+  /// below a video that does not fill the whole screen. The `fullScreenVideoAlignment` preference
+  /// decides where the leftover space is placed: below the video (top alignment), split evenly
+  /// (centered), or above the video (bottom alignment). Outside full screen mode the centered
+  /// value is restored, leaving windowed playback unchanged.
+  private func updateFullScreenVideoAlignment() {
+    guard player.info.state.active else { return }
+    let alignment: Preference.FullScreenVideoAlignment = fsState.isFullscreen
+      ? Preference.enum(for: .fullScreenVideoAlignment)
+      : .center
+    player.mpv.setDouble(MPVOption.Video.videoAlignY, alignment.mpvAlignY)
   }
 
   func toggleWindowFullScreen() {

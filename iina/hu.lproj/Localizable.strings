@@ -840,8 +840,10 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "Az IINA újraindítása szükséges a módositások érvénybe lépéséhez.";
-"settings.httpProxy.label" = "HTTP Proxy";
+"settings.httpProxy.desc" = "Példa: host:port, socks5://host:port.";
+"settings.httpProxy.label" = "Proxy";
+"settings.httpProxy.status.applied" = "Alkalmazva új lejátszásra: %@";
+"settings.httpProxy.status.disabled" = "Nincs proxy beállítva.";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Másodpercek az előtöltéshez";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

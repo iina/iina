@@ -840,8 +840,10 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "Для набуття чинності потребує перезавантаження IINA.";
-"settings.httpProxy.label" = "HTTP-проксі";
+"settings.httpProxy.desc" = "Приклад: host:port, socks5://host:port.";
+"settings.httpProxy.label" = "Проксі";
+"settings.httpProxy.status.applied" = "Застосовано для нового відтворення: %@";
+"settings.httpProxy.status.disabled" = "Проксі не налаштовано.";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Попередня вибірка у секундах";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

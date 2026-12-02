@@ -9,6 +9,25 @@
 class SettingsPageNetwork: SettingsPage {
   private let prefObserver = Preference.Observer()
 
+  /// Live status line under the proxy input, updated when the value changes.
+  private lazy var proxyStatusLabel: NSTextField = {
+    let label = NSTextField(labelWithString: "")
+    label.font = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize)
+    label.textColor = .secondaryLabelColor
+    label.makeMultiLine()
+    label.translatesAutoresizingMaskIntoConstraints = false
+    return label
+  }()
+
+  /// Wraps the status label so it lines up with the description above it.
+  private lazy var proxyStatusView: NSView = {
+    let view = NSView()
+    view.translatesAutoresizingMaskIntoConstraints = false
+    view.addSubview(proxyStatusLabel)
+    proxyStatusLabel.padding(.leading(30), .vertical(4), .trailing(8))
+    return view
+  }()
+
   override var identifier: String {
     "network"
   }
@@ -27,10 +46,25 @@ class SettingsPageNetwork: SettingsPage {
 
   override func pageLoaded() {
     // refresh ytdl section
-    guard let view = labeledViews["ytdl"] else { return }
-
-    if JavascriptPlugin.hasYTDL {
+    if let view = labeledViews["ytdl"], JavascriptPlugin.hasYTDL {
       setControlsEnabled(in: view, enabled: false, skipping: nil)
+    }
+
+    prefObserver.add(.httpProxy, runNow: true) { [weak self] _ in
+      PlayerCore.syncProxyEnvironment()
+      self?.updateProxyStatusLabel()
+    }
+  }
+
+  /// Show the effective proxy under the input: either the address that new playback will use,
+  /// or a hint that the proxy is off. Updates live as the value changes.
+  private func updateProxyStatusLabel() {
+    if let proxy = Preference.string(for: .httpProxy), !proxy.isEmpty {
+      proxyStatusLabel.stringValue = String(
+        format: NSLocalizedString("settings.httpProxy.status.applied", comment: "Proxy status; %@ is the proxy address"),
+        PlayerCore.normalizedProxyAddress(proxy))
+    } else {
+      proxyStatusLabel.stringValue = NSLocalizedString("settings.httpProxy.status.disabled", comment: "Proxy status; shown when no proxy is set")
     }
   }
 
@@ -88,6 +122,8 @@ class SettingsPageNetwork: SettingsPage {
           .bindTo(.httpProxy)
           .image(name: ["rectangle.connected.to.line.below"])
           .hasDescription()
+        SettingsItem.Custom()
+          .view(proxyStatusView)
         SettingsItem.PopupButton()
           .bindTo(.transportRTSPThrough, ofType: Preference.RTSPTransportation.self)
       }

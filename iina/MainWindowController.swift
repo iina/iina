@@ -10,13 +10,6 @@ import Cocoa
 import Mustache
 import WebKit
 
-fileprivate let isMacOS11: Bool = {
-  if #unavailable(macOS 12.0) {
-      return true
-  }
-  return false
-}()
-
 fileprivate let InteractiveModeBottomViewHeight: CGFloat = 60
 
 fileprivate let UIAnimationDuration = 0.25
@@ -143,6 +136,8 @@ class MainWindowController: PlayerWindowController {
   /** Views that will show/hide when cursor moving in/out the window. */
   let fadeableViews = FadeableViewController()
 
+  private var fadeableWindowButtons: [NSButton] = []
+
   // Left and right arrow buttons
 
   /** The maximum pressure recorded when clicking on the arrow buttons. */
@@ -188,6 +183,11 @@ class MainWindowController: PlayerWindowController {
       case let .animating(toFullscreen: toFullScreen, legacy: _, priorWindowedFrame: _): return toFullScreen
       default: return false
       }
+    }
+
+    var isAnimatingToNativeFullScreen: Bool {
+      if case .animating(_, false, _) = self { return true }
+      return false
     }
 
     var priorWindowedFrame: NSRect? {
@@ -238,8 +238,11 @@ class MainWindowController: PlayerWindowController {
       guard player.info.state.active else { return }
       switch fsState {
       case .fullscreen: player.mpv.setFlag(MPVOption.Window.fullscreen, true)
-      case .animating:  break
+      case .animating:  return
       case .windowed:   player.mpv.setFlag(MPVOption.Window.fullscreen, false)
+      }
+      if oldValue.isAnimatingToNativeFullScreen {
+        player.resumeDeferredSyncUITime()
       }
     }
   }
@@ -386,6 +389,19 @@ class MainWindowController: PlayerWindowController {
     }
   }
 
+  private func registerWindowButtonsAsFadeable() {
+    fadeableWindowButtons.forEach { fadeableViews.remove($0) }
+    fadeableWindowButtons = standardWindowButtons
+    fadeableWindowButtons.forEach {
+      fadeableViews.add($0) { [unowned self] in
+        if sidebars.leadingSidebar.status != .hidden {
+          return .alwaysShown
+        }
+        return fsState == .windowed && !Preference.isDocked ? .auto : .alwaysShown
+      }
+    }
+  }
+
   /** Get the `NSTextField` of widow's title. */
   var titleTextField: NSTextField? {
     get {
@@ -399,7 +415,7 @@ class MainWindowController: PlayerWindowController {
     guard let window, let cv = window.contentView else { return nil }
     let view = NSView(frame: .zero)
     view.translatesAutoresizingMaskIntoConstraints = false
-    cv.addSubview(view, positioned: .below, relativeTo: bufferIndicatorView)
+    cv.addSubview(view, positioned: .below, relativeTo: pipOverlayView)
     Utility.quickConstraints(["H:|[v]|", "V:|[v]|"], ["v": view])
     return view
   }()
@@ -634,14 +650,7 @@ class MainWindowController: PlayerWindowController {
 
     // fade-able views
 
-    standardWindowButtons.forEach {
-      fadeableViews.add($0) { [unowned self] in
-        if sidebars.leadingSidebar.status != .hidden {
-          return .alwaysShown
-        }
-        return fsState == .windowed && !Preference.isDocked ? .auto : .alwaysShown
-      }
-    }
+    registerWindowButtonsAsFadeable()
 
     fadeableViews.add(titleBarView) { [unowned self] in
       if fsState == .windowed {
@@ -992,14 +1001,9 @@ class MainWindowController: PlayerWindowController {
       oscFloatingView.oscTopView.addView(oscVolumeView, in: .leading)
       oscFloatingView.oscTopView.addView(oscToolbarView, in: .trailing)
       oscFloatingView.oscTopView.addView(oscPlayControlView, in: .center)
-
-      // Setting the visibility priority to detach only will cause freeze when resizing the window
-      // (and triggering the detach) in macOS 11.
-      if !isMacOS11 {
-        oscFloatingView.oscTopView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscVolumeView)
-        oscFloatingView.oscTopView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscToolbarView)
-        oscFloatingView.oscTopView.setClippingResistancePriority(.defaultLow, for: .horizontal)
-      }
+      oscFloatingView.oscTopView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscVolumeView)
+      oscFloatingView.oscTopView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscToolbarView)
+      oscFloatingView.oscTopView.setClippingResistancePriority(.defaultLow, for: .horizontal)
       oscFloatingView.oscBottomView.addSubview(oscSliderView)
       Utility.quickConstraints(["H:|[v]|", "V:|[v]|"], ["v": oscSliderView])
       Utility.quickConstraints(["H:|-(>=0)-[v]-(>=0)-|"], ["v": oscPlayControlView])
@@ -1426,6 +1430,8 @@ class MainWindowController: PlayerWindowController {
     // stop playing
     if case .fullscreen(legacy: true, priorWindowedFrame: _) = fsState {
       restoreDockSettings()
+      cameraHousingWindow?.orderOut(self)
+      cameraHousingWindow = nil
     }
     player.stop()
     // stop tracking mouse event
@@ -1602,6 +1608,10 @@ class MainWindowController: PlayerWindowController {
     videoView.needsLayout = true
     videoView.layoutSubtreeIfNeeded()
     forceDraw("failed to enter full screen mode")
+
+    if player.info.state.active {
+      updateWindowParametersForMPV()
+    }
   }
 
   /// The window is about to exit full screen mode.
@@ -1751,6 +1761,10 @@ class MainWindowController: PlayerWindowController {
     videoView.needsLayout = true
     videoView.layoutSubtreeIfNeeded()
     forceDraw("failed to exit full screen mode")
+
+    if player.info.state.active {
+      updateWindowParametersForMPV()
+    }
   }
 
   func toggleWindowFullScreen() {
@@ -1799,6 +1813,7 @@ class MainWindowController: PlayerWindowController {
     window.styleMask.remove(.borderless)
     window.styleMask.insert(.resizable)
     window.styleMask.insert(.titled)
+    registerWindowButtonsAsFadeable()
     window.hasShadow = true
     (window as! MainWindow).forceKeyAndMain = false
     window.level = .normal
@@ -1833,7 +1848,7 @@ class MainWindowController: PlayerWindowController {
     guard let window,
           let screen = window.screen ?? NSScreen.main else {return }
 
-    let unusable = screen.cameraHousingHeight ?? 0
+    let unusable = screen.safeAreaInsets.top
     let frame = NSRect(
       x: screen.frame.minX,
       y: screen.frame.minY,
@@ -1929,36 +1944,6 @@ class MainWindowController: PlayerWindowController {
       oscFloatingView.updatePosition()
     }
 
-    // Detach the views in oscFloatingTopView manually on macOS 11 only; as it will cause freeze
-    if isMacOS11 && oscPosition == .floating {
-      guard let maxWidth = [oscVolumeView, oscToolbarView].compactMap({ $0?.frame.width }).max() else {
-        return
-      }
-
-      // window - 10 - controlBarFloating
-      // controlBarFloating - 12 - oscFloatingTopView
-      let margin: CGFloat = (10 + 12) * 2
-      let hide = (window.frame.width
-                    - oscPlayControlView.frame.width
-                    - maxWidth*2
-                    - margin) < 0
-
-      let views = oscFloatingView.oscTopView.views
-      if hide {
-        if views.contains(oscVolumeView)
-            && views.contains(oscToolbarView) {
-          oscFloatingView.oscTopView.removeView(oscVolumeView)
-          oscFloatingView.oscTopView.removeView(oscToolbarView)
-        }
-      } else {
-        if !views.contains(oscVolumeView)
-            && !views.contains(oscToolbarView) {
-          oscFloatingView.oscTopView.addView(oscVolumeView, in: .leading)
-          oscFloatingView.oscTopView.addView(oscToolbarView, in: .trailing)
-        }
-      }
-    }
-
     player.events.emit(.windowResized, data: window.frame)
   }
 
@@ -1973,7 +1958,10 @@ class MainWindowController: PlayerWindowController {
     // See comments in windowWillExitFullScreen for details.
     guard player.info.state.active else { return }
     videoView.videoLayer.inLiveResize = false
-    updateWindowParametersForMPV()
+    // Skip updating while in full-screen animation. They are updated when the animation ends.
+    if !fsState.isAnimatingToNativeFullScreen {
+      updateWindowParametersForMPV()
+    }
     liveText.requestAnalysis()
   }
 
@@ -2291,7 +2279,10 @@ class MainWindowController: PlayerWindowController {
   private func refreshSeekTimeAndThumbnail(from event: NSEvent) {
     let isCoveredByOSD = !osdView.isHidden && event.inAnyOf([osdView])
     let isCoveredBySidebar = sidebars.isEventCoveringVisibleSidebar(event)
-    if !playSlider.isHidden && event.inAnyOf([playSlider]), !isCoveredByOSD, !isCoveredBySidebar {
+    if !player.disableUI,
+       !playSlider.isHiddenOrHasHiddenAncestor,
+       event.inAnyOf([playSlider]),
+       !isCoveredByOSD, !isCoveredBySidebar {
       updateTimePreviewAndThumbnail(event.locationInWindow)
     } else {
       thumbnailPeekView.isHidden = true
@@ -2559,8 +2550,11 @@ class MainWindowController: PlayerWindowController {
       log("Constrained window frame to be in screen: \(rect)")
     }
 
-    if player.info.justOpenedFile && !Preference.bool(for: .edgeToEdgeVideo) {
+    if player.info.justOpenedFile && !Preference.bool(for: .edgeToEdgeVideo) && Preference.bool(for: .dockedControlBarAndTitlebar) {
       rect.size.height += titleBarView.frame.height
+      if oscPosition == .bottom {
+        rect.size.height += oscBottomView.frame.height
+      }
     }
 
     if Preference.unlockWindowAspectRatio && !player.info.justOpenedFile {
@@ -3007,7 +3001,7 @@ class MainWindowController: PlayerWindowController {
     }
 
     let mouseXPos = playSlider.convert(posInWindow, from: nil).x
-    let percentage = max(0, Double((mouseXPos - 3) / (playSlider.bounds.width - 6)))
+    let percentage = Double((mouseXPos - 3) / (playSlider.bounds.width - 6)).clamped(to: (0...1))
 
     timePreviewView.isHidden = false
     let previewTime = duration * percentage

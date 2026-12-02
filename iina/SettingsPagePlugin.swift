@@ -109,19 +109,10 @@ fileprivate class PluginInstallView: SettingsAccessory.Base {
   }
 
   @IBAction func installPluginFromGitHub(_ sender: Any) {
-    if #available(macOS 12.0, *) {
-      let panel = PluginStorePanel()
-      panel.contentMaxSize = NSSize(width: 800, height: 600)
-      view.window!.beginSheet(panel) { _ in
-        self.page.listView.reload()
-      }
-    } else {
-      Utility.quickPromptPanel("install_plugin_macos_11", sheetWindow: view.window!) { url in
-        if url.isEmpty { return }
-        Task { @MainActor in
-          await self.page.pluginManager.install(gitHubString: url)
-        }
-      }
+    let panel = PluginStorePanel()
+    panel.contentMaxSize = NSSize(width: 800, height: 600)
+    view.window!.beginSheet(panel) { _ in
+      self.page.listView.reload()
     }
   }
 }
@@ -188,17 +179,17 @@ fileprivate class PluginUpdateView: SettingsContainer {
   func update(_ status: Status) {
     switch status {
     case .error:
-      checkUpdateLabel.stringValue = "Error checking for updates."
+      checkUpdateLabel.stringValue = ui.localized("$ErrorCheckingUpdates")
       checkUpdateButton.isHidden = false
     case .foundUpdate(let numOfUpdates):
       if numOfUpdates == 0 {
-        checkUpdateLabel.stringValue = "All plugins are up to date."
+        checkUpdateLabel.stringValue = ui.localized("$PluginUpToDate")
       } else {
-        checkUpdateLabel.stringValue = "Plugin updates available: \(numOfUpdates)"
+        checkUpdateLabel.stringValue = ui.localized("$UpdateAvailable", "\(numOfUpdates)")
       }
       checkUpdateButton.isHidden = false
     case .refreshing:
-      checkUpdateLabel.stringValue = "Checking for updates…"
+      checkUpdateLabel.stringValue = ui.localized("$CheckForUpdates")
       checkUpdateButton.isHidden = true
     }
   }

@@ -125,10 +125,10 @@ rm -rf "$SWIFTOBJ"; mkdir -p "$SWIFTOBJ"
 cat > "$OBJ/IINA-Swift.h" <<'EOF'
 #import <Foundation/Foundation.h>
 NS_ASSUME_NONNULL_BEGIN
-// Same ObjC runtime name the Swift @objc class gets (module iina), matching
+// Same ObjC runtime name the Swift @objc class gets (module IINA), matching
 // the SWIFT_CLASS macro Xcode emits in IINA-Swift.h; the classref symbol then
-// resolves against the Swift-emitted _OBJC_CLASS_$__TtC4iina12FFmpegLogger.
-__attribute__((objc_runtime_name("_TtC4iina12FFmpegLogger")))
+// resolves against the Swift-emitted _OBJC_CLASS_$__TtC4IINA12FFmpegLogger.
+__attribute__((objc_runtime_name("_TtC4IINA12FFmpegLogger")))
 @interface FFmpegLogger : NSObject
 + (void)debug:(NSString *)message;
 + (void)error:(NSString *)message;
@@ -201,12 +201,17 @@ done
 
 # PIP and CoreDisplay binaries live only in the dyld shared cache on this
 # OS; the SDK .tbd stubs provide the symbols and the load commands.
+# Sparkle must be linked as well: MainMenu.nib instantiates SPUStandardUpdaterController
+# and wires it to AppDelegate.updaterController. Without the link Sparkle's classes never
+# register, the nib decodes a bare NSObject placeholder in place of the controller, and
+# Settings crashes with NSUnknownKeyException on the "updater" KVC binding.
 swiftc \
     -sdk "$SDK" \
     -target arm64-apple-macosx$MACOS_MIN \
     -L deps/lib \
     -F "$SDK/System/Library/PrivateFrameworks" -framework PIP \
     -F "$SDK/System/Library/Frameworks" -framework CoreDisplay \
+    -F "$OUT/Contents/Frameworks" -framework Sparkle \
     -framework Accelerate \
     -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
     -Xlinker -rpath -Xlinker /usr/lib/swift \

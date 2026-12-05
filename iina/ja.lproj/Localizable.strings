@@ -841,8 +841,10 @@
 "settings.defaultCacheSize.desc" = "デフォルト: 153,600";
 "settings.defaultCacheSize.label" = "キャッシュバッファのサイズ（KiB）";
 "settings.enableCache.label" = "ネットワークデータのプリフェッチとバッファリング";
-"settings.httpProxy.desc" = "有効にするにはIINAを再起動する必要があります。";
-"settings.httpProxy.label" = "HTTPプロキシ";
+"settings.httpProxy.desc" = "例: host:port、socks5://host:port。";
+"settings.httpProxy.label" = "プロキシ";
+"settings.httpProxy.status.applied" = "新しい再生に適用: %@";
+"settings.httpProxy.status.disabled" = "プロキシは設定されていません。";
 "settings.secPrefech.desc" = "デフォルト: 36,000";
 "settings.secPrefech.label" = "プリフェッチ秒数";
 "settings.showBufferingThrobber.label" = "バッファ中にアニメーションを表示";

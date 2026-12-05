@@ -841,8 +841,10 @@
 "settings.defaultCacheSize.desc" = "Default: 153,600";
 "settings.defaultCacheSize.label" = "Cache buffer size (KiB)";
 "settings.enableCache.label" = "Prefetch and buffer network data";
-"settings.httpProxy.desc" = "És necessari reiniciar IINA per tenir efecte.";
-"settings.httpProxy.label" = "Servidor intermediari HTTP";
+"settings.httpProxy.desc" = "Exemple: host:port, socks5://host:port.";
+"settings.httpProxy.label" = "Intermediari";
+"settings.httpProxy.status.applied" = "Aplicat a la reproducció nova: %@";
+"settings.httpProxy.status.disabled" = "No hi ha cap intermediari configurat.";
 "settings.secPrefech.desc" = "Default: 36,000";
 "settings.secPrefech.label" = "Segons a precarregar";
 "settings.showBufferingThrobber.label" = "Show throbber when buffering";

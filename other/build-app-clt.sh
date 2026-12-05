@@ -187,7 +187,7 @@ swiftc \
     -I "$DEPS_BUILD" \
     -Xcc -fmodule-map-file="$INTERM/GeneratedModuleMaps/GRMustacheKeyAccess.modulemap" \
     -Xcc -I"$INTERM/GeneratedModuleMaps" \
-    -emit-object -module-name iina \
+    -emit-object -module-name IINA \
     -emit-module-path "$SWIFTOBJ/iina.swiftmodule" \
     -o "$SWIFTOBJ/iina.o" \
     $SOURCES \
@@ -210,7 +210,7 @@ swiftc \
     -framework Accelerate \
     -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
     -Xlinker -rpath -Xlinker /usr/lib/swift \
-    -emit-executable -module-name iina \
+    -emit-executable -module-name IINA \
     -o "$OUT/Contents/MacOS/IINA" \
     "$SWIFTOBJ/iina.o" \
     "$OBJ"/FFmpegController.o "$OBJ"/FixedFontManager.o "$OBJ"/ObjcUtils.o \

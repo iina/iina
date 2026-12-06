@@ -27,6 +27,8 @@ class JavascriptAPIMpv: JavascriptAPI, JavascriptAPIMpvExportable {
   }
 
   override func cleanUp(_ instance: JavascriptPluginInstance) {
+    // TODO: ideally we should stop the running hooks,
+    // but currently there's no affected use case and doesn't justify the added complexity.
     player!.mpv.removeHooks(withIdentifier: identifier)
   }
 

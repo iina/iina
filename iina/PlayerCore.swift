@@ -1517,25 +1517,21 @@ class PlayerCore: NSObject {
     }
     guard !changedTracks.isEmpty else { return }
     log("Subtitle file changed on disk, reloading: \(path)")
-    var isSelectedTrack = false
     for track in changedTracks {
       mpv.command(.subReload, args: [String(track.id)], checkError: false) { code in
         if code < 0 {
           self.log("Failed reloading subtitle track \(track.id): error code \(code)", level: .error)
         }
       }
-      if track.id == info.sid || track.id == info.secondSid {
-        isSelectedTrack = true
-      }
-    }
-    if isSelectedTrack {
-      sendOSD(.subReloaded((path as NSString).lastPathComponent))
     }
   }
 
   // Sync the set of watched subtitle files with the currently loaded external subtitle tracks.
+  // The watchers are armed regardless of the `.autoReloadSubFiles` preference so that toggling
+  // the preference takes effect immediately; the preference is only checked when a change is
+  // actually detected.
   private func syncSubtitleFileWatchers() {
-    guard info.state.active, Preference.bool(for: .autoReloadSubFiles) else {
+    guard info.state.active else {
       subtitleFileWatcher.removeAll()
       return
     }

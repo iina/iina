@@ -101,7 +101,6 @@ enum OSDMessage {
   case track(MPVTrack)
   case addToPlaylist(Int)
   case clearPlaylist
-  case subReloaded(String)
 
   case contrast(Int)
   case hue(Int)
@@ -383,12 +382,6 @@ enum OSDMessage {
 
     case .clearPlaylist:
       return (NSLocalizedString("osd.clear_playlist", comment: "Cleared Playlist"), .normal)
-
-    case .subReloaded(let fileName):
-      return (
-        String(format: NSLocalizedString("osd.sub_reloaded", comment: "Subtitle Reloaded: %@"), fileName),
-        .normal
-      )
 
     case .contrast(let value):
       return (

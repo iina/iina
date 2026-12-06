@@ -1200,7 +1200,7 @@ struct Preference {
     .defaultEncoding: "auto",
     .autoSearchOnlineSub: false,
     .autoSearchThreshold: 20,
-    .autoReloadSubFiles: true,
+    .autoReloadSubFiles: false,
 
     .enableCache: true,
     .defaultCacheSize: 153600,

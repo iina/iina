@@ -225,6 +225,8 @@ fileprivate class PluginListView: SettingsAccessory.Base {
   let tableView: TableView
   unowned let page: SettingsPagePlugin
 
+  private weak var pluginChangeObserverObj: AnyObject?
+
   init(page: SettingsPagePlugin) {
     self.tableView = TableView()
     self.page = page
@@ -244,6 +246,24 @@ fileprivate class PluginListView: SettingsAccessory.Base {
 
     view.addSubview(tableView)
     tableView.padding(.all(0))
+
+    self.pluginChangeObserverObj = NotificationCenter.default
+      .addObserver(forName: .iinaPluginChanged,object: nil, queue: .main) { [weak self] _ in
+        guard let tv = self?.tableView else { return }
+        // close plugin details sheet since it holds old references
+        if let window = tv.window {
+          for sheet in window.sheets {
+            window.endSheet(sheet)
+          }
+        }
+        tv.reloadData()
+    }
+  }
+
+  deinit {
+    if let observeObj = pluginChangeObserverObj {
+      NotificationCenter.default.removeObserver(observeObj)
+    }
   }
 
   func reload() {
@@ -414,7 +434,9 @@ extension PluginListView: NSTableViewDelegate, NSTableViewDataSource {
       PluginListView.currentPlugin = plugin
 
       let sheetWindow = PluginDetailsWindow(plugin: plugin, window: window!)
-      window!.beginSheet(sheetWindow)
+      window!.beginSheet(sheetWindow) { _ in
+        sheetWindow.disconnectWebView()
+      }
     }
 
     @objc func updateBtnAction(_ sender: NSButton) {
@@ -456,10 +478,6 @@ extension PluginListView: NSTableViewDelegate, NSTableViewDataSource {
 
   func selectionShouldChange(in tableView: NSTableView) -> Bool {
     return false
-  }
-
-  func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
-    return JavascriptPlugin.plugins[at: row]
   }
 
   func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
@@ -629,6 +647,17 @@ fileprivate class PluginDetailsWindow: NSWindow {
     // select settings tab by default
     segControl.selectedSegment = 0
     changeTab(segControl)
+  }
+
+  func disconnectWebView() {
+    webView.configuration.userContentController
+      .removeScriptMessageHandler(forName: "iina")
+    webView.navigationDelegate = nil
+    webView.stopLoading()
+  }
+
+  deinit {
+    print("deinit")
   }
 
   @objc private func changeTab(_ sender: NSSegmentedControl) {

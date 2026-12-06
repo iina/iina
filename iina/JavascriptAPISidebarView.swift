@@ -23,7 +23,8 @@ class JavascriptAPISidebarView: JavascriptAPI, JavascriptAPISidebarViewExportabl
   private lazy var messageHub = JavascriptMessageHub(reference: self)
 
   override func cleanUp(_ instance: JavascriptPluginInstance) {
-    player!.mainWindow.sidebars.pluginView.removePluginTab(withIdentifier: instance.plugin.identifier)
+    guard let plugin = instance.plugin else { return }
+    player!.mainWindow.sidebars.pluginView.removePluginTab(withIdentifier: plugin.identifier)
   }
 
   func loadFile(_ path: String) {

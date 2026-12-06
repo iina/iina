@@ -184,6 +184,12 @@ class PlayerCore: NSObject {
   let playlistQueue: DispatchQueue
   let thumbnailQueue: DispatchQueue
 
+  /// Watches the external subtitle files that are currently loaded and triggers a reload of the
+  /// affected tracks when one of them is modified on disk.
+  private lazy var subtitleFileWatcher = SubtitleFileWatcher { [weak self] path in
+    self?.reloadSubTracksFromFile(atPath: path)
+  }
+
   /**
    This ticket will be increased each time before a new task being submitted to `backgroundQueue`.
 
@@ -742,6 +748,11 @@ class PlayerCore: NSObject {
     let suffix = isMPVInitiated ? " (initiated by mpv)" : ""
     log("Player has shutdown\(suffix)")
     info.state = .shutDown
+    // Watchers must not outlive the mpv core, as their callbacks would try to access it. This
+    // function may not run on the main thread, so dispatch the cleanup.
+    DispatchQueue.main.async {
+      self.subtitleFileWatcher.removeAll()
+    }
     if isMPVInitiated {
       // The user must have used mpv's IPC interface to send a quit command directly to mpv. Must
       // perform the actions that were skipped when IINA's normal shutdown process was bypassed.
@@ -1495,6 +1506,43 @@ class PlayerCore: NSObject {
         setTrack(currentSub.id, forType: .sub)
       }
     }
+  }
+
+  /// Reload the subtitle tracks that were loaded from the given file. Invoked when a watched
+  /// subtitle file is modified on disk.
+  func reloadSubTracksFromFile(atPath path: String) {
+    guard info.state.active, Preference.bool(for: .autoReloadSubFiles) else { return }
+    let changedTracks = info.$subTracks.withLock {
+      $0.filter { $0.type == .sub && $0.isExternal && $0.externalFilename == path }
+    }
+    guard !changedTracks.isEmpty else { return }
+    log("Subtitle file changed on disk, reloading: \(path)")
+    var isSelectedTrack = false
+    for track in changedTracks {
+      mpv.command(.subReload, args: [String(track.id)], checkError: false) { code in
+        if code < 0 {
+          self.log("Failed reloading subtitle track \(track.id): error code \(code)", level: .error)
+        }
+      }
+      if track.id == info.sid || track.id == info.secondSid {
+        isSelectedTrack = true
+      }
+    }
+    if isSelectedTrack {
+      sendOSD(.subReloaded((path as NSString).lastPathComponent))
+    }
+  }
+
+  // Sync the set of watched subtitle files with the currently loaded external subtitle tracks.
+  private func syncSubtitleFileWatchers() {
+    guard info.state.active, Preference.bool(for: .autoReloadSubFiles) else {
+      subtitleFileWatcher.removeAll()
+      return
+    }
+    let paths = info.$subTracks.withLock {
+      Set($0.filter { $0.type == .sub && $0.isExternal }.compactMap { $0.externalFilename })
+    }
+    subtitleFileWatcher.setWatchedPaths(paths)
   }
 
   func setAudioDelay(_ delay: Double) {
@@ -2564,6 +2612,7 @@ class PlayerCore: NSObject {
     log("Track list changed")
     getTrackInfo()
     getSelectedTracks()
+    syncSubtitleFileWatchers()
     let audioStatus = info.isAudio
 
     // Now Playing is first updated when the file starts, before the track list is known, so the

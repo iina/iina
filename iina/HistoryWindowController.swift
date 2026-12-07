@@ -402,6 +402,24 @@ class HistoryWindowController: NSWindowController, NSOutlineViewDelegate, NSOutl
     return formatter.string(from: entry.addedDate)
   }
 
+  // MARK: - Revealing
+
+  func reveal(_ entry: PlaybackHistory) {
+    showWindow(nil)
+    if let searchField = searchToolbarItem?.searchField, !searchField.stringValue.isEmpty {
+      searchField.stringValue = ""
+      reloadData()
+    }
+    let key = getKey[groupBy]!(entry)
+    if let groupRow = (0..<outlineView.numberOfRows).first(where: { outlineView.item(atRow: $0) as? String == key }) {
+      outlineView.expandItem(outlineView.item(atRow: groupRow))
+    }
+    let row = outlineView.row(forItem: entry)
+    guard row >= 0 else { return }
+    outlineView.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
+    outlineView.scrollRowToVisible(row)
+  }
+
   // MARK: - Searching
 
   @objc func searchFieldAction(_ sender: NSSearchField) {

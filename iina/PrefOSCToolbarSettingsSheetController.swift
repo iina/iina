@@ -48,6 +48,7 @@ class PrefOSCToolbarSettingsSheetController: NSWindowController, PrefOSCToolbarC
       itemViewControllers.append(itemViewController)
       itemViewController.view.translatesAutoresizingMaskIntoConstraints = false
       availableItemsView.addView(itemViewController.view, in: .top)
+      itemViewController.view.widthAnchor.constraint(equalTo: availableItemsView.widthAnchor).isActive = true
     }
   }
 

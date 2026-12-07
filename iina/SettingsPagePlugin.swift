@@ -307,6 +307,8 @@ extension PluginListView: NSTableViewDelegate, NSTableViewDataSource {
         // left
         nameLabel = NSTextField(labelWithString: plugin.name)
         nameLabel.font = NSFont.systemFont(ofSize: NSFont.systemFontSize, weight: .bold)
+        nameLabel.lineBreakMode = .byTruncatingTail
+        nameLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         enabledSwitch = NSSwitch()
         enabledSwitch.state = plugin.enabled ? .on : .off

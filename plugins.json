@@ -54,6 +54,12 @@
     "id": "com.doca.iina-cinemode"
   },
   {
+    "name": "ClearVoice",
+    "url": "https://github.com/janvier-s/clearvoice-iina",
+    "desc": "Analyzes speech locally and applies a tailored voice-clarity chain (EQ, denoise, dynamics, loudness) with IINA's built-in FFmpeg filters.",
+    "id": "io.github.janvier-s.clearvoice"
+  },
+  {
     "name": "Clickable Subtitles",
     "url": "https://github.com/kerim/iina-clickable-subtitles",
     "desc": "Click subtitles to define words (macOS Look Up).",

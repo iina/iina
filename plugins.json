@@ -56,7 +56,7 @@
   {
     "name": "ClearVoice",
     "url": "https://github.com/janvier-s/clearvoice-iina",
-    "desc": "Analyzes speech locally and applies a tailored voice-clarity chain (EQ, hum removal, denoise, dynamics, loudness) with IINA's FFmpeg filters. Requires ffmpeg (e.g. brew install ffmpeg).",
+    "desc": "Analyzes speech locally and applies a tailored voice-clarity chain (EQ, hum removal, denoise, dynamics, loudness) with IINA's FFmpeg filters. Works out of the box; with ffmpeg installed, analysis is instant.",
     "id": "io.github.janvier-s.clearvoice"
   },
   {

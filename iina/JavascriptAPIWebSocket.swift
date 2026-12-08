@@ -21,30 +21,40 @@ import Network
 }
 
 class JavascriptAPIWebSocketController: JavascriptAPI, JavascriptAPIWebSocketControllerExportable {
-  var server: WebSocketServer?
+  @Atomic private var server: WebSocketServer? = nil
   var stateHandler: JSManagedValue?
   var messageHandler: JSManagedValue?
   var newConnHandler: JSManagedValue?
   var connStateHandler: JSManagedValue?
 
   func createServer(_ options: [String : Any]) {
-    if let previousServer = server {
-      previousServer.listener.cancel()
-      self.server = nil
-    }
+    stopCurrentServer()
     guard let port = options["port"] as? UInt16 else {
       throwError(withMessage: "ws.createServer: port not specified")
       return
     }
-    server = WebSocketServer(port: port, label: "\(pluginInstance.plugin.identifier).ws")
     // The server should be created without any issue at this step,
     // but errors may occur if we add TLS support in the future.
-    if server == nil {
+    guard let server = WebSocketServer(port: port, label: "\(pluginInstance.plugin.identifier).ws") else {
       throwError(withMessage: "ws.createServer: server cannot be created.")
       return
     }
-    server?.delegate = self
+    server.delegate = self
+    self.server = server
     return
+  }
+
+  private func stopCurrentServer(notify: Bool = true) {
+    let previousServer = $server.withLock { server in
+      let previousServer = server
+      server = nil
+      return previousServer
+    }
+    previousServer?.stop(notify: notify)
+  }
+
+  override func cleanUp(_ instance: JavascriptPluginInstance) {
+    stopCurrentServer(notify: false)
   }
 
   func startServer() {
@@ -100,22 +110,17 @@ class JavascriptAPIWebSocketController: JavascriptAPI, JavascriptAPIWebSocketCon
         reject.call(withArguments: ["server does not exist"])
         return
       }
-      guard let connEntry = server.connections[conn] else {
-        // not throwing an error hereif there's no such connection ID.
-        // because it's not the server's fault and we just want to "ignore the request"
-        resolve.call(withArguments: ["no_connection"])
-        return
-      }
-      do {
-        try server.send(data: data, to: connEntry, callback: { error in
-          if let error {
-            reject.call(withArguments: [error.toDict()])
-          } else {
+      server.send(data: data, to: conn) { [weak self] result in
+        self?.invokeCallback { _ in
+          switch result {
+          case .success:
             resolve.call(withArguments: ["success"])
+          case .noConnection:
+            resolve.call(withArguments: ["no_connection"])
+          case .failure(let error):
+            reject.call(withArguments: [error.toDict()])
           }
-        })
-      } catch (let error) {
-        reject.call(withArguments: [error.localizedDescription])
+        }
       }
     }
   }
@@ -123,62 +128,84 @@ class JavascriptAPIWebSocketController: JavascriptAPI, JavascriptAPIWebSocketCon
 
 
 extension JavascriptAPIWebSocketController: WebSocketServerDelegate {
-  func stateUpdated(_ state: NWListener.State) {
-    guard let handler = stateHandler?.value else { return }
+  private func invokeCallback(_ callback: (JavascriptAPIWebSocketController) -> Void) {
+    guard let instance = pluginInstance,
+          let plugin = instance.plugin else { return }
+    withExtendedLifetime((instance, plugin)) {
+      callback(self)
+    }
+  }
 
-    switch state {
-    case .setup:
-      handler.call(withArguments: ["setup"])
-    case .waiting(let nWError):
-      handler.call(withArguments: ["waiting", nWError.toDict()])
-    case .ready:
-      handler.call(withArguments: ["ready"])
-    case .failed(let nWError):
-      handler.call(withArguments: ["failed", nWError.toDict()])
-    case .cancelled:
-      handler.call(withArguments: ["cancelled"])
-    @unknown default:
-      handler.call(withArguments: ["\(state)"])
+  func stateUpdated(_ source: WebSocketServer, state: NWListener.State) {
+    invokeCallback { api in
+      // Remove the terminal server before JS runs: its handler may create a new
+      // server. Late events from a replaced listener must not affect that server.
+      let isCurrent = api.$server.withLock { server in
+        guard server === source else { return false }
+        switch state {
+        case .failed, .cancelled:
+          server = nil
+        default:
+          break
+        }
+        return true
+      }
+      guard isCurrent, let handler = api.stateHandler?.value else { return }
+
+      switch state {
+      case .setup:
+        handler.call(withArguments: ["setup"])
+      case .waiting(let nWError):
+        handler.call(withArguments: ["waiting", nWError.toDict()])
+      case .ready:
+        handler.call(withArguments: ["ready"])
+      case .failed(let nWError):
+        handler.call(withArguments: ["failed", nWError.toDict()])
+      case .cancelled:
+        handler.call(withArguments: ["cancelled"])
+      @unknown default:
+        handler.call(withArguments: ["\(state)"])
+      }
     }
   }
 
   func newConnection(_ conn: NWConnection, connID: String) {
-    guard let handler = newConnHandler?.value else { return }
-    handler.call(withArguments: [
-      connID,
-      // may add more useful information in the future
-      [
-        "path": conn.currentPath?.remoteEndpoint?.debugDescription
-      ] as [String: Any?]
-    ])
+    let path = conn.currentPath?.remoteEndpoint?.debugDescription
+    invokeCallback { api in
+      guard let handler = api.newConnHandler?.value else { return }
+      handler.call(withArguments: [connID, ["path": path] as [String: Any?]])
+    }
   }
 
   func connection(_ conn: String, stateUpdated state: NWConnection.State) {
-    guard let handler = connStateHandler?.value else { return }
+    invokeCallback { api in
+      guard let handler = api.connStateHandler?.value else { return }
 
-    switch state {
-    case .setup:
-      handler.call(withArguments: [conn, "setup"])
-    case .waiting(let nWError):
-      handler.call(withArguments: [conn, "waiting", nWError.toDict()])
-    case .preparing:
-      handler.call(withArguments: [conn, "preparing"])
-    case .ready:
-      handler.call(withArguments: [conn, "ready"])
-    case .failed(let nWError):
-      handler.call(withArguments: [conn, "failed", nWError.toDict()])
-    case .cancelled:
-      handler.call(withArguments: [conn, "cancelled"])
-    @unknown default:
-      handler.call(withArguments: [conn, "\(state)"])
+      switch state {
+      case .setup:
+        handler.call(withArguments: [conn, "setup"])
+      case .waiting(let nWError):
+        handler.call(withArguments: [conn, "waiting", nWError.toDict()])
+      case .preparing:
+        handler.call(withArguments: [conn, "preparing"])
+      case .ready:
+        handler.call(withArguments: [conn, "ready"])
+      case .failed(let nWError):
+        handler.call(withArguments: [conn, "failed", nWError.toDict()])
+      case .cancelled:
+        handler.call(withArguments: [conn, "cancelled"])
+      @unknown default:
+        handler.call(withArguments: [conn, "\(state)"])
+      }
     }
   }
 
   func connection(_ conn: String, receivedData data: Data, context: NWConnection.ContentContext) {
-    guard let handler = self.messageHandler?.value else { return }
-
-    let wsMessage = WSMessage(data: data)
-    handler.call(withArguments: [conn, wsMessage])
+    invokeCallback { api in
+      guard let handler = api.messageHandler?.value else { return }
+      let wsMessage = WSMessage(data: data)
+      handler.call(withArguments: [conn, wsMessage])
+    }
   }
 }
 

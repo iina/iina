@@ -427,6 +427,7 @@ class PlayerCore: NSObject {
       info.shouldAutoLoadFiles = true
     }
     info.hdrEnabled = Preference.bool(for: .enableHdrSupport)
+    info.sdrToHdrEnabled = false
     let path = url.isFileURL ? url.path : url.absoluteString
     openMainWindow(path: path, url: url, isNetwork: isNetwork)
   }

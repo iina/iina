@@ -106,7 +106,7 @@ class HistoryWindowController: NSWindowController, NSOutlineViewDelegate, NSOutl
     window.contentView?.addSubview(scrollView)
     scrollView.padding(.all)
 
-    outlineView.style = .plain
+    outlineView.style = .inset
     outlineView.usesAutomaticRowHeights = true
     outlineView.columnAutoresizingStyle = .firstColumnOnlyAutoresizingStyle
     outlineView.allowsMultipleSelection = true

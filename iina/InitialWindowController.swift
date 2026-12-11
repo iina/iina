@@ -299,10 +299,15 @@ extension InitialWindowController: NSTableViewDelegate, NSTableViewDataSource {
     // History can change on a background thread between numberOfRows and this call, so don't index unchecked
     guard let entry = playbackHistory[at: row] else { return cell }
     let available = isAvailable(entry)
-    cell.imageView?.image = Utility.icon(for: entry.url)
-    cell.textField?.stringValue = entry.url.isFileURL ? entry.name : entry.url.absoluteString
+    let isFile = entry.url.isFileURL
+    if isFile {
+      cell.imageView?.image = NSWorkspace.shared.icon(forFile: entry.url.path)
+    } else {
+      cell.imageView?.image = .sf("network")
+    }
+    cell.textField?.stringValue = isFile ? entry.name : entry.title ?? entry.url.absoluteString
     cell.textField?.textColor = available ? .controlTextColor : .disabledControlTextColor
-    cell.showInFinderButton.isHidden = !entry.url.isFileURL || !available
+    cell.showInFinderButton.isHidden = !isFile || !available
     return cell
   }
 

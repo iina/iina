@@ -323,19 +323,33 @@ class VideoView: NSView {
           let ptr = ptr!.bindMemory(to: ProfileData.self, capacity: 1)
           let uuid = ptr.pointee.uuid
           if current == 1, deviceID == uuid {
-            let profileURL = info["DeviceProfileURL"] as! URL
-            ptr.pointee.profileUrl = profileURL
+            // ColorSync reports NSNull when the profile is not backed by a file.
+            ptr.pointee.profileUrl = info["DeviceProfileURL"] as? URL
             return false
           }
         }
         return true
       }, data)
     }
-    guard let iccProfilePath = argResult.profileUrl?.path,
-          FileManager.default.fileExists(atPath: iccProfilePath) else {
+    if let iccProfilePath = argResult.profileUrl?.path,
+       FileManager.default.fileExists(atPath: iccProfilePath) {
+      return iccProfilePath
+    }
+    return writeProfile(ofDisplay: displayId)
+  }
+
+  /// Write the ICC data of the display's color space to a temporary file that mpv can load.
+  private func writeProfile(ofDisplay displayId: CGDirectDisplayID) -> String? {
+    guard let iccData = CGDisplayCopyColorSpace(displayId).copyICCData() as Data? else { return nil }
+    // The name must change with the content, otherwise mpv will not reload the profile.
+    let url = Utility.tempDirURL.appendingPathComponent("iina-display-\(iccData.md5).icc")
+    do {
+      try iccData.write(to: url, options: .atomic)
+    } catch {
+      logHDR("Failed to write ICC profile: \(error)", level: .error)
       return nil
     }
-    return iccProfilePath
+    return url.path
   }
 #endif
 

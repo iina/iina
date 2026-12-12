@@ -471,7 +471,7 @@ class PlayerCore: NSObject {
     }
 
     // open the first file
-    open(playableFiles[0])
+    open(playableFiles[0], shouldAutoLoad: autoLoad && count == 1)
     // add the remaining to playlist
     playableFiles[1..<count].forEach { url in
       mpv.playlistAppend(url.isFileURL ? url.path : url.absoluteString)

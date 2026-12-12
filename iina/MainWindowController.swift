@@ -548,8 +548,10 @@ class MainWindowController: PlayerWindowController {
       button!.translatesAutoresizingMaskIntoConstraints = false
       button!.bezelStyle = .smallSquare
       button!.isBordered = false
+      button!.contentTintColor = .labelColor
       button!.size(width: 24, height: 24)
     }
+    muteButton.imageView.contentTintColor = .labelColor
 
     self.oscSpeedLabelLeftContainer = NSView()
     self.oscSpeedLabelRightContainer = NSView()
@@ -918,6 +920,7 @@ class MainWindowController: PlayerWindowController {
     for buttonType in effectiveButtons {
       let button = NSButton()
       OSCToolbarButton.setStyle(of: button, buttonType: buttonType, reducedWidth: false)
+      button.contentTintColor = .labelColor
       if buttonType == .liveText && liveTextEnabled {
         button.image = Preference.ToolBarButton.liveText.alternateImage()
       }

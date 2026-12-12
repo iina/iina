@@ -19,7 +19,7 @@ class OSCMinimalView: NSView {
   weak var mainWindow: MainWindowController!
   private let prefObserver = Preference.Observer()
 
-  private var mainView: TranslucentView!
+  private var progressView: TranslucentView!
   private var toolbarView: TranslucentView!
   private var playButtonView: TranslucentView!
   private var leftArrowView: TranslucentView!
@@ -34,9 +34,12 @@ class OSCMinimalView: NSView {
   private var leftArrow: NSStackView!
   private var rightArrow: NSStackView!
 
+  private var leadingConstraint: NSLayoutConstraint!
+  private var trailingConstraint: NSLayoutConstraint!
+
   init(mainWindow: MainWindowController) {
     self.mainWindow = mainWindow
-    self.mainView = TranslucentView(liquidGlassCornerRadius: 24, vevCornerRadius: 12, padding: (0, 0))
+    self.progressView = TranslucentView(liquidGlassCornerRadius: 24, vevCornerRadius: 12, padding: (0, 0))
     self.toolbarView = TranslucentView(liquidGlassCornerRadius: 24, vevCornerRadius: 12, padding: (0, 0))
     self.playButtonView = TranslucentView(liquidGlassCornerRadius: 32, padding: (20, 20))
     self.leftArrowView = TranslucentView(liquidGlassCornerRadius: 32, padding: (12, 12))
@@ -53,7 +56,7 @@ class OSCMinimalView: NSView {
       queue: .main
     ) { [unowned self] _ in
       toolbarView.isHidden = frame.height < 280
-      mainView.isHidden = frame.height < 180
+      progressView.isHidden = frame.height < 180
     }
 
     self.container = NSView()
@@ -80,18 +83,18 @@ class OSCMinimalView: NSView {
     toolbarContainer.addSubview(toolbar)
     toolbar.padding(.vertical(.toolbarPaddingVertical), .horizontal(.toolbarPaddingHorizontal))
 
-    mainView.setContent(container)
+    progressView.setContent(container)
     toolbarView.setContent(toolbarContainer)
     playButtonView.setContent(playButton)
     leftArrowView.setContent(leftArrow)
     rightArrowView.setContent(rightArrow)
 
-    addSubview(mainView)
-    mainView.padding(.bottom(10), .horizontal(12))
+    addSubview(progressView)
+    progressView.padding(.bottom(10), .horizontal(12))
 
     addSubview(toolbarView)
     toolbarView.padding(.trailing(12))
-    toolbarView.spacing(.bottom(12), to: mainView)
+    toolbarView.spacing(.bottom(12), to: progressView)
 
     addSubview(playButtonView)
     playButtonView.center(.x).center(.y)
@@ -103,7 +106,7 @@ class OSCMinimalView: NSView {
     rightArrowView.center(.y, with: playButtonView).spacing(.leading(20), to: playButtonView)
 
     prefObserver.add(.useLiquidGlassOSC, runNow: true) { [unowned self] _ in
-      mainView.setStyle(Preference.liquidGlass(.osc) ? .liquidGlass : .visualEffect)
+      progressView.setStyle(Preference.liquidGlass(.osc) ? .liquidGlass : .visualEffect)
     }
   }
 
@@ -115,11 +118,11 @@ class OSCMinimalView: NSView {
 
 extension OSCMinimalView: OSCViewContainer {
   var oscViews: [NSView?] {
-    [mainView, toolbarView, playButtonView]
+    [progressView, toolbarView, playButtonView]
   }
 
   func setup(osc: OSCController, isActive: Bool) {
-    guard isActive else { return }
+    guard isActive, let superview else { return }
 
     osc.playControlView.setVisibilityPriority(.notVisible, for: osc.speedLabelLeftContainer)
     osc.playControlView.setVisibilityPriority(.notVisible, for: osc.speedLabelRightContainer)
@@ -133,11 +136,37 @@ extension OSCMinimalView: OSCViewContainer {
     playButton.addView(mainWindow.playButton, in: .center)
     leftArrow.addView(osc.leftArrowButton, in: .center)
     rightArrow.addView(osc.rightArrowButton, in: .center)
+
+    if leadingConstraint == nil {
+      self.leadingConstraint = leadingAnchor.constraint(equalTo: superview.leadingAnchor, constant: 0)
+      leadingConstraint.isActive = true
+    }
+
+    if trailingConstraint == nil {
+      self.trailingConstraint = superview.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 0)
+      trailingConstraint.isActive = true
+    }
   }
 
   func detachAllComponents() {
     [playSlider, toolbar, playButton, leftArrow, rightArrow].forEach { v in
       v.views.forEach(v.removeView)
+    }
+  }
+
+  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    if animated {
+      leadingConstraint.animator().constant = constant
+    } else {
+      leadingConstraint.constant = constant
+    }
+  }
+
+  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    if animated {
+      trailingConstraint.animator().constant = constant
+    } else {
+      trailingConstraint.constant = constant
     }
   }
 }

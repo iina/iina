@@ -57,22 +57,6 @@ class OSCBottomView: NSView {
     fatalError("init(coder:) has not been implemented")
   }
 
-  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      leadingConstraint.animator().constant = constant
-    } else {
-      leadingConstraint.constant = constant
-    }
-  }
-
-  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      trailingConstraint.animator().constant = constant
-    } else {
-      trailingConstraint.constant = constant
-    }
-  }
-
   func updateVerticalConstraint(isDisplaying: Bool) {
     guard let superview else { return }
     if let verticalConstraint {
@@ -102,5 +86,21 @@ extension OSCBottomView: OSCViewContainer {
 
   func detachAllComponents() {
     oscView.views.forEach(oscView.removeView)
+  }
+
+  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    if animated {
+      leadingConstraint.animator().constant = constant
+    } else {
+      leadingConstraint.constant = constant
+    }
+  }
+
+  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    if animated {
+      trailingConstraint.animator().constant = constant
+    } else {
+      trailingConstraint.constant = constant
+    }
   }
 }

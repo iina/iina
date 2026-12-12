@@ -269,11 +269,13 @@ class SidebarController: NSObject {
 
   private func setTitlebarConstraint(for side: Side, _ constant: CGFloat, animated: Bool = true) {
     if side == .leading {
-      mainWindow.titleBarView.setLeadingConstraint(constant, animated: animated)
-      mainWindow.oscBottomView.setLeadingConstraint(constant, animated: animated)
+      mainWindow.osc.oscViews.values.forEach {
+        $0.setLeadingConstraint(constant, animated: animated)
+      }
     } else {
-      mainWindow.titleBarView.setTrailingConstraint(constant, animated: animated)
-      mainWindow.oscBottomView.setTrailingConstraint(constant, animated: animated)
+      mainWindow.osc.oscViews.values.forEach {
+        $0.setTrailingConstraint(constant, animated: animated)
+      }
     }
   }
 

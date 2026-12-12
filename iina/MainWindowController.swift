@@ -499,7 +499,7 @@ class MainWindowController: PlayerWindowController {
     // osc
 
     oscBottomView.padding(.horizontal)
-    oscMinimalView.padding(.all)
+    oscMinimalView.padding(.vertical)
     self.osc = OSCController(mainWindow: self)
     osc.initialize()
 

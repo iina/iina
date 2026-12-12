@@ -244,4 +244,6 @@ protocol OSCViewContainer {
   func setup(osc: OSCController, isActive: Bool)
   var oscViews: [NSView?] { get }
   func detachAllComponents()
+  func setLeadingConstraint(_ constant: CGFloat, animated: Bool)
+  func setTrailingConstraint(_ constant: CGFloat, animated: Bool)
 }

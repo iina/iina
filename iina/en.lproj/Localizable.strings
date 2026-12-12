@@ -859,6 +859,8 @@
 // Settings - Subtitles
 "settings.autoSearchOnlineSub.desc" = "If enabled, IINA will automatically search online subtitles only for videos without loaded subtitles and longer than 20 minutes.";
 "settings.autoSearchOnlineSub.label" = "Search online subtitles automatically";
+"settings.autoReloadSubFiles.desc" = "Watch the loaded subtitle files and automatically reload them when they are modified on disk.";
+"settings.autoReloadSubFiles.label" = "Reload subtitle files automatically";
 "settings.displayInLetterBox.label" = "Display subtitles in letterboxes while in full screen";
 "settings.subAlignX.items.0" = "Left";
 "settings.subAlignX.items.1" = "Center";

@@ -686,6 +686,11 @@
 "settings.defaultRepeatMode.items.0" = "Loop playlist";
 "settings.defaultRepeatMode.items.1" = "Loop single file";
 "settings.fullScreenWhenOpen.label" = "Enter fullscreen";
+"settings.fullScreenVideoAlignment.label" = "Full screen video alignment";
+"settings.fullScreenVideoAlignment.desc" = "Choose where the video is placed vertically in full screen mode when it does not fill the entire screen. Windowed playback is always centered.";
+"settings.fullScreenVideoAlignment.items.0" = "Top";
+"settings.fullScreenVideoAlignment.items.1" = "Center";
+"settings.fullScreenVideoAlignment.items.2" = "Bottom";
 "settings.groupSimultaneousOpensInPlaylist.label" = "Group media in playlist when opening multiple files at once";
 "settings.keepOpenOnFileEnd.label" = "Keep window open after playback finishes";
 "settings.pauseWhenGoesToSleep.label" = "Pause when machine goes to sleep";

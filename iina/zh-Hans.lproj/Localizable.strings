@@ -685,6 +685,11 @@
 "settings.defaultRepeatMode.items.0" = "列表循环播放";
 "settings.defaultRepeatMode.items.1" = "单曲循环播放";
 "settings.fullScreenWhenOpen.label" = "进入全屏";
+"settings.fullScreenVideoAlignment.label" = "全屏画面垂直对齐";
+"settings.fullScreenVideoAlignment.desc" = "全屏播放时，若画面未填满屏幕，可选择画面的垂直位置；窗口模式始终保持居中。";
+"settings.fullScreenVideoAlignment.items.0" = "靠上";
+"settings.fullScreenVideoAlignment.items.1" = "居中";
+"settings.fullScreenVideoAlignment.items.2" = "靠下";
 "settings.groupSimultaneousOpensInPlaylist.label" = "在一次性打开多个文件时将媒体分组到播放列表";
 "settings.keepOpenOnFileEnd.label" = "播放完成后保持窗口打开";
 "settings.pauseWhenGoesToSleep.label" = "进入睡眠时暂停";

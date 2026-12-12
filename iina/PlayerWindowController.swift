@@ -36,7 +36,17 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
   }
-  
+
+  private var isWindowBuilt = false
+  override var isWindowLoaded: Bool {
+    isWindowBuilt
+  }
+
+  /// Subclasses build their window here and must call `super.loadWindow()`.
+  override func loadWindow() {
+    isWindowBuilt = true
+  }
+
   // Cached user defaults values
   internal lazy var followGlobalSeekTypeWhenAdjustSlider: Bool = Preference.bool(for: .followGlobalSeekTypeWhenAdjustSlider)
   internal lazy var useExactSeek: Preference.SeekOption = Preference.enum(for: .useExactSeek)

@@ -10,16 +10,11 @@ import Cocoa
 
 class PrefOSCToolbarDraggingItemViewController: NSViewController, NSPasteboardWriting {
 
-  override var nibName: NSNib.Name {
-    return NSNib.Name("PrefOSCToolbarDraggingItemViewController")
-  }
-
   var availableItemsView: PrefOSCToolbarAvailableItemsView?
   var buttonType: Preference.ToolBarButton
 
-  @IBOutlet weak var toolbarButton: NSButton!
-  @IBOutlet weak var descriptionLabel: NSTextField!
-
+  private let toolbarButton = NSButton()
+  private let descriptionLabel = NSTextField(labelWithString: "")
 
   init(buttonType: Preference.ToolBarButton) {
     self.buttonType = buttonType
@@ -28,6 +23,31 @@ class PrefOSCToolbarDraggingItemViewController: NSViewController, NSPasteboardWr
 
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
+  }
+
+  override func loadView() {
+    let box = NSBox()
+    box.translatesAutoresizingMaskIntoConstraints = false
+    box.titlePosition = .noTitle
+
+    toolbarButton.translatesAutoresizingMaskIntoConstraints = false
+    toolbarButton.isEnabled = false
+
+    descriptionLabel.translatesAutoresizingMaskIntoConstraints = false
+    descriptionLabel.lineBreakMode = .byClipping
+
+    let contentView = box.contentView!
+    contentView.addSubview(toolbarButton)
+    contentView.addSubview(descriptionLabel)
+    toolbarButton.padding(.top(1), .bottom(1), .leading(4), from: box)
+    descriptionLabel.spacing(.leading(2), to: toolbarButton).padding(.trailing).center(.y, with: toolbarButton)
+
+    // TODO: Maybe not necessary; test on older macOS and decide whether to remove this
+    let container = NSView()
+    container.translatesAutoresizingMaskIntoConstraints = false
+    container.addSubview(box)
+    box.padding(.all)
+    view = container
   }
 
   override func viewDidLoad() {

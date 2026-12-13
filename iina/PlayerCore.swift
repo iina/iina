@@ -91,18 +91,22 @@ class PlayerCore: NSObject {
   /**
    Opens the URLs in the right window or windows, depending on user settings.
 
+   - Parameters:
+     - urls: The URLs to open.
+     - invertOpenInNewWindow: Whether to invert the "always open in new window" setting.
+     - currentPlayer: The player used when opening in the current window. Defaults to the active player.
    - Returns: `nil` if no further action is needed, like opened a BD Folder; otherwise the
    count of playable files.
    */
   @discardableResult
-  static func openURLs(_ urls: [URL], invertOpenInNewWindow: Bool = false) -> Int? {
+  static func openURLs(_ urls: [URL], invertOpenInNewWindow: Bool = false, currentPlayer: PlayerCore? = nil) -> Int? {
     var openInCurrentWindow = !Preference.bool(for: .alwaysOpenInNewWindow)
     if invertOpenInNewWindow {
       openInCurrentWindow = !openInCurrentWindow
     }
     if openInCurrentWindow {
-      // open all urls in the active window if any (or, all in one new window)
-      return active.openURLs(urls)
+      // open all urls in the current (by default active) window if any (or, all in one new window)
+      return (currentPlayer ?? active).openURLs(urls)
     } else if
       urls.count > 1,
       Preference.bool(for: .groupSimultaneousOpensInPlaylist)
@@ -201,8 +205,6 @@ class PlayerCore: NSObject {
   }
 
   private var backgroundTaskInUse = false
-
-  var initialWindow: InitialWindowController!
 
   var mainWindow: MainWindowController!
   var miniPlayer: MiniPlayerWindowController!
@@ -335,7 +337,6 @@ class PlayerCore: NSObject {
     self.mpv = MPVController(playerCore: self)
     self.mainWindow = MainWindowController(playerCore: self)
     self.miniPlayer = MiniPlayerWindowController(playerCore: self)
-    self.initialWindow = InitialWindowController(playerCore: self)
     self._touchBarSupport = TouchBarSupport(playerCore: self)
     TouchBarSettings.shared.addObserver(self, forKey: .PresentationModeFnModes)
     TouchBarSettings.shared.addObserver(self, forKey: .PresentationModeGlobal)
@@ -448,7 +449,7 @@ class PlayerCore: NSObject {
     if urls.count == 1 {
       let url = urls[0]
 
-      if isBDFolder(url)
+      if PlayerCore.isBDFolder(url)
           || Utility.playlistFileExt.contains(url.absoluteString.lowercasedPathExtension) {
         info.shouldAutoLoadFiles = false
         open(url)
@@ -552,6 +553,9 @@ class PlayerCore: NSObject {
     info.videoPosition = nil
     info.videoTracks = []
     info.videoWidth = nil
+    if !currentController.loaded || currentWindow?.isVisible != true {
+      postNotification(.iinaPlayerWindowWillOpen)
+    }
     if isNetwork {
       AppDelegate.shared.openURLWindow.showLoadingScreen(playerCore: self)
     }
@@ -559,7 +563,6 @@ class PlayerCore: NSObject {
     let _ = mainWindow.window
     mainWindow.pendingShow = true
     miniPlayer.pendingShow = true
-    initialWindow.close()
 
     if !mpv.getFlag(MPVOption.PlaybackControl.pause) {
       log("Pausing playback before running load command")

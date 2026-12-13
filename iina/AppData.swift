@@ -164,6 +164,7 @@ extension Notification.Name {
   static let iinaKeyBindingChanged = Notification.Name("iinaKeyBindingChanged")
   static let iinaPluginChanged = Notification.Name("IINAPluginChanged")
   static let iinaPlayerStopped = Notification.Name("iinaPlayerStopped")
+  static let iinaPlayerWindowWillOpen = Notification.Name("iinaPlayerWindowWillOpen")
   static let iinaPlayerShutdown = Notification.Name("iinaPlayerShutdown")
   static let iinaPlaySliderLoopKnobChanged = Notification.Name("iinaPlaySliderLoopKnobChanged")
   static let iinaLogoutCompleted = Notification.Name("iinaLoggedOutOfSubtitleProvider")

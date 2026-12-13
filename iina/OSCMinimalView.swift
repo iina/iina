@@ -55,8 +55,7 @@ class OSCMinimalView: NSView {
       object: self,
       queue: .main
     ) { [unowned self] _ in
-      toolbarView.isHidden = frame.height < 280
-      progressView.isHidden = frame.height < 180
+      updateViewVisibility()
     }
 
     self.container = NSView()
@@ -110,10 +109,19 @@ class OSCMinimalView: NSView {
         $0?.setStyle(style)
       }
     }
+
+    prefObserver.add(.controlBarToolbarButtons, runNow: true) { [unowned self] _ in
+      updateViewVisibility()
+    }
   }
 
   @MainActor required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
+  }
+
+  private func updateViewVisibility() {
+    toolbarView.isHidden = frame.height < 280 || Preference.oscToolbarButtons.isEmpty
+    progressView.isHidden = frame.height < 180
   }
 }
 

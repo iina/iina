@@ -186,6 +186,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
 
+    // Seed the cached log level from preferences once, before the observers below are registered and
+    // outside any KVO callback. `Logger.Level.preferred` deliberately does not read preferences from
+    // its own initializer: doing so re-enters observeValue via CFPreferences KVO delivery and
+    // recursively trips its dispatch_once initializer (a libdispatch "lock recursively" trap).
+    Logger.Level.preferred = Logger.Level(rawValue: Preference.integer(for: .logLevel).clamped(to: 0...3))!
+
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)
     }

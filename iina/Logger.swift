@@ -118,7 +118,15 @@ class Logger: NSObject {
       return lhs.rawValue < rhs.rawValue
     }
 
-    static var preferred: Level = Level(rawValue: Preference.integer(for: .logLevel).clamped(to: 0...3))!
+    /// The minimum level the logger emits at, cached so the log path need not read preferences.
+    ///
+    /// - Important: This must **not** read a preference from its initializer. A preference read
+    ///     re-delivers pending CFPreferences KVO notifications, which re-enters
+    ///     `AppDelegate.observeValue(forKeyPath:…)`; if that is the first access to this property, the
+    ///     re-entrant access hits the very `dispatch_once` token still running this initializer and
+    ///     traps with "BUG IN CLIENT OF LIBDISPATCH: trying to lock recursively". The value is seeded
+    ///     from preferences once at startup instead — see `AppDelegate.applicationWillFinishLaunching`.
+    static var preferred: Level = defaultValue
 
     init?(key: Preference.Key) {
       self.init(rawValue: Preference.integer(for: key))

@@ -34,6 +34,8 @@ class OSCController {
   var playControlMiddleView: NSStackView!
   var leftArrowButton: NSButton!
   var rightArrowButton: NSButton!
+  private var playButtonSizeConstraints: [NSLayoutConstraint] = []
+  private var arrowButtonSizeConstraints: [NSLayoutConstraint] = []
   var speedLabelLeftContainer: NSView!
   var speedLabelRightContainer: NSView!
   var speedLabelLeft: NSTextField!
@@ -86,9 +88,20 @@ class OSCController {
       button!.bezelStyle = .smallSquare
       button!.isBordered = false
       button!.contentTintColor = .labelColor
-      button!.size(width: 24, height: 24)
     }
     muteButton.imageView.contentTintColor = .labelColor
+
+    playButtonSizeConstraints = [
+      mainWindow.playButton.widthAnchor.constraint(equalToConstant: 24),
+      mainWindow.playButton.heightAnchor.constraint(equalToConstant: 24),
+    ]
+    arrowButtonSizeConstraints = [leftArrowButton, rightArrowButton].flatMap { button in
+      [
+        button!.widthAnchor.constraint(equalToConstant: 24),
+        button!.heightAnchor.constraint(equalToConstant: 24),
+      ]
+    }
+    NSLayoutConstraint.activate(playButtonSizeConstraints + arrowButtonSizeConstraints)
 
     self.speedLabelLeftContainer = NSView()
     self.speedLabelRightContainer = NSView()
@@ -166,6 +179,12 @@ class OSCController {
     [sliderView, playControlView, toolbarView, volumeView].forEach {
       $0!.removeFromSuperview()
     }
+
+    // match minimal OSC's container size
+    let playButtonSize: CGFloat = newPosition == .minimal ? 64 : 24
+    let arrowButtonSize: CGFloat = newPosition == .minimal ? 48 : 24
+    playButtonSizeConstraints.forEach { $0.constant = playButtonSize }
+    arrowButtonSizeConstraints.forEach { $0.constant = arrowButtonSize }
 
     playControlMiddleView.setViews(
       [leftArrowButton, mainWindow.playButton, rightArrowButton], in: .leading)

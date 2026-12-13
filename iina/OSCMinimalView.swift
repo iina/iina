@@ -41,9 +41,9 @@ class OSCMinimalView: NSView {
     self.mainWindow = mainWindow
     self.progressView = TranslucentView(liquidGlassCornerRadius: 24, vevCornerRadius: 12, padding: (0, 0))
     self.toolbarView = TranslucentView(liquidGlassCornerRadius: 24, vevCornerRadius: 12, padding: (0, 0))
-    self.playButtonView = TranslucentView(liquidGlassCornerRadius: 32, padding: (20, 20))
-    self.leftArrowView = TranslucentView(liquidGlassCornerRadius: 32, padding: (12, 12))
-    self.rightArrowView = TranslucentView(liquidGlassCornerRadius: 32, padding: (12, 12))
+    self.playButtonView = TranslucentView(liquidGlassCornerRadius: 32, padding: (0, 0))
+    self.leftArrowView = TranslucentView(liquidGlassCornerRadius: 32, padding: (0, 0))
+    self.rightArrowView = TranslucentView(liquidGlassCornerRadius: 32, padding: (0, 0))
 
     super.init(frame: .zero)
 

@@ -137,7 +137,7 @@ class OSCController {
 
     self.sliderView = TimeLabelOverflowedView()
     [mainWindow.leftLabel, mainWindow.rightLabel].forEach { label in
-      label!.textColor = .secondaryLabelColor
+      label!.textColor = .labelColor
       label!.alignment = .center
       label!.font = .monospacedDigitSystemFont(ofSize: 11, weight: .regular)
       label!.widthAnchor.constraint(greaterThanOrEqualToConstant: 46).isActive = true

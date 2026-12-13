@@ -44,6 +44,33 @@ class Logger: NSObject {
 
   @Atomic static var buffer: [Logger.Log] = []
 
+  /// Capacity of the always-on diagnostic ring buffer (grill F20).
+  ///
+  /// Warning- and error-level messages are always retained here, even when file logging is disabled
+  /// (the default), so that field failures and the uncaught-exception handler have a trail to report.
+  /// Kept small and bounded so the capture is cheap and memory use is fixed.
+  private static let diagnosticRingCapacity = 200
+
+  /// The always-on ring buffer of recent high-severity log messages, oldest first.
+  @Atomic private static var diagnosticRing: [String] = []
+
+  /// Appends a formatted high-severity message to the always-on diagnostic ring buffer, evicting the
+  /// oldest entries once `diagnosticRingCapacity` is exceeded.
+  private static func recordDiagnostic(_ string: String) {
+    $diagnosticRing.withLock {
+      $0.append(string)
+      if $0.count > diagnosticRingCapacity {
+        $0.removeFirst($0.count - diagnosticRingCapacity)
+      }
+    }
+  }
+
+  /// A snapshot of the recent warning/error messages, oldest first.
+  ///
+  /// Always available — independent of whether the user enabled file logging — so it can be folded
+  /// into a crash report or diagnostics dump.
+  static func recentDiagnostics() -> [String] { diagnosticRing }
+
   class Subsystem: RawRepresentable {
     let rawValue: String
     let image: NSImage?
@@ -267,18 +294,38 @@ class Logger: NSObject {
   ///   - level: The log level of the message.
   ///   - subsystem: The subsystem emitting this message.
   static func log(_ message: () -> String, level: Level = .debug, subsystem: Subsystem = .general) {
+    // Warnings and errors are always captured into the in-memory diagnostic ring buffer, even when
+    // file logging is disabled, so field failures leave a trail (grill F20). The remainder of this
+    // method — the UI log buffer, the console echo and the log file — stays gated on the existing
+    // conditions so this change does not alter normal logging behavior or hot-path cost.
+    let captureDiagnostic = level >= .warning
+
     #if !DEBUG
-    guard enabled else { return }
+    guard enabled || captureDiagnostic else { return }
     #endif
 
-    guard level.rawValue >= Preference.integer(for: .logLevel) else { return }
+    let meetsConfiguredLevel = level.rawValue >= Preference.integer(for: .logLevel)
+    guard meetsConfiguredLevel || captureDiagnostic else { return }
 
     // Now that we know the message will not be discarded, call the closure to construct the message
-    // string to log.
+    // string to log. The autoclosure is evaluated exactly once.
     let message = message()
 
     let date = Date()
     let string = formatMessage(message, level, subsystem, true, date)
+
+    if captureDiagnostic {
+      recordDiagnostic(string)
+    }
+
+    // Below here is the normal logging path. Skip it when the message is present only because of the
+    // always-on diagnostic capture (file logging off, or below the configured level).
+    #if !DEBUG
+    guard enabled, meetsConfiguredLevel else { return }
+    #else
+    guard meetsConfiguredLevel else { return }
+    #endif
+
     let log = Log(subsystem: subsystem.rawValue, level: level, message: message, date: dateFormatter.string(from: date), logString: string)
 
     $buffer.withLock {
@@ -344,5 +391,49 @@ class Logger: NSObject {
     Utility.showAlert("fatal_error", arguments: [message])
     cleanup()
     exit(1)
+  }
+
+  // MARK: - Crash reporting (grill F20)
+
+  /// Installs an uncaught-exception handler so an Objective-C exception that would otherwise
+  /// terminate the app without a trace instead logs its reason and stack, and writes a crash report
+  /// containing the recent diagnostic messages.
+  ///
+  /// - Important: `NSSetUncaughtExceptionHandler` only catches Objective-C `NSException`s (e.g. from
+  ///     AppKit), not Swift runtime traps. It is nevertheless a meaningful trail for the class of
+  ///     field failures that currently vanish silently. Call this as early as possible during launch.
+  static func setupCrashReporting() {
+    NSSetUncaughtExceptionHandler { exception in
+      let header = """
+        Uncaught exception: \(exception.name.rawValue)
+        Reason: \(exception.reason ?? "(none)")
+        Call stack:
+        \(exception.callStackSymbols.joined(separator: "\n"))
+        """
+      Logger.log(header, level: .error)
+      Logger.writeCrashReport(header: header)
+    }
+  }
+
+  /// Writes a crash report — the given header plus the recent diagnostic messages — to a file under
+  /// the app's Logs directory. Written synchronously and independently of whether file logging is
+  /// enabled, so it survives even on a default (logging-off) configuration.
+  static func writeCrashReport(header: String) {
+    let libraryPaths = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)
+    guard let libraryPath = libraryPaths.first, let bundleID = Bundle.main.bundleIdentifier else {
+      return
+    }
+    let crashDir = libraryPath
+      .appendingPathComponent("Logs", isDirectory: true)
+      .appendingPathComponent(bundleID, isDirectory: true)
+      .appendingPathComponent("Crashes", isDirectory: true)
+    let formatter = DateFormatter()
+    formatter.dateFormat = "yyyy-MM-dd-HH-mm-ss"
+    let fileURL = crashDir.appendingPathComponent("crash_\(formatter.string(from: Date())).log")
+    let contents = header + "\n\n--- Recent diagnostics ---\n"
+      + recentDiagnostics().joined(separator: "\n") + "\n"
+    // Best-effort: the process is about to die, so failures here are not actionable.
+    try? FileManager.default.createDirectory(at: crashDir, withIntermediateDirectories: true)
+    try? contents.data(using: .utf8)?.write(to: fileURL)
   }
 }

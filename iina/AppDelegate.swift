@@ -179,6 +179,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   // MARK: - App Delegate
 
   func applicationWillFinishLaunching(_ notification: Notification) {
+    // Install the uncaught-exception handler as early as possible so a crash during the rest of
+    // launch still leaves a trail (grill F20).
+    Logger.setupCrashReporting()
+
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
 
@@ -215,6 +219,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     logPlatformDetails()
     logScreenDetails()
     Preference.logSettings()
+
+    // Report and clamp any numeric preference that is out of range / forward-version (grill F27).
+    Preference.validateNumericPreferences()
 
     Logger.log("App will launch")
 

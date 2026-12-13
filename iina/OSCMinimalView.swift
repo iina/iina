@@ -133,6 +133,8 @@ extension OSCMinimalView: OSCViewContainer {
     playSlider.setVisibilityPriority(.oscDetachEarly, for: osc.volumeView)
 
     toolbar.addView(osc.toolbarView, in: .center)
+    // toolbarView can be hidden in other OSC
+    osc.toolbarView.isHidden = false
     playButton.addView(mainWindow.playButton, in: .center)
     leftArrow.addView(osc.leftArrowButton, in: .center)
     rightArrow.addView(osc.rightArrowButton, in: .center)

@@ -114,6 +114,9 @@ class AutoFileMatcher {
       }
     }
 
+    // natural sort, so the first matched sub does not depend on the file system order
+    subtitles.sort { $0.filename.localizedStandardCompare($1.filename) == .orderedAscending }
+
     log("Got \(subtitles.count) subtitles")
     return subtitles
   }

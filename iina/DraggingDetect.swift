@@ -17,7 +17,7 @@ extension PlayerCore {
      - paths: The list as an array of `String`.
    - Returns: Whether the path list contains playable file.
    */
-  func hasPlayableFiles(in paths: [String]) -> Bool {
+  static func hasPlayableFiles(in paths: [String]) -> Bool {
     for path in paths {
       if path.isDirectoryAsPath {
         // is directory, enumerate its content
@@ -87,7 +87,7 @@ extension PlayerCore {
      - paths: The list as an array of `String`.
    - Returns: Whether the path list contains path to subtitle file.
    */
-  func hasSubtitleFile(in paths: [String]) -> Bool {
+  static func hasSubtitleFile(in paths: [String]) -> Bool {
     return paths.contains {
       !$0.isDirectoryAsPath && Utility.supportedFileExt[.sub]!.contains($0.lowercasedPathExtension)
     }
@@ -100,7 +100,7 @@ extension PlayerCore {
      - url: The URL.
    - Returns: Whether the URL is a BD folder.
    */
-  func isBDFolder(_ url: URL) -> Bool {
+  static func isBDFolder(_ url: URL) -> Bool {
   
     func isBDMVFolder(_ url: URL) -> Bool {
       if let files = try? FileManager.default.contentsOfDirectory(atPath: url.path) {
@@ -132,7 +132,10 @@ extension PlayerCore {
     if mainWindow.loaded && (sender.draggingSource as? NSView)?.window === mainWindow.window {
       return []
     }
+    return PlayerCore.acceptFromPasteboard(sender, isPlaylist: isPlaylist)
+  }
 
+  static func acceptFromPasteboard(_ sender: NSDraggingInfo, isPlaylist: Bool = false) -> NSDragOperation {
     // get info
     let pb = sender.draggingPasteboard
     guard let types = pb.types else { return [] }
@@ -200,7 +203,7 @@ extension PlayerCore {
 
       let urls = paths.map{ URL(fileURLWithPath: $0) }
       // try open files
-      guard let loadedFileCount = useGlobalOpenRouting ? PlayerCore.openURLs(urls) : openURLs(urls) else { return true }
+      guard let loadedFileCount = useGlobalOpenRouting ? PlayerCore.openURLs(urls, currentPlayer: self) : openURLs(urls) else { return true }
       if loadedFileCount == 0 {
         // if no playable files, try add subtitle files
         var loadedSubtitle = false

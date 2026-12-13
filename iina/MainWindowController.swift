@@ -31,8 +31,11 @@ fileprivate let ui = UIHelper.shared
 
 class MainWindowController: PlayerWindowController {
 
+  override var windowNibName: NSNib.Name {
+    return NSNib.Name("MainWindowController")
+  }
+
   override func loadWindow() {
-    super.loadWindow()
     let window = MainWindow(
       contentRect: NSRect(x: 196, y: 240, width: 640, height: 400),
       styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],

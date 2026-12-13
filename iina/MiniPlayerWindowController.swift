@@ -214,8 +214,8 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
     playButton.size(width: 28, height: 28)
     nextBtn.size(width: 28, height: 28)
     prevBtn.size(width: 28, height: 28)
-    togglePlaylistButton.size(width: 18, height: 18)
-    toggleAlbumArtButton.size(width: 18, height: 18)
+    togglePlaylistButton.size(height: 28)
+    toggleAlbumArtButton.size(height: 28)
 
     // volume popover
 
@@ -560,10 +560,11 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
   }
 
   func syncButtonStatus() {
+    let configuration = NSImage.SymbolConfiguration(pointSize: 13, weight: .regular)
     let playlistImage = isPlaylistVisible ? "list.bullet.rectangle.fill" : "list.bullet.rectangle"
-    togglePlaylistButton.image = .sf(playlistImage)
+    togglePlaylistButton.image = .sf(playlistImage, withConfiguration: configuration)
     let albumArtImage = isVideoVisible ? "photo.fill" : "photo"
-    toggleAlbumArtButton.image = .sf(albumArtImage)
+    toggleAlbumArtButton.image = .sf(albumArtImage, withConfiguration: configuration)
   }
 
   // MARK: - NSPopoverDelegate

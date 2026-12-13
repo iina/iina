@@ -42,6 +42,12 @@ class HoverSelectTableView: NSTableView {
     selectRowIfMouseMoved(event)
   }
 
+  override func mouseExited(with event: NSEvent) {
+    super.mouseExited(with: event)
+    lastMouseLocation = nil
+    deselectAll(nil)
+  }
+
   private var lastMouseLocation: NSPoint?
 
   /// When the table scrolls for another reason (e.g. keyboard navigation), AppKit can send `mouseEntered` and

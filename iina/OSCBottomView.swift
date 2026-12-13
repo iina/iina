@@ -57,6 +57,37 @@ class OSCBottomView: NSView {
     fatalError("init(coder:) has not been implemented")
   }
 
+  func updateVerticalConstraint(isDisplaying: Bool) {
+    guard let superview else { return }
+    if let verticalConstraint {
+      superview.removeConstraint(verticalConstraint)
+    }
+    if isDisplaying {
+      verticalConstraint = bottomAnchor.constraint(equalTo: superview.bottomAnchor)
+    } else {
+      verticalConstraint = topAnchor.constraint(equalTo: superview.bottomAnchor)
+    }
+    verticalConstraint.isActive = true
+  }
+}
+
+
+extension OSCBottomView: OSCViewContainer {
+  var oscViews: [NSView?] {
+    [self]
+  }
+
+  func setup(osc: OSCController, isActive: Bool) {
+    updateVerticalConstraint(isDisplaying: isActive)
+    guard isActive else { return }
+
+    osc.attachComponents(in: oscView)
+  }
+
+  func detachAllComponents() {
+    oscView.views.forEach(oscView.removeView)
+  }
+
   func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
     if animated {
       leadingConstraint.animator().constant = constant
@@ -71,18 +102,5 @@ class OSCBottomView: NSView {
     } else {
       trailingConstraint.constant = constant
     }
-  }
-
-  func updateVerticalConstraint(isDisplaying: Bool) {
-    guard let superview else { return }
-    if let verticalConstraint {
-      superview.removeConstraint(verticalConstraint)
-    }
-    if isDisplaying {
-      verticalConstraint = bottomAnchor.constraint(equalTo: superview.bottomAnchor)
-    } else {
-      verticalConstraint = topAnchor.constraint(equalTo: superview.bottomAnchor)
-    }
-    verticalConstraint.isActive = true
   }
 }

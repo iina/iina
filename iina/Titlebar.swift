@@ -284,30 +284,6 @@ class Titlebar: NSView {
     docIcon.image = filename.isEmpty ? nil : NSWorkspace.shared.icon(forFile: filename)
   }
 
-  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      titleLeadingConstraint.animator().constant = constant == 0 ? 0 : constant + 8
-      oscLeadingConstraint.animator().constant = constant + 6
-      backgroundLeadingConstraint.animator().constant = constant
-      titleCenterConstraint?.animator().constant = constant / 2
-    } else {
-      titleLeadingConstraint.constant = constant == 0 ? 0 : constant + 8
-      oscLeadingConstraint.constant = constant + 6
-      backgroundLeadingConstraint.constant = constant
-      titleCenterConstraint?.constant = constant / 2
-    }
-  }
-
-  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      trailingConstraint.animator().constant = constant
-      backgroundTrailingConstraint.animator().constant = constant
-    } else {
-      trailingConstraint.constant = constant
-      backgroundTrailingConstraint.constant = constant
-    }
-  }
-
   override func rightMouseDown(with event: NSEvent) {
     // docIcon/titleTextField are children of titlebarContainer, so their frames are in the
     // container's coordinate space — not the titlebar's. Convert the click into the container
@@ -415,4 +391,46 @@ fileprivate class TitlebarInnerView: NSView {
     super.layout()
     titlebar.needsDisplay = true
   }
+}
+
+
+extension Titlebar: OSCViewContainer {
+  var oscViews: [NSView?] {
+    []
+  }
+
+  func setup(osc: OSCController, isActive: Bool) {
+    guard isActive else { return }
+
+    osc.attachComponents(in: oscView)
+  }
+
+  func detachAllComponents() {
+    oscView.views.forEach(oscView.removeView)
+  }
+
+  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    if animated {
+      titleLeadingConstraint.animator().constant = constant == 0 ? 0 : constant + 8
+      oscLeadingConstraint.animator().constant = constant + 6
+      backgroundLeadingConstraint.animator().constant = constant
+      titleCenterConstraint?.animator().constant = constant / 2
+    } else {
+      titleLeadingConstraint.constant = constant == 0 ? 0 : constant + 8
+      oscLeadingConstraint.constant = constant + 6
+      backgroundLeadingConstraint.constant = constant
+      titleCenterConstraint?.constant = constant / 2
+    }
+  }
+
+  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    if animated {
+      trailingConstraint.animator().constant = constant
+      backgroundTrailingConstraint.animator().constant = constant
+    } else {
+      trailingConstraint.constant = constant
+      backgroundTrailingConstraint.constant = constant
+    }
+  }
+
 }

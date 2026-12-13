@@ -34,8 +34,8 @@ class OSCMinimalView: NSView {
   private var leftArrow: NSStackView!
   private var rightArrow: NSStackView!
 
-  private var leadingConstraint: NSLayoutConstraint!
-  private var trailingConstraint: NSLayoutConstraint!
+  private var leadingConstraint: NSLayoutConstraint?
+  private var trailingConstraint: NSLayoutConstraint?
 
   init(mainWindow: MainWindowController) {
     self.mainWindow = mainWindow
@@ -62,10 +62,9 @@ class OSCMinimalView: NSView {
     self.container = NSView()
     container.translatesAutoresizingMaskIntoConstraints = false
     self.toolbarContainer = NSView()
-    container.translatesAutoresizingMaskIntoConstraints = false
+    toolbarContainer.translatesAutoresizingMaskIntoConstraints = false
 
     self.toolbar = NSStackView()
-    toolbarContainer.translatesAutoresizingMaskIntoConstraints = false
     self.playButton = NSStackView()
     playButton.translatesAutoresizingMaskIntoConstraints = false
     self.leftArrow = NSStackView()
@@ -106,7 +105,10 @@ class OSCMinimalView: NSView {
     rightArrowView.center(.y, with: playButtonView).spacing(.leading(20), to: playButtonView)
 
     prefObserver.add(.useLiquidGlassOSC, runNow: true) { [unowned self] _ in
-      progressView.setStyle(Preference.liquidGlass(.osc) ? .liquidGlass : .visualEffect)
+      let style: TranslucentView.Style = Preference.liquidGlass(.osc) ? .liquidGlass : .visualEffect
+      [progressView, toolbarView, playButtonView, leftArrowView, rightArrowView].forEach {
+        $0?.setStyle(style)
+      }
     }
   }
 
@@ -118,11 +120,26 @@ class OSCMinimalView: NSView {
 
 extension OSCMinimalView: OSCViewContainer {
   var oscViews: [NSView?] {
-    [progressView, toolbarView, playButtonView]
+    [progressView, toolbarView, playButtonView, leftArrowView, rightArrowView]
+  }
+
+  private func ensureHorizontalConstraints() {
+    guard let superview else { return }
+    if leadingConstraint == nil {
+      let constraint = leadingAnchor.constraint(equalTo: superview.leadingAnchor, constant: 0)
+      constraint.isActive = true
+      leadingConstraint = constraint
+    }
+    if trailingConstraint == nil {
+      let constraint = superview.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 0)
+      constraint.isActive = true
+      trailingConstraint = constraint
+    }
   }
 
   func setup(osc: OSCController, isActive: Bool) {
-    guard isActive, let superview else { return }
+    ensureHorizontalConstraints()
+    guard isActive else { return }
 
     osc.playControlView.setVisibilityPriority(.notVisible, for: osc.speedLabelLeftContainer)
     osc.playControlView.setVisibilityPriority(.notVisible, for: osc.speedLabelRightContainer)
@@ -138,16 +155,6 @@ extension OSCMinimalView: OSCViewContainer {
     playButton.addView(mainWindow.playButton, in: .center)
     leftArrow.addView(osc.leftArrowButton, in: .center)
     rightArrow.addView(osc.rightArrowButton, in: .center)
-
-    if leadingConstraint == nil {
-      self.leadingConstraint = leadingAnchor.constraint(equalTo: superview.leadingAnchor, constant: 0)
-      leadingConstraint.isActive = true
-    }
-
-    if trailingConstraint == nil {
-      self.trailingConstraint = superview.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 0)
-      trailingConstraint.isActive = true
-    }
   }
 
   func detachAllComponents() {
@@ -157,18 +164,20 @@ extension OSCMinimalView: OSCViewContainer {
   }
 
   func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    ensureHorizontalConstraints()
     if animated {
-      leadingConstraint.animator().constant = constant
+      leadingConstraint?.animator().constant = constant
     } else {
-      leadingConstraint.constant = constant
+      leadingConstraint?.constant = constant
     }
   }
 
   func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
+    ensureHorizontalConstraints()
     if animated {
-      trailingConstraint.animator().constant = constant
+      trailingConstraint?.animator().constant = constant
     } else {
-      trailingConstraint.constant = constant
+      trailingConstraint?.constant = constant
     }
   }
 }

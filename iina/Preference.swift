@@ -341,9 +341,6 @@ struct Preference {
     static let savedVideoFilters = Key("savedVideoFilters")
     static let savedAudioFilters = Key("savedAudioFilters")
 
-    static let iinaLastPlayedFilePath = Key("iinaLastPlayedFilePath")
-    static let iinaLastPlayedFilePosition = Key("iinaLastPlayedFilePosition")
-
     /** Internal */
     static let iinaEnablePluginSystem = Key("iinaEnablePluginSystem")
 

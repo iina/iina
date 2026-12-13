@@ -2009,13 +2009,9 @@ class PlayerCore: NSObject {
       mpv.command(.writeWatchLaterConfig, level: .verbose)
     }
     if let url = info.currentURL {
-      Preference.set(url, for: .iinaLastPlayedFilePath)
       // Write to cache directly (rather than calling `refreshCachedVideoProgress`).
       // If user only closed the window but didn't quit the app, this can make sure playlist displays the correct progress.
       info.setCachedVideoDurationAndProgress(url.path, (duration: info.videoDuration?.second, progress: info.videoPosition?.second))
-    }
-    if let position = info.videoPosition?.second {
-      Preference.set(position, for: .iinaLastPlayedFilePosition)
     }
   }
 

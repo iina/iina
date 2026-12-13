@@ -6,6 +6,9 @@ permissions:
 on:
   push:
       branches: [develop]
+      # Also build and test release tags so a tagged release goes through the same gate as develop
+      # (grill F26 — release tags were previously never built or tested).
+      tags: ['v*']
   pull_request:
       branches: [develop]
 

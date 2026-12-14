@@ -499,43 +499,15 @@ fileprivate class OSCLayoutView: SettingsContainer {
   lazy var itemID = SettingsContainerUUID.next()
 
   let view: NSView
-  let imageViews: [NSImageView]
+  private let oscLayoutSelector = OSCLayoutSelector()
 
   init() {
     self.view = NSView()
-    let container = NSView()
-    container.translatesAutoresizingMaskIntoConstraints = false
+    let stack = ui.hStack(oscLayoutSelector.views)
+    stack.distribution = .fillEqually
 
-    self.imageViews = [
-      NSImageView(image: .sf("osc_float_figure")!),
-      NSImageView(image: .sf("osc_top_figure")!),
-      NSImageView(image: .sf("osc_bottom_figure")!),
-    ]
-
-    imageViews.forEach { iv in
-      iv.wantsLayer = true
-      iv.layer?.borderWidth = 2.0
-      iv.layer?.borderColor = NSColor.separatorColor.cgColor
-      iv.layer?.cornerRadius = 6.0
-      iv.layer?.masksToBounds = true
-      iv.translatesAutoresizingMaskIntoConstraints = false
-      container.addSubview(iv)
-      iv.padding(.top(4)).size(width: 480 * 0.22, height: 270 * 0.22)
-    }
-    SettingsUIHelper.hEquallySpaced(imageViews, 8, leading: SettingsSubList.indent, trailing: 8)
-
-    let buttons = ui.radioGroup(.oscPosition, size: .regular, [
-      (.oscPositionItem0, 0), (.oscPositionItem1, 1), (.oscPositionItem2, 2)
-    ])
-
-    for (i, btn) in buttons.enumerated() {
-      container.addSubview(btn)
-      btn.spacing(.top(8), to: imageViews[i]).padding(.bottom(12))
-        .center(.x, with: imageViews[i])
-    }
-
-    view.addSubview(container)
-    container.padding(.vertical).center(.x)
+    view.addSubview(stack)
+    stack.padding(.top, .bottom(12), .horizontal(greaterThan: 0)).center(.x)
   }
 
   func makeView() -> NSView {

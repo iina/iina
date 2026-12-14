@@ -310,7 +310,7 @@ fileprivate class SideBarButton: NSView {
 }
 
 
-fileprivate class OSCLayoutSelector: NSBox {
+class OSCLayoutSelector: NSBox {
   class Item: NSBox {
     let position: Preference.OSCPosition
 

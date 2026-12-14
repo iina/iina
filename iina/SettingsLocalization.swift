@@ -39,6 +39,7 @@ extension SettingsLocalization.Key {
   static let oscPositionItem0 = SettingsLocalization.Key("oscPosition.items.0")
   static let oscPositionItem1 = SettingsLocalization.Key("oscPosition.items.1")
   static let oscPositionItem2 = SettingsLocalization.Key("oscPosition.items.2")
+  static let oscPositionItem3 = SettingsLocalization.Key("oscPosition.items.3")
   static let text_WhenEnteringPIP = SettingsLocalization.Key("$WhenEnteringPIP")
   static let text_Customize = SettingsLocalization.Key("$Customize")
   static let text_ofScreen = SettingsLocalization.Key("$ofScreen")

@@ -13,6 +13,9 @@ extension NSStackView.VisibilityPriority {
   static let oscDetachEarliest = NSStackView.VisibilityPriority(rawValue: 750)
 }
 
+fileprivate extension LayoutValue {
+  static let timeLabelFontSize = LayoutValue(12, 11)
+}
 
 fileprivate extension NSImage.SymbolConfiguration {
   static let arrowIconConfig = {
@@ -139,7 +142,9 @@ class OSCController {
     [mainWindow.leftLabel, mainWindow.rightLabel].forEach { label in
       label!.textColor = .labelColor
       label!.alignment = .center
-      label!.font = .monospacedDigitSystemFont(ofSize: 11, weight: .regular)
+      LayoutValue.timeLabelFontSize.use { [weak label] value in
+        label?.font = .monospacedDigitSystemFont(ofSize: value, weight: .regular)
+      }
       label!.widthAnchor.constraint(greaterThanOrEqualToConstant: 46).isActive = true
     }
     sliderView.translatesAutoresizingMaskIntoConstraints = false

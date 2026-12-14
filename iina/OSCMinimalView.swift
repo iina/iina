@@ -34,9 +34,6 @@ class OSCMinimalView: NSView {
   private var leftArrow: NSStackView!
   private var rightArrow: NSStackView!
 
-  private var leadingConstraint: NSLayoutConstraint?
-  private var trailingConstraint: NSLayoutConstraint?
-
   init(mainWindow: MainWindowController) {
     self.mainWindow = mainWindow
     self.progressView = TranslucentView(liquidGlassCornerRadius: 24, vevCornerRadius: 12, padding: (0, 0))
@@ -51,12 +48,9 @@ class OSCMinimalView: NSView {
     translatesAutoresizingMaskIntoConstraints = false
 
     NotificationCenter.default.addObserver(
-      forName: NSView.frameDidChangeNotification,
-      object: self,
-      queue: .main
-    ) { [unowned self] _ in
-      updateViewVisibility()
-    }
+      self, selector: #selector(updateViewVisibility(_:)),
+      name: NSView.frameDidChangeNotification, object: self
+    )
 
     self.container = NSView()
     container.translatesAutoresizingMaskIntoConstraints = false
@@ -119,7 +113,12 @@ class OSCMinimalView: NSView {
     fatalError("init(coder:) has not been implemented")
   }
 
-  private func updateViewVisibility() {
+  func setupConstraints() {
+    padding(.vertical)
+    mainWindow.sidebars.pinBetweenSidebars(self)
+  }
+
+  @objc private func updateViewVisibility(_ notification: Notification? = nil) {
     toolbarView.isHidden = frame.height < 280 || Preference.oscToolbarButtons.isEmpty
     progressView.isHidden = frame.height < 180
   }
@@ -131,22 +130,7 @@ extension OSCMinimalView: OSCViewContainer {
     [progressView, toolbarView, playButtonView, leftArrowView, rightArrowView]
   }
 
-  private func ensureHorizontalConstraints() {
-    guard let superview else { return }
-    if leadingConstraint == nil {
-      let constraint = leadingAnchor.constraint(equalTo: superview.leadingAnchor, constant: 0)
-      constraint.isActive = true
-      leadingConstraint = constraint
-    }
-    if trailingConstraint == nil {
-      let constraint = superview.trailingAnchor.constraint(equalTo: trailingAnchor, constant: 0)
-      constraint.isActive = true
-      trailingConstraint = constraint
-    }
-  }
-
   func setup(osc: OSCController, isActive: Bool) {
-    ensureHorizontalConstraints()
     guard isActive else { return }
 
     osc.playControlView.setVisibilityPriority(.notVisible, for: osc.speedLabelLeftContainer)
@@ -168,24 +152,6 @@ extension OSCMinimalView: OSCViewContainer {
   func detachAllComponents() {
     [playSlider, toolbar, playButton, leftArrow, rightArrow].forEach { v in
       v.views.forEach(v.removeView)
-    }
-  }
-
-  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    ensureHorizontalConstraints()
-    if animated {
-      leadingConstraint?.animator().constant = constant
-    } else {
-      leadingConstraint?.constant = constant
-    }
-  }
-
-  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    ensureHorizontalConstraints()
-    if animated {
-      trailingConstraint?.animator().constant = constant
-    } else {
-      trailingConstraint?.constant = constant
     }
   }
 }

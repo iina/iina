@@ -20,8 +20,8 @@ fileprivate extension LayoutValue {
 
 
 class Titlebar: NSView {
-  /// Default inset for the title container from the leading edge — clears the traffic lights.
-  static let docIconLeadingPadding: CGFloat = 86
+  /// Minimum distance from the window edge to clear the traffic lights.
+  private static let docIconLeadingPadding: CGFloat = 86
 
   private let accessoryIconConfig = NSImage.SymbolConfiguration(pointSize: 12, weight: .regular)
 
@@ -37,8 +37,6 @@ class Titlebar: NSView {
 
   private var background: NSVisualEffectView
   private var titleBarBottomBorder: NSBox
-  private var backgroundLeadingConstraint: NSLayoutConstraint!
-  private var backgroundTrailingConstraint: NSLayoutConstraint!
 
   private var onTopButton: NSButton
   private var removeBlackBarButton: NSButton
@@ -46,8 +44,6 @@ class Titlebar: NSView {
   private var container: NSStackView!
   private var titlebarContainer: NSView!
   private var titleHeightConstraint: NSLayoutConstraint!
-  private var titleLeadingConstraint: NSLayoutConstraint!
-  private var trailingConstraint: NSLayoutConstraint!
   private var topConstraint: NSLayoutConstraint!
   private var verticalConstraint: NSLayoutConstraint!
   private var titleTextField: NSTextField!
@@ -55,10 +51,6 @@ class Titlebar: NSView {
 
   var oscView: TimeLabelOverflowedStackView!
   private var oscContainer: NSView!
-  private var oscLeadingConstraint: NSLayoutConstraint!
-
-  // Only set on macOS 15 and below
-  private var titleCenterConstraint: NSLayoutConstraint?
 
   init(mainWindow: MainWindowController) {
     self.mainWindow = mainWindow
@@ -94,10 +86,6 @@ class Titlebar: NSView {
     background.state = .active
     addSubview(background)
     background.padding(.top, .bottom(1))
-    backgroundLeadingConstraint = background.leadingAnchor.constraint(equalTo: leadingAnchor)
-    backgroundLeadingConstraint.isActive = true
-    backgroundTrailingConstraint = trailingAnchor.constraint(equalTo: background.trailingAnchor)
-    backgroundTrailingConstraint.isActive = true
 
     titleBarBottomBorder.boxType = .separator
     addSubview(titleBarBottomBorder)
@@ -137,13 +125,9 @@ class Titlebar: NSView {
       container.orientation = .vertical
       container.alignment = .centerX
       container.spacing = 0
-      container.padding(.bottom, .leading)
+      container.padding(.bottom).padding(.horizontal, from: background)
       topConstraint = container.topAnchor.constraint(equalTo: topAnchor)
       topConstraint.isActive = true
-
-      self.trailingConstraint = trailingAnchor
-        .constraint(equalTo: container.trailingAnchor)
-      trailingConstraint.isActive = true
 
       // title bar
 
@@ -160,7 +144,8 @@ class Titlebar: NSView {
       self.docIcon = NSImageView()
       docIcon.translatesAutoresizingMaskIntoConstraints = false
       titlebarContainer.addSubview(docIcon)
-      docIcon.padding(.leading(greaterThan: Titlebar.docIconLeadingPadding))
+      docIcon.padding(.leading(greaterThan: Titlebar.docIconLeadingPadding), from: self)
+        .padding(.leading(greaterThan: 8))
         .center(.y).size(width: 16, height: 16)
 
       self.titleTextField = NSTextField(labelWithString: window.title)
@@ -173,20 +158,17 @@ class Titlebar: NSView {
       titleTextField.spacing(.leading(2), to: docIcon).center(.y)
 
       if #available(macOS 26.0, *) {
-        self.titleLeadingConstraint = docIcon.leadingAnchor
-          .constraint(equalTo: titlebarContainer.leadingAnchor, constant: Titlebar.docIconLeadingPadding)
+        // prefer aligning to the sidebar when the traffic lights are not between them
+        let leading = docIcon.leadingAnchor.constraint(equalTo: titlebarContainer.leadingAnchor, constant: 8)
+        leading.priority = .defaultLow
+        leading.isActive = true
       } else {
         // on macOS 15 or below, titlebar is centered
-        self.titleLeadingConstraint = docIcon.leadingAnchor
-          .constraint(greaterThanOrEqualTo: titlebarContainer.leadingAnchor, constant: Titlebar.docIconLeadingPadding)
         let centerConstraint = titleTextField.centerXAnchor.constraint(equalTo: titlebarContainer.centerXAnchor)
         centerConstraint.priority = .defaultLow
         centerConstraint.isActive = true
-        titleCenterConstraint = centerConstraint
         titleTextField.setContentCompressionResistancePriority(.init(300), for: .horizontal)
       }
-      titleLeadingConstraint.priority = .defaultHigh
-      titleLeadingConstraint.isActive = true
 
       let accessoryView = NSStackView(views: [removeBlackBarButton, onTopButton])
       accessoryView.translatesAutoresizingMaskIntoConstraints = false
@@ -199,17 +181,14 @@ class Titlebar: NSView {
 
       // osc
 
-      self.oscContainer = TitlebarInnerView(titlebar: self)
+      self.oscContainer = NSView()
       oscContainer.translatesAutoresizingMaskIntoConstraints = false
       container.addArrangedSubview(oscContainer)
+      oscContainer.padding(.horizontal)
       self.oscView = TimeLabelOverflowedStackView()
       oscView.translatesAutoresizingMaskIntoConstraints = false
       oscContainer.addSubview(oscView)
-      oscView.padding(.trailing(6), .top, .bottom(.oscBottomMargin)).size(height: 24)
-
-      oscLeadingConstraint = oscView.leadingAnchor
-        .constraint(equalTo: oscContainer.leadingAnchor, constant: 12)
-      oscLeadingConstraint.isActive = true
+      oscView.padding(.horizontal(6), .top, .bottom(.oscBottomMargin)).size(height: 24)
     }
 
     updateShadow()
@@ -217,6 +196,11 @@ class Titlebar: NSView {
   
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
+  }
+
+  func setupConstraints() {
+    padding(.horizontal)
+    mainWindow.sidebars.pinBetweenSidebars(background)
   }
 
   private func updateVerticalConstraint(isDisplaying: Bool) {
@@ -361,37 +345,6 @@ class Titlebar: NSView {
       titleTextField.shadow = nil
     }
   }
-
-  /// Inner edge (toward the video center) of the sidebar on the given side, in titlebar coords.
-  /// Returns `0` for a hidden left sidebar and `w` for a hidden right sidebar so the lead/trail
-  /// fade bands collapse to the bar edges.
-  private func sidebarInnerEdge(for side: SidebarController.Side, in w: CGFloat) -> CGFloat {
-    let panel = mainWindow.sidebars.sideBar(for: side)
-    guard !panel.view.isHidden else {
-      return side == .leading ? 0 : w
-    }
-    return side == .leading ? max(0, panel.view.frame.maxX) : min(w, panel.view.frame.minX)
-  }
-}
-
-
-/// Calls titlebar's updateLayer() to make sure the mask is redrawn during the animation.
-fileprivate class TitlebarInnerView: NSView {
-  weak var titlebar: Titlebar!
-
-  init(titlebar: Titlebar) {
-    self.titlebar = titlebar
-    super.init(frame: .zero)
-  }
-  
-  required init?(coder: NSCoder) {
-    fatalError("init(coder:) has not been implemented")
-  }
-  
-  override func layout() {
-    super.layout()
-    titlebar.needsDisplay = true
-  }
 }
 
 
@@ -409,29 +362,4 @@ extension Titlebar: OSCViewContainer {
   func detachAllComponents() {
     oscView.views.forEach(oscView.removeView)
   }
-
-  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      titleLeadingConstraint.animator().constant = constant == 0 ? 0 : constant + 8
-      oscLeadingConstraint.animator().constant = constant + 6
-      backgroundLeadingConstraint.animator().constant = constant
-      titleCenterConstraint?.animator().constant = constant / 2
-    } else {
-      titleLeadingConstraint.constant = constant == 0 ? 0 : constant + 8
-      oscLeadingConstraint.constant = constant + 6
-      backgroundLeadingConstraint.constant = constant
-      titleCenterConstraint?.constant = constant / 2
-    }
-  }
-
-  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      trailingConstraint.animator().constant = constant
-      backgroundTrailingConstraint.animator().constant = constant
-    } else {
-      trailingConstraint.constant = constant
-      backgroundTrailingConstraint.constant = constant
-    }
-  }
-
 }

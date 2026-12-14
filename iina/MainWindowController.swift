@@ -498,8 +498,8 @@ class MainWindowController: PlayerWindowController {
 
     // osc
 
-    oscBottomView.padding(.horizontal)
-    oscMinimalView.padding(.vertical)
+    oscBottomView.setupConstraints()
+    oscMinimalView.setupConstraints()
     self.osc = OSCController(mainWindow: self)
     osc.initialize()
 
@@ -527,7 +527,7 @@ class MainWindowController: PlayerWindowController {
 
     // titlebar
 
-    titleBarView.padding(.horizontal)
+    titleBarView.setupConstraints()
 
     // video view
 

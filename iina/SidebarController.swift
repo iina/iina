@@ -147,6 +147,14 @@ class SidebarController: NSObject {
     }
   }
 
+  /// Pin a view between the inner edges of the sidebars, used for the titlebar and osc views.
+  func pinBetweenSidebars(_ view: NSView) {
+    NSLayoutConstraint.activate([
+      view.leadingAnchor.constraint(equalTo: leadingSidebar.view.trailingAnchor),
+      view.trailingAnchor.constraint(equalTo: trailingSidebar.view.leadingAnchor),
+    ])
+  }
+
   // MARK: - Queries
 
   func sideBar(for side: Side) -> Panel {
@@ -230,15 +238,7 @@ class SidebarController: NSObject {
     let x = event.locationInWindow.x
     let newWidth = (visuallyOnLeft(side) ? x : mainWindow.window!.frame.width - x) - 2
     let maxWidth = max(range.lowerBound, min(sidebarMaxWidth, range.upperBound))
-    let clamped = newWidth.clamped(to: range.lowerBound...maxWidth)
-    panel.widthConstraint.constant = clamped
-    // Keep the title text container flush against the (resizing) sidebar's inner edge — this also
-    // triggers Titlebar.layout(), which refreshes the fade mask off the new sidebar frame.
-    setTitlebarConstraint(
-      for: side,
-      titlebarConstantWhenShown(width: clamped, margin: panel.edgeOffsetVisible, side: side),
-      animated: false
-    )
+    panel.widthConstraint.constant = newWidth.clamped(to: range.lowerBound...maxWidth)
     return true
   }
 
@@ -337,22 +337,6 @@ class SidebarController: NSObject {
     newWindowFrame == nil && AccessibilityPreferences.motionReductionEnabled && !Preference.bool(for: PK.disableAnimations)
   }
 
-  private func titlebarConstantWhenShown(width: CGFloat, margin: CGFloat, side: Side) -> CGFloat {
-    width + margin
-  }
-
-  private func setTitlebarConstraint(for side: Side, _ constant: CGFloat, animated: Bool = true) {
-    if side == .leading {
-      mainWindow.osc.oscViews.values.forEach {
-        $0.setLeadingConstraint(constant, animated: animated)
-      }
-    } else {
-      mainWindow.osc.oscViews.values.forEach {
-        $0.setTrailingConstraint(constant, animated: animated)
-      }
-    }
-  }
-
   private func replaceSideBar(with viewController: SidebarViewController, type: ViewType, in panel: Panel) {
     panel.viewType = type
     panel.view.setContent(viewController.view)
@@ -392,11 +376,6 @@ class SidebarController: NSObject {
         // slide in animation
         panel.edgeConstraint.animator().constant = panel.edgeOffsetVisible
       }
-      setTitlebarConstraint(
-        for: panel.side,
-        titlebarConstantWhenShown(width: width, margin: panel.edgeOffsetVisible, side: panel.side),
-        animated: !useFade
-      )
     }
     endWindowResize(for: panel, edgeOffset: panel.edgeOffsetVisible)
     mainWindow.window?.resetCursorRects()
@@ -435,7 +414,6 @@ class SidebarController: NSObject {
       } else {
         panel.edgeConstraint.animator().constant = panel.edgeOffsetHidden
       }
-      setTitlebarConstraint(for: panel.side, 0, animated: !useFade)
     }
     finishHiding(panel)
     NotificationCenter.default.post(name: .iinaSidebarStatusChanged, object: nil)
@@ -446,7 +424,6 @@ class SidebarController: NSObject {
       if let frame = beginHiding(panel) {
         mainWindow.window?.setFrame(frame, display: true)
       }
-      setTitlebarConstraint(for: panel.side, 0, animated: false)
       finishHiding(panel)
     }
     NotificationCenter.default.post(name: .iinaSidebarStatusChanged, object: nil)

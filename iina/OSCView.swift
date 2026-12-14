@@ -31,7 +31,7 @@ fileprivate extension NSImage.SymbolConfiguration {
 class OSCController {
   private unowned var mainWindow: MainWindowController!
 
-  var oscViews: [Preference.OSCPosition: OSCViewContainer & NSView]!
+  private var oscViews: [Preference.OSCPosition: OSCViewContainer & NSView]!
 
   var playControlView: NSStackView!
   var playControlMiddleView: NSStackView!
@@ -268,6 +268,4 @@ protocol OSCViewContainer {
   func setup(osc: OSCController, isActive: Bool)
   var oscViews: [NSView?] { get }
   func detachAllComponents()
-  func setLeadingConstraint(_ constant: CGFloat, animated: Bool)
-  func setTrailingConstraint(_ constant: CGFloat, animated: Bool)
 }

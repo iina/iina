@@ -198,12 +198,4 @@ extension OSCFloatingView: OSCViewContainer {
   func detachAllComponents() {
     oscTopView.views.forEach(oscTopView.removeView)
   }
-
-  func setLeadingConstraint(_ constant: CGFloat, animated: Bool) {
-    return
-  }
-
-  func setTrailingConstraint(_ constant: CGFloat, animated: Bool) {
-    return
-  }
 }

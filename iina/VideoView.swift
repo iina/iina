@@ -144,7 +144,7 @@ class VideoView: NSView {
   }
 
   @objc func showPlaylist() {
-    player.mainWindow.menuShowPlaylistPanel(.dummy)
+    player.mainWindow.sidebars.show(tab: "playlist", hideIfAlreadyShown: false)
     playlistShown = true
   }
 

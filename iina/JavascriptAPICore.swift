@@ -298,10 +298,13 @@ fileprivate class WindowAPI: JavascriptAPI, CoreSubAPIExportable {
       guard let val = value as? Bool else { return }
       window.setWindowFloatingOnTop(val)
     case "sidebar":
-      if let name = value as? String {
-        window.sidebars.show(tab: name, force: true, hideIfAlreadyShown: false)
-      } else {
-        window.sidebars.hideAllSideBars()
+      let tab = value as? String
+      DispatchQueue.main.async {
+        if let tab {
+          window.sidebars.show(tab: tab, hideIfAlreadyShown: false)
+        } else {
+          window.sidebars.hideAllSideBars()
+        }
       }
     case "miniaturized":
       guard let val = value as? Bool else { return }

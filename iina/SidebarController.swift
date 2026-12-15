@@ -200,13 +200,17 @@ class SidebarController: NSObject {
   private var pendingTransitions: [@MainActor () async -> Void] = []
   private var isTransitioning = false
 
+  private var isIdle: Bool {
+    !isTransitioning && resizingSidebarSide == nil
+  }
+
   private func enqueue(_ transition: @escaping @MainActor () async -> Void) {
     pendingTransitions.append(transition)
     processPendingTransitions()
   }
 
   private func processPendingTransitions() {
-    guard !isTransitioning, resizingSidebarSide == nil, !pendingTransitions.isEmpty else { return }
+    guard isIdle, !pendingTransitions.isEmpty else { return }
     isTransitioning = true
     Task { @MainActor in
       defer { isTransitioning = false }
@@ -506,8 +510,8 @@ class SidebarController: NSObject {
   /// A nonanimated hide runs synchronously when no transition or drag is in progress.
   func hideAllSideBars(animate: Bool = true, after: @escaping () -> Void = {}) {
     // Music Mode can move the playlist view synchronously when the window is idle.
-    if !isTransitioning, resizingSidebarSide == nil, !animate || !isAnyVisible {
-      if !animate { hideAllImmediately() }
+    if !animate && isIdle {
+      hideAllImmediately()
       after()
       return
     }

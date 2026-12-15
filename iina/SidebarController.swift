@@ -50,6 +50,9 @@ class SidebarController: NSObject {
     /// A constraint added to the video view during animation for freezing its position.
     var videoWidthConstraintForAnimation: NSLayoutConstraint?
 
+    /// The window couldn't expand to open this panel, so hiding it shouldn't shrink the window.
+    var didFallBackToSlideIn = false
+
     init(side: Side, view: SideBarContainer) {
       self.side = side
       self.view = view
@@ -285,6 +288,12 @@ class SidebarController: NSObject {
     return window.frame.width * 0.8
   }
 
+  func invalidateSlideInFallbacks() {
+    for panel in sideBars {
+      panel.didFallBackToSlideIn = false
+    }
+  }
+
   // MARK: - Sidebar animations
 
   private enum AnimationType {
@@ -330,10 +339,15 @@ class SidebarController: NSObject {
     if delta > 0 {
       // fall back to moving the panel inside the window if expansion would exceed the screen.
       guard let screenFrame = (window.screen ?? NSScreen.main)?.visibleFrame,
-            newFrame.width <= screenFrame.width else { return nil }
+            newFrame.width <= screenFrame.width else {
+        panel.didFallBackToSlideIn = true
+        return nil
+      }
 
       newFrame.origin.x = newFrame.origin.x
         .clamped(to: screenFrame.minX...(screenFrame.maxX - newFrame.width))
+    } else if panel.didFallBackToSlideIn {
+      return nil
     }
     return newFrame
   }
@@ -462,6 +476,7 @@ class SidebarController: NSObject {
 
   private func finishHiding(_ panel: Panel) {
     endAnimation(for: panel, edgeOffset: panel.edgeOffsetHidden)
+    panel.didFallBackToSlideIn = false
     panel.view.subviews.removeAll()
     panel.view.isHidden = true
     // reset for fade animation

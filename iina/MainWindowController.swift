@@ -331,6 +331,7 @@ class MainWindowController: PlayerWindowController {
       setupVideoContainerConstraints()
       fadeableViews.update()
     case PK.edgeToEdgeVideo.rawValue:
+      sidebars.invalidateSlideInFallbacks()
       setupVideoContainerConstraints()
       fallthrough
     case PK.unlockWindowAspectRatio.rawValue:

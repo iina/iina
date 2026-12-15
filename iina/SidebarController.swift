@@ -317,7 +317,7 @@ class SidebarController: NSObject {
   }
 
   /// Check if the window's size is enough to display the sidebar inside.
-  /// - Returns: A larger frame that accomondates the sidebar, or `nil` if the window size should not change.
+  /// - Returns: A larger frame that accommodates the sidebar, or `nil` if the window size should not change.
   private func windowFrameForSlidingIn(_ panel: Panel, width: CGFloat, in window: NSWindow) -> NSRect? {
     guard let screen = window.screen ?? NSScreen.main else { return nil }
 

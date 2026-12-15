@@ -331,6 +331,7 @@ class MainWindowController: PlayerWindowController {
       setupVideoContainerConstraints()
       fadeableViews.update()
     case PK.edgeToEdgeVideo.rawValue:
+      sidebars.invalidateSlideInFallbacks()
       setupVideoContainerConstraints()
       fallthrough
     case PK.unlockWindowAspectRatio.rawValue:
@@ -372,7 +373,7 @@ class MainWindowController: PlayerWindowController {
     fadeableWindowButtons = standardWindowButtons
     fadeableWindowButtons.forEach {
       fadeableViews.add($0) { [unowned self] in
-        if sidebars.leadingSidebar.status != .hidden {
+        if sidebars.leadingSidebar.viewType != .hidden {
           return .alwaysShown
         }
         return fsState == .windowed && !Preference.isDocked ? .auto : .alwaysShown
@@ -485,7 +486,7 @@ class MainWindowController: PlayerWindowController {
     cv.addSubview(bufferIndicatorView)
     titleBarView = Titlebar(mainWindow: self)
     cv.addSubview(titleBarView)
-    sidebars.installSubviews(in: cv)
+    sidebars.install(in: cv)
 
     // thumbnail peek view
     thumbnailPeekView = ThumbnailPeekView()
@@ -498,8 +499,8 @@ class MainWindowController: PlayerWindowController {
 
     // osc
 
-    oscBottomView.padding(.horizontal)
-    oscMinimalView.padding(.vertical)
+    oscBottomView.setupConstraints()
+    oscMinimalView.setupConstraints()
     self.osc = OSCController(mainWindow: self)
     osc.initialize()
 
@@ -527,7 +528,7 @@ class MainWindowController: PlayerWindowController {
 
     // titlebar
 
-    titleBarView.padding(.horizontal)
+    titleBarView.setupConstraints()
 
     // video view
 
@@ -703,7 +704,7 @@ class MainWindowController: PlayerWindowController {
     guard let window else { return }
 
     let compactUI = Preference.bool(for: .compactUI)
-    let hasLeadingSidebar = sidebars.leadingSidebar.status != .hidden
+    let hasLeadingSidebar = sidebars.leadingSidebar.viewType != .hidden
 
     if (compactUI && !hasLeadingSidebar) || fsState != .windowed {
       window.toolbar = nil
@@ -1239,6 +1240,7 @@ class MainWindowController: PlayerWindowController {
       cameraHousingWindow = nil
     }
     player.stop()
+    sidebars.finishResizing()
     // stop tracking mouse event
     guard let w = self.window, let cv = w.contentView else { return }
     cv.trackingAreas.forEach(cv.removeTrackingArea)

@@ -87,8 +87,8 @@ class PluginViewController: SidebarViewController {
   }
 
   func updatePluginTabs() {
-    guard isViewLoaded else { return }
     allTabs_ = getAllTabs()
+    guard isViewLoaded else { return }
 
     pluginMenu.removeAllItems()
     allTabs_.forEach { tab in

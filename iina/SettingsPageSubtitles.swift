@@ -461,7 +461,7 @@ fileprivate class SubtitlesEncodingView: SettingsAccessory.Base {
 }
 
 
-fileprivate class SubtitleSourceView: SettingsAccessory.Base {
+fileprivate class SubtitleSourceView: SettingsAccessory.Base, NSMenuDelegate {
   var subSourceStackView: NSStackView!
   let subSourcePopUpButton: NSPopUpButton
   let loginIndicator: NSProgressIndicator
@@ -469,7 +469,11 @@ fileprivate class SubtitleSourceView: SettingsAccessory.Base {
   override init() {
     self.subSourcePopUpButton = NSPopUpButton()
     subSourcePopUpButton.translatesAutoresizingMaskIntoConstraints = false
-    subSourcePopUpButton.bind(.selectedObject, to: UserDefaults.standard, withKeyPath: Preference.Key.onlineSubProvider.rawValue)
+    // Do not bind .selectedObject here: that binding is only supported together
+    // with a .content binding, and without one AppKit collapses the manually
+    // populated menu down to the currently selected provider, leaving no other
+    // subtitle source to choose from. The selection is saved manually instead
+    // (see subSourceChanged), like SubtitlesEncodingView above.
     self.subSourceStackView = nil
     self.loginIndicator = NSProgressIndicator()
     loginIndicator.translatesAutoresizingMaskIntoConstraints = false
@@ -503,7 +507,13 @@ fileprivate class SubtitleSourceView: SettingsAccessory.Base {
     subSourceStackView.padding(.top, .bottom(8), .leading(SettingsSubList.indent), .trailing(8))
 
     subSourcePopUpButton.target = self
-    subSourcePopUpButton.action = #selector(refreshSubSourceAccessoryView)
+    subSourcePopUpButton.action = #selector(subSourceChanged)
+    // Menu items carry no action of their own (the pop-up button handles the
+    // selection), so keep AppKit from auto-disabling them.
+    subSourcePopUpButton.menu?.autoenablesItems = false
+    // Rebuild the list every time the menu opens so providers registered by
+    // plugins after this view was created also show up.
+    subSourcePopUpButton.menu?.delegate = self
 
     refreshSubSources()
     refreshSubSourceAccessoryView()
@@ -520,7 +530,19 @@ fileprivate class SubtitleSourceView: SettingsAccessory.Base {
     subSourcePopUpButton.selectItem(at: index ?? 0)
   }
 
-  @objc private func refreshSubSourceAccessoryView() {
+  func menuNeedsUpdate(_ menu: NSMenu) {
+    refreshSubSources()
+    refreshSubSourceAccessoryView()
+  }
+
+  @objc private func subSourceChanged() {
+    if let id = subSourcePopUpButton.selectedItem?.representedObject as? String {
+      Preference.set(id, for: .onlineSubProvider)
+    }
+    refreshSubSourceAccessoryView()
+  }
+
+  private func refreshSubSourceAccessoryView() {
     let map = [OnlineSubtitle.Providers.openSub.id: 2, OnlineSubtitle.Providers.assrt.id: 3]
     let id = subSourcePopUpButton.selectedItem?.representedObject as? String ?? ""
     let isSourceFromPlugin = !id.hasPrefix(":")

@@ -325,7 +325,7 @@ class OnlineSubtitle: NSObject {
       menu.addItem(.separator())
     }
     for (id, provider) in OnlineSubtitle.Providers.fromPlugin {
-      guard case .plugin(_, let pluginName) = provider.origin else { break }
+      guard case .plugin(_, let pluginName) = provider.origin else { continue }
       menu.addItem(withTitle: provider.name + " — " + pluginName, action: action, tag: nil, obj: id)
     }
   }

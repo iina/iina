@@ -239,13 +239,18 @@ class SidebarController: NSObject {
 
   /// Returns true if the event was consumed (an in-progress sidebar resize).
   func handleMouseDragged(_ event: NSEvent) -> Bool {
-    guard let side = resizingSidebarSide else { return false }
+    guard let side = resizingSidebarSide, let window = mainWindow.window else { return false }
     let panel = sideBar(for: side)
     guard let range = viewController(for: panel.viewType)?.widthRange else { return false }
     let x = event.locationInWindow.x
-    let newWidth = (visuallyOnLeft(side) ? x : mainWindow.window!.frame.width - x) - 2
-    let maxWidth = max(range.lowerBound, min(sidebarMaxWidth, range.upperBound))
-    panel.widthConstraint.constant = newWidth.clamped(to: range.lowerBound...maxWidth)
+    let newWidth = (visuallyOnLeft(side) ? x : window.frame.width - x) - 2
+    // The sidebar can grow only by the space left above the window's current minSize.
+    let availableWidth = panel.widthConstraint.constant + max(0, window.frame.width - window.minSize.width)
+    let maxWidth = availableWidth.clamped(to: range)
+    let width = newWidth.clamped(to: range.lowerBound...maxWidth)
+    guard width != panel.widthConstraint.constant else { return true }
+    panel.widthConstraint.constant = width
+    mainWindow.updateWindowMinSize()
     return true
   }
 
@@ -287,11 +292,6 @@ class SidebarController: NSObject {
     return NSRect(x: originX, y: sf.minY, width: 4, height: sf.height)
   }
 
-  private var sidebarMaxWidth: CGFloat {
-    guard let window = mainWindow.window else { return .greatestFiniteMagnitude }
-    return window.frame.width * 0.8
-  }
-
   func invalidateSlideInFallbacks() {
     for panel in sideBars {
       panel.didFallBackToSlideIn = false
@@ -318,14 +318,11 @@ class SidebarController: NSObject {
 
   /// Check if the window's size is enough to display the sidebar inside.
   /// - Returns: A larger frame that accommodates the sidebar, or `nil` if the window size should not change.
-  private func windowFrameForSlidingIn(_ panel: Panel, width: CGFloat, in window: NSWindow) -> NSRect? {
+  private func windowFrameForSlidingIn(width: CGFloat, in window: NSWindow) -> NSRect? {
     guard let screen = window.screen ?? NSScreen.main else { return nil }
 
-    // get width of the other sidebar
-    let otherSidebar = panel.side == .leading ? trailingSidebar : leadingSidebar
-    let otherWidth = otherSidebar.viewType == .hidden ? 0 : otherSidebar.widthConstraint.constant
-    // min width = window.minSize + two sidebar widths
-    let minWidth = width + otherWidth + window.minSize.width
+    // The current minimum already includes the other sidebar's width if it's visible.
+    let minWidth = window.minSize.width + width
     let frame = window.frame
     guard minWidth > frame.width else { return nil }
 
@@ -383,7 +380,7 @@ class SidebarController: NSObject {
     // If showing the sidebar inside, also check if the window needs to grow.
     var newFrame: NSRect?
     if delta > 0, mainWindow.fsState == .windowed {
-      newFrame = windowFrameForSlidingIn(panel, width: delta, in: window)
+      newFrame = windowFrameForSlidingIn(width: delta, in: window)
     }
 
     // Use fade animation when reduced motion is on and edge-to-edge video is enabled
@@ -462,6 +459,7 @@ class SidebarController: NSObject {
 
     await animate(panel, using: animation, showing: true)
     endAnimation(for: panel, edgeOffset: panel.edgeOffsetVisible)
+    mainWindow.updateWindowMinSize()
     mainWindow.window?.resetCursorRects()
     mainWindow.setWindowToolbar()
     NotificationCenter.default.post(name: .iinaSidebarStatusChanged, object: nil)
@@ -474,6 +472,7 @@ class SidebarController: NSObject {
       return nil
     }
     panel.viewType = .hidden
+    mainWindow.updateWindowMinSize()
     mainWindow.setWindowToolbar()
     return animation
   }

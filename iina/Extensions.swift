@@ -277,14 +277,14 @@ extension NSRect {
                   height: size.height)
   }
 
-  // This function preserves the size of the new rect with the old rect
-  func areaPreservingResized(newWidth width: CGFloat, height: CGFloat) -> NSRect {
+  /// Resize to a target rect's aspect ratio but preserve the current area.
+  func areaPreservingResized(newWidth width: CGFloat, height: CGFloat, minSize: NSSize) -> NSRect {
     let targetAspectRatio = width / height
     let currentArea = size.width * size.height
 
     let newWidth = sqrt(currentArea * targetAspectRatio)
     let size = NSSize(width: newWidth, height:  currentArea / newWidth)
-      .satisfyMinSizeWithSameAspectRatio(AppData.mainWindowMinSize)
+      .satisfyMinSizeWithSameAspectRatio(minSize)
 
     return NSRect(
       x: midX - size.width / 2,

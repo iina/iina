@@ -1181,7 +1181,7 @@ class MainWindowController: PlayerWindowController {
         let newHeight = newWidth / frameWhenStartedPinching.size.aspect
 
         //Check against max & min threshold
-        if newHeight < screenFrame.height && newHeight > AppData.mainWindowMinSize.height && newWidth > AppData.mainWindowMinSize.width {
+        if newHeight < screenFrame.height && newHeight > window.minSize.height && newWidth > window.minSize.width {
           let newSize = NSSize(width: newWidth, height: newHeight);
           window.setFrame(frameWhenStartedPinching.centeredResize(to: newSize), display: true)
         }
@@ -1293,6 +1293,15 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - Window delegate: Full screen
 
+  private var frameAfterExitingFullScreen: NSRect {
+    let frame = fsState.priorWindowedFrame!
+    guard let window, frame.width < window.minSize.width else { return frame }
+    // A sidebar may have opened or widened since the windowed frame was saved.
+    // Grow to the new minSize if it has been updated.
+    let size = frame.size.grow(toSize: window.minSize)
+    return frame.centeredResize(to: size).constrain(in: window.selectDefaultScreen().visibleFrame)
+  }
+
   func customWindowsToEnterFullScreen(for window: NSWindow) -> [NSWindow]? {
     return [window]
   }
@@ -1312,7 +1321,7 @@ class MainWindowController: PlayerWindowController {
     if NSMenu.menuBarVisible() {
       NSMenu.setMenuBarVisible(false)
     }
-    let priorWindowedFrame = fsState.priorWindowedFrame!
+    let priorWindowedFrame = frameAfterExitingFullScreen
 
     NSAnimationContext.runAnimationGroup({ context in
       context.duration = duration
@@ -1524,7 +1533,7 @@ class MainWindowController: PlayerWindowController {
     if Preference.bool(for: PK.disableAnimations) {
       // When animation is not used exiting full screen does not restore the previous size of the
       // window. Restore it now.
-      window!.setFrame(fsState.priorWindowedFrame!, display: true, animate: false)
+      window!.setFrame(frameAfterExitingFullScreen, display: true, animate: false)
     }
 
     window?.titlebarAppearsTransparent = true
@@ -1625,10 +1634,10 @@ class MainWindowController: PlayerWindowController {
         log("Requesting AppKit enter full screen mode")
         window.toggleFullScreen(self)
       }
-    case let .fullscreen(legacy, oldFrame):
+    case let .fullscreen(legacy, _):
       if legacy {
         log("Will exit legacy full screen mode")
-        self.legacyAnimateToWindowed(framePriorToBeingInFullscreen: oldFrame)
+        self.legacyAnimateToWindowed(frame: frameAfterExitingFullScreen)
       } else {
         log("Requesting AppKit exit full screen mode")
         window.toggleFullScreen(self)
@@ -1649,7 +1658,7 @@ class MainWindowController: PlayerWindowController {
     NSApp.presentationOptions.remove(.autoHideDock)
   }
 
-  private func legacyAnimateToWindowed(framePriorToBeingInFullscreen: NSRect) {
+  private func legacyAnimateToWindowed(frame: NSRect) {
     guard let window = self.window else { fatalError("make sure the window exists before animating") }
 
     // call delegate
@@ -1678,7 +1687,7 @@ class MainWindowController: PlayerWindowController {
       window.setFrame(aspectFrame, display: true, animate: false)
     }
     // then animate to the original frame
-    window.setFrame(framePriorToBeingInFullscreen, display: true, animate: useAnimation)
+    window.setFrame(frame, display: true, animate: useAnimation)
     setWindowAspectRatio(aspectRatio)
     cameraHousingWindow?.orderOut(self)
     cameraHousingWindow = nil
@@ -1763,6 +1772,17 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - Window delegate: Size
 
+  func updateWindowMinSize() {
+    guard let window else { return }
+    // Minimum width = base window width + the widths of visible sidebars
+    var minSize = AppData.mainWindowMinSize
+    for panel in sidebars.sideBars where panel.viewType != .hidden {
+      minSize.width += panel.widthConstraint.constant
+    }
+    window.minSize = minSize
+  }
+
+
   func windowWillResize(_ sender: NSWindow, to frameSize: NSSize) -> NSSize {
     guard loaded, let window else { return frameSize }
     // disable resizing in interactive mode, little benefit but complicates the layout logic
@@ -1772,8 +1792,12 @@ class MainWindowController: PlayerWindowController {
     if !window.inLiveResize {
       liveText.clearAnalysis()
     }
-    if frameSize.height <= AppData.mainWindowMinSize.height || frameSize.width <= AppData.mainWindowMinSize.width {
-      return currentWindowAspectRatio.grow(toSize: AppData.mainWindowMinSize)
+    let minSize = window.minSize
+    if frameSize.height <= minSize.height || frameSize.width <= minSize.width {
+      if Preference.unlockWindowAspectRatio {
+        return NSSize(width: max(frameSize.width, minSize.width), height: max(frameSize.height, minSize.height))
+      }
+      return window.aspectRatio.grow(toSize: minSize)
     }
     return frameSize
   }
@@ -2161,7 +2185,7 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - UI: Window size / aspect
 
-  private var currentWindowAspectRatio: NSSize {
+  var currentWindowAspectRatio: NSSize {
     guard let window else { return .zero }
     return Preference.unlockWindowAspectRatio ? window.frame.size : window.aspectRatio
   }
@@ -2177,17 +2201,18 @@ class MainWindowController: PlayerWindowController {
   }
 
   /// Calculate the window frame from a parsed struct of mpv's `geometry` option.
+  /// - Parameters:
+  ///   - newSize: The returned frame will use this size instead of window's current size.
   func windowFrameFromGeometry(newSize: NSSize? = nil, screen: NSScreen? = nil) -> NSRect? {
-    guard let geometry = cachedGeometry ?? player.getGeometry(),
-      let screenFrame = (screen ?? window?.screen)?.visibleFrame else { return nil }
+    guard let window, let geometry = cachedGeometry ?? player.getGeometry(),
+      let screenFrame = (screen ?? window.screen)?.visibleFrame else { return nil }
 
     cachedGeometry = geometry
-    var winFrame = window!.frame
-    if let ns = newSize {
-      winFrame.size.width = ns.width
-      winFrame.size.height = ns.height
-    }
+    var winFrame = window.frame
+    winFrame.size = newSize ?? window.frame.size
     let winAspect = winFrame.size.aspect
+    // theoretically we don't need to check minSize here, but keep it for future
+    let minSize = winFrame.size.grow(toSize: window.minSize)
     var widthOrHeightIsSet = false
     // w and h can't take effect at same time
     if let strw = geometry.w, strw != "0" {
@@ -2197,7 +2222,7 @@ class MainWindowController: PlayerWindowController {
       } else {
         w = CGFloat(Int(strw)!)
       }
-      w = max(AppData.mainWindowMinSize.width, w)
+      w = max(minSize.width, w)
       winFrame.size.width = w
       winFrame.size.height = w / winAspect
       widthOrHeightIsSet = true
@@ -2208,7 +2233,7 @@ class MainWindowController: PlayerWindowController {
       } else {
         h = CGFloat(Int(strh)!)
       }
-      h = max(AppData.mainWindowMinSize.height, h)
+      h = max(minSize.height, h)
       winFrame.size.height = h
       winFrame.size.width = h * winAspect
       widthOrHeightIsSet = true
@@ -2361,7 +2386,7 @@ class MainWindowController: PlayerWindowController {
       videoSize = videoSize.satisfyMaxSizeWithSameAspectRatio(screenSize)
       // guard min size
       // must be slightly larger than the min size, or it will crash when the min size is auto saved as window frame size.
-      videoSize = videoSize.satisfyMinSizeWithSameAspectRatio(AppData.mainWindowMinSize)
+      videoSize = videoSize.satisfyMinSizeWithSameAspectRatio(window.minSize)
       if shouldApplyInitialWindowSize {
         // check if have geometry set (initial window position/size)
         if let wfg = windowFrameFromGeometry(newSize: videoSize, screen: screen) {
@@ -2383,7 +2408,7 @@ class MainWindowController: PlayerWindowController {
       log("Centered original sized window in screen: \(rect)")
     } else {
       // user is navigating in playlist. remain same window area.
-      rect = frame.areaPreservingResized(newWidth: CGFloat(width), height: CGFloat(height))
+      rect = frame.areaPreservingResized(newWidth: CGFloat(width), height: CGFloat(height), minSize: window.minSize)
       log("Adjusted height of window preserving area: \(rect)")
     }
 
@@ -2462,7 +2487,7 @@ class MainWindowController: PlayerWindowController {
       newFrame = window.frame.centeredResize(to: window.frame.size.shrink(toSize: screenFrame.size)).constrain(in: screenFrame)
     } else {
       // otherwise, resize the window normally
-      newFrame = window.frame.centeredResize(to: finalSize.satisfyMinSizeWithSameAspectRatio(AppData.mainWindowMinSize)).constrain(in: screenFrame)
+      newFrame = window.frame.centeredResize(to: finalSize.satisfyMinSizeWithSameAspectRatio(window.minSize)).constrain(in: screenFrame)
     }
     window.setFrame(newFrame, display: true, animate: true)
     MemoryUsage.shared.logUsage("after window scale changed (\(newFrame.width)x\(newFrame.height))")

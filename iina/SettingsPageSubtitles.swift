@@ -469,11 +469,8 @@ fileprivate class SubtitleSourceView: SettingsAccessory.Base, NSMenuDelegate {
   override init() {
     self.subSourcePopUpButton = NSPopUpButton()
     subSourcePopUpButton.translatesAutoresizingMaskIntoConstraints = false
-    // Do not bind .selectedObject here: that binding is only supported together
-    // with a .content binding, and without one AppKit collapses the manually
-    // populated menu down to the currently selected provider, leaving no other
-    // subtitle source to choose from. The selection is saved manually instead
-    // (see subSourceChanged), like SubtitlesEncodingView above.
+    // No .selectedObject binding: without a .content binding it collapses
+    // this manually populated menu to the selected provider only.
     self.subSourceStackView = nil
     self.loginIndicator = NSProgressIndicator()
     loginIndicator.translatesAutoresizingMaskIntoConstraints = false
@@ -508,11 +505,7 @@ fileprivate class SubtitleSourceView: SettingsAccessory.Base, NSMenuDelegate {
 
     subSourcePopUpButton.target = self
     subSourcePopUpButton.action = #selector(subSourceChanged)
-    // Menu items carry no action of their own (the pop-up button handles the
-    // selection), so keep AppKit from auto-disabling them.
     subSourcePopUpButton.menu?.autoenablesItems = false
-    // Rebuild the list every time the menu opens so providers registered by
-    // plugins after this view was created also show up.
     subSourcePopUpButton.menu?.delegate = self
 
     refreshSubSources()

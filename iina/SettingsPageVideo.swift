@@ -32,6 +32,7 @@ class SettingsPageVideo: SettingsPage {
         sectionLiveText()
       }
       sectionColor()
+      sectionGraphicsLib()
     }
   }
 
@@ -114,6 +115,44 @@ class SettingsPageVideo: SettingsPage {
               }
           }
       }
+    }
+  }
+
+  private func sectionGraphicsLib() -> SettingsSection {
+    return section {
+      SettingsList(title: .text_GraphicsLib) {
+        SettingsItem.General(title: .graphicsApiEnableOpenGLLabel)
+          .image(name: "video")
+          .withHelpLink(AppData.mpvManualLink.appending("/#options-gpu-api"))
+          .withDetailView(
+            SettingsAccessory.Selection()
+              .bindTo(.graphicsApiEnableOpenGL, ofType: GpuApi.self)
+              .customTransformer(({ $0 == 1 }, { val in
+                if let val = val as? Bool, val {
+                  return 1
+                }
+                return 0
+              }))
+          )
+      }
+    }
+  }
+}
+
+fileprivate enum GpuApi: Int, InitializingFromKey, CaseIterable {
+  case vulkan = 0
+  case openGl
+
+  static var defaultValue = GpuApi.vulkan
+
+  init?(key: Preference.Key) {
+    self.init(rawValue: Preference.integer(for: key))
+  }
+
+  var description: String {
+    switch self {
+    case .vulkan: "vulkan"
+    case .openGl: "openGl"
     }
   }
 }

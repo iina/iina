@@ -17,7 +17,7 @@
 ## Features
 
 * Based on [mpv](https://github.com/mpv-player/mpv), which provides the best decoding capacity on macOS
-* Designed with modern versions of macOS (11.0+) in mind
+* Designed with modern versions of macOS (12.0+) in mind
 * All the features you need for video and music: subtitles, playlists, chapters…and much, much more!
 * Force Touch, picture-in-picture and advanced Touch Bar support
 * Customizable user interface including multiple color schemes and on screen controller (OSC) layout positioning
@@ -52,7 +52,7 @@ IINA uses mpv for media playback. To build IINA, you can either fetch copies of 
 
 > [!TIP]
 > - By default the shell script downloads universal binaries. You can download arch-specific binaries using `--arch <ARCH>` (`universal`, `arm64` or `x86_64`)
-> - Files are downloaded in parallel (5 concurrent downloads by default). You can change this using `--parallel <N>` (from 1 to...)
+> - Files are downloaded in parallel (5 concurrent downloads by default). You can change this using `--parallel <N>`
 > - By default the script downloads the latest dylibs. Use `--version <VERSION>` to download a specific version, for example `--version 1.5.2`.
 > - The script moves the existing `deps/lib` folder to the Trash and creates a fresh folder before downloading the dylibs.
 

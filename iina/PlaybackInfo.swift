@@ -161,6 +161,19 @@ class PlaybackInfo {
   }
   var hdrAvailable: Bool = false
   var hdrEnabled: Bool = true
+  var sdrToHdrEnabled: Bool = false
+  /// Whether the current video is SDR, in which case the HDR switch controls SDR to HDR conversion.
+  var hdrSwitchControlsSDR: Bool = false
+  var hdrSwitchOn: Bool {
+    get { hdrSwitchControlsSDR ? sdrToHdrEnabled : hdrEnabled }
+    set {
+      if hdrSwitchControlsSDR {
+        sdrToHdrEnabled = newValue
+      } else {
+        hdrEnabled = newValue
+      }
+    }
+  }
 
   // video equalizer
   var brightness: Int = 0

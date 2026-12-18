@@ -116,7 +116,7 @@ class SidebarVideoPane: SidebarScrollView {
       let available = self.player.info.hdrAvailable
       hdrRow?.isHidden = !available
       if available {
-        hdrSwitch?.state = self.player.info.hdrEnabled ? .on : .off
+        hdrSwitch?.state = self.player.info.hdrSwitchOn ? .on : .off
       }
     }
     updateHDR()
@@ -142,7 +142,7 @@ class SidebarVideoPane: SidebarScrollView {
   }
 
   @objc private func hdrAction(_ sender: NSSwitch) {
-    self.player.info.hdrEnabled = sender.state == .on
+    self.player.info.hdrSwitchOn = sender.state == .on
     self.player.refreshEdrMode()
   }
 }

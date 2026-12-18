@@ -556,7 +556,7 @@ class PlayerCore: NSObject {
       AppDelegate.shared.openURLWindow.showLoadingScreen(playerCore: self)
     }
 
-    let _ = mainWindow.window
+    mainWindow.setUpWindowIfNeeded()
     mainWindow.pendingShow = true
     miniPlayer.pendingShow = true
     initialWindow.close()
@@ -792,7 +792,7 @@ class PlayerCore: NSObject {
     mainWindow.window?.orderOut(self)
 
     let needRestoreLayout = !miniPlayer.loaded
-    let _ = miniPlayer.window
+    miniPlayer.setUpWindowIfNeeded()
 
     miniPlayer.updateTitle()
     refreshSyncUITimer()

@@ -31,11 +31,7 @@ fileprivate let ui = UIHelper.shared
 
 class MainWindowController: PlayerWindowController {
 
-  override var windowNibName: NSNib.Name {
-    return NSNib.Name("MainWindowController")
-  }
-
-  override func loadWindow() {
+  override func makeWindow() -> NSWindow {
     let window = MainWindow(
       contentRect: NSRect(x: 196, y: 240, width: 640, height: 400),
       styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
@@ -54,7 +50,7 @@ class MainWindowController: PlayerWindowController {
     contentView.addSubview(pipOverlayView)
     pipOverlayView.padding(.all)
 
-    self.window = window
+    return window
   }
 
   /** For Force Touch. */
@@ -488,8 +484,8 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
-    super.windowDidLoad()
+  override func setUpWindow() {
+    super.setUpWindow()
     MemoryUsage.shared.logUsage("after window loaded")
 
     guard let window, let cv = window.contentView else { return }

@@ -138,6 +138,12 @@
     "id": "dev.redshadow.iina-cast"
   },
   {
+    "name": "IINA-MediaHub",
+    "url": "https://github.com/ztygalaxy/IINA-MediaHub",
+    "desc": "Browse local movies and TV shows by poster, pick episodes by season, and resume where you left off.",
+    "id": "top.tyzhang.plugin.iinamediahub"
+  },
+  {
     "name": "Interactive Zoom",
     "url": "https://github.com/claudiodekker/iina-interactive-zoom",
     "desc": "Zoom into the video with a draggable minimap and zoom gauge, like VLC's Interactive Zoom.",

@@ -939,7 +939,7 @@ class MainWindowController: PlayerWindowController {
   /// This erroneous behavior has been reported to Apple as: "Regression in NSCursor.setHiddenUntilMouseMoves"
   /// Feedback number FB11963121
   private func workaroundCursorDefect() {
-    guard animationState == .hidden else { return }
+    guard animationState == .hidden, sidebars.resizingSidebarSide == nil else { return }
     NSCursor.setHiddenUntilMouseMoves(true)
   }
 
@@ -947,11 +947,11 @@ class MainWindowController: PlayerWindowController {
     if Logger.isEmitting(.verbose) {
       log("MainWindow mouseDown @ \(event.locationInWindow)", level: .verbose)
     }
-    workaroundCursorDefect()
     // do nothing if it's related to floating OSC
     guard !oscFloatingView.isDragging else { return }
     mousePosRelatedToWindow = event.locationInWindow
     let consumedBySidebar = sidebars.handleMouseDown(event, at: event.locationInWindow)
+    workaroundCursorDefect()
     // currently, it only passes the event to plugins in super
     if !consumedBySidebar {
       super.mouseDown(with: event)
@@ -1140,12 +1140,7 @@ class MainWindowController: PlayerWindowController {
     if isMouseInWindow {
       showUI()
     }
-    // check whether mouse is in osc
-    if event.inAnyOf(osc.currentOSCViews + [titleBarView]) {
-      destroyTimer()
-    } else {
-      updateTimer()
-    }
+    updateTimer(for: event)
   }
 
   @objc func handleMagnifyGesture(recognizer: NSMagnificationGestureRecognizer) {
@@ -1920,8 +1915,8 @@ class MainWindowController: PlayerWindowController {
   // MARK: - UI: Show / Hide
 
   @objc func hideUIAndCursor() {
-    // don't hide UI when dragging control bar
-    if oscFloatingView.isDragging { return }
+    // Don't hide the UI or cursor while dragging the control bar or resizing a sidebar.
+    if oscFloatingView.isDragging || sidebars.resizingSidebarSide != nil { return }
     hideUI()
     NSCursor.setHiddenUntilMouseMoves(true)
   }
@@ -1990,6 +1985,15 @@ class MainWindowController: PlayerWindowController {
   }
 
   // MARK: - UI: Show / Hide Timer
+
+  func updateTimer(for event: NSEvent) {
+    // check whether mouse is in osc
+    if !isMouseInWindow || event.inAnyOf(osc.currentOSCViews + [titleBarView]) {
+      destroyTimer()
+    } else {
+      updateTimer()
+    }
+  }
 
   func updateTimer() {
     destroyTimer()

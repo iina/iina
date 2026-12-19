@@ -105,18 +105,7 @@ class SidebarController: NSObject {
   var sideBars: [Panel] { [leadingSidebar, trailingSidebar] }
 
   /// Set while the user is dragging a sidebar's resize handle. Drives cursor change.
-  private(set) var resizingSidebarSide: Side? {
-    didSet {
-      if resizingSidebarSide != nil {
-        mainWindow.window?.disableCursorRects()
-        NSCursor.resizeLeftRight.push()
-      } else {
-        NSCursor.pop()
-        mainWindow.window?.resetCursorRects()
-        mainWindow.window?.enableCursorRects()
-      }
-    }
-  }
+  private(set) var resizingSidebarSide: Side?
 
   // MARK: - Embedded view controllers
 
@@ -238,13 +227,20 @@ class SidebarController: NSObject {
 
   // MARK: - Mouse routing
 
+  private func panelWithResizeHandle(at location: NSPoint) -> Panel? {
+    sideBars.first {
+      $0.isShowing && NSPointInRect(location, resizeHandleRect(for: $0.side))
+    }
+  }
+
   /// Returns true if the event was consumed by sidebar logic (caller should NOT call `super`).
   func handleMouseDown(_ event: NSEvent, at location: NSPoint) -> Bool {
-    if let panel = sideBars.first(where: {
-      $0.isShowing && NSPointInRect(location, resizeHandleRect(for: $0.side))
-    }) {
-      guard !isTransitioning else { return true }
+    if let panel = panelWithResizeHandle(at: location) {
+      guard isIdle else { return true }
       resizingSidebarSide = panel.side
+      mainWindow.window?.disableCursorRects()
+      NSCursor.setHiddenUntilMouseMoves(false)
+      NSCursor.resizeLeftRight.set()
       return true
     } else if !isEventCoveringVisibleSidebar(event) && isAnyVisible {
       return true
@@ -269,11 +265,21 @@ class SidebarController: NSObject {
     return true
   }
 
-  /// Closing a window mid-drag can prevent mouseUp from reaching the controller.
+  /// Finish sidebar resizing.
+  ///  - Returns: `true` if resizng has been finished, `false` if sidebars are not being resized.
   @discardableResult
-  func finishResizing() -> Bool {
+  func finishResizing(at location: NSPoint? = nil) -> Bool {
     guard let side = resizingSidebarSide else { return false }
     resizingSidebarSide = nil
+    let window = mainWindow.window
+    window?.contentView?.layoutSubtreeIfNeeded()
+    if let location, panelWithResizeHandle(at: location) != nil {
+      NSCursor.resizeLeftRight.set()
+    } else {
+      NSCursor.arrow.set()
+    }
+    window?.enableCursorRects()
+    window?.resetCursorRects()
     sideBar(for: side).saveWidth()
     processPendingTransitions()
     return true
@@ -282,7 +288,10 @@ class SidebarController: NSObject {
   /// Handles mouseUp for sidebar concerns (finishing a resize, or click-outside-to-dismiss).
   /// Returns true if the event was consumed.
   func handleMouseUp(_ event: NSEvent) -> Bool {
-    if finishResizing() { return true }
+    if finishResizing(at: event.locationInWindow) {
+      mainWindow.updateTimer(for: event)
+      return true
+    }
     let isSingleClick = event.clickCount <= 1 && mainWindow.videoView.lastEventId == event.eventNumber
     if isSingleClick && isAnyVisible && shouldSlideIn && !isEventCoveringVisibleSidebar(event) {
       hideAllSideBars()

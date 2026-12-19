@@ -72,7 +72,7 @@ class JavascriptAPIMenu: JavascriptAPI, JavascriptAPIMenuExportable {
 
   func forceUpdate() {
     Utility.executeOnMainThread {
-      AppDelegate.shared.menuController?.updatePluginMenu()
+      AppDelegate.shared.menuController.updatePluginMenu()
     }
   }
 }

@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Tüm Eklentileri Yeniden Yükle";
 "menu.show_plugins_panel" = "Eklentiler Panelini Göster";
 "menu.hide_plugins_panel" = "Eklentiler Panelini Gizle";
+"menu.dock_open" = "Aç…";
+"menu.dock_open_url" = "URL Aç…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "IINA Hakkında";
+"mainmenu.iina.check_for_updates" = "Güncellemeleri Denetle...";
+"mainmenu.iina.preferences" = "Tercihler…";
+"mainmenu.iina.services" = "Servisler";
+"mainmenu.iina.hide_iina" = "IINA’yı Gizle";
+"mainmenu.iina.hide_others" = "Diğerlerini Gizle";
+"mainmenu.iina.show_all" = "Tümünü Göster";
+"mainmenu.iina.quit_iina" = "IINA’dan Çık";
+
+// Main Menu: File
+"mainmenu.file" = "Dosya";
+"mainmenu.file.open" = "Aç…";
+"mainmenu.file.open_in_new_window" = "Yeni Pencerede Aç…";
+"mainmenu.file.open_url" = "URL Aç…";
+"mainmenu.file.open_url_in_new_window" = "URL’yi Yeni Pencerede Aç…";
+"mainmenu.file.open_recent" = "Son Kullanılanları Aç";
+"mainmenu.file.open_recent.clear_menu" = "Menüyü Temizle";
+"mainmenu.file.new_window" = "Yeni Pencere";
+"mainmenu.file.playback_history" = "Oynatma Geçmişi";
+"mainmenu.file.show_current_file_in_finder" = "Geçerli Dosyayı Finder’da Göster";
+"mainmenu.file.delete_current_file" = "Geçerli Dosyayı Sil";
+"mainmenu.file.save_current_playlist" = "Oynatma Listesini Kaydet...";
+"mainmenu.file.close" = "Kapat";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Düzen";
+"mainmenu.edit.undo" = "Geri Al";
+"mainmenu.edit.redo" = "Yinele";
+"mainmenu.edit.cut" = "Kes";
+"mainmenu.edit.copy" = "Kopyala";
+"mainmenu.edit.paste" = "Yapıştır";
+"mainmenu.edit.delete" = "Sil";
+"mainmenu.edit.select_all" = "Tümünü Seç";
+"mainmenu.edit.transformations" = "Dönüşümler";
+"mainmenu.edit.transformations.make_upper_case" = "Büyük Harf Yap";
+"mainmenu.edit.transformations.make_lower_case" = "Küçük Harf Yap";
+"mainmenu.edit.transformations.capitalize" = "Büyük Harf Yap";
+"mainmenu.edit.speech" = "Konuş";
+"mainmenu.edit.speech.start_speaking" = "Konuşmayı Başlat";
+"mainmenu.edit.speech.stop_speaking" = "Konuşmayı Durdur";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Oynatım";
+"mainmenu.playback.pause" = "Duraklat";
+"mainmenu.playback.stop_and_clear_playlists" = "Durdur ve Oynatma Listesini Temizle";
+"mainmenu.playback.step_forward_5s" = "5 sn İleri Sar";
+"mainmenu.playback.next_frame" = "Sonraki Kare";
+"mainmenu.playback.step_backward_5s" = "5 sn Geri Sar";
+"mainmenu.playback.previous_frame" = "Önceki Kare";
+"mainmenu.playback.jump_to_beginning" = "Başlangıca Atla";
+"mainmenu.playback.jump_to" = "Şu Zamana Atla…";
+"mainmenu.playback.speed" = "Hız:";
+"mainmenu.playback.speed_up_to_2x" = "2× Hızlandır";
+"mainmenu.playback.speed_up_to_1_1x" = "1,1× Hızlandır";
+"mainmenu.playback.speed_down_to_0_5x" = "0,5× Yavaşlat";
+"mainmenu.playback.speed_down_to_0_9x" = "0,9× Yavaşlat";
+"mainmenu.playback.reset_speed" = "Hızı Sıfırla";
+"mainmenu.playback.take_a_screenshot" = "Ekran Resmi Al";
+"mainmenu.playback.go_to_screenshot_folder" = "Ekran Resmi Klasörüne Git";
+"mainmenu.playback.advanced_screenshot" = "Gelişmiş Ekran Resmi…";
+"mainmenu.playback.a_b_loop" = "A–B Döngüsü";
+"mainmenu.playback.file_loop" = "Dosyayı Döngüye Al";
+"mainmenu.playback.show_playlist_panel" = "Oynatma Listesi Panelini Göster";
+"mainmenu.playback.playlist_loop" = "Oynatma Listesini Döngüye Al";
+"mainmenu.playback.playlist" = "Oynatma Listesi";
+"mainmenu.playback.next_media" = "Sonraki Ortam";
+"mainmenu.playback.previous_media" = "Önceki Ortam";
+"mainmenu.playback.show_chapters_panel" = "Fasıllar Panelini Göster";
+"mainmenu.playback.chapters" = "Fasıllar";
+"mainmenu.playback.next_chapter" = "Sonraki Fasıl";
+"mainmenu.playback.previous_chapter" = "Önceki Fasıl";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Video Panelini Göster";
+"mainmenu.video.cycle_video_tracks" = "Video Parçaları Arasında Geçiş Yap";
+"mainmenu.video.video_track" = "Video Parçası";
+"mainmenu.video.half_size" = "Yarım Boyut";
+"mainmenu.video.normal_size" = "Tam Boyut";
+"mainmenu.video.normal_size_retina" = "Normal Boyut (Retina)";
+"mainmenu.video.double_size" = "İki Kat Boyut";
+"mainmenu.video.fit_to_screen" = "Ekrana Sığdır";
+"mainmenu.video.bigger_size" = "Daha Büyük Boyut";
+"mainmenu.video.smaller_size" = "Daha Küçük Boyut";
+"mainmenu.video.enter_picture_in_picture" = "Resim İçinde Resim’e Gir";
+"mainmenu.video.enter_full_screen" = "Tam Ekrana Geç";
+"mainmenu.video.float_on_top" = "En Üstte Kal";
+"mainmenu.video.lock_window_aspect_ratio" = "Pencere En–Boy Oranını Kilitle";
+"mainmenu.video.live_text" = "Canlı Metin";
+"mainmenu.video.enter_music_mode" = "Müzik Kipi";
+"mainmenu.video.aspect_ratio" = "En–Boy Oranı";
+"mainmenu.video.crop" = "Kırp";
+"mainmenu.video.rotation" = "Döndür";
+"mainmenu.video.flip" = "Çevir";
+"mainmenu.video.flip.horizontal_mirror" = "Yatay (Yansıla)";
+"mainmenu.video.flip.vertical_flip" = "Dikey (Çevir)";
+"mainmenu.video.deinterlace" = "Taramasızlık";
+"mainmenu.video.delogo" = "Logo Kaldır";
+"mainmenu.video.video_filters" = "Video Süzgeçleri…";
+"mainmenu.video.saved_video_filters" = "Kaydedilen Video Süzgeçleri";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Ses";
+"mainmenu.audio.show_audio_panel" = "Ses Panelini Göster";
+"mainmenu.audio.cycle_audio_tracks" = "Ses Parçaları Arasında Geçiş Yap";
+"mainmenu.audio.audio_track" = "Ses Parçası";
+"mainmenu.audio.load_external_audio" = "Dış Ses Yükle…";
+"mainmenu.audio.volume" = "Ses Düzeyi:";
+"mainmenu.audio.volume_plus_5_percent" = "Sesi +%5 Artır";
+"mainmenu.audio.volume_plus_1_percent" = "Sesi +%1 Artır";
+"mainmenu.audio.volume_minus_5_percent" = "Sesi −%5 Azalt";
+"mainmenu.audio.volume_minus_1_percent" = "Sesi −%1Azalt";
+"mainmenu.audio.mute" = "Sesi Kapat";
+"mainmenu.audio.audio_delay" = "Ses Gecikmesi:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Sesi +0,5 sn Geciktir";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Sesi +0,1 sn Geciktir";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Sesi −0,5 sn Geciktir";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Sesi −0,1 sn Geciktir";
+"mainmenu.audio.reset_audio_delay" = "Ses Gecikmesini Sıfırla";
+"mainmenu.audio.audio_device" = "Ses Aygıtı";
+"mainmenu.audio.audio_filters" = "Ses Süzgeçleri…";
+"mainmenu.audio.saved_audio_filters" = "Kaydedilen Ses Süzgeçleri";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Alt Yazılar";
+"mainmenu.subtitles.show_subtitles_panel" = "Alt Yazı Panelini Göster";
+"mainmenu.subtitles.cycle_subtitles" = "Alt Yazılar Arasında Geçiş Yap";
+"mainmenu.subtitles.subtitle" = "Alt Yazı";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "İkincil Alt Yazı";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Dış Alt Yazı Dosyası Ekle…";
+"mainmenu.subtitles.find_online_subtitles" = "Çevrim İçi Alt Yazı Bul…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Çevrim İçi Alt Yazı Bul";
+"mainmenu.subtitles.save_downloaded_subtitle" = "İndirilen Alt Yazıyı Kaydet…";
+"mainmenu.subtitles.encoding" = "Karakter Kodlaması";
+"mainmenu.subtitles.scale_up" = "Boyutu Artır";
+"mainmenu.subtitles.scale_down" = "Boyutu Azalt";
+"mainmenu.subtitles.reset_subtitle_scale" = "Alt Yazı Ölçeğini Sıfırla";
+"mainmenu.subtitles.subtitle_delay" = "Alt Yazı Gecikmesi: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Alt Yazıyı +0,5 sn Geciktir";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Alt Yazıyı +0,1 sn Geciktir";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Alt Yazıyı −0,5 sn Geciktir";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Alt Yazıyı −0,1 sn Geciktir";
+"mainmenu.subtitles.reset_subtitle_delay" = "Alt Yazı Gecikmesini Sıfırla";
+"mainmenu.subtitles.font" = "Font…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Pencere";
+"mainmenu.window.minimize" = "Simge Durumuna Küçült";
+"mainmenu.window.zoom" = "Yakınlaştır";
+"mainmenu.window.custom_touch_bar" = "Touch Bar’ı Düzenle…";
+"mainmenu.window.inspector" = "Denetçi";
+"mainmenu.window.log_viewer" = "Günlük Görüntüleyicisi";
+"mainmenu.window.bring_all_to_front" = "Tümünü Öne Getir";
+
+// Main Menu: Help
+"mainmenu.help" = "Yardım";
+"mainmenu.help.iina_help" = "IINA Yardımı";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Sürümde Öne Çıkanlar";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Web Sitesi";
 
 "track.audio" = "Ses";
 "track.none" = "<Yok>";

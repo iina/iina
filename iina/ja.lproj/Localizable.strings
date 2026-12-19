@@ -291,6 +291,178 @@
 "menu.reload_plugins" = "すべてのプラグインを再読み込み";
 "menu.show_plugins_panel" = "プラグインパネルを表示";
 "menu.hide_plugins_panel" = "プラグインパネルを非表示";
+"menu.dock_open" = "開く…";
+"menu.dock_open_url" = "URLを開く…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "IINAについて";
+"mainmenu.iina.check_for_updates" = "アップデートを確認…";
+"mainmenu.iina.preferences" = "設定…";
+"mainmenu.iina.services" = "サービス";
+"mainmenu.iina.hide_iina" = "IINAを非表示";
+"mainmenu.iina.hide_others" = "ほかを非表示";
+"mainmenu.iina.show_all" = "すべてを表示";
+"mainmenu.iina.quit_iina" = "IINAを終了";
+
+// Main Menu: File
+"mainmenu.file" = "ファイル";
+"mainmenu.file.open" = "開く…";
+"mainmenu.file.open_in_new_window" = "新しいウインドウで開く…";
+"mainmenu.file.open_url" = "URLを開く…";
+"mainmenu.file.open_url_in_new_window" = "新しいウインドウでURLを開く…";
+"mainmenu.file.open_recent" = "最近使った項目を開く";
+"mainmenu.file.open_recent.clear_menu" = "メニューを消去";
+"mainmenu.file.new_window" = "新規ウインドウ";
+"mainmenu.file.playback_history" = "再生履歴";
+"mainmenu.file.show_current_file_in_finder" = "現在のファイルをFinderに表示";
+"mainmenu.file.delete_current_file" = "現在のファイルを削除";
+"mainmenu.file.save_current_playlist" = "現在のプレイリストを保存…";
+"mainmenu.file.close" = "閉じる";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "編集";
+"mainmenu.edit.undo" = "取り消す";
+"mainmenu.edit.redo" = "やり直す";
+"mainmenu.edit.cut" = "カット";
+"mainmenu.edit.copy" = "コピー";
+"mainmenu.edit.paste" = "ペースト";
+"mainmenu.edit.delete" = "削除";
+"mainmenu.edit.select_all" = "すべてを選択";
+"mainmenu.edit.transformations" = "変換";
+"mainmenu.edit.transformations.make_upper_case" = "大文字にする";
+"mainmenu.edit.transformations.make_lower_case" = "小文字にする";
+"mainmenu.edit.transformations.capitalize" = "語頭を大文字にする";
+"mainmenu.edit.speech" = "スピーチ";
+"mainmenu.edit.speech.start_speaking" = "読み上げを開始";
+"mainmenu.edit.speech.stop_speaking" = "読み上げを停止";
+
+// Main Menu: Playback
+"mainmenu.playback" = "再生";
+"mainmenu.playback.pause" = "一時停止";
+"mainmenu.playback.stop_and_clear_playlists" = "停止してプレイリストを消去";
+"mainmenu.playback.step_forward_5s" = "5秒進む";
+"mainmenu.playback.next_frame" = "次のフレーム";
+"mainmenu.playback.step_backward_5s" = "5秒戻る";
+"mainmenu.playback.previous_frame" = "前のフレーム";
+"mainmenu.playback.jump_to_beginning" = "先頭へジャンプ";
+"mainmenu.playback.jump_to" = "時間を指定してジャンプ…";
+"mainmenu.playback.speed" = "速度:";
+"mainmenu.playback.speed_up_to_2x" = "速度を2×";
+"mainmenu.playback.speed_up_to_1_1x" = "速度を1.1×";
+"mainmenu.playback.speed_down_to_0_5x" = "速度を0.5×";
+"mainmenu.playback.speed_down_to_0_9x" = "速度を0.9×";
+"mainmenu.playback.reset_speed" = "速度をリセット";
+"mainmenu.playback.take_a_screenshot" = "スクリーンショットを撮る";
+"mainmenu.playback.go_to_screenshot_folder" = "スクリーンショットフォルダを開く";
+"mainmenu.playback.advanced_screenshot" = "詳細なスクリーンショット…";
+"mainmenu.playback.a_b_loop" = "A-Bリピート";
+"mainmenu.playback.file_loop" = "ファイルを繰り返し再生";
+"mainmenu.playback.show_playlist_panel" = "プレイリストパネルを表示";
+"mainmenu.playback.playlist_loop" = "プレイリストを繰り返し再生";
+"mainmenu.playback.playlist" = "プレイリスト";
+"mainmenu.playback.next_media" = "次のメディア";
+"mainmenu.playback.previous_media" = "前のメディア";
+"mainmenu.playback.show_chapters_panel" = "チャプタパネルを表示";
+"mainmenu.playback.chapters" = "チャプタ";
+"mainmenu.playback.next_chapter" = "次のチャプタ";
+"mainmenu.playback.previous_chapter" = "前のチャプタ";
+
+// Main Menu: Video
+"mainmenu.video" = "ビデオ";
+"mainmenu.video.show_video_panel" = "ビデオパネルを表示";
+"mainmenu.video.cycle_video_tracks" = "ビデオトラックを順次切り替え";
+"mainmenu.video.video_track" = "ビデオトラック";
+"mainmenu.video.half_size" = "半分のサイズ";
+"mainmenu.video.normal_size" = "標準のサイズ";
+"mainmenu.video.normal_size_retina" = "標準のサイズ（Retina）";
+"mainmenu.video.double_size" = "2倍のサイズ";
+"mainmenu.video.fit_to_screen" = "画面に合わせる";
+"mainmenu.video.bigger_size" = "大きなサイズ";
+"mainmenu.video.smaller_size" = "小さなサイズ";
+"mainmenu.video.enter_picture_in_picture" = "ピクチャインピクチャにする";
+"mainmenu.video.enter_full_screen" = "フルスクリーンにする";
+"mainmenu.video.float_on_top" = "最前面に固定";
+"mainmenu.video.lock_window_aspect_ratio" = "ウインドウのアスペクト比を固定";
+"mainmenu.video.live_text" = "テキスト認識表示";
+"mainmenu.video.enter_music_mode" = "ミュージックモード";
+"mainmenu.video.aspect_ratio" = "アスペクト比";
+"mainmenu.video.crop" = "切り取り";
+"mainmenu.video.rotation" = "回転";
+"mainmenu.video.flip" = "反転";
+"mainmenu.video.flip.horizontal_mirror" = "水平 (左右反転)";
+"mainmenu.video.flip.vertical_flip" = "垂直（上下反転）";
+"mainmenu.video.deinterlace" = "インターレース解除";
+"mainmenu.video.delogo" = "ロゴを除去";
+"mainmenu.video.video_filters" = "ビデオフィルタ…";
+"mainmenu.video.saved_video_filters" = "保存済みのビデオフィルタ";
+
+// Main Menu: Audio
+"mainmenu.audio" = "オーディオ";
+"mainmenu.audio.show_audio_panel" = "オーディオパネルを表示";
+"mainmenu.audio.cycle_audio_tracks" = "オーディオトラックを順次切り替え";
+"mainmenu.audio.audio_track" = "オーディオトラック";
+"mainmenu.audio.load_external_audio" = "外部オーディオを読み込む…";
+"mainmenu.audio.volume" = "音量:";
+"mainmenu.audio.volume_plus_5_percent" = "音量 + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "音量 + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "音量 - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "音量 - 1%";
+"mainmenu.audio.mute" = "ミュート";
+"mainmenu.audio.audio_delay" = "オーディオディレイ:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "オーディオディレイ + 0.5秒";
+"mainmenu.audio.audio_delay_plus_0_1s" = "オーディオディレイ + 0.1秒";
+"mainmenu.audio.audio_delay_minus_0_5s" = "オーディオディレイ - 0.5秒";
+"mainmenu.audio.audio_delay_minus_0_1s" = "オーディオディレイ - 0.1秒";
+"mainmenu.audio.reset_audio_delay" = "オーディオディレイをリセット";
+"mainmenu.audio.audio_device" = "オーディオデバイス";
+"mainmenu.audio.audio_filters" = "オーディオフィルタ…";
+"mainmenu.audio.saved_audio_filters" = "保存済みのオーディオフィルタ";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "字幕";
+"mainmenu.subtitles.show_subtitles_panel" = "字幕パネルを表示";
+"mainmenu.subtitles.cycle_subtitles" = "字幕を順次切り替え";
+"mainmenu.subtitles.subtitle" = "字幕";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "副字幕";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "外部の字幕を読み込む…";
+"mainmenu.subtitles.find_online_subtitles" = "オンラインで字幕を検索…";
+"mainmenu.subtitles.find_online_subtitles_from" = "オンライン字幕を検索";
+"mainmenu.subtitles.save_downloaded_subtitle" = "ダウンロードした字幕を保存…";
+"mainmenu.subtitles.encoding" = "エンコーディング";
+"mainmenu.subtitles.scale_up" = "拡大";
+"mainmenu.subtitles.scale_down" = "縮小";
+"mainmenu.subtitles.reset_subtitle_scale" = "字幕のサイズをリセット";
+"mainmenu.subtitles.subtitle_delay" = "字幕ディレイ: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "字幕ディレイ + 0.5秒";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "字幕ディレイ + 0.1秒";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "字幕ディレイ - 0.5秒";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "字幕ディレイ - 0.1秒";
+"mainmenu.subtitles.reset_subtitle_delay" = "字幕ディレイをリセット";
+"mainmenu.subtitles.font" = "フォント…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "ウインドウ";
+"mainmenu.window.minimize" = "最小化";
+"mainmenu.window.zoom" = "ズーム";
+"mainmenu.window.custom_touch_bar" = "Touch Barの設定…";
+"mainmenu.window.inspector" = "インスペクタ";
+"mainmenu.window.log_viewer" = "ログビューア";
+"mainmenu.window.bring_all_to_front" = "すべてを前面に移動";
+
+// Main Menu: Help
+"mainmenu.help" = "ヘルプ";
+"mainmenu.help.iina_help" = "IINAヘルプ";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "リリースのハイライト";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Webサイト";
 
 "track.audio" = "オーディオ";
 "track.none" = "<なし>";

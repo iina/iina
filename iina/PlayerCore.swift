@@ -360,7 +360,7 @@ class PlayerCore: NSObject {
 
   static func reloadPluginForAll(_ plugin: JavascriptPlugin, forced: Bool = false) {
     playerCores.forEach { $0.reloadPlugin(plugin, forced: forced) }
-    AppDelegate.shared.menuController?.updatePluginMenu()
+    AppDelegate.shared.menuController.updatePluginMenu()
   }
 
   func clearPlugins() {

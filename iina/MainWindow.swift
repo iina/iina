@@ -62,7 +62,7 @@ class MainWindow: CommonWindow {
 class MainWindowContentView: NSView {
   override func resetCursorRects() {
     guard let controller = window?.windowController as? MainWindowController else { return }
-    for panel in controller.sidebars.sideBars where panel.isShowing {
+    for panel in controller.sidebars.panels where panel.isShowing {
       addCursorRect(controller.sidebars.resizeHandleRect(for: panel.side), cursor: .resizeLeftRight)
     }
   }

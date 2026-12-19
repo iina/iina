@@ -392,7 +392,7 @@ class MainWindowController: PlayerWindowController {
     fadeableWindowButtons = standardWindowButtons
     fadeableWindowButtons.forEach {
       fadeableViews.add($0) { [unowned self] in
-        if sidebars.leadingSidebar.isShowing {
+        if sidebars.leading.isShowing {
           return .alwaysShown
         }
         return fsState == .windowed && !Preference.isDocked ? .auto : .alwaysShown
@@ -548,13 +548,13 @@ class MainWindowController: PlayerWindowController {
 
     osdView.padding(.trailing(greaterThan: 8), .bottom(greaterThan: 8))
       .spacing(.top(8), to: titleBarView)
-      .spacing(.leading(8), to: sidebars.leadingSidebar.view)
+      .spacing(.leading(8), to: sidebars.leading.view)
 
     // additional info view
 
     additionalInfoView.padding(.leading(greaterThan: 8), .bottom(greaterThan: 8))
       .spacing(.top(8), to: titleBarView)
-      .spacing(.trailing(8), to: sidebars.trailingSidebar.view)
+      .spacing(.trailing(8), to: sidebars.trailing.view)
     additionalInfoView.isHidden = true
 
     // buffer indicator view
@@ -741,7 +741,7 @@ class MainWindowController: PlayerWindowController {
     guard let window else { return }
 
     let compactUI = Preference.bool(for: .compactUI)
-    let hasLeadingSidebar = sidebars.leadingSidebar.isShowing
+    let hasLeadingSidebar = sidebars.leading.isShowing
 
     if (compactUI && !hasLeadingSidebar) || fsState != .windowed {
       window.toolbar = nil
@@ -815,9 +815,9 @@ class MainWindowController: PlayerWindowController {
       videoContainerConstraints[.bottom] = videoViewContainer.bottomAnchor
         .constraint(equalTo: docked ? oscBottomView.topAnchor : cv.bottomAnchor)
       videoContainerConstraints[.leading] = videoViewContainer.leadingAnchor
-        .constraint(equalTo: sidebars.leadingSidebar.view.trailingAnchor)
+        .constraint(equalTo: sidebars.leading.view.trailingAnchor)
       videoContainerConstraints[.trailing] = videoViewContainer.trailingAnchor
-        .constraint(equalTo: sidebars.trailingSidebar.view.leadingAnchor)
+        .constraint(equalTo: sidebars.trailing.view.leadingAnchor)
     }
     layoutSides.forEach { videoContainerConstraints[$0]?.isActive = true }
   }
@@ -939,7 +939,7 @@ class MainWindowController: PlayerWindowController {
   /// This erroneous behavior has been reported to Apple as: "Regression in NSCursor.setHiddenUntilMouseMoves"
   /// Feedback number FB11963121
   private func workaroundCursorDefect() {
-    guard animationState == .hidden, sidebars.resizingSidebarSide == nil else { return }
+    guard animationState == .hidden, sidebars.resizingSide == nil else { return }
     NSCursor.setHiddenUntilMouseMoves(true)
   }
 
@@ -987,7 +987,7 @@ class MainWindowController: PlayerWindowController {
 
   override func mouseUp(with event: NSEvent) {
     if Logger.isEmitting(.verbose) {
-      log("MainWindow mouseUp @ \(event.locationInWindow), isDragging: \(isDragging), resizingSidebar: \(String(describing: sidebars.resizingSidebarSide)), clickCount: \(event.clickCount)", level: .verbose)
+      log("MainWindow mouseUp @ \(event.locationInWindow), isDragging: \(isDragging), resizingSidebar: \(String(describing: sidebars.resizingSide)), clickCount: \(event.clickCount)", level: .verbose)
     }
     workaroundCursorDefect()
     mousePosRelatedToWindow = nil
@@ -1772,7 +1772,7 @@ class MainWindowController: PlayerWindowController {
     guard let window else { return }
     // Minimum width = base window width + the widths of visible sidebars
     var minSize = AppData.mainWindowMinSize
-    for panel in sidebars.sideBars where panel.isShowing {
+    for panel in sidebars.panels where panel.isShowing {
       minSize.width += panel.width
     }
     window.minSize = minSize
@@ -1916,7 +1916,7 @@ class MainWindowController: PlayerWindowController {
 
   @objc func hideUIAndCursor() {
     // Don't hide the UI or cursor while dragging the control bar or resizing a sidebar.
-    if oscFloatingView.isDragging || sidebars.resizingSidebarSide != nil { return }
+    if oscFloatingView.isDragging || sidebars.resizingSide != nil { return }
     hideUI()
     NSCursor.setHiddenUntilMouseMoves(true)
   }

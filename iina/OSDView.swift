@@ -20,7 +20,7 @@ class OSDView: TranslucentView {
 
   private var accessoryView: NSView?
   private lazy var trailingSidebarConstraint = trailingAnchor.constraint(
-    lessThanOrEqualTo: mainWindow.sidebars.trailingSidebar.view.leadingAnchor, constant: -8)
+    lessThanOrEqualTo: mainWindow.sidebars.trailing.view.leadingAnchor, constant: -8)
 
   init(mainWindow: MainWindowController) {
     self.mainWindow = mainWindow

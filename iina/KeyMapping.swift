@@ -43,7 +43,7 @@ class KeyMapping: NSObject {
           let readableNumpadTwin = KeyCodeHelper.readableNumpadKey(from: numpadTwin) else {
       return readableKey
     }
-    return "\(readableKey) or \(readableNumpadTwin)"
+    return UIHelper.shared.localized("keybinding.keypad.fallback", readableKey, readableNumpadTwin)
   }
 
   // TODO: this is UI logic. Move it out of here.

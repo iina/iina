@@ -337,7 +337,7 @@ class PlayerCore: NSObject {
   static func keyBinding(for normalizedKeyCode: String) -> KeyMapping? {
     if let kb = keyBindings[normalizedKeyCode] { return kb }
     let numberRowTwin = normalizedKeyCode
-      .replacingOccurrences(of: "KP(\\d)", with: "$1", options: .regularExpression)
+      .replacingOccurrences(of: "KP([0-9])", with: "$1", options: .regularExpression)
       .replacingOccurrences(of: "KP_DEC", with: ".")
     return keyBindings[numberRowTwin]
   }

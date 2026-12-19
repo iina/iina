@@ -833,6 +833,12 @@
 "settings.volumeScrollAmount.label" = "Sensitivity for volume";
 
 // Settings - Key Binding
+"keybinding.keypad.digit" = "Keypad %@";
+"keybinding.keypad.decimal" = "Keypad Decimal";
+"keybinding.keypad.enter" = "Keypad Enter";
+"keybinding.keypad.delete" = "Keypad Delete";
+"keybinding.keypad.insert" = "Keypad Insert";
+"keybinding.keypad.fallback" = "%1$@ or %2$@";
 "settings.displayKeyBindingRawValues.label" = "Display raw values";
 "settings.useMediaKeys.label" = "Use system media control";
 

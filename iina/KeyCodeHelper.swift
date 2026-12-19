@@ -27,10 +27,10 @@ class KeyCodeHelper {
   fileprivate static let modifierSymbols: [(NSEvent.ModifierFlags, String)] = [(.control, "⌃"), (.option, "⌥"), (.shift, "⇧"), (.command, "⌘")]
 
   private static let readableNumpadKeyNames: [String: String] = [
-    "KP_DEC": "Keypad Decimal",
-    "KP_ENTER": "Keypad Enter",
-    "KP_DEL": "Keypad Delete",
-    "KP_INS": "Keypad Insert",
+    "KP_DEC": UIHelper.shared.localized("keybinding.keypad.decimal"),
+    "KP_ENTER": UIHelper.shared.localized("keybinding.keypad.enter"),
+    "KP_DEL": UIHelper.shared.localized("keybinding.keypad.delete"),
+    "KP_INS": UIHelper.shared.localized("keybinding.keypad.insert"),
   ]
 
   static let keyMap: [UInt16 : (String, String?)] = [
@@ -463,7 +463,6 @@ class KeyCodeHelper {
     /// Numpad keys have no `NSMenuItem` representation: a key equivalent degraded to the number-row
     /// char would also match the number-row key, running the wrong action when both keys are bound
     /// (#4898). `IINAApplication.sendEvent` delivers numpad keys to the player window instead.
-    /// Returning `nil` also makes the settings UI fall back to the distinguishable mpv name (`KP5`).
     guard !key.hasPrefix("KP") else { return nil }
     let modifiers = modifierFlags(from: splitted.dropLast())
     if let realKey = (usePrintableKeyName ? mpvSymbolToPrettyMacKey : mpvSymbolToKeyChar)[key] {
@@ -486,7 +485,7 @@ class KeyCodeHelper {
   /// Returns the normalized keypad twin for a number-row digit or decimal key.
   static func numpadTwin(forNumberRowKey normalizedMpvKey: String) -> String? {
     let digitTwin = normalizedMpvKey.replacingOccurrences(
-      of: "(^|\\+)(\\d)$", with: "$1KP$2", options: .regularExpression)
+      of: "(^|\\+)([0-9])$", with: "$1KP$2", options: .regularExpression)
     if digitTwin != normalizedMpvKey {
       return digitTwin
     }
@@ -509,8 +508,8 @@ class KeyCodeHelper {
   }
 
   private static func readableNumpadKeyName(for mpvKey: String) -> String? {
-    if mpvKey.count == 3, mpvKey.hasPrefix("KP"), let digit = mpvKey.last, digit.isNumber {
-      return "Keypad \(digit)"
+    if mpvKey.count == 3, mpvKey.hasPrefix("KP"), let digit = mpvKey.last, digit.isASCII, digit.isNumber {
+      return UIHelper.shared.localized("keybinding.keypad.digit", String(digit))
     }
     return readableNumpadKeyNames[mpvKey]
   }

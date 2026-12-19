@@ -745,6 +745,9 @@
 "settings.toneMappingTargetPeak.label" = "Target peak";
 "settings.videoThreads.desc" = "Default: 0 (Auto)";
 "settings.videoThreads.label" = "Number of threads";
+"settings.graphicsApiEnableOpenGL.items.0.desc" = "The default GPU API.";
+"settings.graphicsApiEnableOpenGL.items.1.desc" = "OpenGL API (deprecated by Apple).";
+"settings.graphicsApiEnableOpenGL.label" = "GPU API";
 
 // Settings - Audio
 "settings.audioDriverEnableAVFoundation.items.0.desc" = "The default audio driver.";
@@ -1013,6 +1016,7 @@
 "settings.$Font" = "Font";
 "settings.$GetBrowserExtensionsForIINA" = "Get Browser Extensions for IINA";
 "settings.$GetPlugins" = "Get Plugins…";
+"settings.$GraphicsLib" = "Graphics Library";
 "settings.$Hardware" = "Hardware";
 "settings.$Height" = "Height";
 "settings.$Help" = "Help";

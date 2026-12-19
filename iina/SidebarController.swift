@@ -377,7 +377,7 @@ class SidebarController: NSObject {
 
     // Should we show the sidebar outside the window?
     if !shouldSlideIn, let newFrame = windowFrameForSlidingOut(panel, by: delta, in: window) {
-      // If windowed, pin the video view to stablize its layout during animation.
+      // If windowed, pin the video view to stabilize its layout during animation.
       if mainWindow.fsState == .windowed {
         let container = mainWindow.videoViewContainer!
         panel.edgeConstraint.isActive = false
@@ -452,7 +452,7 @@ class SidebarController: NSObject {
 
   // MARK: - Show
 
-  /// Check if the screen size can fit the window with both sidebars showing, usually for protrait videos.
+  /// Check if the screen size can fit the window with both sidebars showing, usually for portrait videos.
   /// If not, the other sidebar should be hidden before displaying this sidebar.
   private func shouldHideOtherSidebar(toShow viewController: SidebarViewController) -> Bool {
     guard mainWindow.fsState == .windowed, let window = mainWindow.window,

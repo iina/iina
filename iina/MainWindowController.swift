@@ -392,7 +392,7 @@ class MainWindowController: PlayerWindowController {
     fadeableWindowButtons = standardWindowButtons
     fadeableWindowButtons.forEach {
       fadeableViews.add($0) { [unowned self] in
-        if sidebars.leadingSidebar.viewType != .hidden {
+        if sidebars.leadingSidebar.isShowing {
           return .alwaysShown
         }
         return fsState == .windowed && !Preference.isDocked ? .auto : .alwaysShown
@@ -741,7 +741,7 @@ class MainWindowController: PlayerWindowController {
     guard let window else { return }
 
     let compactUI = Preference.bool(for: .compactUI)
-    let hasLeadingSidebar = sidebars.leadingSidebar.viewType != .hidden
+    let hasLeadingSidebar = sidebars.leadingSidebar.isShowing
 
     if (compactUI && !hasLeadingSidebar) || fsState != .windowed {
       window.toolbar = nil
@@ -1777,8 +1777,8 @@ class MainWindowController: PlayerWindowController {
     guard let window else { return }
     // Minimum width = base window width + the widths of visible sidebars
     var minSize = AppData.mainWindowMinSize
-    for panel in sidebars.sideBars where panel.viewType != .hidden {
-      minSize.width += panel.widthConstraint.constant
+    for panel in sidebars.sideBars where panel.isShowing {
+      minSize.width += panel.width
     }
     window.minSize = minSize
   }

@@ -332,8 +332,8 @@ class SidebarViewController: NSViewController {
       tabButtonsStackView.removeArrangedSubview($0)
       $0.removeFromSuperview()
     }
-    let isInFullScreen = player.mainWindow.fsState.isFullscreen
-    let closesTowardEdge = isInFullScreen || Preference.bool(for: .edgeToEdgeVideo)
+    let isInFullScreen = mainWindow.fsState.isFullscreen
+    let closesTowardEdge = isInFullScreen || mainWindow.sidebars.shouldSlideIn
     let towardLeadingEdge = isLeading == closesTowardEdge
     closeSidebarBtn.image = .sf(towardLeadingEdge ? "chevron.backward" : "chevron.forward")
     if isLeading {

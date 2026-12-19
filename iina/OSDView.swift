@@ -19,6 +19,8 @@ class OSDView: TranslucentView {
   weak var mainWindow: MainWindowController!
 
   private var accessoryView: NSView?
+  private lazy var trailingSidebarConstraint = trailingAnchor.constraint(
+    lessThanOrEqualTo: mainWindow.sidebars.trailingSidebar.view.leadingAnchor, constant: -8)
 
   init(mainWindow: MainWindowController) {
     self.mainWindow = mainWindow
@@ -32,7 +34,6 @@ class OSDView: TranslucentView {
     self.iconView = NSImageView()
 
     self.label = NSTextField(labelWithString: "")
-    label.lineBreakMode = .byTruncatingMiddle
     label.translatesAutoresizingMaskIntoConstraints = false
     label.setContentCompressionResistancePriority(.init(499), for: .horizontal)
 
@@ -84,6 +85,15 @@ class OSDView: TranslucentView {
 
     label.font = NSFont.monospacedDigitSystemFont(ofSize: textSize, weight: .regular)
     secondaryLabel.font = NSFont.monospacedDigitSystemFont(ofSize: secondaryTextSize, weight: .regular)
+
+    // Keep the explanation readable in the narrow space beside the remaining sidebar.
+    if case .cannotFitTwoSidebars = message {
+      trailingSidebarConstraint.isActive = true
+      label.lineBreakMode = .byWordWrapping
+    } else {
+      trailingSidebarConstraint.isActive = false
+      label.lineBreakMode = .byTruncatingMiddle
+    }
 
     let (osdString, osdType) = message.titleAndType()
     let renderedLabel = try! (try! Template(string: osdString)).render(osdData)

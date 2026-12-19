@@ -36,7 +36,6 @@ class MainWindowController: PlayerWindowController {
     window.tabbingMode = .disallowed
     window.allowsToolTipsWhenApplicationIsInactive = false
     window.autorecalculatesKeyViewLoop = false
-    window.delegate = self
 
     let contentView = MainWindowContentView()
     window.contentView = contentView
@@ -468,7 +467,7 @@ class MainWindowController: PlayerWindowController {
     MemoryUsage.shared.logUsage("after window loaded")
 
     guard let window, let cv = window.contentView else { return }
-
+    window.delegate = self
     window.styleMask.insert(.fullSizeContentView)
 
     // need to deal with control bar, so we handle it manually
@@ -1278,15 +1277,17 @@ class MainWindowController: PlayerWindowController {
       cameraHousingWindow = nil
     }
     player.stop()
-    sidebars.finishResizing()
-    // stop tracking mouse event
-    guard let w = self.window, let cv = w.contentView else { return }
-    cv.trackingAreas.forEach(cv.removeTrackingArea)
-    playSlider.trackingAreas.forEach(playSlider.removeTrackingArea)
-    UserDefaults.standard.set(NSStringFromRect(window!.frame), forKey: "MainWindowLastPosition")
-    // Reset default visibilities
-    thumbnailPeekView.isHidden = true
-    timePreviewView.isHidden = true
+    if loaded {
+      sidebars.finishResizing()
+      // stop tracking mouse event
+      guard let w = self.window, let cv = w.contentView else { return }
+      cv.trackingAreas.forEach(cv.removeTrackingArea)
+      playSlider.trackingAreas.forEach(playSlider.removeTrackingArea)
+      UserDefaults.standard.set(NSStringFromRect(w.frame), forKey: "MainWindowLastPosition")
+      // Reset default visibilities
+      thumbnailPeekView.isHidden = true
+      timePreviewView.isHidden = true
+    }
 
     player.events.emit(.windowWillClose)
   }

@@ -35,7 +35,6 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
     window.tabbingMode = .disallowed
     window.allowsToolTipsWhenApplicationIsInactive = false
     window.autorecalculatesKeyViewLoop = false
-    window.delegate = self
     window.setFrameAutosaveName("IINAMiniPlayerWindow")
     return window
   }

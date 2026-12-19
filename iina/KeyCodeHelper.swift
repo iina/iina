@@ -26,6 +26,13 @@ class KeyCodeHelper {
 
   fileprivate static let modifierSymbols: [(NSEvent.ModifierFlags, String)] = [(.control, "⌃"), (.option, "⌥"), (.shift, "⇧"), (.command, "⌘")]
 
+  private static let readableNumpadKeyNames: [String: String] = [
+    "KP_DEC": UIHelper.shared.localized("keybinding.keypad.decimal"),
+    "KP_ENTER": UIHelper.shared.localized("keybinding.keypad.enter"),
+    "KP_DEL": UIHelper.shared.localized("keybinding.keypad.delete"),
+    "KP_INS": UIHelper.shared.localized("keybinding.keypad.insert"),
+  ]
+
   static let keyMap: [UInt16 : (String, String?)] = [
     0x00: ("a", "A"),
     0x01: ("s", "S"),
@@ -305,10 +312,12 @@ class KeyCodeHelper {
     var keyChar: String
     let keyCode = event.keyCode
     var modifiers = event.modifierFlags
-    // Check if the NFKC form of the character without modifies is allowed in mpv input
-    // configuration files.
-    if let char = event.charactersIgnoringModifiers?.precomposedStringWithCanonicalMapping,
-       isAllowedInConfFile(char) {
+
+    // Keypad digits and decimal share their printable characters with other keys (#4898).
+    if modifiers.contains(.numericPad), let keyName = keyMap[keyCode]?.0, keyName.hasPrefix("KP") {
+      keyChar = keyName
+    } else if let char = event.charactersIgnoringModifiers?.precomposedStringWithCanonicalMapping,
+              isAllowedInConfFile(char) {
       keyChar = char
       /// The char in `charactersIgnoringModifiers` will be either uppercase or lowercase,
       /// so remove the redundant modifier flag so we don't print an extra "SHIFT+"
@@ -449,23 +458,40 @@ class KeyCodeHelper {
   static func macOSKeyEquivalent(from normalizedMpvKey: String, usePrintableKeyName: Bool = false) -> (key: String, modifiers: NSEvent.ModifierFlags)? {
     let splitted = normalizedMpvKey.components(separatedBy: "+")
     var key: String
-    var modifiers: NSEvent.ModifierFlags = []
     guard !splitted.isEmpty else { return nil }
     key = splitted.last!
-    splitted.dropLast().forEach { k in
-      switch k {
-      case META_KEY: modifiers.insert(.command)
-      case CTRL_KEY: modifiers.insert(.control)
-      case ALT_KEY: modifiers.insert(.option)
-      case SHIFT_KEY: modifiers.insert(.shift)
-      default: break
-      }
-    }
+    /// Numpad keys have no `NSMenuItem` representation: a key equivalent degraded to the number-row
+    /// char would also match the number-row key, running the wrong action when both keys are bound
+    /// (#4898). `IINAApplication.sendEvent` delivers numpad keys to the player window instead.
+    guard !key.hasPrefix("KP") else { return nil }
+    let modifiers = modifierFlags(from: splitted.dropLast())
     if let realKey = (usePrintableKeyName ? mpvSymbolToPrettyMacKey : mpvSymbolToKeyChar)[key] {
       key = realKey
     }
     guard key.count == 1 else { return nil }
     return (key, modifiers)
+  }
+
+  /// Returns a human-readable label for a normalized mpv keypad key.
+  static func readableNumpadKey(from normalizedMpvKey: String) -> String? {
+    let components = normalizedMpvKey.components(separatedBy: "+")
+    guard let mpvKey = components.last,
+          let readableKey = readableNumpadKeyName(for: mpvKey) else { return nil }
+    let modifiers = modifierFlags(from: components.dropLast())
+    let modifierPrefix = modifierSymbols.map { modifiers.contains($0.0) ? $0.1 : "" }.joined()
+    return modifierPrefix + readableKey
+  }
+
+  /// Returns the normalized keypad twin for a number-row digit or decimal key.
+  static func numpadTwin(forNumberRowKey normalizedMpvKey: String) -> String? {
+    let digitTwin = normalizedMpvKey.replacingOccurrences(
+      of: "(^|\\+)([0-9])$", with: "$1KP$2", options: .regularExpression)
+    if digitTwin != normalizedMpvKey {
+      return digitTwin
+    }
+    let decimalTwin = normalizedMpvKey.replacingOccurrences(
+      of: "(^|\\+)\\.$", with: "$1KP_DEC", options: .regularExpression)
+    return decimalTwin == normalizedMpvKey ? nil : decimalTwin
   }
 
   // Formats a MacOS (key, modifiers) pair into a MacOS-formatted display string.
@@ -479,6 +505,25 @@ class KeyCodeHelper {
     return modifierSymbols.map { modifiers.contains($0.0) ? $0.1 : "" }
       .joined()
       .appending(key)
+  }
+
+  private static func readableNumpadKeyName(for mpvKey: String) -> String? {
+    if mpvKey.count == 3, mpvKey.hasPrefix("KP"), let digit = mpvKey.last, digit.isASCII, digit.isNumber {
+      return UIHelper.shared.localized("keybinding.keypad.digit", String(digit))
+    }
+    return readableNumpadKeyNames[mpvKey]
+  }
+
+  private static func modifierFlags(from modifierNames: ArraySlice<String>) -> NSEvent.ModifierFlags {
+    modifierNames.reduce(into: []) { modifiers, name in
+      switch name {
+      case META_KEY: modifiers.insert(.command)
+      case CTRL_KEY: modifiers.insert(.control)
+      case ALT_KEY: modifiers.insert(.option)
+      case SHIFT_KEY: modifiers.insert(.shift)
+      default: break
+      }
+    }
   }
 }
 

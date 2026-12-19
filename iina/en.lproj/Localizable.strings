@@ -349,7 +349,6 @@
 "mainmenu.playback.previous_frame" = "Previous Frame";
 "mainmenu.playback.jump_to_beginning" = "Jump to Beginning";
 "mainmenu.playback.jump_to" = "Jump to…";
-"mainmenu.playback.speed" = "Speed:";
 "mainmenu.playback.speed_up_to_2x" = "Speed Up to 2x";
 "mainmenu.playback.speed_up_to_1_1x" = "Speed Up to 1.1x";
 "mainmenu.playback.speed_down_to_0_5x" = "Speed Down to 0.5x";
@@ -405,13 +404,11 @@
 "mainmenu.audio.cycle_audio_tracks" = "Cycle Audio Tracks";
 "mainmenu.audio.audio_track" = "Audio Track";
 "mainmenu.audio.load_external_audio" = "Load External Audio…";
-"mainmenu.audio.volume" = "Volume:";
 "mainmenu.audio.volume_plus_5_percent" = "Volume + 5%";
 "mainmenu.audio.volume_plus_1_percent" = "Volume + 1%";
 "mainmenu.audio.volume_minus_5_percent" = "Volume - 5%";
 "mainmenu.audio.volume_minus_1_percent" = "Volume - 1%";
 "mainmenu.audio.mute" = "Mute";
-"mainmenu.audio.audio_delay" = "Audio Delay:";
 "mainmenu.audio.audio_delay_plus_0_5s" = "Audio Delay + 0.5s";
 "mainmenu.audio.audio_delay_plus_0_1s" = "Audio Delay + 0.1s";
 "mainmenu.audio.audio_delay_minus_0_5s" = "Audio Delay - 0.5s";
@@ -437,7 +434,6 @@
 "mainmenu.subtitles.scale_up" = "Scale Up";
 "mainmenu.subtitles.scale_down" = "Scale Down";
 "mainmenu.subtitles.reset_subtitle_scale" = "Reset Subtitle Scale";
-"mainmenu.subtitles.subtitle_delay" = "Subtitle Delay: ";
 "mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Subtitle Delay + 0.5s";
 "mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Subtitle Delay + 0.1s";
 "mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Subtitle Delay - 0.5s";

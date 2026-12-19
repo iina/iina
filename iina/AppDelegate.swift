@@ -19,8 +19,10 @@ fileprivate let NormalMenuItemTag = 0
 /** Tags for "Open File/URL in New Window" when "Always open URL" when "Open file in new windows" is off. Vice versa. */
 fileprivate let AlternativeMenuItemTag = 1
 
+fileprivate let ui = UIHelper(scope: "menu")
+
 @main
-class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, NSMenuItemValidation {
+class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
   /// The `AppDelegate` singleton object.
   static var shared: AppDelegate { NSApp.delegate as! AppDelegate }
@@ -91,10 +93,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, NSMenuIt
 
   lazy var dockMenu: NSMenu = {
     let menu = NSMenu()
-    menu.addItem(withTitle: NSLocalizedString("menu.dock_open", comment: "Open…"),
-                 action: #selector(openFile(_:)), keyEquivalent: "").target = self
-    menu.addItem(withTitle: NSLocalizedString("menu.dock_open_url", comment: "Open URL…"),
-                 action: #selector(openURL(_:)), keyEquivalent: "").target = self
+    menu.addItem(withTitle: ui.localized("dock_open"), action: #selector(openFile(_:)), keyEquivalent: "").target = self
+    menu.addItem(withTitle: ui.localized("dock_open_url"), action: #selector(openURL(_:)), keyEquivalent: "").target = self
     return menu
   }()
 
@@ -185,36 +185,19 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, NSMenuIt
   }
 
   // MARK: - SPUUpdaterDelegate
-  /// `@objc` because the General settings page binds to `delegate.updaterController.updater` through KVC.
-  @objc private(set) var updaterController: SPUStandardUpdaterController!
-
-  @objc func checkForUpdates(_ sender: Any?) {
-    updaterController.checkForUpdates(sender)
-  }
-
-  func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-    if menuItem.action == #selector(checkForUpdates(_:)) {
-      // Same logic as SPUStandardUpdaterController's own (non-public) menu validation.
-      return updaterController.updater.canCheckForUpdates
-    }
-    return true
-  }
+  @objc private(set) lazy var updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self,
+                                                                               userDriverDelegate: nil)
 
   func feedURLString(for updater: SPUUpdater) -> String? {
     return Preference.bool(for: .receiveBetaUpdate) ? AppData.appcastBetaLink : AppData.appcastLink
   }
 
   // MARK: - App Delegate
-
   func applicationWillFinishLaunching(_ notification: Notification) {
-    updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self, userDriverDelegate: nil)
-
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
 
-    // Must be done after registering default values, as the menu reads preferences, and before anything uses
-    // `menuController`, as building the menu sets its properties.
-    NSApp.mainMenu = MainMenuBuilder(appDelegate: self, menuController: menuController).makeMainMenu()
+    NSApp.mainMenu = MainMenuBuilder(appDelegate: self).makeMainMenu()
 
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)

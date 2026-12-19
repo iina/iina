@@ -163,13 +163,8 @@ class SidebarController: NSObject {
     side == .leading ? leading : trailing
   }
 
-  func isShowing(_ type: ViewType, tab: QuickSettingViewController.TabType? = nil) -> Bool {
-    if let tab {
-      panels.contains { viewController(for: $0.viewType)?.currentTab == tab }
-    } else {
-      // only return whether sidebar type is showing
-      panels.contains { $0.viewType == type }
-    }
+  func isShowing(_ type: ViewType, tab: SidebarViewController.TabType? = nil) -> Bool {
+    panels.contains { $0.viewType == type } && (tab == nil || viewController(for: type)?.currentTab == tab)
   }
 
   var isAnyVisible: Bool {

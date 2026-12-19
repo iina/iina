@@ -57,6 +57,11 @@ class SidebarController: NSObject {
       self.side = side
       self.view = view
     }
+
+    func saveWidth() {
+      let key: Preference.Key = side == .leading ? .leadingSidebarWidth : .trailingSidebarWidth
+      Preference.set(Int(widthConstraint.constant), for: key)
+    }
   }
 
   unowned let mainWindow: MainWindowController
@@ -259,9 +264,7 @@ class SidebarController: NSObject {
   func finishResizing() -> Bool {
     guard let side = resizingSidebarSide else { return false }
     resizingSidebarSide = nil
-    let panel = sideBar(for: side)
-    let key: Preference.Key = side == .leading ? .leadingSidebarWidth : .trailingSidebarWidth
-    Preference.set(Int(panel.widthConstraint.constant), for: key)
+    sideBar(for: side).saveWidth()
     processPendingTransitions()
     return true
   }
@@ -357,10 +360,18 @@ class SidebarController: NSObject {
   /// If it should slide out, pin the video view so its layout stays stable during the animation.
   /// - Parameters:
   ///   - panel: The sidebar panel being animated.
-  ///   - delta: The sidebar's width when showing, or its negative width when hiding.
+  ///   - viewController: The sidebar to show, or `nil` when hiding the panel.
   /// - Returns: The animation to perform, or `nil` if the transition should be cancelled.
-  private func beginAnimation(for panel: Panel, by delta: CGFloat) -> AnimationType? {
+  private func beginAnimation(for panel: Panel, showing viewController: SidebarViewController?) -> AnimationType? {
     guard let window = mainWindow.window, panel.videoWidthConstraintForAnimation == nil else { return nil }
+
+    let delta: CGFloat
+    if let viewController {
+      delta = viewController.width
+      panel.widthConstraint.constant = delta
+    } else {
+      delta = panel.edgeOffsetHidden
+    }
 
     let edgeToEdgeVideo = Preference.bool(for: .edgeToEdgeVideo)
     if !edgeToEdgeVideo, let newFrame = windowFrameForSlidingOut(panel, by: delta, in: window) {
@@ -379,8 +390,12 @@ class SidebarController: NSObject {
 
     // If showing the sidebar inside, also check if the window needs to grow.
     var newFrame: NSRect?
-    if delta > 0, mainWindow.fsState == .windowed {
-      newFrame = windowFrameForSlidingIn(width: delta, in: window)
+    let remainingWidth = window.frame.width - window.minSize.width
+    if let viewController, mainWindow.fsState == .windowed, delta > remainingWidth {
+      // If remaining width is not enough for the sidebar, try reduce its width
+      panel.widthConstraint.constant = max(remainingWidth, viewController.widthRange.lowerBound)
+      panel.saveWidth()
+      newFrame = windowFrameForSlidingIn(width: panel.widthConstraint.constant, in: window)
     }
 
     // Use fade animation when reduced motion is on and edge-to-edge video is enabled
@@ -438,10 +453,8 @@ class SidebarController: NSObject {
 
   private func showSideBar(viewController: SidebarViewController, type: ViewType) async {
     let panel = sideBar(for: side(for: type))
-    let width = viewController.width
-    guard let animation = beginAnimation(for: panel, by: width) else { return }
+    guard let animation = beginAnimation(for: panel, showing: viewController) else { return }
 
-    panel.widthConstraint.constant = width
     if case .fade = animation {
       // move the panel directly to its visible position before revealing it
       panel.edgeConstraint.constant = panel.edgeOffsetVisible
@@ -468,7 +481,7 @@ class SidebarController: NSObject {
   // MARK: - Hide
 
   private func beginHiding(_ panel: Panel) -> AnimationType? {
-    guard let animation = beginAnimation(for: panel, by: panel.edgeOffsetHidden) else {
+    guard let animation = beginAnimation(for: panel, showing: nil) else {
       return nil
     }
     panel.viewType = .hidden

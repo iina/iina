@@ -1278,15 +1278,17 @@ class MainWindowController: PlayerWindowController {
       cameraHousingWindow = nil
     }
     player.stop()
-    sidebars.finishResizing()
-    // stop tracking mouse event
-    guard let w = self.window, let cv = w.contentView else { return }
-    cv.trackingAreas.forEach(cv.removeTrackingArea)
-    playSlider.trackingAreas.forEach(playSlider.removeTrackingArea)
-    UserDefaults.standard.set(NSStringFromRect(window!.frame), forKey: "MainWindowLastPosition")
-    // Reset default visibilities
-    thumbnailPeekView.isHidden = true
-    timePreviewView.isHidden = true
+    if loaded {
+      sidebars.finishResizing()
+      // stop tracking mouse event
+      guard let w = self.window, let cv = w.contentView else { return }
+      cv.trackingAreas.forEach(cv.removeTrackingArea)
+      playSlider.trackingAreas.forEach(playSlider.removeTrackingArea)
+      UserDefaults.standard.set(NSStringFromRect(w.frame), forKey: "MainWindowLastPosition")
+      // Reset default visibilities
+      thumbnailPeekView.isHidden = true
+      timePreviewView.isHidden = true
+    }
 
     player.events.emit(.windowWillClose)
   }

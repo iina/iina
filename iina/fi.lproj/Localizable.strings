@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Reload All Plugins";
 "menu.show_plugins_panel" = "Show Plugins Panel";
 "menu.hide_plugins_panel" = "Hide Plugins Panel";
+"menu.dock_open" = "Avaa…";
+"menu.dock_open_url" = "Avaa URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Tietoja IINA:sta";
+"mainmenu.iina.check_for_updates" = "Tarkista päivitykset…";
+"mainmenu.iina.preferences" = "Asetukset…";
+"mainmenu.iina.services" = "Palvelut";
+"mainmenu.iina.hide_iina" = "Piilota IINA";
+"mainmenu.iina.hide_others" = "Kätke muut";
+"mainmenu.iina.show_all" = "Näytä kaikki";
+"mainmenu.iina.quit_iina" = "Lopeta IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Tiedosto";
+"mainmenu.file.open" = "Avaa…";
+"mainmenu.file.open_in_new_window" = "Avaa uudessa ikkunassa…";
+"mainmenu.file.open_url" = "Avaa URL-osoite…";
+"mainmenu.file.open_url_in_new_window" = "Avaa URL-osoite uudessa ikkunassa…";
+"mainmenu.file.open_recent" = "Avaa äskettäinen";
+"mainmenu.file.open_recent.clear_menu" = "Tyhjennä valikko";
+"mainmenu.file.new_window" = "Uusi ikkuna";
+"mainmenu.file.playback_history" = "Toistohistoria";
+"mainmenu.file.show_current_file_in_finder" = "Show Current File in Finder";
+"mainmenu.file.delete_current_file" = "Poista nykyinen tiedosto";
+"mainmenu.file.save_current_playlist" = "Tallenna nykyinen soittolista…";
+"mainmenu.file.close" = "Sulje";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Muokkaa";
+"mainmenu.edit.undo" = "Kumoa";
+"mainmenu.edit.redo" = "Tee uudelleen";
+"mainmenu.edit.cut" = "Leikkaa";
+"mainmenu.edit.copy" = "Kopioi";
+"mainmenu.edit.paste" = "Liitä";
+"mainmenu.edit.delete" = "Poista";
+"mainmenu.edit.select_all" = "Valitse kaikki";
+"mainmenu.edit.transformations" = "Muunnokset";
+"mainmenu.edit.transformations.make_upper_case" = "Muuta isoiksi kirjaimiksi";
+"mainmenu.edit.transformations.make_lower_case" = "Muuta pieniksi kirjaimiksi";
+"mainmenu.edit.transformations.capitalize" = "Isot alkukirjaimet";
+"mainmenu.edit.speech" = "Puhe";
+"mainmenu.edit.speech.start_speaking" = "Aloita puhuminen";
+"mainmenu.edit.speech.stop_speaking" = "Lopeta puhuminen";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Toisto";
+"mainmenu.playback.pause" = "Tauko";
+"mainmenu.playback.stop_and_clear_playlists" = "Pysäytä ja tyhjennä soittolistat";
+"mainmenu.playback.step_forward_5s" = "Siirry eteenpäin 5s";
+"mainmenu.playback.next_frame" = "Seuraava kuva";
+"mainmenu.playback.step_backward_5s" = "Siirry taaksepäin 5s";
+"mainmenu.playback.previous_frame" = "Edellinen kuva";
+"mainmenu.playback.jump_to_beginning" = "Siirry alkuun";
+"mainmenu.playback.jump_to" = "Siirry…";
+"mainmenu.playback.speed" = "Nopeus:";
+"mainmenu.playback.speed_up_to_2x" = "Nopeuden nosto 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Nopeuden nosto 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Nopeuden lasku 0.5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Nopeuden lasku 0.9x";
+"mainmenu.playback.reset_speed" = "Nollaa nopeus";
+"mainmenu.playback.take_a_screenshot" = "Ota kuvakaappaus";
+"mainmenu.playback.go_to_screenshot_folder" = "Siirry kuvakaappauskansioon";
+"mainmenu.playback.advanced_screenshot" = "Edistynyt kuvakaappaus…";
+"mainmenu.playback.a_b_loop" = "A-B kierto";
+"mainmenu.playback.file_loop" = "Tiedoston uudelleentoisto";
+"mainmenu.playback.show_playlist_panel" = "Näytä soittolistan paneeli";
+"mainmenu.playback.playlist_loop" = "Soittolistan uudelleentoisto";
+"mainmenu.playback.playlist" = "Soittolista";
+"mainmenu.playback.next_media" = "Seuraava media";
+"mainmenu.playback.previous_media" = "Edellinen media";
+"mainmenu.playback.show_chapters_panel" = "Näytä lukupaneeli";
+"mainmenu.playback.chapters" = "Luvut";
+"mainmenu.playback.next_chapter" = "Seuraava luku";
+"mainmenu.playback.previous_chapter" = "Edellinen luku";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Näytä Videopaneeli";
+"mainmenu.video.cycle_video_tracks" = "Vaihda videoraitojen välillä";
+"mainmenu.video.video_track" = "Videoraita";
+"mainmenu.video.half_size" = "Puolikoko";
+"mainmenu.video.normal_size" = "Normaali koko";
+"mainmenu.video.normal_size_retina" = "Normaali koko (Retina)";
+"mainmenu.video.double_size" = "Kaksinkertainen koko";
+"mainmenu.video.fit_to_screen" = "Sovita näytölle";
+"mainmenu.video.bigger_size" = "Suurempi koko";
+"mainmenu.video.smaller_size" = "Pienempi koko";
+"mainmenu.video.enter_picture_in_picture" = "Siirry kuva kuvassa -tilaan";
+"mainmenu.video.enter_full_screen" = "Siirry koko näytön tilaan";
+"mainmenu.video.float_on_top" = "Kellu päällä";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Musiikkitila";
+"mainmenu.video.aspect_ratio" = "Kuvasuhde";
+"mainmenu.video.crop" = "Rajaa";
+"mainmenu.video.rotation" = "Kierto";
+"mainmenu.video.flip" = "Käännä";
+"mainmenu.video.flip.horizontal_mirror" = "Vaakasuuntainen (Peilaus)";
+"mainmenu.video.flip.vertical_flip" = "Pystysuuntainen (käännä)";
+"mainmenu.video.deinterlace" = "Lomituksenpoisto";
+"mainmenu.video.delogo" = "Piilota logo";
+"mainmenu.video.video_filters" = "Videosuodattimet…";
+"mainmenu.video.saved_video_filters" = "Tallennetut videosuodattimet";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Ääni";
+"mainmenu.audio.show_audio_panel" = "Näytä Äänipaneeli";
+"mainmenu.audio.cycle_audio_tracks" = "Vaihda audioraitojen välillä";
+"mainmenu.audio.audio_track" = "Ääniraita";
+"mainmenu.audio.load_external_audio" = "Load External Audio…";
+"mainmenu.audio.volume" = "Äänenvoimakkuus:";
+"mainmenu.audio.volume_plus_5_percent" = "Äänenvoimakkuus + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Äänenvoimakkuus + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Äänenvoimakkuus - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Äänenvoimakkuus - 1%";
+"mainmenu.audio.mute" = "Mykistä";
+"mainmenu.audio.audio_delay" = "Äänen viive:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Äänen viive + 0.5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Äänen viive + 0.1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Äänen viive - 0.5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Äänen viive - 0.1s";
+"mainmenu.audio.reset_audio_delay" = "Nollaa äänen viive";
+"mainmenu.audio.audio_device" = "Äänilaite";
+"mainmenu.audio.audio_filters" = "Äänisuodattimet…";
+"mainmenu.audio.saved_audio_filters" = "Tallennetut äänisuodattimet";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Tekstitykset";
+"mainmenu.subtitles.show_subtitles_panel" = "Näytä Tekstityspaneeli";
+"mainmenu.subtitles.cycle_subtitles" = "Vaihda tekstitysten välillä";
+"mainmenu.subtitles.subtitle" = "Tekstitys";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Secondary Subtitle";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Lataa ulkoinen tekstitys…";
+"mainmenu.subtitles.find_online_subtitles" = "Etsi tekstityksiä verkosta…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Find Online Subtitles from";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Tallenna ladattu tekstitys…";
+"mainmenu.subtitles.encoding" = "Enkoodaus";
+"mainmenu.subtitles.scale_up" = "Laajenna";
+"mainmenu.subtitles.scale_down" = "Supista";
+"mainmenu.subtitles.reset_subtitle_scale" = "Nollaa tekstityksen skaalaus";
+"mainmenu.subtitles.subtitle_delay" = "Tekstityksen viive: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Tekstityksen viive + 0.5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Tekstityksen viive + 0.1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Tekstityksen viive - 0.5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Tekstityksen viive - 0.1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Nollaa tekstityksen viive";
+"mainmenu.subtitles.font" = "Fontti…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Ikkuna";
+"mainmenu.window.minimize" = "Pienennä";
+"mainmenu.window.zoom" = "Zoomaus";
+"mainmenu.window.custom_touch_bar" = "Mukautettu Touch Bar…";
+"mainmenu.window.inspector" = "Näytä tietoja";
+"mainmenu.window.log_viewer" = "Log Viewer";
+"mainmenu.window.bring_all_to_front" = "Tuo kaikki eteen";
+
+// Main Menu: Help
+"mainmenu.help" = "Ohje";
+"mainmenu.help.iina_help" = "IINA-ohje";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Verkkosivusto";
 
 "track.audio" = "Ääni";
 "track.none" = "<Ei mitään>";

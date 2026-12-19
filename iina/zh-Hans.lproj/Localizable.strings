@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "重新加载所有插件";
 "menu.show_plugins_panel" = "显示插件面板";
 "menu.hide_plugins_panel" = "隐藏插件面板";
+"menu.dock_open" = "打开…";
+"menu.dock_open_url" = "打开URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "关于 IINA";
+"mainmenu.iina.check_for_updates" = "检查更新…";
+"mainmenu.iina.preferences" = "偏好设置…";
+"mainmenu.iina.services" = "服务";
+"mainmenu.iina.hide_iina" = "隐藏 IINA";
+"mainmenu.iina.hide_others" = "隐藏其他";
+"mainmenu.iina.show_all" = "全部显示";
+"mainmenu.iina.quit_iina" = "退出 IINA";
+
+// Main Menu: File
+"mainmenu.file" = "文件";
+"mainmenu.file.open" = "打开…";
+"mainmenu.file.open_in_new_window" = "在新窗口中打开…";
+"mainmenu.file.open_url" = "打开 URL…";
+"mainmenu.file.open_url_in_new_window" = "在新窗口中打开 URL…";
+"mainmenu.file.open_recent" = "打开最近文件";
+"mainmenu.file.open_recent.clear_menu" = "清空菜单";
+"mainmenu.file.new_window" = "新建窗口";
+"mainmenu.file.playback_history" = "播放历史";
+"mainmenu.file.show_current_file_in_finder" = "在访达中显示当前文件";
+"mainmenu.file.delete_current_file" = "删除当前文件";
+"mainmenu.file.save_current_playlist" = "保存当前播放列表…";
+"mainmenu.file.close" = "关闭";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "编辑";
+"mainmenu.edit.undo" = "撤销";
+"mainmenu.edit.redo" = "重做";
+"mainmenu.edit.cut" = "剪切";
+"mainmenu.edit.copy" = "拷贝";
+"mainmenu.edit.paste" = "粘贴";
+"mainmenu.edit.delete" = "删除";
+"mainmenu.edit.select_all" = "全选";
+"mainmenu.edit.transformations" = "转换";
+"mainmenu.edit.transformations.make_upper_case" = "变为大写";
+"mainmenu.edit.transformations.make_lower_case" = "变为小写";
+"mainmenu.edit.transformations.capitalize" = "首字母大写";
+"mainmenu.edit.speech" = "语音";
+"mainmenu.edit.speech.start_speaking" = "开始朗读";
+"mainmenu.edit.speech.stop_speaking" = "停止朗读";
+
+// Main Menu: Playback
+"mainmenu.playback" = "播放";
+"mainmenu.playback.pause" = "暂停";
+"mainmenu.playback.stop_and_clear_playlists" = "停止并清空播放列表";
+"mainmenu.playback.step_forward_5s" = "渐进5秒";
+"mainmenu.playback.next_frame" = "下一帧";
+"mainmenu.playback.step_backward_5s" = "后退5秒";
+"mainmenu.playback.previous_frame" = "上一帧";
+"mainmenu.playback.jump_to_beginning" = "跳转到开始";
+"mainmenu.playback.jump_to" = "跳转至…";
+"mainmenu.playback.speed" = "速度:";
+"mainmenu.playback.speed_up_to_2x" = "加速至 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "加速至 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "减速至 0.5x";
+"mainmenu.playback.speed_down_to_0_9x" = "减速至 0.9x";
+"mainmenu.playback.reset_speed" = "重置速度";
+"mainmenu.playback.take_a_screenshot" = "截屏";
+"mainmenu.playback.go_to_screenshot_folder" = "前往截图文件夹";
+"mainmenu.playback.advanced_screenshot" = "高级截图…";
+"mainmenu.playback.a_b_loop" = "A-B 循环";
+"mainmenu.playback.file_loop" = "单文件循环";
+"mainmenu.playback.show_playlist_panel" = "显示播放列表面板";
+"mainmenu.playback.playlist_loop" = "播放列表循环";
+"mainmenu.playback.playlist" = "播放列表";
+"mainmenu.playback.next_media" = "下一个媒体";
+"mainmenu.playback.previous_media" = "上一个媒体";
+"mainmenu.playback.show_chapters_panel" = "显示章节面板";
+"mainmenu.playback.chapters" = "章节";
+"mainmenu.playback.next_chapter" = "下一章节";
+"mainmenu.playback.previous_chapter" = "上一章节";
+
+// Main Menu: Video
+"mainmenu.video" = "视频";
+"mainmenu.video.show_video_panel" = "显示视频面板";
+"mainmenu.video.cycle_video_tracks" = "循环切换视频轨道";
+"mainmenu.video.video_track" = "视频轨道";
+"mainmenu.video.half_size" = "一半大小";
+"mainmenu.video.normal_size" = "原始大小";
+"mainmenu.video.normal_size_retina" = "原始大小（Retina）";
+"mainmenu.video.double_size" = "双倍大小";
+"mainmenu.video.fit_to_screen" = "适应屏幕";
+"mainmenu.video.bigger_size" = "放大窗口";
+"mainmenu.video.smaller_size" = "缩小窗口";
+"mainmenu.video.enter_picture_in_picture" = "进入“画中画”";
+"mainmenu.video.enter_full_screen" = "进入全屏幕";
+"mainmenu.video.float_on_top" = "窗口置顶";
+"mainmenu.video.lock_window_aspect_ratio" = "锁定窗口宽高比";
+"mainmenu.video.live_text" = "实况文本";
+"mainmenu.video.enter_music_mode" = "音乐模式";
+"mainmenu.video.aspect_ratio" = "长宽比";
+"mainmenu.video.crop" = "裁切";
+"mainmenu.video.rotation" = "旋转";
+"mainmenu.video.flip" = "翻转";
+"mainmenu.video.flip.horizontal_mirror" = "水平（镜像）";
+"mainmenu.video.flip.vertical_flip" = "垂直（翻转）";
+"mainmenu.video.deinterlace" = "反交错";
+"mainmenu.video.delogo" = "去台标/遮挡字幕";
+"mainmenu.video.video_filters" = "视频滤镜…";
+"mainmenu.video.saved_video_filters" = "已保存视频滤镜";
+
+// Main Menu: Audio
+"mainmenu.audio" = "音频";
+"mainmenu.audio.show_audio_panel" = "显示音频面板";
+"mainmenu.audio.cycle_audio_tracks" = "循环切换音频轨道";
+"mainmenu.audio.audio_track" = "音频轨道";
+"mainmenu.audio.load_external_audio" = "加载外置音频…";
+"mainmenu.audio.volume" = "音量:";
+"mainmenu.audio.volume_plus_5_percent" = "音量 + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "音量 + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "音量 - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "音量 - 1%";
+"mainmenu.audio.mute" = "静音";
+"mainmenu.audio.audio_delay" = "音频延迟:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "音频延迟 + 0.5秒";
+"mainmenu.audio.audio_delay_plus_0_1s" = "音频延迟 + 0.1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "音频延迟 - 0.5秒";
+"mainmenu.audio.audio_delay_minus_0_1s" = "音频延迟 - 0.1s";
+"mainmenu.audio.reset_audio_delay" = "重置音频延迟";
+"mainmenu.audio.audio_device" = "音频设备";
+"mainmenu.audio.audio_filters" = "音频滤镜…";
+"mainmenu.audio.saved_audio_filters" = "保存的音频滤镜";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "字幕";
+"mainmenu.subtitles.show_subtitles_panel" = "显示字幕面板";
+"mainmenu.subtitles.cycle_subtitles" = "循环切换字幕轨道";
+"mainmenu.subtitles.subtitle" = "字幕";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "二级字幕";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "加载外置字幕…";
+"mainmenu.subtitles.find_online_subtitles" = "查找在线字幕…";
+"mainmenu.subtitles.find_online_subtitles_from" = "查找在线字幕…";
+"mainmenu.subtitles.save_downloaded_subtitle" = "保存下载的字幕…";
+"mainmenu.subtitles.encoding" = "编码";
+"mainmenu.subtitles.scale_up" = "放大";
+"mainmenu.subtitles.scale_down" = "等比缩小";
+"mainmenu.subtitles.reset_subtitle_scale" = "重置字幕缩放";
+"mainmenu.subtitles.subtitle_delay" = "字幕延迟: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "字幕延迟 + 0.5秒";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "字幕延迟 + 0.1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "字幕延迟 - 0.5秒";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "字幕延迟 - 0.1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "重置字幕延迟";
+"mainmenu.subtitles.font" = "字体…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "窗口";
+"mainmenu.window.minimize" = "最小化";
+"mainmenu.window.zoom" = "缩放";
+"mainmenu.window.custom_touch_bar" = "自定义 Touch Bar…";
+"mainmenu.window.inspector" = "检查器";
+"mainmenu.window.log_viewer" = "日志查看器";
+"mainmenu.window.bring_all_to_front" = "前置所有窗口";
+
+// Main Menu: Help
+"mainmenu.help" = "帮助";
+"mainmenu.help.iina_help" = "IINA 帮助";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "更新亮点";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "网站";
 
 "track.audio" = "音频";
 "track.none" = "<无>";

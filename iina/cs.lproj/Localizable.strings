@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Znovu načíst všechny plug-iny";
 "menu.show_plugins_panel" = "Zobrazit panel plug-inů";
 "menu.hide_plugins_panel" = "Skrýt panel plug-inů";
+"menu.dock_open" = "Otevřít…";
+"menu.dock_open_url" = "Otevřít URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "O aplikaci IINA";
+"mainmenu.iina.check_for_updates" = "Vyhledat aktualizace…";
+"mainmenu.iina.preferences" = "Nastavení…";
+"mainmenu.iina.services" = "Služby";
+"mainmenu.iina.hide_iina" = "Skrýt IINA";
+"mainmenu.iina.hide_others" = "Skrýt ostatní";
+"mainmenu.iina.show_all" = "Zobrazit vše";
+"mainmenu.iina.quit_iina" = "Ukončit IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Soubor";
+"mainmenu.file.open" = "Otevřít…";
+"mainmenu.file.open_in_new_window" = "Otevřít v novém okně…";
+"mainmenu.file.open_url" = "Otevřít URL…";
+"mainmenu.file.open_url_in_new_window" = "Otevřít URL v novém okně…";
+"mainmenu.file.open_recent" = "Otevřít poslední položku";
+"mainmenu.file.open_recent.clear_menu" = "Vyprázdnit nabídku";
+"mainmenu.file.new_window" = "Nové okno";
+"mainmenu.file.playback_history" = "Historie přehrávání";
+"mainmenu.file.show_current_file_in_finder" = "Zobrazit aktuální soubor v aplikaci Finder";
+"mainmenu.file.delete_current_file" = "Odstranit přehrávaný soubor";
+"mainmenu.file.save_current_playlist" = "Uložit aktuální playlist…";
+"mainmenu.file.close" = "Zavřít";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Úpravy";
+"mainmenu.edit.undo" = "Odvolat akci";
+"mainmenu.edit.redo" = "Opakovat akci";
+"mainmenu.edit.cut" = "Vyjmout";
+"mainmenu.edit.copy" = "Kopírovat";
+"mainmenu.edit.paste" = "Vložit";
+"mainmenu.edit.delete" = "Smazat";
+"mainmenu.edit.select_all" = "Vybrat vše";
+"mainmenu.edit.transformations" = "Velká písmena";
+"mainmenu.edit.transformations.make_upper_case" = "Převést na velká písmena";
+"mainmenu.edit.transformations.make_lower_case" = "Převést na malá písmena";
+"mainmenu.edit.transformations.capitalize" = "Velká počáteční písmena";
+"mainmenu.edit.speech" = "Řeč";
+"mainmenu.edit.speech.start_speaking" = "Spustit předčítání";
+"mainmenu.edit.speech.stop_speaking" = "Zastavit předčítání";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Přehrávání";
+"mainmenu.playback.pause" = "Pozastavit";
+"mainmenu.playback.stop_and_clear_playlists" = "Zastavit a smazat playlisty";
+"mainmenu.playback.step_forward_5s" = "Posunout vpřed o 5 s";
+"mainmenu.playback.next_frame" = "Další snímek";
+"mainmenu.playback.step_backward_5s" = "Posunout vzad o 5 s";
+"mainmenu.playback.previous_frame" = "Předchozí snímek";
+"mainmenu.playback.jump_to_beginning" = "Přeskočit na začátek";
+"mainmenu.playback.jump_to" = "Přejít na čas…";
+"mainmenu.playback.speed" = "Rychlost:";
+"mainmenu.playback.speed_up_to_2x" = "Zrychlit 2×";
+"mainmenu.playback.speed_up_to_1_1x" = "Zrychlit 1,1×";
+"mainmenu.playback.speed_down_to_0_5x" = "Zpomalit 0,5×";
+"mainmenu.playback.speed_down_to_0_9x" = "Zpomalit 0,9×";
+"mainmenu.playback.reset_speed" = "Skutečná rychlost";
+"mainmenu.playback.take_a_screenshot" = "Zachytit snímek obrazovky";
+"mainmenu.playback.go_to_screenshot_folder" = "Otevřít složku se snímky obrazovky";
+"mainmenu.playback.advanced_screenshot" = "Pokročilý snímek obrazovky…";
+"mainmenu.playback.a_b_loop" = "Smyčka";
+"mainmenu.playback.file_loop" = "Opakovat soubor";
+"mainmenu.playback.show_playlist_panel" = "Zobrazit panel playlistu";
+"mainmenu.playback.playlist_loop" = "Opakovat playlist";
+"mainmenu.playback.playlist" = "Playlist";
+"mainmenu.playback.next_media" = "Další soubor";
+"mainmenu.playback.previous_media" = "Předchozí soubor";
+"mainmenu.playback.show_chapters_panel" = "Zobrazit panel kapitol";
+"mainmenu.playback.chapters" = "Kapitoly";
+"mainmenu.playback.next_chapter" = "Další kapitola";
+"mainmenu.playback.previous_chapter" = "Předchozí kapitola";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Zobrazit panel videa";
+"mainmenu.video.cycle_video_tracks" = "Opakovat video stopy";
+"mainmenu.video.video_track" = "Video stopa";
+"mainmenu.video.half_size" = "Poloviční velikost";
+"mainmenu.video.normal_size" = "Normální velikost";
+"mainmenu.video.normal_size_retina" = "Normální velikost (Retina)";
+"mainmenu.video.double_size" = "Dvojnásobná velikost";
+"mainmenu.video.fit_to_screen" = "Přizpůsobit obrazovce";
+"mainmenu.video.bigger_size" = "Zvětšit";
+"mainmenu.video.smaller_size" = "Zmenšit";
+"mainmenu.video.enter_picture_in_picture" = "Spustit obraz v obrazu";
+"mainmenu.video.enter_full_screen" = "Spustit režim celé obrazovky";
+"mainmenu.video.float_on_top" = "Plovoucí v popředí";
+"mainmenu.video.lock_window_aspect_ratio" = "Uzamknout poměr stran okna";
+"mainmenu.video.live_text" = "Živý text";
+"mainmenu.video.enter_music_mode" = "Hudební režim";
+"mainmenu.video.aspect_ratio" = "Poměr stran";
+"mainmenu.video.crop" = "Ořez";
+"mainmenu.video.rotation" = "Otočit";
+"mainmenu.video.flip" = "Převrátit";
+"mainmenu.video.flip.horizontal_mirror" = "Vodorovně";
+"mainmenu.video.flip.vertical_flip" = "Svisle";
+"mainmenu.video.deinterlace" = "Odebrat prokládání";
+"mainmenu.video.delogo" = "Odebrat logo";
+"mainmenu.video.video_filters" = "Video filtry…";
+"mainmenu.video.saved_video_filters" = "Uložené video filtry";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Zvuk";
+"mainmenu.audio.show_audio_panel" = "Zobrazit panel zvuku";
+"mainmenu.audio.cycle_audio_tracks" = "Opakovat zvukové stopy";
+"mainmenu.audio.audio_track" = "Zvuková stopa";
+"mainmenu.audio.load_external_audio" = "Načíst externí zvukovou stopu…";
+"mainmenu.audio.volume" = "Hlasitost:";
+"mainmenu.audio.volume_plus_5_percent" = "Hlasitost +5 %";
+"mainmenu.audio.volume_plus_1_percent" = "Hlasitost +1 %";
+"mainmenu.audio.volume_minus_5_percent" = "Hlasitost −5 %";
+"mainmenu.audio.volume_minus_1_percent" = "Hlasitost −1 %";
+"mainmenu.audio.mute" = "Ztlumit";
+"mainmenu.audio.audio_delay" = "Zpoždění zvuku:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Zpoždění zvuku +0,5 s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Zpoždění zvuku +0,1 s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Zpoždění zvuku −0,5 s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Zpoždění zvuku −0,1 s";
+"mainmenu.audio.reset_audio_delay" = "Resetovat zpoždění zvuku";
+"mainmenu.audio.audio_device" = "Zvukový výstup";
+"mainmenu.audio.audio_filters" = "Zvukové filtry…";
+"mainmenu.audio.saved_audio_filters" = "Uložené zvukové filtry";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Titulky";
+"mainmenu.subtitles.show_subtitles_panel" = "Zobrazit panel titulků";
+"mainmenu.subtitles.cycle_subtitles" = "Opakovat titulky";
+"mainmenu.subtitles.subtitle" = "Titulky";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Druhé titulky";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Načíst externí titulky…";
+"mainmenu.subtitles.find_online_subtitles" = "Vyhledat titulky online…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Vyhledat titulky online z";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Uložit stažené titulky…";
+"mainmenu.subtitles.encoding" = "Kódování";
+"mainmenu.subtitles.scale_up" = "Zvětšit";
+"mainmenu.subtitles.scale_down" = "Zmenšit";
+"mainmenu.subtitles.reset_subtitle_scale" = "Resetovat velikost titulků";
+"mainmenu.subtitles.subtitle_delay" = "Zpoždění titulků: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Zpoždění titulků +0,5 s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Zpoždění titulků +0,1 s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Zpoždění titulků −0,5 s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Zpoždění titulků −0,1 s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Resetovat zpoždění titulků";
+"mainmenu.subtitles.font" = "Písmo…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Okno";
+"mainmenu.window.minimize" = "Minimalizovat";
+"mainmenu.window.zoom" = "Přepnout velikost";
+"mainmenu.window.custom_touch_bar" = "Přizpůsobit Touch Bar…";
+"mainmenu.window.inspector" = "Zobrazit inspektor filmu";
+"mainmenu.window.log_viewer" = "Prohlížeč protokolů";
+"mainmenu.window.bring_all_to_front" = "Převést vše do popředí";
+
+// Main Menu: Help
+"mainmenu.help" = "Nápověda";
+"mainmenu.help.iina_help" = "Nápověda pro IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Co je v IINA nového";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Webová stránka";
 
 "track.audio" = "Zvuk";
 "track.none" = "<Žádné>";

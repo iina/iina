@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Minden bővítmény újratöltése";
 "menu.show_plugins_panel" = "Bővítmény panel megjelenítése";
 "menu.hide_plugins_panel" = "Bővítmény panel elrejtése";
+"menu.dock_open" = "Megnyitás…";
+"menu.dock_open_url" = "URL megnyitása…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Az IINA-ról";
+"mainmenu.iina.check_for_updates" = "Frissítések keresése…";
+"mainmenu.iina.preferences" = "Beállítások…";
+"mainmenu.iina.services" = "Szolgáltatások";
+"mainmenu.iina.hide_iina" = "IINA elrejtése";
+"mainmenu.iina.hide_others" = "Többi elrejtése";
+"mainmenu.iina.show_all" = "Összes megjelenítése";
+"mainmenu.iina.quit_iina" = "Kilépés az IINA-ból";
+
+// Main Menu: File
+"mainmenu.file" = "Fájl";
+"mainmenu.file.open" = "Megnyitás…";
+"mainmenu.file.open_in_new_window" = "Megnyitás új ablakban…";
+"mainmenu.file.open_url" = "URL megnyitása…";
+"mainmenu.file.open_url_in_new_window" = "URL megnyitása új ablakban…";
+"mainmenu.file.open_recent" = "Legutóbbi fájlok";
+"mainmenu.file.open_recent.clear_menu" = "Menü törlése";
+"mainmenu.file.new_window" = "Új ablak";
+"mainmenu.file.playback_history" = "Lejátszási előzmények";
+"mainmenu.file.show_current_file_in_finder" = "Jelenlegi fájl megjelenítése a Finderben";
+"mainmenu.file.delete_current_file" = "Aktuális fájl törlése";
+"mainmenu.file.save_current_playlist" = "Az aktuális lejátszási lista mentése…";
+"mainmenu.file.close" = "Bezárás";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Szerkesztés";
+"mainmenu.edit.undo" = "Visszavonás";
+"mainmenu.edit.redo" = "Újra";
+"mainmenu.edit.cut" = "Kivágás";
+"mainmenu.edit.copy" = "Másolás";
+"mainmenu.edit.paste" = "Beillesztés";
+"mainmenu.edit.delete" = "Törlés";
+"mainmenu.edit.select_all" = "Összes kijelölése";
+"mainmenu.edit.transformations" = "Átalakítások";
+"mainmenu.edit.transformations.make_upper_case" = "Legyen nagybetűs";
+"mainmenu.edit.transformations.make_lower_case" = "Legyen kisbetűs";
+"mainmenu.edit.transformations.capitalize" = "Kapitális betűk";
+"mainmenu.edit.speech" = "Beszéd";
+"mainmenu.edit.speech.start_speaking" = "Felolvasás";
+"mainmenu.edit.speech.stop_speaking" = "Felolvasás befejezése";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Lejátszás";
+"mainmenu.playback.pause" = "Pause (Megállít)";
+"mainmenu.playback.stop_and_clear_playlists" = "Leállítás és lejátszási listák törlése";
+"mainmenu.playback.step_forward_5s" = "Előre ugrás 5 másodpercet";
+"mainmenu.playback.next_frame" = "Következő kocka";
+"mainmenu.playback.step_backward_5s" = "Hátra ugrás 5s";
+"mainmenu.playback.previous_frame" = "Előző kocka";
+"mainmenu.playback.jump_to_beginning" = "Előre ugrás";
+"mainmenu.playback.jump_to" = "Ugrás ide…";
+"mainmenu.playback.speed" = "Sebesség:";
+"mainmenu.playback.speed_up_to_2x" = "Gyorsítás";
+"mainmenu.playback.speed_up_to_1_1x" = "Felgyorsítás 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "0.5x-ös Lassítás";
+"mainmenu.playback.speed_down_to_0_9x" = "0.9x-es lassítás";
+"mainmenu.playback.reset_speed" = "Sebesség alaphelyzetbe állítása";
+"mainmenu.playback.take_a_screenshot" = "Képernyőmentés készítése";
+"mainmenu.playback.go_to_screenshot_folder" = "Ugrás a Képernyőkép mappába";
+"mainmenu.playback.advanced_screenshot" = "Speciális Képernyőkép…";
+"mainmenu.playback.a_b_loop" = "A-B ciklus";
+"mainmenu.playback.file_loop" = "Ismételt Lejátszás";
+"mainmenu.playback.show_playlist_panel" = "Lejátszási lista megjelenítése";
+"mainmenu.playback.playlist_loop" = "Lejátszási lista ismétlése";
+"mainmenu.playback.playlist" = "Lejátszási lista";
+"mainmenu.playback.next_media" = "Következő média";
+"mainmenu.playback.previous_media" = "Előző média";
+"mainmenu.playback.show_chapters_panel" = "Fejezet Panel Megjelenítése";
+"mainmenu.playback.chapters" = "Fejezetek";
+"mainmenu.playback.next_chapter" = "Következő fejezet";
+"mainmenu.playback.previous_chapter" = "Előző fejezet";
+
+// Main Menu: Video
+"mainmenu.video" = "Videó";
+"mainmenu.video.show_video_panel" = "Mutasd a videó panelt";
+"mainmenu.video.cycle_video_tracks" = "Videosávok léptetése";
+"mainmenu.video.video_track" = "Videosáv";
+"mainmenu.video.half_size" = "Fél méret";
+"mainmenu.video.normal_size" = "Normál méret";
+"mainmenu.video.normal_size_retina" = "Normál méret (Retina)";
+"mainmenu.video.double_size" = "Kétszeres méret";
+"mainmenu.video.fit_to_screen" = "Képernyőhöz igazítás";
+"mainmenu.video.bigger_size" = "Nagyobb Méret";
+"mainmenu.video.smaller_size" = "Kisebb méret";
+"mainmenu.video.enter_picture_in_picture" = "Kép a képben";
+"mainmenu.video.enter_full_screen" = "Váltás teljes képernyőre";
+"mainmenu.video.float_on_top" = "Lebegjen felül";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Zene mód";
+"mainmenu.video.aspect_ratio" = "Képarány";
+"mainmenu.video.crop" = "Kivágás";
+"mainmenu.video.rotation" = "Forgatás";
+"mainmenu.video.flip" = "Megfordítás";
+"mainmenu.video.flip.horizontal_mirror" = "Vízszintes (Tükrözés)";
+"mainmenu.video.flip.vertical_flip" = "Függőleges (forgatás)";
+"mainmenu.video.deinterlace" = "Konvertált";
+"mainmenu.video.delogo" = "Logó eltávolítása";
+"mainmenu.video.video_filters" = "Videószűrők…";
+"mainmenu.video.saved_video_filters" = "Mentett videó filterek";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Hang";
+"mainmenu.audio.show_audio_panel" = "Mutasd a hang panelt";
+"mainmenu.audio.cycle_audio_tracks" = "Audio számok keverése";
+"mainmenu.audio.audio_track" = "Hangsáv";
+"mainmenu.audio.load_external_audio" = "Külső audió betöltése…";
+"mainmenu.audio.volume" = "Hangerő:";
+"mainmenu.audio.volume_plus_5_percent" = "Hangerő + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Hangerő + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Hangerő - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Hangerő - 1%";
+"mainmenu.audio.mute" = "Némítás";
+"mainmenu.audio.audio_delay" = "Hangkésleltetés:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Audió késleltetés +0.5mp";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Hangkésleltetés + 0.1 mp";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Audio késleltetés +0.5mp";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Hangkésleltetés - 0.1 másodperccel";
+"mainmenu.audio.reset_audio_delay" = "Hang Késleltetésének Visszaállítása";
+"mainmenu.audio.audio_device" = "Audio eszköz";
+"mainmenu.audio.audio_filters" = "Hangszűrők…";
+"mainmenu.audio.saved_audio_filters" = "Mentett hangszűrők";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Feliratok";
+"mainmenu.subtitles.show_subtitles_panel" = "Mutasd a feliratok panelt";
+"mainmenu.subtitles.cycle_subtitles" = "Felíratok léptetése";
+"mainmenu.subtitles.subtitle" = "Felirat";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Másodlagos felirat";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Külsõ felirat betöltése…";
+"mainmenu.subtitles.find_online_subtitles" = "Online feliratok keresése…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Feliratok online keresése innen";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Letöltött felirat mentése…";
+"mainmenu.subtitles.encoding" = "Kódolás";
+"mainmenu.subtitles.scale_up" = "Felskálázás";
+"mainmenu.subtitles.scale_down" = "Kicsinyítés";
+"mainmenu.subtitles.reset_subtitle_scale" = "Felirat skála visszaállítása";
+"mainmenu.subtitles.subtitle_delay" = "Felirat késleltetés: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Felirat késleltetése + 0.5 mp";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Felirat késleltetés + 0.1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Felirat késleltetés + 0.1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Felirat késleltetése – 0.1 mp";
+"mainmenu.subtitles.reset_subtitle_delay" = "Felirat késleltetés alaphelyzetbe állítása";
+"mainmenu.subtitles.font" = "Betütípus…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Ablak";
+"mainmenu.window.minimize" = "Kis méret";
+"mainmenu.window.zoom" = "Nagyítás";
+"mainmenu.window.custom_touch_bar" = "Egyedi érintősáv…";
+"mainmenu.window.inspector" = "Megfigyelő";
+"mainmenu.window.log_viewer" = "Naplómegjelenítő";
+"mainmenu.window.bring_all_to_front" = "Összes előtérbe helyezése";
+
+// Main Menu: Help
+"mainmenu.help" = "Segítség";
+"mainmenu.help.iina_help" = "IINA segítség";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Weboldal";
 
 "track.audio" = "Hang";
 "track.none" = "<None>";

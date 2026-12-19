@@ -22,8 +22,22 @@ fileprivate extension LayoutValue {
 
 
 class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
-  override var windowNibName: NSNib.Name {
-    return NSNib.Name("MiniPlayerWindowController")
+
+  override func makeWindow() -> NSWindow {
+    let window = MiniPlayerWindow(
+      contentRect: NSRect(x: 196, y: 240, width: 300, height: 72),
+      styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+      backing: .buffered,
+      defer: true
+    )
+    window.minSize = NSSize(width: 300, height: 72)
+    window.collectionBehavior = [.fullScreenNone]
+    window.tabbingMode = .disallowed
+    window.allowsToolTipsWhenApplicationIsInactive = false
+    window.autorecalculatesKeyViewLoop = false
+    window.delegate = self
+    window.setFrameAutosaveName("IINAMiniPlayerWindow")
+    return window
   }
 
   override var videoView: VideoView {
@@ -74,12 +88,12 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
+  override func setUpWindow() {
     // need to create before since super calls updateVolume()
     self.volumeLabel = NSTextField(labelWithString: "50")
     volumeLabel.translatesAutoresizingMaskIntoConstraints = false
 
-    super.windowDidLoad()
+    super.setUpWindow()
 
     guard let window, let cv = window.contentView else { return }
 

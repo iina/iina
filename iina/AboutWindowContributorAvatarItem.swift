@@ -13,6 +13,19 @@ class AboutWindowContributorAvatarItem: NSCollectionViewItem {
 
   static let imageCache = NSCache<NSString, NSImage>()
 
+  override func loadView() {
+    let imageView = NSImageView()
+    imageView.imageScaling = .scaleProportionallyDown
+    imageView.translatesAutoresizingMaskIntoConstraints = false
+
+    let container = NSView(frame: NSRect(x: 0, y: 0, width: 50, height: 50))
+    container.addSubview(imageView)
+    imageView.padding(.all)
+
+    self.view = container
+    self.imageView = imageView
+  }
+
   override func viewDidLoad() {
     guard let imageView else { return }
     imageView.wantsLayer = true

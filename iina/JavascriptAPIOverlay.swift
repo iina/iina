@@ -81,7 +81,7 @@ class JavascriptAPIOverlay: JavascriptAPI, JavascriptAPIOverlayExportable, WKScr
       throwError(withMessage: "overlay API called without permission.")
       return
     }
-    guard player!.mainWindow.isWindowLoaded else {
+    guard player!.mainWindow.loaded else {
       throwError(withMessage: "overlay.simpleMode called when window is not available. Please call it after receiving the \"iina.window-loaded\" event.")
       return
     }

@@ -21,10 +21,30 @@ fileprivate let minimumInitialDragDistance: CGFloat = 3.0
 
 fileprivate let layoutSides: [NSLayoutConstraint.Attribute] = [.top, .bottom, .leading, .trailing]
 
+fileprivate let ui = UIHelper.shared
+
 class MainWindowController: PlayerWindowController {
 
-  override var windowNibName: NSNib.Name {
-    return NSNib.Name("MainWindowController")
+  override func makeWindow() -> NSWindow {
+    let window = MainWindow(
+      contentRect: NSRect(x: 196, y: 240, width: 640, height: 400),
+      styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+      backing: .buffered,
+      defer: true
+    )
+    window.isRestorable = false
+    window.tabbingMode = .disallowed
+    window.allowsToolTipsWhenApplicationIsInactive = false
+    window.autorecalculatesKeyViewLoop = false
+    window.delegate = self
+
+    let contentView = MainWindowContentView()
+    window.contentView = contentView
+
+    contentView.addSubview(pipOverlayView)
+    pipOverlayView.padding(.all)
+
+    return window
   }
 
   /** For Force Touch. */
@@ -388,7 +408,28 @@ class MainWindowController: PlayerWindowController {
     }
   }
 
-  @IBOutlet weak var pipOverlayView: NSVisualEffectView!
+  private(set) lazy var pipOverlayView: NSVisualEffectView = {
+    let view = NSVisualEffectView()
+    view.translatesAutoresizingMaskIntoConstraints = false
+    view.isHidden = true
+    view.blendingMode = .behindWindow
+    view.material = .underWindowBackground
+    view.state = .active
+
+    let imageView = NSImageView()
+    imageView.translatesAutoresizingMaskIntoConstraints = false
+    imageView.imageScaling = .scaleProportionallyDown
+    imageView.image = NSImage(systemSymbolName: "pip", accessibilityDescription: nil)
+    imageView.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 80, weight: .thin)
+    view.addSubview(imageView)
+
+    let label = ui.label("pip.playing_in_pip")
+    view.addSubview(label)
+
+    imageView.center()
+    label.center(.x).spacing(.top(20), to: imageView)
+    return view
+  }()
 
   lazy var pluginOverlayViewContainer: NSView! = {
     guard let window, let cv = window.contentView else { return nil }
@@ -422,8 +463,8 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
-    super.windowDidLoad()
+  override func setUpWindow() {
+    super.setUpWindow()
     MemoryUsage.shared.logUsage("after window loaded")
 
     guard let window, let cv = window.contentView else { return }
@@ -581,9 +622,6 @@ class MainWindowController: PlayerWindowController {
 
     // other initialization
     cachedScreens = NSScreen.screens
-    [pipOverlayView].forEach {
-      $0?.state = .active
-    }
     // hide other views
     osdView.isHidden = true
     pipOverlayView.isHidden = true

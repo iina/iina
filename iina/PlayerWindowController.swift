@@ -41,12 +41,22 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     self.player = playerCore
     subsystem = Logger.makeSubsystem("window\(player.playerNumber)", ["macwindow"])
     super.init(window: nil)
+    window = makeWindow()
+  }
+
+  func makeWindow() -> NSWindow {
+    fatalError("Subclasses must override makeWindow()")
+  }
+
+  func setUpWindowIfNeeded() {
+    guard !loaded else { return }
+    setUpWindow()
   }
 
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
   }
-  
+
   // Cached user defaults values
   internal lazy var followGlobalSeekTypeWhenAdjustSlider: Bool = Preference.bool(for: .followGlobalSeekTypeWhenAdjustSlider)
   internal lazy var useExactSeek: Preference.SeekOption = Preference.enum(for: .useExactSeek)
@@ -192,8 +202,8 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
-    super.windowDidLoad()
+  /// Builds the window's contents. Subclasses must call `super.setUpWindow()`.
+  func setUpWindow() {
     loaded = true
     // Issue #5319 seemed to be triggered by the window not loading. Need to know when the window
     // has loaded to be able to debug such issues.

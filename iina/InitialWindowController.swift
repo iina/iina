@@ -16,9 +16,8 @@ fileprivate extension NSUserInterfaceItemIdentifier {
   static let playbackHistory = NSUserInterfaceItemIdentifier("playbackHistory")
 }
 
+/// Singleton initial window, owned by `AppDelegate`. Media opened from it is played by an idle player, and it closes itself when a player opens its window.
 class InitialWindowController: NSWindowController {
-  weak var player: PlayerCore!
-
   var loaded = false
 
   var playbackHistoryTableView: NSTableView!
@@ -42,8 +41,7 @@ class InitialWindowController: NSWindowController {
 
   private var playbackHistory: [PlaybackHistory] { HistoryController.shared.history }
 
-  init(playerCore: PlayerCore) {
-    self.player = playerCore
+  init() {
     super.init(window: nil)
   }
 
@@ -191,6 +189,9 @@ class InitialWindowController: NSWindowController {
     NotificationCenter.default.addObserver(forName: .iinaHistoryUpdated, object: nil, queue: .main) { [weak self] _ in
       self?.reloadData()
     }
+    NotificationCenter.default.addObserver(forName: .iinaPlayerWindowWillOpen, object: nil, queue: .main) { [weak self] _ in
+      self?.close()
+    }
     reloadData()
   }
 
@@ -241,7 +242,7 @@ class InitialWindowController: NSWindowController {
 
   private func openHistoryItemFromTable(_ rowIndex: Int) {
     guard let entry = playbackHistory[at: rowIndex], isAvailable(entry) else { return }
-    player.openURL(entry.url)
+    PlayerCore.newPlayerCore.openURL(entry.url)
   }
 
   // MARK: - Row actions
@@ -327,16 +328,12 @@ extension InitialWindowController: NSTableViewDelegate, NSTableViewDataSource {
 
 class InitialWindowContentView: NSView {
 
-  var player: PlayerCore {
-    return (window!.windowController as! InitialWindowController).player
-  }
-
   override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
-    return player.acceptFromPasteboard(sender)
+    return PlayerCore.acceptFromPasteboard(sender)
   }
 
   override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
-    return player.openFromPasteboard(sender, useGlobalOpenRouting: true)
+    return PlayerCore.newPlayerCore.openFromPasteboard(sender, useGlobalOpenRouting: true)
   }
 
 }

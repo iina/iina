@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Alle plug-ins opnieuw laden";
 "menu.show_plugins_panel" = "Plug-inpaneel weergeven";
 "menu.hide_plugins_panel" = "Plug-inpaneel verbergen";
+"menu.dock_open" = "Open bestand…";
+"menu.dock_open_url" = "Open URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Over IINA";
+"mainmenu.iina.check_for_updates" = "Zoek naar updates…";
+"mainmenu.iina.preferences" = "Voorkeuren…";
+"mainmenu.iina.services" = "Voorzieningen";
+"mainmenu.iina.hide_iina" = "Verberg IINA";
+"mainmenu.iina.hide_others" = "Verberg andere";
+"mainmenu.iina.show_all" = "Toon alles";
+"mainmenu.iina.quit_iina" = "Stop IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Bestand";
+"mainmenu.file.open" = "Open bestand…";
+"mainmenu.file.open_in_new_window" = "Open bestand in nieuw venster…";
+"mainmenu.file.open_url" = "Open URL…";
+"mainmenu.file.open_url_in_new_window" = "Open URL in nieuw venster…";
+"mainmenu.file.open_recent" = "Open recente bestanden";
+"mainmenu.file.open_recent.clear_menu" = "Wis menu";
+"mainmenu.file.new_window" = "Nieuw venster";
+"mainmenu.file.playback_history" = "Afspeelgeschiedenis";
+"mainmenu.file.show_current_file_in_finder" = "Huidige bestand weergeven in Finder";
+"mainmenu.file.delete_current_file" = "Verwijder huidige bestand";
+"mainmenu.file.save_current_playlist" = "Sla huidige afspeellijst op…";
+"mainmenu.file.close" = "Sluiten";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Wijzig";
+"mainmenu.edit.undo" = "Herstel";
+"mainmenu.edit.redo" = "Opnieuw";
+"mainmenu.edit.cut" = "Knip";
+"mainmenu.edit.copy" = "Kopieer";
+"mainmenu.edit.paste" = "Plak";
+"mainmenu.edit.delete" = "Verwijder";
+"mainmenu.edit.select_all" = "Selecteer alles";
+"mainmenu.edit.transformations" = "Omzetting";
+"mainmenu.edit.transformations.make_upper_case" = "Zet om in hoofdletters";
+"mainmenu.edit.transformations.make_lower_case" = "Zet om in kleine letters";
+"mainmenu.edit.transformations.capitalize" = "Zet om in beginhoofdletters";
+"mainmenu.edit.speech" = "Spraak";
+"mainmenu.edit.speech.start_speaking" = "Start spraakfunctie";
+"mainmenu.edit.speech.stop_speaking" = "Stop spraakfunctie";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Afspelen";
+"mainmenu.playback.pause" = "Pauzeer";
+"mainmenu.playback.stop_and_clear_playlists" = "Stop afspelen en wis afspeellijst";
+"mainmenu.playback.step_forward_5s" = "Spoel 5s vooruit";
+"mainmenu.playback.next_frame" = "Ga naar volgende frame";
+"mainmenu.playback.step_backward_5s" = "Spoel 5s terug";
+"mainmenu.playback.previous_frame" = "Ga naar vorige frame";
+"mainmenu.playback.jump_to_beginning" = "Ga naar begin";
+"mainmenu.playback.jump_to" = "Ga naar tijdstip…";
+"mainmenu.playback.speed" = "Snelheid:";
+"mainmenu.playback.speed_up_to_2x" = "Versnel met 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Versnel met 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Vertraag met 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Vertraag met 0,9x";
+"mainmenu.playback.reset_speed" = "Herstel snelheid";
+"mainmenu.playback.take_a_screenshot" = "Maak een schermafbeelding";
+"mainmenu.playback.go_to_screenshot_folder" = "Toon schermafbeeldingen in Finder";
+"mainmenu.playback.advanced_screenshot" = "Geavanceerde schermafbeelding…";
+"mainmenu.playback.a_b_loop" = "Herhaal gedeelte";
+"mainmenu.playback.file_loop" = "Herhaal bestand";
+"mainmenu.playback.show_playlist_panel" = "Toon afspeellijst";
+"mainmenu.playback.playlist_loop" = "Herhaal afspeellijst";
+"mainmenu.playback.playlist" = "Afspeellijst";
+"mainmenu.playback.next_media" = "Open volgende bestand";
+"mainmenu.playback.previous_media" = "Open vorige bestand";
+"mainmenu.playback.show_chapters_panel" = "Toon hoofdstukken";
+"mainmenu.playback.chapters" = "Hoofdstukken";
+"mainmenu.playback.next_chapter" = "Volgende hoofdstuk";
+"mainmenu.playback.previous_chapter" = "Vorige hoofdstuk";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Videopaneel weergeven";
+"mainmenu.video.cycle_video_tracks" = "Volgende videospoor";
+"mainmenu.video.video_track" = "Videospoor";
+"mainmenu.video.half_size" = "Halve grootte";
+"mainmenu.video.normal_size" = "Normale grootte";
+"mainmenu.video.normal_size_retina" = "Normale grootte (Retina)";
+"mainmenu.video.double_size" = "Dubbele grootte";
+"mainmenu.video.fit_to_screen" = "Passend in schermgrootte";
+"mainmenu.video.bigger_size" = "Vergroot";
+"mainmenu.video.smaller_size" = "Verklein";
+"mainmenu.video.enter_picture_in_picture" = "Schakel Beeld-in-beeld in";
+"mainmenu.video.enter_full_screen" = "Schakel schermvullende weergave in";
+"mainmenu.video.float_on_top" = "Altijd op voorgrond";
+"mainmenu.video.lock_window_aspect_ratio" = "Vergrendel beeldverhouding van venster";
+"mainmenu.video.live_text" = "Live tekst";
+"mainmenu.video.enter_music_mode" = "Schakel muziekmodus in/uit";
+"mainmenu.video.aspect_ratio" = "Beeldverhouding";
+"mainmenu.video.crop" = "Snijd bij";
+"mainmenu.video.rotation" = "Roteer";
+"mainmenu.video.flip" = "Spiegel";
+"mainmenu.video.flip.horizontal_mirror" = "Horizontaal";
+"mainmenu.video.flip.vertical_flip" = "Verticaal";
+"mainmenu.video.deinterlace" = "Deinterlace";
+"mainmenu.video.delogo" = "Logo verwijderen";
+"mainmenu.video.video_filters" = "Videofilters…";
+"mainmenu.video.saved_video_filters" = "Opgeslagen videofilters";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Audio";
+"mainmenu.audio.show_audio_panel" = "Audiopaneel weergeven";
+"mainmenu.audio.cycle_audio_tracks" = "Volgende audiospoor";
+"mainmenu.audio.audio_track" = "Audiospoor";
+"mainmenu.audio.load_external_audio" = "Externe audio laden…";
+"mainmenu.audio.volume" = "Volume:";
+"mainmenu.audio.volume_plus_5_percent" = "Volume + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volume + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volume - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volume - 1%";
+"mainmenu.audio.mute" = "Geluid uit";
+"mainmenu.audio.audio_delay" = "Audiovertraging:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Audiovertraging + 0,5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Audiovertraging + 0,1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Audiovertraging - 0,5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Audiovertraging - 0,1s";
+"mainmenu.audio.reset_audio_delay" = "Herstel audiovertraging";
+"mainmenu.audio.audio_device" = "Audio-apparaat";
+"mainmenu.audio.audio_filters" = "Audiofilters…";
+"mainmenu.audio.saved_audio_filters" = "Opgeslagen audiofilters";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Ondertiteling(en)";
+"mainmenu.subtitles.show_subtitles_panel" = "Ondertitelspaneel weergeven";
+"mainmenu.subtitles.cycle_subtitles" = "Volgende ondertiteling";
+"mainmenu.subtitles.subtitle" = "Ondertiteling";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Secundaire ondertitel";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Laad externe ondertiteling…";
+"mainmenu.subtitles.find_online_subtitles" = "Zoek online naar ondertitelingen…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Online ondertitels vinden van";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Sla gedownloade ondertiteling op…";
+"mainmenu.subtitles.encoding" = "Codering";
+"mainmenu.subtitles.scale_up" = "Vergroot";
+"mainmenu.subtitles.scale_down" = "Verklein";
+"mainmenu.subtitles.reset_subtitle_scale" = "Herstel grootte";
+"mainmenu.subtitles.subtitle_delay" = "Ondertitelingvertraging: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Ondertitelingvertraging + 0,5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Ondertitelingvertraging + 0,1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Ondertitelingvertraging - 0,5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Ondertitelingvertraging - 0,1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Herstel ondertitelingvertraging";
+"mainmenu.subtitles.font" = "Lettertype…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Venster";
+"mainmenu.window.minimize" = "Minimaliseer";
+"mainmenu.window.zoom" = "Vergroot/verklein";
+"mainmenu.window.custom_touch_bar" = "Pas Touch Bar aan…";
+"mainmenu.window.inspector" = "Inspecteer";
+"mainmenu.window.log_viewer" = "Log viewer";
+"mainmenu.window.bring_all_to_front" = "Breng alles naar voorgrond";
+
+// Main Menu: Help
+"mainmenu.help" = "Hulp";
+"mainmenu.help.iina_help" = "IINA Help";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Website";
 
 "track.audio" = "Audio";
 "track.none" = "<Geen>";

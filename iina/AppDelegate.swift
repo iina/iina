@@ -19,12 +19,21 @@ fileprivate let NormalMenuItemTag = 0
 /** Tags for "Open File/URL in New Window" when "Always open URL" when "Open file in new windows" is off. Vice versa. */
 fileprivate let AlternativeMenuItemTag = 1
 
-
-@NSApplicationMain
-class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
+@main
+class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, NSMenuItemValidation {
 
   /// The `AppDelegate` singleton object.
   static var shared: AppDelegate { NSApp.delegate as! AppDelegate }
+
+  /// App entry point.
+  static func main() {
+    let app = NSApplication.shared
+    let delegate = AppDelegate()
+    withExtendedLifetime(delegate) {
+      app.delegate = delegate
+      _ = NSApplicationMain(CommandLine.argc, CommandLine.unsafeArgv)
+    }
+  }
 
   /** Whether performed some basic initialization, like bind menu items. */
   var isReady = false
@@ -78,12 +87,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   /// Whether the shutdown sequence timed out.
   private var timedOut = false
 
-  @IBOutlet var menuController: MenuController!
+  let menuController = MenuController()
 
-  @IBOutlet weak var dockMenu: NSMenu!
+  lazy var dockMenu: NSMenu = {
+    let menu = NSMenu()
+    menu.addItem(withTitle: NSLocalizedString("menu.dock_open", comment: "Open…"),
+                 action: #selector(openFile(_:)), keyEquivalent: "").target = self
+    menu.addItem(withTitle: NSLocalizedString("menu.dock_open_url", comment: "Open URL…"),
+                 action: #selector(openURL(_:)), keyEquivalent: "").target = self
+    return menu
+  }()
 
   private func getReady() {
-    menuController.bindMenuItems()
     PlayerCore.loadKeyBindings()
     isReady = true
   }
@@ -170,7 +185,20 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   }
 
   // MARK: - SPUUpdaterDelegate
-  @IBOutlet var updaterController: SPUStandardUpdaterController!
+  /// `@objc` because the General settings page binds to `delegate.updaterController.updater` through KVC.
+  @objc private(set) var updaterController: SPUStandardUpdaterController!
+
+  @objc func checkForUpdates(_ sender: Any?) {
+    updaterController.checkForUpdates(sender)
+  }
+
+  func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+    if menuItem.action == #selector(checkForUpdates(_:)) {
+      // Same logic as SPUStandardUpdaterController's own (non-public) menu validation.
+      return updaterController.updater.canCheckForUpdates
+    }
+    return true
+  }
 
   func feedURLString(for updater: SPUUpdater) -> String? {
     return Preference.bool(for: .receiveBetaUpdate) ? AppData.appcastBetaLink : AppData.appcastLink
@@ -179,8 +207,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   // MARK: - App Delegate
 
   func applicationWillFinishLaunching(_ notification: Notification) {
+    updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self, userDriverDelegate: nil)
+
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
+
+    // Must be done after registering default values, as the menu reads preferences, and before anything uses
+    // `menuController`, as building the menu sets its properties.
+    NSApp.mainMenu = MainMenuBuilder(appDelegate: self, menuController: menuController).makeMainMenu()
 
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)
@@ -416,7 +450,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
     NSApplication.shared.servicesProvider = self
 
-    AppDelegate.shared.menuController?.updatePluginMenu()
+    AppDelegate.shared.menuController.updatePluginMenu()
 
     MemoryUsage.shared.logUsage("after launching finished")
   }

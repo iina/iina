@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "모든 플러그인 새로고침";
 "menu.show_plugins_panel" = "플러그인 패널 표시";
 "menu.hide_plugins_panel" = "플러그인 패널 숨기기";
+"menu.dock_open" = "열기…";
+"menu.dock_open_url" = "URL 열기…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "IINA에 관하여";
+"mainmenu.iina.check_for_updates" = "업데이트 확인…";
+"mainmenu.iina.preferences" = "환경설정…";
+"mainmenu.iina.services" = "서비스";
+"mainmenu.iina.hide_iina" = "IINA 가리기";
+"mainmenu.iina.hide_others" = "기타 가리기";
+"mainmenu.iina.show_all" = "모두 보이기";
+"mainmenu.iina.quit_iina" = "IINA 종료";
+
+// Main Menu: File
+"mainmenu.file" = "파일";
+"mainmenu.file.open" = "열기…";
+"mainmenu.file.open_in_new_window" = "새 윈도우에서 열기…";
+"mainmenu.file.open_url" = "URL 열기…";
+"mainmenu.file.open_url_in_new_window" = "새 윈도우에서 URL 열기…";
+"mainmenu.file.open_recent" = "최근 파일 열기";
+"mainmenu.file.open_recent.clear_menu" = "메뉴 지우기";
+"mainmenu.file.new_window" = "새로운 윈도우";
+"mainmenu.file.playback_history" = "재생 기록 보기";
+"mainmenu.file.show_current_file_in_finder" = "Finder에서 현재 파일 보기";
+"mainmenu.file.delete_current_file" = "현재 파일 삭제";
+"mainmenu.file.save_current_playlist" = "현재 재생목록 저장…";
+"mainmenu.file.close" = "닫기";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "편집";
+"mainmenu.edit.undo" = "실행 취소";
+"mainmenu.edit.redo" = "실행 복귀";
+"mainmenu.edit.cut" = "오려두기";
+"mainmenu.edit.copy" = "복사하기";
+"mainmenu.edit.paste" = "붙여넣기";
+"mainmenu.edit.delete" = "삭제";
+"mainmenu.edit.select_all" = "전체 선택";
+"mainmenu.edit.transformations" = "변환";
+"mainmenu.edit.transformations.make_upper_case" = "대문자로 만들기";
+"mainmenu.edit.transformations.make_lower_case" = "소문자로 만들기";
+"mainmenu.edit.transformations.capitalize" = "대문자로 문장 시작";
+"mainmenu.edit.speech" = "말하기";
+"mainmenu.edit.speech.start_speaking" = "말하기 시작";
+"mainmenu.edit.speech.stop_speaking" = "말하기 중단";
+
+// Main Menu: Playback
+"mainmenu.playback" = "재생";
+"mainmenu.playback.pause" = "일시 정지";
+"mainmenu.playback.stop_and_clear_playlists" = "재생 중단 후 재생목록 지우기";
+"mainmenu.playback.step_forward_5s" = "5초 뒤로 가기";
+"mainmenu.playback.next_frame" = "다음 프레임";
+"mainmenu.playback.step_backward_5s" = "5초 전으로 가기";
+"mainmenu.playback.previous_frame" = "이전 프레임";
+"mainmenu.playback.jump_to_beginning" = "처음으로 가기";
+"mainmenu.playback.jump_to" = "위치로 가기…";
+"mainmenu.playback.speed" = "재생 속도:";
+"mainmenu.playback.speed_up_to_2x" = "빠르게 재생 2배";
+"mainmenu.playback.speed_up_to_1_1x" = "빠르게 재생 1.1배";
+"mainmenu.playback.speed_down_to_0_5x" = "느리게 재생 0.5배";
+"mainmenu.playback.speed_down_to_0_9x" = "느리게 재생 0.9배";
+"mainmenu.playback.reset_speed" = "재생 속도 초기화";
+"mainmenu.playback.take_a_screenshot" = "스크린샷";
+"mainmenu.playback.go_to_screenshot_folder" = "스크린샷 폴더로 가기";
+"mainmenu.playback.advanced_screenshot" = "사용자 설정 스크린샷…";
+"mainmenu.playback.a_b_loop" = "구간 반복";
+"mainmenu.playback.file_loop" = "파일 반복 재생";
+"mainmenu.playback.show_playlist_panel" = "재생목록 보기";
+"mainmenu.playback.playlist_loop" = "재생목록 반복 재생";
+"mainmenu.playback.playlist" = "재생목록";
+"mainmenu.playback.next_media" = "다음 파일";
+"mainmenu.playback.previous_media" = "이전 파일";
+"mainmenu.playback.show_chapters_panel" = "챕터 목록 보기";
+"mainmenu.playback.chapters" = "챕터";
+"mainmenu.playback.next_chapter" = "다음 챕터";
+"mainmenu.playback.previous_chapter" = "이전 챕터";
+
+// Main Menu: Video
+"mainmenu.video" = "비디오";
+"mainmenu.video.show_video_panel" = "비디오 패널 보기";
+"mainmenu.video.cycle_video_tracks" = "비디오 트랙 변경";
+"mainmenu.video.video_track" = "비디오 트랙";
+"mainmenu.video.half_size" = "절반 크기";
+"mainmenu.video.normal_size" = "원본 크기";
+"mainmenu.video.normal_size_retina" = "레티나 원본 크기";
+"mainmenu.video.double_size" = "2배 크기";
+"mainmenu.video.fit_to_screen" = "화면에 맞추기";
+"mainmenu.video.bigger_size" = "화면 크게";
+"mainmenu.video.smaller_size" = "화면 작게";
+"mainmenu.video.enter_picture_in_picture" = "화면 속 화면 들어가기";
+"mainmenu.video.enter_full_screen" = "전체 화면 전환";
+"mainmenu.video.float_on_top" = "모든 윈도우 위에 두기";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "미니 플레이어";
+"mainmenu.video.aspect_ratio" = "화면비";
+"mainmenu.video.crop" = "화면 자르기";
+"mainmenu.video.rotation" = "회전";
+"mainmenu.video.flip" = "뒤집기";
+"mainmenu.video.flip.horizontal_mirror" = "좌우 뒤집기";
+"mainmenu.video.flip.vertical_flip" = "상하 뒤집기";
+"mainmenu.video.deinterlace" = "디인터레이스";
+"mainmenu.video.delogo" = "로고 제거";
+"mainmenu.video.video_filters" = "비디오 필터…";
+"mainmenu.video.saved_video_filters" = "저장된 비디오 필터";
+
+// Main Menu: Audio
+"mainmenu.audio" = "오디오";
+"mainmenu.audio.show_audio_panel" = "오디오 패널 보기";
+"mainmenu.audio.cycle_audio_tracks" = "오디오 트랙 변경";
+"mainmenu.audio.audio_track" = "오디오 트랙";
+"mainmenu.audio.load_external_audio" = "외부 오디오 불러오기…";
+"mainmenu.audio.volume" = "음량:";
+"mainmenu.audio.volume_plus_5_percent" = "음량 +5%";
+"mainmenu.audio.volume_plus_1_percent" = "음량 +1%";
+"mainmenu.audio.volume_minus_5_percent" = "음량 -5%";
+"mainmenu.audio.volume_minus_1_percent" = "음량 -1%";
+"mainmenu.audio.mute" = "소리 끔";
+"mainmenu.audio.audio_delay" = "오디오 지연:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "오디오 지연 +0.5초";
+"mainmenu.audio.audio_delay_plus_0_1s" = "오디오 지연 +0.1초";
+"mainmenu.audio.audio_delay_minus_0_5s" = "오디오 지연 -0.5초";
+"mainmenu.audio.audio_delay_minus_0_1s" = "오디오 지연 -0.1초";
+"mainmenu.audio.reset_audio_delay" = "오디오 지연 원래대로";
+"mainmenu.audio.audio_device" = "오디오 장치";
+"mainmenu.audio.audio_filters" = "오디오 필터…";
+"mainmenu.audio.saved_audio_filters" = "저장된 오디오 필터";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "자막";
+"mainmenu.subtitles.show_subtitles_panel" = "자막 패널 보기";
+"mainmenu.subtitles.cycle_subtitles" = "자막 변경";
+"mainmenu.subtitles.subtitle" = "자막";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "두번째 자막";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "외부 자막 불러오기…";
+"mainmenu.subtitles.find_online_subtitles" = "인터넷에서 자막 찾기…";
+"mainmenu.subtitles.find_online_subtitles_from" = "인터넷에서 자막 찾는 중";
+"mainmenu.subtitles.save_downloaded_subtitle" = "다운로드된 자막 저장…";
+"mainmenu.subtitles.encoding" = "인코딩";
+"mainmenu.subtitles.scale_up" = "자막 크게";
+"mainmenu.subtitles.scale_down" = "자막 작게";
+"mainmenu.subtitles.reset_subtitle_scale" = "자막 크기 원래대로";
+"mainmenu.subtitles.subtitle_delay" = "자막 지연: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "자막 지연 +0.5초";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "자막 지연 +0.1초";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "자막 지연 -0.5초";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "자막 지연 -0.1초";
+"mainmenu.subtitles.reset_subtitle_delay" = "자막 지연 원래대로";
+"mainmenu.subtitles.font" = "서체…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "윈도우";
+"mainmenu.window.minimize" = "최소화";
+"mainmenu.window.zoom" = "확대/축소";
+"mainmenu.window.custom_touch_bar" = "터치바 사용자 설정…";
+"mainmenu.window.inspector" = "재생 정보 보기";
+"mainmenu.window.log_viewer" = "로그 보기";
+"mainmenu.window.bring_all_to_front" = "모두 앞으로 가져오기";
+
+// Main Menu: Help
+"mainmenu.help" = "도움말";
+"mainmenu.help.iina_help" = "IINA 도움말";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "공개된 버전 하이라이트";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "웹사이트";
 
 "track.audio" = "오디오";
 "track.none" = "<없음>";

@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Genindlæs alle tilføjelser";
 "menu.show_plugins_panel" = "Vis tilføjelsespanel";
 "menu.hide_plugins_panel" = "Skjul tilføjelsespanel";
+"menu.dock_open" = "Åbn…";
+"menu.dock_open_url" = "Åbn URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Om IINA";
+"mainmenu.iina.check_for_updates" = "Tjek for opdateringer...";
+"mainmenu.iina.preferences" = "Indstillinger…";
+"mainmenu.iina.services" = "Tjenester";
+"mainmenu.iina.hide_iina" = "Skjul IINA";
+"mainmenu.iina.hide_others" = "Skjul andre";
+"mainmenu.iina.show_all" = "Vis alle";
+"mainmenu.iina.quit_iina" = "Slut IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Arkiv";
+"mainmenu.file.open" = "Åbn…";
+"mainmenu.file.open_in_new_window" = "Åbn i nyt vindue…";
+"mainmenu.file.open_url" = "Åbn URL…";
+"mainmenu.file.open_url_in_new_window" = "Åbn URL i nyt vindue…";
+"mainmenu.file.open_recent" = "Åbn seneste";
+"mainmenu.file.open_recent.clear_menu" = "Ryd menu";
+"mainmenu.file.new_window" = "Nyt vindue";
+"mainmenu.file.playback_history" = "Afspilningshistorik";
+"mainmenu.file.show_current_file_in_finder" = "Vis nuværende arkiv i Finder";
+"mainmenu.file.delete_current_file" = "Slet aktuelle arkiv";
+"mainmenu.file.save_current_playlist" = "Gem nuværende afspilningsliste…";
+"mainmenu.file.close" = "Luk";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Rediger";
+"mainmenu.edit.undo" = "Fortryd";
+"mainmenu.edit.redo" = "Gentag";
+"mainmenu.edit.cut" = "Klip";
+"mainmenu.edit.copy" = "Kopier";
+"mainmenu.edit.paste" = "Indsæt";
+"mainmenu.edit.delete" = "Slet";
+"mainmenu.edit.select_all" = "Vælg alt";
+"mainmenu.edit.transformations" = "Transformationer";
+"mainmenu.edit.transformations.make_upper_case" = "Lav om til store bogstaver";
+"mainmenu.edit.transformations.make_lower_case" = "Lav om til små bogstaver";
+"mainmenu.edit.transformations.capitalize" = "Stort begyndelsesbogstav";
+"mainmenu.edit.speech" = "Tale";
+"mainmenu.edit.speech.start_speaking" = "Start tale";
+"mainmenu.edit.speech.stop_speaking" = "Stop tale";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Afspilning";
+"mainmenu.playback.pause" = "Pause";
+"mainmenu.playback.stop_and_clear_playlists" = "Stop og ryd spilleliste";
+"mainmenu.playback.step_forward_5s" = "Spol 5s frem";
+"mainmenu.playback.next_frame" = "Næste billede";
+"mainmenu.playback.step_backward_5s" = "Spol 5s tilbage";
+"mainmenu.playback.previous_frame" = "Forrige billede";
+"mainmenu.playback.jump_to_beginning" = "Gå til begyndelsen";
+"mainmenu.playback.jump_to" = "Gå til…";
+"mainmenu.playback.speed" = "Hastighed:";
+"mainmenu.playback.speed_up_to_2x" = "Sæt hastighed op til 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Sæt hastighed op til 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Sæt hastighed ned til 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Sæt hastighed ned til 0,9x";
+"mainmenu.playback.reset_speed" = "Nulstil hastighed";
+"mainmenu.playback.take_a_screenshot" = "Tag et skærmbillede";
+"mainmenu.playback.go_to_screenshot_folder" = "Gå til mappe med skærmbilleder";
+"mainmenu.playback.advanced_screenshot" = "Avanceret skærmbillede…";
+"mainmenu.playback.a_b_loop" = "A-B løkke";
+"mainmenu.playback.file_loop" = "Sløjfe";
+"mainmenu.playback.show_playlist_panel" = "Vis spilleliste-panel";
+"mainmenu.playback.playlist_loop" = "Gentag spilleliste";
+"mainmenu.playback.playlist" = "Spilleliste";
+"mainmenu.playback.next_media" = "Næste medie";
+"mainmenu.playback.previous_media" = "Forrige medie";
+"mainmenu.playback.show_chapters_panel" = "Vis kapitel panel";
+"mainmenu.playback.chapters" = "Kapitel";
+"mainmenu.playback.next_chapter" = "Næste kapitel";
+"mainmenu.playback.previous_chapter" = "Forrige kapitel";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Vis videopanel";
+"mainmenu.video.cycle_video_tracks" = "Skift mellem videospor";
+"mainmenu.video.video_track" = "Videospor";
+"mainmenu.video.half_size" = "Halv størrelse";
+"mainmenu.video.normal_size" = "Faktisk størrelse";
+"mainmenu.video.normal_size_retina" = "Normal størrelse (Retina)";
+"mainmenu.video.double_size" = "Dobbelt størrelse";
+"mainmenu.video.fit_to_screen" = "Tilpas til skærm";
+"mainmenu.video.bigger_size" = "Større størrelse";
+"mainmenu.video.smaller_size" = "Mindre størrelse";
+"mainmenu.video.enter_picture_in_picture" = "Start billede-i-billede";
+"mainmenu.video.enter_full_screen" = "Start fuld skærm";
+"mainmenu.video.float_on_top" = "Flydende øverst";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Musik Tilstand";
+"mainmenu.video.aspect_ratio" = "Billedformat";
+"mainmenu.video.crop" = "Beskær";
+"mainmenu.video.rotation" = "Rotation";
+"mainmenu.video.flip" = "Vend";
+"mainmenu.video.flip.horizontal_mirror" = "Horisontalt (Spejling)";
+"mainmenu.video.flip.vertical_flip" = "Lodret (vend)";
+"mainmenu.video.deinterlace" = "Deinterlace";
+"mainmenu.video.delogo" = "Fjern vandmærke";
+"mainmenu.video.video_filters" = "Videofiltre…";
+"mainmenu.video.saved_video_filters" = "Gemte videofiltre";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Lyd";
+"mainmenu.audio.show_audio_panel" = "Vis lydpanel";
+"mainmenu.audio.cycle_audio_tracks" = "Skift mellem lydspor";
+"mainmenu.audio.audio_track" = "Lydspor";
+"mainmenu.audio.load_external_audio" = "Indlæs ekstern lyd…";
+"mainmenu.audio.volume" = "Lydstyrke:";
+"mainmenu.audio.volume_plus_5_percent" = "Volumen + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Lydstyrke + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Lydstyrke - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Lydstyrke - 1%";
+"mainmenu.audio.mute" = "Lydløs";
+"mainmenu.audio.audio_delay" = "Lydforsinkelse:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Lydforsinkelse + 0,5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Lydforsinkelse + 0,1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Lydforsinkelse - 0,5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Lydforsinkelse - 0,1s";
+"mainmenu.audio.reset_audio_delay" = "Nulstil lydforsinkelse";
+"mainmenu.audio.audio_device" = "Lydenheder";
+"mainmenu.audio.audio_filters" = "Lydfiltre…";
+"mainmenu.audio.saved_audio_filters" = "Gemte lydfiltre";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Undertekster";
+"mainmenu.subtitles.show_subtitles_panel" = "Vis undertekst-panel";
+"mainmenu.subtitles.cycle_subtitles" = "Skift mellem undertekster";
+"mainmenu.subtitles.subtitle" = "Undertekster";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Sekundær undertekst";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Åbn eksterne undertekster…";
+"mainmenu.subtitles.find_online_subtitles" = "Find undertekster på nettet…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Find undertekster på nettet fra";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Gem downloadede undertekster…";
+"mainmenu.subtitles.encoding" = "Kodning";
+"mainmenu.subtitles.scale_up" = "Skaler op";
+"mainmenu.subtitles.scale_down" = "Skaler ned";
+"mainmenu.subtitles.reset_subtitle_scale" = "Nulstil undertekst skala";
+"mainmenu.subtitles.subtitle_delay" = "Undertekst forsinkelse: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Undertekstforsinkelse + 0,5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Undertekstforsinkelse + 0,1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Undertekst forsinkelse - 0,5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Undertekstforsinkelse - 0,1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Nulstil undertekst forsinkelse";
+"mainmenu.subtitles.font" = "Skrifttype…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Vindue";
+"mainmenu.window.minimize" = "Minimer";
+"mainmenu.window.zoom" = "Zoom";
+"mainmenu.window.custom_touch_bar" = "Brugerdefineret Touch Bar…";
+"mainmenu.window.inspector" = "Inspektør";
+"mainmenu.window.log_viewer" = "Logvisning";
+"mainmenu.window.bring_all_to_front" = "Anbringelsens alle forrest";
+
+// Main Menu: Help
+"mainmenu.help" = "Hjælp";
+"mainmenu.help.iina_help" = "Hjælp til IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Hovedpunkter i udgivelsen";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Hjemmeside";
 
 "track.audio" = "Lyd";
 "track.none" = "<Intet>";

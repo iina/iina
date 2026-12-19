@@ -604,7 +604,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   func windowDidBecomeMain(_ notification: Notification) {
     PlayerCore.lastActive = player
     NowPlayingInfoManager.shared.updateInfo(withTitle: true)
-    AppDelegate.shared.menuController?.updatePluginMenu()
+    AppDelegate.shared.menuController.updatePluginMenu()
 
     NotificationCenter.default.post(name: .iinaMainWindowChanged, object: true)
   }

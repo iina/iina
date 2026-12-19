@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Reload All Plugins";
 "menu.show_plugins_panel" = "Show Plugins Panel";
 "menu.hide_plugins_panel" = "Hide Plugins Panel";
+"menu.dock_open" = "खुला…";
+"menu.dock_open_url" = "यूआरएल खोलें…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "IINA के बारे में";
+"mainmenu.iina.check_for_updates" = "अद्यतन के लिए जाँच…";
+"mainmenu.iina.preferences" = "पसंद…";
+"mainmenu.iina.services" = "सेवाएं";
+"mainmenu.iina.hide_iina" = "IINA छुपाएं";
+"mainmenu.iina.hide_others" = "दूसरों को छिपाओ";
+"mainmenu.iina.show_all" = "सब दिखाओ";
+"mainmenu.iina.quit_iina" = "IINA छोड़ दें";
+
+// Main Menu: File
+"mainmenu.file" = "फ़ाइल";
+"mainmenu.file.open" = "खुला…";
+"mainmenu.file.open_in_new_window" = "नई विंडो में खोलें…";
+"mainmenu.file.open_url" = "यूआरएल खोलें…";
+"mainmenu.file.open_url_in_new_window" = "नई विंडो में यूआरएल खोलें…";
+"mainmenu.file.open_recent" = "हाल ही में खुला";
+"mainmenu.file.open_recent.clear_menu" = "मेनू साफ़ करें";
+"mainmenu.file.new_window" = "नयी खिड़की";
+"mainmenu.file.playback_history" = "प्लेबैक इतिहास";
+"mainmenu.file.show_current_file_in_finder" = "Show Current File in Finder";
+"mainmenu.file.delete_current_file" = "करेंट फाइल को डिलीट करें";
+"mainmenu.file.save_current_playlist" = "वर्तमान प्लेलिस्ट सहेजें…";
+"mainmenu.file.close" = "बंद करे";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "संपादित करें";
+"mainmenu.edit.undo" = "पूर्ववत करें";
+"mainmenu.edit.redo" = "फिर से करना";
+"mainmenu.edit.cut" = "कट";
+"mainmenu.edit.copy" = "कॉपी";
+"mainmenu.edit.paste" = "पेस्ट";
+"mainmenu.edit.delete" = "हटाना";
+"mainmenu.edit.select_all" = "सभी का चयन करे";
+"mainmenu.edit.transformations" = "रूपांतरण";
+"mainmenu.edit.transformations.make_upper_case" = "अपर केस बनाओ";
+"mainmenu.edit.transformations.make_lower_case" = "लोअर केस बनाओ";
+"mainmenu.edit.transformations.capitalize" = "कैपिटलाइज़ करें";
+"mainmenu.edit.speech" = "भाषण";
+"mainmenu.edit.speech.start_speaking" = "बोलना शुरू करें";
+"mainmenu.edit.speech.stop_speaking" = "बोलना बंद करो";
+
+// Main Menu: Playback
+"mainmenu.playback" = "प्लेबैक";
+"mainmenu.playback.pause" = "ठहरें";
+"mainmenu.playback.stop_and_clear_playlists" = "बंद करो और प्लेलिस्ट साफ़ करो";
+"mainmenu.playback.step_forward_5s" = "आगे कदम 5s";
+"mainmenu.playback.next_frame" = "अगला फ़्रेम";
+"mainmenu.playback.step_backward_5s" = "पीछे जाओ 5s";
+"mainmenu.playback.previous_frame" = "पिछला फ्रेम";
+"mainmenu.playback.jump_to_beginning" = "शुरुआत पर जाएं";
+"mainmenu.playback.jump_to" = "पर कूदना…";
+"mainmenu.playback.speed" = "गति:";
+"mainmenu.playback.speed_up_to_2x" = "2x तक की स्पीड";
+"mainmenu.playback.speed_up_to_1_1x" = "1.1x तक की गति";
+"mainmenu.playback.speed_down_to_0_5x" = "0.5x नीचे स्पीड करें";
+"mainmenu.playback.speed_down_to_0_9x" = "0.9x नीचे स्पीड करें";
+"mainmenu.playback.reset_speed" = "गति रीसेट करें";
+"mainmenu.playback.take_a_screenshot" = "कोई स्क्रीनशॉट लें";
+"mainmenu.playback.go_to_screenshot_folder" = "स्क्रीनशॉट फोल्डर पर जाएं";
+"mainmenu.playback.advanced_screenshot" = "उन्नत स्क्रीनशॉट…";
+"mainmenu.playback.a_b_loop" = "ए-बी लूप";
+"mainmenu.playback.file_loop" = "फाइल लूप";
+"mainmenu.playback.show_playlist_panel" = "प्लेलिस्ट पैनल दिखाएं";
+"mainmenu.playback.playlist_loop" = "प्लेलिस्ट लूप";
+"mainmenu.playback.playlist" = "प्लेलिस्ट";
+"mainmenu.playback.next_media" = "अगला मीडिया";
+"mainmenu.playback.previous_media" = "पिछला मीडिया";
+"mainmenu.playback.show_chapters_panel" = "अध्याय पैनल दिखाएं";
+"mainmenu.playback.chapters" = "अध्याय";
+"mainmenu.playback.next_chapter" = "अगला अध्याय";
+"mainmenu.playback.previous_chapter" = "पिछला अध्याय";
+
+// Main Menu: Video
+"mainmenu.video" = "वीडियो";
+"mainmenu.video.show_video_panel" = "Show Video Panel";
+"mainmenu.video.cycle_video_tracks" = "साइकिल वीडियो ट्रैक्स";
+"mainmenu.video.video_track" = "वीडियो ट्रैक";
+"mainmenu.video.half_size" = "आधा आकार";
+"mainmenu.video.normal_size" = "सामान्य आकार";
+"mainmenu.video.normal_size_retina" = "सामान्य आकार (रेटिना)";
+"mainmenu.video.double_size" = "डबल आकार";
+"mainmenu.video.fit_to_screen" = "स्क्रीन में फिट";
+"mainmenu.video.bigger_size" = "बड़ा आकार";
+"mainmenu.video.smaller_size" = "छोटे आकार का";
+"mainmenu.video.enter_picture_in_picture" = "पिक्चर-इन-पिक्चर दर्ज करें";
+"mainmenu.video.enter_full_screen" = "पूर्ण स्क्रीन दर्ज करें";
+"mainmenu.video.float_on_top" = "फ्लोट ऑन टॉप";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "संगीत विधा";
+"mainmenu.video.aspect_ratio" = "आस्पेक्ट अनुपात";
+"mainmenu.video.crop" = "क्रॉप करें";
+"mainmenu.video.rotation" = "घुमाना";
+"mainmenu.video.flip" = "फ्लिप";
+"mainmenu.video.flip.horizontal_mirror" = "क्षैतिज (आईना)";
+"mainmenu.video.flip.vertical_flip" = "खड़ा (फ्लिप)";
+"mainmenu.video.deinterlace" = "डीइंटरलेस";
+"mainmenu.video.delogo" = "डीलोगो";
+"mainmenu.video.video_filters" = "वीडियो फिल्टर…";
+"mainmenu.video.saved_video_filters" = "सहेजे गए वीडियो फ़िल्टर";
+
+// Main Menu: Audio
+"mainmenu.audio" = "ऑडियो";
+"mainmenu.audio.show_audio_panel" = "Show Audio Panel";
+"mainmenu.audio.cycle_audio_tracks" = "साइकिल ऑडियो ट्रैक्स";
+"mainmenu.audio.audio_track" = "ऑडियो ट्रैक";
+"mainmenu.audio.load_external_audio" = "Load External Audio…";
+"mainmenu.audio.volume" = "ध्वनि:";
+"mainmenu.audio.volume_plus_5_percent" = "ध्वनि + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "ध्वनि + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "ध्वनि - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "ध्वनि - 1%";
+"mainmenu.audio.mute" = "म्यूट";
+"mainmenu.audio.audio_delay" = "ऑडियो विलंब:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "ऑडियो विलंब + 0.5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "ऑडियो विलंब + 0.1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "ऑडियो Delay - 0.5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "ऑडियो विलंब - 0.1s";
+"mainmenu.audio.reset_audio_delay" = "ऑडियो विलंब रीसेट करें";
+"mainmenu.audio.audio_device" = "ऑडियो युक्ति";
+"mainmenu.audio.audio_filters" = "ऑडियो फिल्टर…";
+"mainmenu.audio.saved_audio_filters" = "सहेजे गए ऑडियो फ़िल्टर";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "उपशीर्षक";
+"mainmenu.subtitles.show_subtitles_panel" = "Show Subtitles Panel";
+"mainmenu.subtitles.cycle_subtitles" = "साइकिल उपशीर्षक";
+"mainmenu.subtitles.subtitle" = "उपशीर्षक";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Secondary Subtitle";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "बाहरी उपशीर्षक लोड करें…";
+"mainmenu.subtitles.find_online_subtitles" = "ऑनलाइन उपशीर्षक खोजें…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Find Online Subtitles from";
+"mainmenu.subtitles.save_downloaded_subtitle" = "डाउनलोड किए गए उपशीर्षक को सहेजें…";
+"mainmenu.subtitles.encoding" = "एन्कोडिंग";
+"mainmenu.subtitles.scale_up" = "स्केल अप";
+"mainmenu.subtitles.scale_down" = "घटाना";
+"mainmenu.subtitles.reset_subtitle_scale" = "उपशीर्षक स्केल को रीसेट करें";
+"mainmenu.subtitles.subtitle_delay" = "उपशीर्षक विलंब: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "उपशीर्षक विलंब + 0.5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "उपशीर्षक देरी + 0.1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "उपशीर्षक देरी - 0.5s ";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "उपशीर्षक विलंब - 0.1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "उपशीर्षक विलंब को रीसेट करें";
+"mainmenu.subtitles.font" = "फ़ॉन्ट…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "खिड़की";
+"mainmenu.window.minimize" = "छोटा करना";
+"mainmenu.window.zoom" = "ज़ूम";
+"mainmenu.window.custom_touch_bar" = "कस्टम टच बार…";
+"mainmenu.window.inspector" = "इंस्पेक्टर";
+"mainmenu.window.log_viewer" = "Log Viewer";
+"mainmenu.window.bring_all_to_front" = "सभी को सामने लाओ";
+
+// Main Menu: Help
+"mainmenu.help" = "मदद";
+"mainmenu.help.iina_help" = "IINA सहायता";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "वेबसाइट";
 
 "track.audio" = "ऑडियो";
 "track.none" = "<कोई नहीं>";

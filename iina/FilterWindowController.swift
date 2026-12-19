@@ -150,8 +150,8 @@ class FilterWindowController: NSWindowController, NSWindowDelegate {
   }
 
   private func syncSavedFilter() {
+    // The saved filters menus observe this preference and rebuild themselves.
     Preference.set(savedFilters.map { $0.toDict() }, for: filterType == MPVProperty.af ? .savedAudioFilters : .savedVideoFilters)
-    AppDelegate.shared.menuController?.updateSavedFilters(forType: filterType, from: savedFilters)
     UserDefaults.standard.synchronize()
   }
 

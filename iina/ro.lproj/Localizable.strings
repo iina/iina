@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Reîncarcă toate extensiile";
 "menu.show_plugins_panel" = "Afișează panoul de extensii";
 "menu.hide_plugins_panel" = "Ascunde panoul de extensii";
+"menu.dock_open" = "Deschide…";
+"menu.dock_open_url" = "Deschide URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Despre IINA";
+"mainmenu.iina.check_for_updates" = "Caută versiuni noi…";
+"mainmenu.iina.preferences" = "Preferințe…";
+"mainmenu.iina.services" = "Servicii";
+"mainmenu.iina.hide_iina" = "Ascunde IINA";
+"mainmenu.iina.hide_others" = "Ascunde restul";
+"mainmenu.iina.show_all" = "Afișează tot";
+"mainmenu.iina.quit_iina" = "Termină IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Fișier";
+"mainmenu.file.open" = "Deschide…";
+"mainmenu.file.open_in_new_window" = "Deschide în fereastră nouă…";
+"mainmenu.file.open_url" = "Deschide URL…";
+"mainmenu.file.open_url_in_new_window" = "Deschide URL în fereastră nouă…";
+"mainmenu.file.open_recent" = "Deschise recent";
+"mainmenu.file.open_recent.clear_menu" = "Șterge meniu";
+"mainmenu.file.new_window" = "Fereastră nouă…";
+"mainmenu.file.playback_history" = "Istoric de redare";
+"mainmenu.file.show_current_file_in_finder" = "Arată fișierul curent în Finder";
+"mainmenu.file.delete_current_file" = "Șterge fișierul curent";
+"mainmenu.file.save_current_playlist" = "Salvează lista de redare curentă";
+"mainmenu.file.close" = "Închide fereastra";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Editare";
+"mainmenu.edit.undo" = "Anulează";
+"mainmenu.edit.redo" = "Refă";
+"mainmenu.edit.cut" = "Taie";
+"mainmenu.edit.copy" = "Copiază";
+"mainmenu.edit.paste" = "Lipește";
+"mainmenu.edit.delete" = "Șterge";
+"mainmenu.edit.select_all" = "Selectează tot";
+"mainmenu.edit.transformations" = "Transformări";
+"mainmenu.edit.transformations.make_upper_case" = "Litere majuscule";
+"mainmenu.edit.transformations.make_lower_case" = "Litere minuscule";
+"mainmenu.edit.transformations.capitalize" = "Inițială cu majusculă";
+"mainmenu.edit.speech" = "Enunțare";
+"mainmenu.edit.speech.start_speaking" = "Pornește enunțarea";
+"mainmenu.edit.speech.stop_speaking" = "Oprește enunțarea";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Redare";
+"mainmenu.playback.pause" = "Pauză";
+"mainmenu.playback.stop_and_clear_playlists" = "Oprește și sterge lista de redare";
+"mainmenu.playback.step_forward_5s" = "Sari înainte 5s";
+"mainmenu.playback.next_frame" = "Cadrul următor";
+"mainmenu.playback.step_backward_5s" = "Sari înapoi 5s";
+"mainmenu.playback.previous_frame" = "Cadrul precedent";
+"mainmenu.playback.jump_to_beginning" = "Sari la început";
+"mainmenu.playback.jump_to" = "Sari la…";
+"mainmenu.playback.speed" = "Viteză:";
+"mainmenu.playback.speed_up_to_2x" = "Accelerează la 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Accelerează la 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Încetinește la 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Încetinește la 0,9x";
+"mainmenu.playback.reset_speed" = "Resetează viteza";
+"mainmenu.playback.take_a_screenshot" = "Fă o captură de ecran";
+"mainmenu.playback.go_to_screenshot_folder" = "Mergi la dosarul cu capturi de ecran";
+"mainmenu.playback.advanced_screenshot" = "Captură de ecran avansată";
+"mainmenu.playback.a_b_loop" = "Buclă A-B";
+"mainmenu.playback.file_loop" = "Buclă de fișiere";
+"mainmenu.playback.show_playlist_panel" = "Arată panoul Listă de redare";
+"mainmenu.playback.playlist_loop" = "Redă ciclic lista de redare";
+"mainmenu.playback.playlist" = "Listă de redare";
+"mainmenu.playback.next_media" = "Elementul media următor";
+"mainmenu.playback.previous_media" = "Elementul media precedent";
+"mainmenu.playback.show_chapters_panel" = "Afilșează panoul Capitole";
+"mainmenu.playback.chapters" = "Capitole";
+"mainmenu.playback.next_chapter" = "Capitolul următor";
+"mainmenu.playback.previous_chapter" = "Capitolul precedent";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Arată panoul Video";
+"mainmenu.video.cycle_video_tracks" = "Redă ciclic pistele video";
+"mainmenu.video.video_track" = "Pistă video";
+"mainmenu.video.half_size" = "Dimensiune pe jumătate";
+"mainmenu.video.normal_size" = "Dimensiune normală";
+"mainmenu.video.normal_size_retina" = "Dimensiune normală (Retina)";
+"mainmenu.video.double_size" = "Dimensiune dublată";
+"mainmenu.video.fit_to_screen" = "Potrivește la ecran";
+"mainmenu.video.bigger_size" = "Dimensiune mai mare";
+"mainmenu.video.smaller_size" = "Dimensiune mai mică";
+"mainmenu.video.enter_picture_in_picture" = "Intră în Picture-in-Picture";
+"mainmenu.video.enter_full_screen" = "Intră în mod Ecran complet";
+"mainmenu.video.float_on_top" = "Rămâne deasupra";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Mod Muzică";
+"mainmenu.video.aspect_ratio" = "Raport de aspect";
+"mainmenu.video.crop" = "Decupează";
+"mainmenu.video.rotation" = "Rotație";
+"mainmenu.video.flip" = "Răstoarnă";
+"mainmenu.video.flip.horizontal_mirror" = "Orizontal (oglindește)";
+"mainmenu.video.flip.vertical_flip" = "Vertical (răsturnat)";
+"mainmenu.video.deinterlace" = "Deîntrețesere";
+"mainmenu.video.delogo" = "Delogo";
+"mainmenu.video.video_filters" = "Filtre video…";
+"mainmenu.video.saved_video_filters" = "Filtre video salvate";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Audio";
+"mainmenu.audio.show_audio_panel" = "Arată panoul Audio";
+"mainmenu.audio.cycle_audio_tracks" = "Redă ciclic pistele audio";
+"mainmenu.audio.audio_track" = "Pistă audio";
+"mainmenu.audio.load_external_audio" = "Încărcați audio extern…";
+"mainmenu.audio.volume" = "Volum:";
+"mainmenu.audio.volume_plus_5_percent" = "Volum +5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volum +1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volum -5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volum -1%";
+"mainmenu.audio.mute" = "Mut";
+"mainmenu.audio.audio_delay" = "Întârziere audio:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Întârziere audio +0,5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Întârziere audio +0,1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Întârziere audio -0,5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Întârziere audio -0,1s";
+"mainmenu.audio.reset_audio_delay" = "Resetează întârzierea audio";
+"mainmenu.audio.audio_device" = "Dispozitiv audio";
+"mainmenu.audio.audio_filters" = "Filtre audio…";
+"mainmenu.audio.saved_audio_filters" = "Filtre audio salvate";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Subtitrări";
+"mainmenu.subtitles.show_subtitles_panel" = "Arată panoul Subtitrări";
+"mainmenu.subtitles.cycle_subtitles" = "Parcurge ciclic subtitrările";
+"mainmenu.subtitles.subtitle" = "Subtitrare";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Subtitrări secundare";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Încarcă subtitrare externă…";
+"mainmenu.subtitles.find_online_subtitles" = "Găsește subtitrări online…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Găsește subtitrări online din";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Salvează subtitrările descărcate…";
+"mainmenu.subtitles.encoding" = "Codare";
+"mainmenu.subtitles.scale_up" = "Mărește subtitrarea";
+"mainmenu.subtitles.scale_down" = "Micșorează subtitrarea";
+"mainmenu.subtitles.reset_subtitle_scale" = "Resetează dimensiunea subtitrării";
+"mainmenu.subtitles.subtitle_delay" = "Întârziere subtitrare:";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Întârziere subtitrare +0,5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Întârziere subtitrare +0,1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Întârziere subtitrare -0,5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Întârziere subtitrare -0,1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Resetează întârzierea subtitrării";
+"mainmenu.subtitles.font" = "Font…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Fereastră";
+"mainmenu.window.minimize" = "Minimizează";
+"mainmenu.window.zoom" = "Mărește";
+"mainmenu.window.custom_touch_bar" = "Personalizează Touch Bar…";
+"mainmenu.window.inspector" = "Inspector";
+"mainmenu.window.log_viewer" = "Vizualizare jurnal";
+"mainmenu.window.bring_all_to_front" = "Adu tot în față";
+
+// Main Menu: Help
+"mainmenu.help" = "Ajutor";
+"mainmenu.help.iina_help" = "Ajutor IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Site";
 
 "track.audio" = "Audio";
 "track.none" = "<None>";

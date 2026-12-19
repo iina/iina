@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Reload All Plugins";
 "menu.show_plugins_panel" = "Show Plugins Panel";
 "menu.hide_plugins_panel" = "Hide Plugins Panel";
+"menu.dock_open" = "Otvori…";
+"menu.dock_open_url" = "Otvori URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "O aplikaciji IINA";
+"mainmenu.iina.check_for_updates" = "Proveri da li postoje ažuriranja…";
+"mainmenu.iina.preferences" = "Željene postavke…";
+"mainmenu.iina.services" = "Usluge";
+"mainmenu.iina.hide_iina" = "Sakrij aplikaciju IINA";
+"mainmenu.iina.hide_others" = "Sakrij druge";
+"mainmenu.iina.show_all" = "Prikaži sve";
+"mainmenu.iina.quit_iina" = "Napusti IINA-u";
+
+// Main Menu: File
+"mainmenu.file" = "Datoteka";
+"mainmenu.file.open" = "Otvori…";
+"mainmenu.file.open_in_new_window" = "Otvori u novom prozoru…";
+"mainmenu.file.open_url" = "Otvori URL adrеsu…";
+"mainmenu.file.open_url_in_new_window" = "Otvori URL u novom prozoru…";
+"mainmenu.file.open_recent" = "Otvori nedavnu stavku";
+"mainmenu.file.open_recent.clear_menu" = "Obriši meni";
+"mainmenu.file.new_window" = "Novi prozor";
+"mainmenu.file.playback_history" = "Istorija reprodukcije";
+"mainmenu.file.show_current_file_in_finder" = "Prikaži datoteku u Finder-u";
+"mainmenu.file.delete_current_file" = "Izbriši trenutnu datoteku";
+"mainmenu.file.save_current_playlist" = "Sačuvaj trenutnu plejlistu…";
+"mainmenu.file.close" = "Zatvori";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Uredi";
+"mainmenu.edit.undo" = "Opozovi";
+"mainmenu.edit.redo" = "Ponovi radnju";
+"mainmenu.edit.cut" = "Iseci";
+"mainmenu.edit.copy" = "Kopiraj";
+"mainmenu.edit.paste" = "Nalepi";
+"mainmenu.edit.delete" = "Izbriši";
+"mainmenu.edit.select_all" = "Izaberi sve";
+"mainmenu.edit.transformations" = "Transformacije";
+"mainmenu.edit.transformations.make_upper_case" = "Velika slova";
+"mainmenu.edit.transformations.make_lower_case" = "Mala slova";
+"mainmenu.edit.transformations.capitalize" = "Velikim slovima";
+"mainmenu.edit.speech" = "Govor";
+"mainmenu.edit.speech.start_speaking" = "Započni govor";
+"mainmenu.edit.speech.stop_speaking" = "Prekini govor";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Reprodukcija";
+"mainmenu.playback.pause" = "Pauziraj";
+"mainmenu.playback.stop_and_clear_playlists" = "Zaustavi i obriši plejlistu";
+"mainmenu.playback.step_forward_5s" = "Korak unapred 5s";
+"mainmenu.playback.next_frame" = "Naredni kadar";
+"mainmenu.playback.step_backward_5s" = "Korak unazad 5s";
+"mainmenu.playback.previous_frame" = "Prethodni kadar";
+"mainmenu.playback.jump_to_beginning" = "Pređi na početak";
+"mainmenu.playback.jump_to" = "Pređi na…";
+"mainmenu.playback.speed" = "Brzina:";
+"mainmenu.playback.speed_up_to_2x" = "Ubrzaj do 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Ubrzaj za 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Uspori na 0,5 x";
+"mainmenu.playback.speed_down_to_0_9x" = "Uspori za 0,9 x";
+"mainmenu.playback.reset_speed" = "Poništi brzinu";
+"mainmenu.playback.take_a_screenshot" = "Napravi snimak еkrana";
+"mainmenu.playback.go_to_screenshot_folder" = "Idi u fasciklu sa snimcima ekrana";
+"mainmenu.playback.advanced_screenshot" = "Napredan snimak ekrana…";
+"mainmenu.playback.a_b_loop" = "A-B petlja";
+"mainmenu.playback.file_loop" = "Ponavljaj datoteku";
+"mainmenu.playback.show_playlist_panel" = "Prikaži tablu plejliste";
+"mainmenu.playback.playlist_loop" = "Ponavljanje plejliste";
+"mainmenu.playback.playlist" = "Plejlista";
+"mainmenu.playback.next_media" = "Naredna datoteka";
+"mainmenu.playback.previous_media" = "Prethodna datoteka";
+"mainmenu.playback.show_chapters_panel" = "Prikaži tablu Poglavlja";
+"mainmenu.playback.chapters" = "Poglavlja";
+"mainmenu.playback.next_chapter" = "Naredno poglavlje";
+"mainmenu.playback.previous_chapter" = "Prethodno poglavlje";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Prikaži tablu Video";
+"mainmenu.video.cycle_video_tracks" = "Listaj video-zapise";
+"mainmenu.video.video_track" = "Video-zapis";
+"mainmenu.video.half_size" = "Pola veličine";
+"mainmenu.video.normal_size" = "Normalna veličina";
+"mainmenu.video.normal_size_retina" = "Normalna veličina (Retina)";
+"mainmenu.video.double_size" = "Dvostruka veličina";
+"mainmenu.video.fit_to_screen" = "Uklopi u ekran";
+"mainmenu.video.bigger_size" = "Uvećaj prikaz";
+"mainmenu.video.smaller_size" = "Umanji prikaz";
+"mainmenu.video.enter_picture_in_picture" = "Uđi u režim slike u slici";
+"mainmenu.video.enter_full_screen" = "Uđi u režim celog ekrana";
+"mainmenu.video.float_on_top" = "Zadrži u prvom planu";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Muzički režim";
+"mainmenu.video.aspect_ratio" = "Odnos širina/visina";
+"mainmenu.video.crop" = "Izreži";
+"mainmenu.video.rotation" = "Rotacija";
+"mainmenu.video.flip" = "Preokreni";
+"mainmenu.video.flip.horizontal_mirror" = "Horizontalno (preslikavanje)";
+"mainmenu.video.flip.vertical_flip" = "Vertikalno (preokretanje)";
+"mainmenu.video.deinterlace" = "Rasplitanje";
+"mainmenu.video.delogo" = "Ukloni logotip";
+"mainmenu.video.video_filters" = "Video-filteri…";
+"mainmenu.video.saved_video_filters" = "Sačuvani video-filteri";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Zvuk";
+"mainmenu.audio.show_audio_panel" = "Prikaži tablu Audio";
+"mainmenu.audio.cycle_audio_tracks" = "Listaj zvučne zapise";
+"mainmenu.audio.audio_track" = "Zvučni zapis";
+"mainmenu.audio.load_external_audio" = "Učitaj spoljni zvučni zapis…";
+"mainmenu.audio.volume" = "Jačina zvuka:";
+"mainmenu.audio.volume_plus_5_percent" = "Jačina zvuka + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Jačina zvuka + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Jačina zvuka - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Jačina zvuka - 1%";
+"mainmenu.audio.mute" = "Isključi zvuk";
+"mainmenu.audio.audio_delay" = "Kašnjenje zvuka:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Kašnjenje zvuka + 0,5 s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Kašnjenje zvuka + 0,1 s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Kašnjenje zvuka + 0,5 s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Kašnjenje zvuka - 0,1 s";
+"mainmenu.audio.reset_audio_delay" = "Poništi kašnjenje zvuka";
+"mainmenu.audio.audio_device" = "Audio-uređaj";
+"mainmenu.audio.audio_filters" = "Audio-filteri…";
+"mainmenu.audio.saved_audio_filters" = "Sačuvani audio-filteri";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Titlovi";
+"mainmenu.subtitles.show_subtitles_panel" = "Prikaži tablu Titlovi";
+"mainmenu.subtitles.cycle_subtitles" = "Listaj titlove";
+"mainmenu.subtitles.subtitle" = "Titl";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Drugi titl";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Učitaj spoljni titl…";
+"mainmenu.subtitles.find_online_subtitles" = "Pronađi titlove na mreži…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Pronađi titlove na mreži s lokacije";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Sačuvaj preuzeti titl…";
+"mainmenu.subtitles.encoding" = "Kodiranje";
+"mainmenu.subtitles.scale_up" = "Povećaj razmeru";
+"mainmenu.subtitles.scale_down" = "Smanji razmeru";
+"mainmenu.subtitles.reset_subtitle_scale" = "Poništi razmeru titla";
+"mainmenu.subtitles.subtitle_delay" = "Kašnjenje titla: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Kašnjenje titla + 0,5 s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Kašnjenje titla + 0,1 s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Kašnjenje titla - 0,5 s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Kašnjenje titla - 0,1 s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Poništi razmeru titla";
+"mainmenu.subtitles.font" = "Font…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Prozor";
+"mainmenu.window.minimize" = "Umanji";
+"mainmenu.window.zoom" = "Uvеćanjе";
+"mainmenu.window.custom_touch_bar" = "Prilagodi Touch Bar…";
+"mainmenu.window.inspector" = "Nadzornik";
+"mainmenu.window.log_viewer" = "Log Viewer";
+"mainmenu.window.bring_all_to_front" = "Postavi sve napred";
+
+// Main Menu: Help
+"mainmenu.help" = "Pomoć";
+"mainmenu.help.iina_help" = "Pomoć za aplikaciju IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Veb-sajt";
 
 "track.audio" = "Zvuk";
 "track.none" = "<None>";

@@ -74,52 +74,47 @@ fileprivate func sameKeyAction(_ lhs: [String], _ rhs: [String], _ normalizeLast
 /// Declared on items in `MainMenuBuilder` with `keyBinding(iina:)` / `keyBinding(mpv:...)`, and applied by
 /// `MenuController.updateKeyEquivalentsFrom(_:)`.
 struct MenuKeyBinding {
-  /// Whether `action` is an IINA command rather than an mpv command.
   let isIINACommand: Bool
-  /// The command, split into its arguments.
   let action: [String]
-  /// Whether the last argument of `action` is compared as a number.
+  // Whether the last argument of `action` is parsed as a number.
   let normalizeLastNum: Bool
-  /// If set, a key binding whose last argument is in this range also matches, and the item adopts that value.
+  // If set, a key binding whose last argument is in this range also matches, and the item adopts that value.
   let numRange: ClosedRange<Double>?
-  /// Localization key of a format string for the item's title, filled in with the matched value.
-  let titleFormatKey: String?
+  let l10nKey: String?
 }
 
-/// An item of the main menu. `MainMenuBuilder` creates all its items with this class.
+/// `MainMenuBuilder` creats all menu items with this class.
 final class MainMenuItem: NSMenuItem {
-  /// The key bindings this item takes its key equivalent from.
   var declaredKeyBinding: MenuKeyBinding?
-  /// Called with this item when the menu containing it is about to open, to update its title, state etc.
+  /// This array stores update functions to update the menu item before showing. There are 3 possible functions:
+  /// 1. `.title { ... }` returns a string and sets the menu item title.
+  /// 2. `.isChecked { ... }` returns a Bool and sets the check mark.
+  /// 3. `.onUpdate { item in ... }`. This is the generic one which can do anything.
   var updates: [@MainActor (NSMenuItem) -> Void] = []
 }
 
-/// A menu that updates itself when it opens. `MainMenuBuilder` creates all its submenus with this class and makes
-/// `MenuController` their delegate, which calls `onOpen`, then each `MainMenuItem`'s `updates`, then `isItemChecked`
-/// from `menuWillOpen(_:)`.
+/// `MainMenuBuilder` creates all its submenus with this class.
 final class UpdatingMenu: NSMenu {
-  /// Called when the menu is about to open.
+  /// This function is called before opening the menu. Can be used to rebuild the menu.
   var onOpen: (@MainActor (NSMenu) -> Void)?
-  /// If set, called for each item after `onOpen` to decide whether the item is checked.
+  /// If set, called for each item in the menu to decide whether the item is checked.
   var isItemChecked: (@MainActor (NSMenuItem) -> Bool)?
-  /// Keeps a preference observer that rebuilds this menu alive. See `MainMenuBuilder`'s `rebuild(on:_:)`.
+  /// Keeps a preference observer that rebuilds this menu.
   var preferenceObserver: Preference.Observer?
 }
 
 class MenuController: NSObject, NSMenuDelegate {
-
   /// The hidden menu holding extra items for key bindings, see `updateKeyEquivalentsFrom(_:)`.
-  weak var otherKeyBindingsMenu: NSMenu!
+  let otherKeyBindingsMenu = UpdatingMenu()
   /// The Plugin menu, rebuilt by `updatePluginMenu()` whenever plugins or the active player change.
-  weak var pluginMenu: NSMenu!
+  let pluginMenu = UpdatingMenu()
 
   /// If `true` then all menu items are disabled.
   private var isDisabled = false
 
   // MARK: - Update Menus
 
-  // These are called by `MainMenuBuilder`-declared menus when they open, see `UpdatingMenu.onOpen`.
-
+  // These are called by `MainMenuBuilder`-declared menus when they open.
   func updatePlaylist(_ playlistMenu: NSMenu) {
     playlistMenu.removeAllItems()
     PlayerCore.active.info.$playlist.withLock { playlist in
@@ -185,7 +180,6 @@ class MenuController: NSObject, NSMenuDelegate {
                                 action: #selector(MainMenuActionHandler.menuFindOnlineSub(_:)))
   }
 
-  /// Checks the items of a saved filters menu whose filter is active.
   func updateSavedFilterStates(_ menu: NSMenu, type: String) {
     let filters = PlayerCore.active.mpv.getFilters(type)
     for item in menu.items {
@@ -320,6 +314,11 @@ class MenuController: NSObject, NSMenuDelegate {
 
   // MARK: - Menu delegate
 
+  /// In this delegate, the updating functions are called in the following order:
+  /// 1. The submenu-level `onOpen` is called to rebuild the menu.
+  /// 2. Iterate all menu items, and call their update functions in `updates`.
+  /// 3. The submenu-level `isItemChecked` is called to add tick mark to the correc item.
+  /// All of these functions are optional.
   func menuWillOpen(_ menu: NSMenu) {
     // If all menu items are disabled do not update the menus.
     guard !isDisabled, let menu = menu as? UpdatingMenu else { return }
@@ -336,7 +335,6 @@ class MenuController: NSObject, NSMenuDelegate {
 
   // MARK: - Others
 
-  /// Fills a saved filters menu with the saved filters of `type` from preferences.
   func updateSavedFilters(_ menu: NSMenu, type: String) {
     let isVideo = type == MPVProperty.vf
     let filters = Preference.array(for: isVideo ? .savedVideoFilters : .savedAudioFilters)?.compactMap(SavedFilter.init(dict:)) ?? []
@@ -382,7 +380,7 @@ class MenuController: NSObject, NSMenuDelegate {
             kbMenuItem = menuItem
             didBindMenuItem = true
           }
-          updateMenuItem(kbMenuItem, kEqv: kEqv, kMdf: kMdf, titleFormatKey: binding.titleFormatKey, value: value, extraData: extraData)
+          updateMenuItem(kbMenuItem, kEqv: kEqv, kMdf: kMdf, l10nKey: binding.l10nKey, value: value, extraData: extraData)
         }
       }
 
@@ -394,7 +392,7 @@ class MenuController: NSObject, NSMenuDelegate {
         // An "alternate" menu item appear is intended to replace a "normal" menu item in the menu if its modifier key is held down
         // (typically Option). But this key needs to be specified in its modifier flags, or the item may never appear.
         let modifiers: NSEvent.ModifierFlags = menuItem.isAlternate ? [.option] : []
-        updateMenuItem(menuItem, kEqv: "", kMdf: modifiers, titleFormatKey: binding.titleFormatKey, value: value, extraData: extraData)
+        updateMenuItem(menuItem, kEqv: "", kMdf: modifiers, l10nKey: binding.l10nKey, value: value, extraData: extraData)
       }
     }
 
@@ -424,12 +422,12 @@ class MenuController: NSObject, NSMenuDelegate {
 
   /// Updates the key equivalent of the given menu item.
   /// May also update its title and representedObject, for items which can change based on some param value(s).
-  private func updateMenuItem(_ menuItem: NSMenuItem, kEqv: String, kMdf: NSEvent.ModifierFlags, titleFormatKey: String?, value: Double?, extraData: Any?) {
+  private func updateMenuItem(_ menuItem: NSMenuItem, kEqv: String, kMdf: NSEvent.ModifierFlags, l10nKey: String?, value: Double?, extraData: Any?) {
     menuItem.keyEquivalent = kEqv
     menuItem.keyEquivalentModifierMask = kMdf
 
-    if let value, let titleFormatKey {
-      menuItem.title = String(format: NSLocalizedString(titleFormatKey, comment: ""), abs(value).groupedStringUpTo6Decimals)
+    if let value, let l10nKey {
+      menuItem.title = String(format: NSLocalizedString(l10nKey, comment: ""), abs(value).groupedStringUpTo6Decimals)
       if let extraData {
         menuItem.representedObject = (value, extraData)
       } else {

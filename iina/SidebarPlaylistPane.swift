@@ -9,11 +9,6 @@
 fileprivate let PrefixMinLength = 7
 fileprivate let FilenameMinLength = 12
 
-fileprivate let MenuItemTagCut = 601
-fileprivate let MenuItemTagCopy = 602
-fileprivate let MenuItemTagPaste = 603
-fileprivate let MenuItemTagDelete = 604
-
 
 fileprivate let ui = UIHelper.shared
 
@@ -479,10 +474,10 @@ extension SidebarPlaylistPane: NSTableViewDelegate, NSTableViewDataSource {
 
 extension SidebarPlaylistPane: NSMenuDelegate, NSMenuItemValidation {
   func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-    switch menuItem.tag {
-    case MenuItemTagCut, MenuItemTagCopy, MenuItemTagDelete:
+    switch menuItem.action {
+    case #selector(cut(_:)), #selector(copy(_:)), #selector(delete(_:)):
       return tableView.selectedRow != -1
-    case MenuItemTagPaste:
+    case #selector(paste(_:)):
       return NSPasteboard.general.types?.contains(.nsFilenames) ?? false
     default:
       return menuItem.isEnabled

@@ -642,6 +642,15 @@ Nočné zostavy sa neodporúčajú používať ako denný ovládač. V súčasno
 
 "filter.video_filters" = "Video Filtre";
 "filter.audio_filters" = "Zvukové Filtre";
+"filter.save" = "Uložiť";
+"filter.add" = "Pridať";
+"filter.saved_filters" = "Uložené filtre";
+"filter.save_filter" = "Uložiť filter";
+"filter.save_description" = "Uložením filtra ho neskôr môžete povoliť alebo zakázať a tiež mu môžete priradiť klávesovú skratku.";
+"filter.edit_filter" = "Upraviť filter";
+"filter.name" = "Názov:";
+"filter.filter_string" = "Filtrovať text:";
+"filter.shortcut_key" = "Klávesová skratka:";
 
 "hwdec.no" = "Vypnúť Hardvérové Dekódovanie.";
 "hwdec.auto" = "Zapnúť Hardvérové Dekódovanie. Avšak, väčšina video filtrov nebude fungovať.";

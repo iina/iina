@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofilter";
 "filter.audio_filters" = "Ljudfilter";
+"filter.save" = "Spara";
+"filter.add" = "Lägg till";
+"filter.saved_filters" = "Sparade filter";
+"filter.save_filter" = "Spara filter";
+"filter.save_description" = "Genom att spara ett filter kan du enkelt aktivera och avaktivera det och till och med ge det ett kortkommando.";
+"filter.edit_filter" = "Redigera filter";
+"filter.name" = "Namn:";
+"filter.filter_string" = "Filtersträng:";
+"filter.shortcut_key" = "Snabbtangent:";
 
 "hwdec.no" = "Avaktivera hårdvaruavkodning.";
 "hwdec.auto" = "Aktivera hårdvaruavkodning. De flesta videofiltren kommer dock inte att fungera ordentligt.";

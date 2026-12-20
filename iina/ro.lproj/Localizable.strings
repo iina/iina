@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Filtre video";
 "filter.audio_filters" = "Filtre audio";
+"filter.save" = "Salvează";
+"filter.add" = "Adaugă";
+"filter.saved_filters" = "Filtre Salvate";
+"filter.save_filter" = "Salvează Filtru";
+"filter.save_description" = "Salvând un filtru, îl poți activa sau dezactiva convenabil sau chiar să îi atribui o tastă drept comandă rapidă.";
+"filter.edit_filter" = "Editează Filtru";
+"filter.name" = "Nume:";
+"filter.filter_string" = "Șir Filtru:";
+"filter.shortcut_key" = "Tastă Comandă rapidă:";
 
 "hwdec.no" = "Dezactivează decodarea hardware.";
 "hwdec.auto" = "Activează decodarea hardware. Cu toate acestea, multe filtre video nu vor funcționa corect.";

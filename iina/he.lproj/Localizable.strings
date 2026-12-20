@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "מסנני וידאו";
 "filter.audio_filters" = "מסנני שמע";
+"filter.save" = "שמירה";
+"filter.add" = "הוספה";
+"filter.saved_filters" = "מסננים שמורים";
+"filter.save_filter" = "שמור מסנן";
+"filter.save_description" = "באמצעות שמירת מסנן, תוכל להפעיל ולבטל אותו בנוחות ולהקצות לו קיצור מקשים.";
+"filter.edit_filter" = "ערוך מסנן";
+"filter.name" = "שם:";
+"filter.filter_string" = "מחרוזת מסנן:";
+"filter.shortcut_key" = "מקש קיצור:";
 
 "hwdec.no" = "השבת פענוח חומרה.";
 "hwdec.auto" = "אפשר פענוח חומרה, אך רוב מסנני הווידאו לא יפעלו כראוי.";

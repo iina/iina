@@ -653,6 +653,15 @@
 
 "filter.video_filters" = "視訊濾鏡";
 "filter.audio_filters" = "音訊濾鏡";
+"filter.save" = "儲存";
+"filter.add" = "加入";
+"filter.saved_filters" = "已儲存濾鏡";
+"filter.save_filter" = "儲存濾鏡";
+"filter.save_description" = "儲存濾鏡後，您可以快速啟用/停用它，或為其新增快速鍵。";
+"filter.edit_filter" = "編輯濾鏡";
+"filter.name" = "名稱：";
+"filter.filter_string" = "濾鏡字串：";
+"filter.shortcut_key" = "快速鍵：";
 
 "hwdec.no" = "停用硬體解碼。";
 "hwdec.auto" = "啟用硬體解碼。但是，大多數視訊濾鏡無法正常運作。";

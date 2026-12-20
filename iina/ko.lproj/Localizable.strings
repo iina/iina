@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "비디오 필터";
 "filter.audio_filters" = "오디오 필터";
+"filter.save" = "저장";
+"filter.add" = "추가";
+"filter.saved_filters" = "저장된 필터";
+"filter.save_filter" = "필터 저장";
+"filter.save_description" = "필터를 저장하여 간편하게 사용하거나 사용하지 않게 할 수 있으며,\n단축키를 할당할 수도 있습니다.";
+"filter.edit_filter" = "필터 편집";
+"filter.name" = "필터 이름:";
+"filter.filter_string" = "필터 설정 문자열:";
+"filter.shortcut_key" = "단축키 지정:";
 
 "hwdec.no" = "하드웨어 디코딩을 사용하지 않습니다.";
 "hwdec.auto" = "하드웨어 디코딩을 사용합니다.\n비디오 필터 대부분을 사용할 수 없게 됩니다.";

@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Video-filteri";
 "filter.audio_filters" = "Audio-filteri";
+"filter.save" = "Sačuvaj";
+"filter.add" = "Dodaj";
+"filter.saved_filters" = "Sačuvani filteri";
+"filter.save_filter" = "Sačuvaj filter";
+"filter.save_description" = "Kada sačuvate filter, možete ga lako omogućiti ili onemogućiti ili mu čak dodeliti tastersku prečicu.";
+"filter.edit_filter" = "Izmeni filter";
+"filter.name" = "Naziv:";
+"filter.filter_string" = "Niska filtera:";
+"filter.shortcut_key" = "Tasterska prečica:";
 
 "hwdec.no" = "Onemogući hardversko dekodiranje.";
 "hwdec.auto" = "Omogućite hardversko dekodiranje. Međutim, većina video-filtera neće ispravno funkcionisati.";

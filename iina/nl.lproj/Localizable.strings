@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofilters";
 "filter.audio_filters" = "Audiofilters";
+"filter.save" = "Bewaar";
+"filter.add" = "Voeg toe";
+"filter.saved_filters" = "Opgeslagen filters";
+"filter.save_filter" = "Sla filter op";
+"filter.save_description" = "Door een filter op te slaan kun je deze makkelijk in- en uitschakelen, en een toetscombinatie toewijzen.";
+"filter.edit_filter" = "Bewerk filter";
+"filter.name" = "Naam:";
+"filter.filter_string" = "Filtertekst:";
+"filter.shortcut_key" = "Toetscombinatie:";
 
 "hwdec.no" = "Zonder hardware-acceleratie heeft IINA meer energie nodig, en presteert het mogelijk minder optimaal.";
 "hwdec.auto" = "Met Automatisch maakt IINA automatisch gebruik van hardware-acceleratie. Dat levert een hoge prestatie op voor relatief weinig energie. Deze optie biedt geen ondersteuning voor software-gebaseerde videofilters.";

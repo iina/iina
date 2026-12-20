@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofilter";
 "filter.audio_filters" = "Audiofilter";
+"filter.save" = "Sichern";
+"filter.add" = "Hinzufügen";
+"filter.saved_filters" = "Gesicherte Filter";
+"filter.save_filter" = "Filter sichern";
+"filter.save_description" = "Sicherst du einen Filter, kann er bequem aktiviert/deaktiviert und einem Kurzbefehl zugewiesen werden.";
+"filter.edit_filter" = "Filter bearbeiten";
+"filter.name" = "Name:";
+"filter.filter_string" = "Filtertext:";
+"filter.shortcut_key" = "Kurzbefehl:";
 
 "hwdec.no" = "Hardwaredecoding deaktiviert.";
 "hwdec.auto" = "Hardwaredecoding aktiviert. Die meisten Videofilter werden nicht richtig funktionieren.";

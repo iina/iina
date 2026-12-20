@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "视频滤镜";
 "filter.audio_filters" = "音频滤镜";
+"filter.save" = "保存";
+"filter.add" = "添加";
+"filter.saved_filters" = "已存滤镜";
+"filter.save_filter" = "保存滤镜";
+"filter.save_description" = "保存滤镜后，您可以方便地启用或禁用它，甚至为其分配快捷键。";
+"filter.edit_filter" = "编辑滤镜";
+"filter.name" = "名称：";
+"filter.filter_string" = "滤镜字符串：";
+"filter.shortcut_key" = "快捷键：";
 
 "hwdec.no" = "禁用硬件解码。";
 "hwdec.auto" = "启用硬件解码。但大多数视频滤镜不会正常工作。";

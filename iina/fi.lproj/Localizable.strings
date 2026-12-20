@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videosuodattimet";
 "filter.audio_filters" = "Äänisuodattimet";
+"filter.save" = "Tallenna";
+"filter.add" = "Lisää";
+"filter.saved_filters" = "Tallennetut suodattimet";
+"filter.save_filter" = "Tallenna suodatin";
+"filter.save_description" = "Tallentamalla suodattimen voit kätevästi ottaa sen käyttöön tai poistaa sen käytöstä ja antaa sille jopa pikanäppäimen.";
+"filter.edit_filter" = "Muokkaa suodatinta";
+"filter.name" = "Nimi:";
+"filter.filter_string" = "Suodatinmerkkijono:";
+"filter.shortcut_key" = "Pikanäppäin:";
 
 "hwdec.no" = "Poista laitteistopurku käytöstä.";
 "hwdec.auto" = "Ota käyttöön laitteistopurku. Useimmat videosuodattimet eivät kuitenkaan toimi kunnolla.";

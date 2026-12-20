@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofilters";
 "filter.audio_filters" = "Oudiofilters";
+"filter.save" = "Bewaar";
+"filter.add" = "Voeg toe";
+"filter.saved_filters" = "Bewaarde filters";
+"filter.save_filter" = "Bewaar filter";
+"filter.save_description" = "Deur ’n filter te bewaar kan u dit gerieflik aktiveer of deaktiveer en selfs ’n sneltoets daaraan toeken.";
+"filter.edit_filter" = "Wysig filter";
+"filter.name" = "Naam:";
+"filter.filter_string" = "Filterstring:";
+"filter.shortcut_key" = "Sneltoets:";
 
 "hwdec.no" = "Deaktiveer apparatuurdekodering.";
 "hwdec.auto" = "Aktiveer apparatuurdekodering. Die meeste videofilters sal egter nie na behore werk nie.";

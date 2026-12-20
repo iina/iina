@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Video Süzgeçleri";
 "filter.audio_filters" = "Ses Süzgeçleri";
+"filter.save" = "Kaydet";
+"filter.add" = "Ekle";
+"filter.saved_filters" = "Kayıtlı süzgeçler";
+"filter.save_filter" = "Süzgeci Kaydet";
+"filter.save_description" = "Süzgeci kaydederseniz ve (isteğe bağlı) bir klavye kestirmesi eklerseniz onu hızlıca etkinleştirebilir veya kapatabilirsiniz.";
+"filter.edit_filter" = "Süzgeci Düzenle";
+"filter.name" = "Ad:";
+"filter.filter_string" = "Süzgeç dizisi:";
+"filter.shortcut_key" = "Klavye kestirmesi:";
 
 "hwdec.no" = "Donanımsal çözücü devre dışı bırakıldı.";
 "hwdec.auto" = "Donanımsal çözücü etkin. Büyük olasılıkla çoğu video süzgeci düzgün çalışmayacaktır.";

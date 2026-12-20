@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Filtros de vídeo";
 "filter.audio_filters" = "Filtros de audio";
+"filter.save" = "Guardar";
+"filter.add" = "Añadir";
+"filter.saved_filters" = "Filtros guardados";
+"filter.save_filter" = "Guardar Filtro";
+"filter.save_description" = "Al guardar un filtro, puedes activarlo o desactivarlo cuando quieras e incluso asignar una tecla rápida a este.";
+"filter.edit_filter" = "Editar Filtro";
+"filter.name" = "Nombre:";
+"filter.filter_string" = "Texto del filtro:";
+"filter.shortcut_key" = "Tecla rápida:";
 
 "hwdec.no" = "Desactivar la descodificación por hardware.";
 "hwdec.auto" = "Activar la descodificación por hardware. Sin embargo, la mayoría de los filtros de vídeo no funcionarán correctamente.";

@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "वीडियो फिल्टर";
 "filter.audio_filters" = "ऑडियो फिल्टर";
+"filter.save" = "सहेजें";
+"filter.add" = "जोड़ना";
+"filter.saved_filters" = "सहेजे गए फ़िल्टर";
+"filter.save_filter" = "फ़िल्टर सहेजें";
+"filter.save_description" = "फ़िल्टर को सहेजकर, आप इसे आसानी से सक्षम या अक्षम कर सकते हैं और यहां तक कि इसे शॉर्टकट कुंजी भी प्रदान कर सकते हैं।";
+"filter.edit_filter" = "फ़िल्टर संपादित करें";
+"filter.name" = "नाम:";
+"filter.filter_string" = "फ़िल्टर स्ट्रिंग:";
+"filter.shortcut_key" = "शॉर्टकट की:";
 
 "hwdec.no" = "हार्डवेयर डिकोडिंग अक्षम करें।";
 "hwdec.auto" = "हार्डवेयर डिकोडिंग सक्षम करें। हालाँकि, अधिकांश वीडियो फ़िल्टर ठीक से काम नहीं करेंगे।";

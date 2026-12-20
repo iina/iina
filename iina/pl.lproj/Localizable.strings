@@ -642,6 +642,15 @@
 
 "filter.video_filters" = "Filtry video";
 "filter.audio_filters" = "Filtry audio";
+"filter.save" = "Zapisz";
+"filter.add" = "Dodaj";
+"filter.saved_filters" = "Zapisane filtry";
+"filter.save_filter" = "Zapisz filtr";
+"filter.save_description" = "Zapisując filtr, w łatwy sposób możesz go włączyć lub wyłączyć, możesz również ustawić dla niego skrót klawiszowy.";
+"filter.edit_filter" = "Edytuj filter";
+"filter.name" = "Nazwa:";
+"filter.filter_string" = "Parametry filtru:";
+"filter.shortcut_key" = "Skrót klawiszowy:";
 
 "hwdec.no" = "Wyłącz dekodowanie sprzętowe.";
 "hwdec.auto" = "Włącz dekodowanie sprzętowe. Większość filtrów obrazu nie zadziała prawidłowo.";

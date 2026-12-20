@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Filter Video";
 "filter.audio_filters" = "Filter Audio";
+"filter.save" = "Simpan";
+"filter.add" = "Tambah";
+"filter.saved_filters" = "Filter tersimpan";
+"filter.save_filter" = "Simpan Filter";
+"filter.save_description" = "Dengan menyimpan filter, Anda dapat mengaktifkan dan menonaktifkannya dengan mudah, bahkan dapat membuat tombol pintasannya.";
+"filter.edit_filter" = "Edit Filter";
+"filter.name" = "Nama:";
+"filter.filter_string" = "String filter:";
+"filter.shortcut_key" = "Tombol pintasan:";
 
 "hwdec.no" = "Matikan hardware decoding.";
 "hwdec.auto" = "Aktifkan hardware decoding. Namun beberapa filter video tidak akan bekerja dengan baik.";

@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Video filtri";
 "filter.audio_filters" = "Audio filtri";
+"filter.save" = "Spremi";
+"filter.add" = "Dodaj";
+"filter.saved_filters" = "Spremljeni filtri";
+"filter.save_filter" = "Spremi filtar";
+"filter.save_description" = "Spremanje filtra omogućuje jednostavno aktiviranje i deaktiviranje filtra kao i dodjeljivanje tipkovnog prečaca filtru.";
+"filter.edit_filter" = "Uredi filtar";
+"filter.name" = "Ime:";
+"filter.filter_string" = "Tekst filtra:";
+"filter.shortcut_key" = "Tipkovni prečac:";
 
 "hwdec.no" = "Deaktiviraj hardversko dekodiranje.";
 "hwdec.auto" = "Aktiviraj hardversko dekodiranje. Međutim, većina video filtara neće ispravno raditi.";

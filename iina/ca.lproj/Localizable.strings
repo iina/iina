@@ -642,6 +642,15 @@
 
 "filter.video_filters" = "Filtres de vídeo";
 "filter.audio_filters" = "Filtres d'àudio";
+"filter.save" = "Desa";
+"filter.add" = "Afegeix";
+"filter.saved_filters" = "Desa els filtres";
+"filter.save_filter" = "Desa el filtre";
+"filter.save_description" = "Quan deses un filtre, el pots habilitar o inhabilitar quan vulguis o fins i tot assignar-li una tecla de drecera.";
+"filter.edit_filter" = "Edita el filtre";
+"filter.name" = "Nom:";
+"filter.filter_string" = "Filtre de text:";
+"filter.shortcut_key" = "Tecla de drecera:";
 
 "hwdec.no" = "Desactiva decodificació per maquinari.";
 "hwdec.auto" = "Activa decodificació per maquinari. Malgrat això, molts dels filtres de vídeo no funcionaràn correctament.";

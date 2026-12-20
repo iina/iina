@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videószűrők";
 "filter.audio_filters" = "Hangszűrők";
+"filter.save" = "Mentés";
+"filter.add" = "Hozzáad";
+"filter.saved_filters" = "Elmentett szűrők";
+"filter.save_filter" = "Szűrő mentése";
+"filter.save_description" = "A szűrőt mentés után, egyszerűen ki- és bekapcsolhatja és akár gyorsbillentyűt is rendelhet hozzá.";
+"filter.edit_filter" = "Szűrő szerkesztése";
+"filter.name" = "Név:";
+"filter.filter_string" = "Karakterláncok szűrése:";
+"filter.shortcut_key" = "Gyorsbillentyű:";
 
 "hwdec.no" = "Hardver dekódolás kikapcsolása.";
 "hwdec.auto" = "Hardver dekódolás bekapcsolása. A legtöbb videószűrő azonban nem fog megfelelően működni.";

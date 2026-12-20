@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Video filtry";
 "filter.audio_filters" = "Zvukové filtry";
+"filter.save" = "Uložit";
+"filter.add" = "Přidat";
+"filter.saved_filters" = "Uložené filtry";
+"filter.save_filter" = "Uložit filtr";
+"filter.save_description" = "Uložením filtru ho můžete snadno povolit nebo zakázat a také mu přiřadit klávesovou zkratku.";
+"filter.edit_filter" = "Upravit filtr";
+"filter.name" = "Název:";
+"filter.filter_string" = "Filtrovat text:";
+"filter.shortcut_key" = "Klávesová zkratka:";
 
 "hwdec.no" = "Hardwarové dekódování zakázáno.";
 "hwdec.auto" = "Hardwarové dekódování povoleno. Většina video filtrů však nebude pracovat správně.";

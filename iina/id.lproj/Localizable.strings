@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Muat Ulang Semua Plugin";
 "menu.show_plugins_panel" = "Tampilkan Panel Plugin";
 "menu.hide_plugins_panel" = "Sembunyikan Panel Plugin";
+"menu.dock_open" = "Buka…";
+"menu.dock_open_url" = "Buka Link…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Tentang IINA";
+"mainmenu.iina.check_for_updates" = "Periksa Pembaruan…";
+"mainmenu.iina.preferences" = "Preferensi…";
+"mainmenu.iina.services" = "Layanan";
+"mainmenu.iina.hide_iina" = "Sembunyikan IINA";
+"mainmenu.iina.hide_others" = "Sembunyikan Lainnya";
+"mainmenu.iina.show_all" = "Tampilkan Semua";
+"mainmenu.iina.quit_iina" = "Keluar dari IINA";
+
+// Main Menu: File
+"mainmenu.file" = "File";
+"mainmenu.file.open" = "Buka…";
+"mainmenu.file.open_in_new_window" = "Buka di Window Baru…";
+"mainmenu.file.open_url" = "Buka URL…";
+"mainmenu.file.open_url_in_new_window" = "Buka URL di Jendela Baru…";
+"mainmenu.file.open_recent" = "Buka Item Terkini";
+"mainmenu.file.open_recent.clear_menu" = "Kosongkan Menu";
+"mainmenu.file.new_window" = "Window Baru";
+"mainmenu.file.playback_history" = "Riwayat Pemutaran";
+"mainmenu.file.show_current_file_in_finder" = "Tampilkan File Ini di Finder";
+"mainmenu.file.delete_current_file" = "Hapus File Ini";
+"mainmenu.file.save_current_playlist" = "Simpan Playlist Ini…";
+"mainmenu.file.close" = "Tutup";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Edit";
+"mainmenu.edit.undo" = "Batal";
+"mainmenu.edit.redo" = "Ulang";
+"mainmenu.edit.cut" = "Potong";
+"mainmenu.edit.copy" = "Salin";
+"mainmenu.edit.paste" = "Tempel";
+"mainmenu.edit.delete" = "Hapus";
+"mainmenu.edit.select_all" = "Pilih Semua";
+"mainmenu.edit.transformations" = "Transformasi";
+"mainmenu.edit.transformations.make_upper_case" = "Buat Huruf Besar";
+"mainmenu.edit.transformations.make_lower_case" = "Buat Huruf Kecil";
+"mainmenu.edit.transformations.capitalize" = "Kapitalkan";
+"mainmenu.edit.speech" = "Wicara";
+"mainmenu.edit.speech.start_speaking" = "Mulai Bicara";
+"mainmenu.edit.speech.stop_speaking" = "Berhenti Wicara";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Pemutaran";
+"mainmenu.playback.pause" = "Jeda";
+"mainmenu.playback.stop_and_clear_playlists" = "Berhenti dan Bersihkan Playlist";
+"mainmenu.playback.step_forward_5s" = "Majukan 5dtk";
+"mainmenu.playback.next_frame" = "Frame Selanjutnya";
+"mainmenu.playback.step_backward_5s" = "Mundurkan 5dtk";
+"mainmenu.playback.previous_frame" = "Frame Sebelumnya";
+"mainmenu.playback.jump_to_beginning" = "Lompat ke Awal";
+"mainmenu.playback.jump_to" = "Lompat ke…";
+"mainmenu.playback.speed" = "Kecepatan:";
+"mainmenu.playback.speed_up_to_2x" = "Percepat 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Percepat 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Perlambat 0.5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Perlambat 0.9x";
+"mainmenu.playback.reset_speed" = "Setel Ulang Kecepatan";
+"mainmenu.playback.take_a_screenshot" = "Ambil Tangkapan Layar";
+"mainmenu.playback.go_to_screenshot_folder" = "Buka Folder Tangkapan Layar";
+"mainmenu.playback.advanced_screenshot" = "Tangkapan Layar Lanjutan…";
+"mainmenu.playback.a_b_loop" = "Perulangan A-B";
+"mainmenu.playback.file_loop" = "Pengulangan File";
+"mainmenu.playback.show_playlist_panel" = "Tampilkan Panel Playlist";
+"mainmenu.playback.playlist_loop" = "Pengulangan Playlist";
+"mainmenu.playback.playlist" = "Playlist";
+"mainmenu.playback.next_media" = "Media Berikutnya";
+"mainmenu.playback.previous_media" = "Media Sebelumnya";
+"mainmenu.playback.show_chapters_panel" = "Lihat Panel Chapter";
+"mainmenu.playback.chapters" = "Chapter";
+"mainmenu.playback.next_chapter" = "Chapter Selanjutnya";
+"mainmenu.playback.previous_chapter" = "Chapter Sebelumnya";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Tampilkan Panel Video";
+"mainmenu.video.cycle_video_tracks" = "Ganti Trek Video";
+"mainmenu.video.video_track" = "Trek Video";
+"mainmenu.video.half_size" = "Ukuran Separuh";
+"mainmenu.video.normal_size" = "Ukuran Normal";
+"mainmenu.video.normal_size_retina" = "Ukuran Normal (Retina)";
+"mainmenu.video.double_size" = "Ukuran Ganda";
+"mainmenu.video.fit_to_screen" = "Paskan dengan layar";
+"mainmenu.video.bigger_size" = "Ukuran Lebih Besar";
+"mainmenu.video.smaller_size" = "Ukuran Lebih Kecil";
+"mainmenu.video.enter_picture_in_picture" = "Masuk Picture-in-Picture";
+"mainmenu.video.enter_full_screen" = "Masuk Layar Penuh";
+"mainmenu.video.float_on_top" = "Apungkan di atas";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Mode Musik";
+"mainmenu.video.aspect_ratio" = "Rasio Aspek";
+"mainmenu.video.crop" = "Crop";
+"mainmenu.video.rotation" = "Rotasi";
+"mainmenu.video.flip" = "Balikkan";
+"mainmenu.video.flip.horizontal_mirror" = "Horizontal (Cerminkan)";
+"mainmenu.video.flip.vertical_flip" = "Vertikal (Balikkan)";
+"mainmenu.video.deinterlace" = "Deinterlace";
+"mainmenu.video.delogo" = "Hapus Watermark";
+"mainmenu.video.video_filters" = "Filter Video…";
+"mainmenu.video.saved_video_filters" = "Filter Video Tersimpan";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Audio";
+"mainmenu.audio.show_audio_panel" = "Tampilkan Panel Audio";
+"mainmenu.audio.cycle_audio_tracks" = "Ganti Trek Audio";
+"mainmenu.audio.audio_track" = "Trek Audio";
+"mainmenu.audio.load_external_audio" = "Muat Audio Eksternal…";
+"mainmenu.audio.volume" = "Volume:";
+"mainmenu.audio.volume_plus_5_percent" = "Volume + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volume + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volume - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volume - 1%";
+"mainmenu.audio.mute" = "Bisukan";
+"mainmenu.audio.audio_delay" = "Penundaan Audio:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Penundaan Audio + 0.5dtk";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Penundaan Audio + 0.1dtk";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Penundaan Audio - 0.5dtk";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Penundaan Audio - 0.1dtk";
+"mainmenu.audio.reset_audio_delay" = "Setel Ulang Penundaan Audio";
+"mainmenu.audio.audio_device" = "Perangkat Audio";
+"mainmenu.audio.audio_filters" = "Filter Audio…";
+"mainmenu.audio.saved_audio_filters" = "Filter Audio Tersimpan";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Terjemahan";
+"mainmenu.subtitles.show_subtitles_panel" = "Tampilkan Panel Terjemahan";
+"mainmenu.subtitles.cycle_subtitles" = "Ganti Terjemahan";
+"mainmenu.subtitles.subtitle" = "Terjemahan";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Terjemahan Sekunder";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Muat Terjemahan Eksternal…";
+"mainmenu.subtitles.find_online_subtitles" = "Cari Terjemahan Online…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Cari Terjemahan Online dari";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Menyimpan Subtitel yang Terunduh…";
+"mainmenu.subtitles.encoding" = "Enkode";
+"mainmenu.subtitles.scale_up" = "Perbesar";
+"mainmenu.subtitles.scale_down" = "Perkecil";
+"mainmenu.subtitles.reset_subtitle_scale" = "Setel Ulang Ukuran Terjemahan";
+"mainmenu.subtitles.subtitle_delay" = "Penundaan Terjemahan: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Penundaan Terjemahan + 0.5dtk";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Penundaan Terjemahan + 0.1dtk";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Penundaan Terjemahan - 0.5dtk";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Penundaan Terjemahan - 0.1dtk";
+"mainmenu.subtitles.reset_subtitle_delay" = "Setel Ulang Penundaan Terjemahan";
+"mainmenu.subtitles.font" = "Font…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Jendela";
+"mainmenu.window.minimize" = "Perkecil";
+"mainmenu.window.zoom" = "Perbesar";
+"mainmenu.window.custom_touch_bar" = "Touch Bar Kustom…";
+"mainmenu.window.inspector" = "Inspektur";
+"mainmenu.window.log_viewer" = "Penampil Catatan";
+"mainmenu.window.bring_all_to_front" = "Bawa Semua ke Depan";
+
+// Main Menu: Help
+"mainmenu.help" = "Bantuan";
+"mainmenu.help.iina_help" = "Bantuan IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Situs";
 
 "track.audio" = "Audio";
 "track.none" = "<Tidak Ada>";

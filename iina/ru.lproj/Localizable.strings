@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Перезагрузить все плагины";
 "menu.show_plugins_panel" = "Показать панель плагинов";
 "menu.hide_plugins_panel" = "Скрыть панель плагинов";
+"menu.dock_open" = "Открыть…";
+"menu.dock_open_url" = "Открыть адрес…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "О приложении IINA";
+"mainmenu.iina.check_for_updates" = "Проверить обновления…";
+"mainmenu.iina.preferences" = "Настройки…";
+"mainmenu.iina.services" = "Службы";
+"mainmenu.iina.hide_iina" = "Скрыть IINA";
+"mainmenu.iina.hide_others" = "Скрыть остальные";
+"mainmenu.iina.show_all" = "Показать все";
+"mainmenu.iina.quit_iina" = "Завершить IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Файл";
+"mainmenu.file.open" = "Открыть…";
+"mainmenu.file.open_in_new_window" = "Открыть в новом окне…";
+"mainmenu.file.open_url" = "Открыть адрес…";
+"mainmenu.file.open_url_in_new_window" = "Открыть адрес в новом окне…";
+"mainmenu.file.open_recent" = "Открыть недавние";
+"mainmenu.file.open_recent.clear_menu" = "Очистить меню";
+"mainmenu.file.new_window" = "Новое окно";
+"mainmenu.file.playback_history" = "История воспроизведения";
+"mainmenu.file.show_current_file_in_finder" = "Показать текущий файл в Finder";
+"mainmenu.file.delete_current_file" = "Удалить текущий файл";
+"mainmenu.file.save_current_playlist" = "Сохранить текущий плейлист…";
+"mainmenu.file.close" = "Закрыть";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Правка";
+"mainmenu.edit.undo" = "Отменить";
+"mainmenu.edit.redo" = "Повторить";
+"mainmenu.edit.cut" = "Вырезать";
+"mainmenu.edit.copy" = "Скопировать";
+"mainmenu.edit.paste" = "Вставить";
+"mainmenu.edit.delete" = "Удалить";
+"mainmenu.edit.select_all" = "Выбрать все";
+"mainmenu.edit.transformations" = "Преобразования";
+"mainmenu.edit.transformations.make_upper_case" = "Прописные";
+"mainmenu.edit.transformations.make_lower_case" = "Строчные";
+"mainmenu.edit.transformations.capitalize" = "С заглавной буквы";
+"mainmenu.edit.speech" = "Проговаривание текста";
+"mainmenu.edit.speech.start_speaking" = "Начать";
+"mainmenu.edit.speech.stop_speaking" = "Остановить";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Воспроизведение";
+"mainmenu.playback.pause" = "Пауза";
+"mainmenu.playback.stop_and_clear_playlists" = "Остановить и очистить плейлисты";
+"mainmenu.playback.step_forward_5s" = "Вперед на 5 с";
+"mainmenu.playback.next_frame" = "Следующий кадр";
+"mainmenu.playback.step_backward_5s" = "Назад на 5 с";
+"mainmenu.playback.previous_frame" = "Предыдущий кадр";
+"mainmenu.playback.jump_to_beginning" = "Перейти в начало";
+"mainmenu.playback.jump_to" = "Перейти к…";
+"mainmenu.playback.speed" = "Скорость:";
+"mainmenu.playback.speed_up_to_2x" = "Ускорить до 2×";
+"mainmenu.playback.speed_up_to_1_1x" = "Ускорить до 1,1×";
+"mainmenu.playback.speed_down_to_0_5x" = "Снизить скорость до 0,5×";
+"mainmenu.playback.speed_down_to_0_9x" = "Снизить скорость до 0,9×";
+"mainmenu.playback.reset_speed" = "Сбросить скорость";
+"mainmenu.playback.take_a_screenshot" = "Сделать снимок экрана";
+"mainmenu.playback.go_to_screenshot_folder" = "Перейти к папке снимков экрана";
+"mainmenu.playback.advanced_screenshot" = "Расширенный снимок экрана…";
+"mainmenu.playback.a_b_loop" = "Повтор A–B";
+"mainmenu.playback.file_loop" = "Повтор одного файла";
+"mainmenu.playback.show_playlist_panel" = "Показать панель плейлиста";
+"mainmenu.playback.playlist_loop" = "Повтор плейлиста";
+"mainmenu.playback.playlist" = "Плейлист";
+"mainmenu.playback.next_media" = "Следующий файл";
+"mainmenu.playback.previous_media" = "Предыдущий файл";
+"mainmenu.playback.show_chapters_panel" = "Показать панель глав";
+"mainmenu.playback.chapters" = "Глава";
+"mainmenu.playback.next_chapter" = "Следующая глава\n";
+"mainmenu.playback.previous_chapter" = "Предыдущая глава";
+
+// Main Menu: Video
+"mainmenu.video" = "Видео";
+"mainmenu.video.show_video_panel" = "Показать панель видео";
+"mainmenu.video.cycle_video_tracks" = "Переключение видеодорожек";
+"mainmenu.video.video_track" = "Видеодорожка";
+"mainmenu.video.half_size" = "Половинный размер";
+"mainmenu.video.normal_size" = "Реальный размер";
+"mainmenu.video.normal_size_retina" = "Реальный размер Retina";
+"mainmenu.video.double_size" = "Двойной размер";
+"mainmenu.video.fit_to_screen" = "По размеру экрана";
+"mainmenu.video.bigger_size" = "Увеличить размер";
+"mainmenu.video.smaller_size" = "Уменьшить размер";
+"mainmenu.video.enter_picture_in_picture" = "Перейти в режим «Картинка в картинке»";
+"mainmenu.video.enter_full_screen" = "Перейти в полноэкранный режим";
+"mainmenu.video.float_on_top" = "Поверх всех окон";
+"mainmenu.video.lock_window_aspect_ratio" = "Заблокировать соотношение сторон окна";
+"mainmenu.video.live_text" = "Живой текст";
+"mainmenu.video.enter_music_mode" = "Mузыкальный режим";
+"mainmenu.video.aspect_ratio" = "Соотношение сторон";
+"mainmenu.video.crop" = "Кадрирование";
+"mainmenu.video.rotation" = "Повернуть";
+"mainmenu.video.flip" = "Перевернуть";
+"mainmenu.video.flip.horizontal_mirror" = "Горизонтально";
+"mainmenu.video.flip.vertical_flip" = "Вертикально";
+"mainmenu.video.deinterlace" = "Деинтерлейсинг";
+"mainmenu.video.delogo" = "Убрать логотип";
+"mainmenu.video.video_filters" = "Фильтры видео…";
+"mainmenu.video.saved_video_filters" = "Сохраненные видео фильтры";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Аудио";
+"mainmenu.audio.show_audio_panel" = "Показать панель аудио";
+"mainmenu.audio.cycle_audio_tracks" = "Переключение аудиодорожек";
+"mainmenu.audio.audio_track" = "Аудиодорожка";
+"mainmenu.audio.load_external_audio" = "Подключить аудиодорожку…";
+"mainmenu.audio.volume" = "Громкость:";
+"mainmenu.audio.volume_plus_5_percent" = "Громкость +5 %";
+"mainmenu.audio.volume_plus_1_percent" = "Громкость +1 %";
+"mainmenu.audio.volume_minus_5_percent" = "Громкость −5 %";
+"mainmenu.audio.volume_minus_1_percent" = "Громкость −1 %";
+"mainmenu.audio.mute" = "Без звука";
+"mainmenu.audio.audio_delay" = "Задержка аудио:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Задержка аудио +0,5 с";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Задержка аудио +0,1 с";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Задержка аудио −0,5 с";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Задержка аудио −0,1 с";
+"mainmenu.audio.reset_audio_delay" = "Сбросить задержку аудио";
+"mainmenu.audio.audio_device" = "Аудиоустройство";
+"mainmenu.audio.audio_filters" = "Аудиофильтры…";
+"mainmenu.audio.saved_audio_filters" = "Сохраненные звуковые фильтры";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Субтитры";
+"mainmenu.subtitles.show_subtitles_panel" = "Показать панель субтитров";
+"mainmenu.subtitles.cycle_subtitles" = "Переключение субтитров";
+"mainmenu.subtitles.subtitle" = "Субтитры";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Вторые субтитры";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Подключить субтитры…";
+"mainmenu.subtitles.find_online_subtitles" = "Найти субтитры онлайн…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Найти субтитры онлайн на";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Сохранить загруженные субтитры…";
+"mainmenu.subtitles.encoding" = "Кодировка";
+"mainmenu.subtitles.scale_up" = "Увеличить размер";
+"mainmenu.subtitles.scale_down" = "Уменьшить размер";
+"mainmenu.subtitles.reset_subtitle_scale" = "Сбросить размер субтитров";
+"mainmenu.subtitles.subtitle_delay" = "Задержка субтитров: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Задержка субтитров +0,5 с";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Задержка субтитров +0,1 с";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Задержка субтитров −0,5 с";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Задержка субтитров −0,1 с";
+"mainmenu.subtitles.reset_subtitle_delay" = "Сбросить задержу субтитров";
+"mainmenu.subtitles.font" = "Шрифт…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Окно";
+"mainmenu.window.minimize" = "Убрать в Dock";
+"mainmenu.window.zoom" = "Изменить масштаб";
+"mainmenu.window.custom_touch_bar" = "Настроить Touch Bar…";
+"mainmenu.window.inspector" = "Показать Инспектор";
+"mainmenu.window.log_viewer" = "Журнал сообщений";
+"mainmenu.window.bring_all_to_front" = "Все окна — на передний план";
+
+// Main Menu: Help
+"mainmenu.help" = "Справка";
+"mainmenu.help.iina_help" = "Справка IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Что нового в IINA";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Веб-сайт";
 
 "track.audio" = "Аудио";
 "track.none" = "<Нет>";

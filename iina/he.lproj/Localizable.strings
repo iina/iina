@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "בצע צילום מסך";
 "osc_toolbar.plugins" = "הצג פאנל תוספים";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "פריטים נוכחיים:";
+"osc_toolbar.current_items_hint" = "גרור פריט אל מחוץ לתיבה כדי למחוק אותו.";
+"osc_toolbar.available_items" = "פריטים זמינים:";
+"osc_toolbar.available_items_hint" = "גרור פריט מכאן ושחרר אותו בתיבה למעלה כדי להוסיף אותו.";
+"osc_toolbar.restore_default" = "שחזר ברירת מחדל";
 
 "osc_pos.floating" = "צף";
 "osc_pos.top" = "ראש החלון";

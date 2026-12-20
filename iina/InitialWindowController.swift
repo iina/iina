@@ -159,7 +159,6 @@ class InitialWindowController: NSWindowController {
     self.window = window
     // make the content view the first responder, so key events are received by keyDown()
     playbackHistoryTableView.refusesFirstResponder = true
-    window.autorecalculatesKeyViewLoop = false
     window.initialFirstResponder = contentView
     window.makeFirstResponder(nil)
 

@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Schermafdruk maken";
 "osc_toolbar.plugins" = "Plug-inspaneel weergeven";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Huidige werkbalk:";
+"osc_toolbar.current_items_hint" = "Sleep een onderdeel uit het vak om het te verwijderen.";
+"osc_toolbar.available_items" = "Beschikbare onderdelen:";
+"osc_toolbar.available_items_hint" = "Sleep een onderdeel naar de bovenstaande werkbalk om het toe te voegen.";
+"osc_toolbar.restore_default" = "Standaardset";
 
 "osc_pos.floating" = "Zwevend";
 "osc_pos.top" = "Boven";

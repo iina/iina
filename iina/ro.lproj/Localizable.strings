@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Faceți o captură de ecran";
 "osc_toolbar.plugins" = "Afișează panoul de extensii";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Elemente Curente:";
+"osc_toolbar.current_items_hint" = "Trage un element din casetă pentru a-l șterge.";
+"osc_toolbar.available_items" = "Elemente Disponibile:";
+"osc_toolbar.available_items_hint" = "Trage un element peste casetă pentru a-l adăuga.";
+"osc_toolbar.restore_default" = "Restaurează Implicite";
 
 "osc_pos.floating" = "Deasupra";
 "osc_pos.top" = "Sus";

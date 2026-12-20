@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Capturar tela";
 "osc_toolbar.plugins" = "Mostrar painel de plugins";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Itens atuais:";
+"osc_toolbar.current_items_hint" = "Arraste um item para fora da caixa para excluí-lo.";
+"osc_toolbar.available_items" = "Itens Disponíveis:";
+"osc_toolbar.available_items_hint" = "Arraste um item e solte-o na caixa acima para adicioná-lo.";
+"osc_toolbar.restore_default" = "Restaurar padrão";
 
 "osc_pos.floating" = "Flutuante";
 "osc_pos.top" = "Topo";

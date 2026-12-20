@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Ta en skärmdump";
 "osc_toolbar.plugins" = "Visa plugins-panel";
 "osc_toolbar.live_text" = "Växla livetext";
+"osc_toolbar.current_items" = "Nuvarande uppsättning:";
+"osc_toolbar.current_items_hint" = "Dra ett objekt ut ur rutan för att radera det.";
+"osc_toolbar.available_items" = "Tillgängliga objekt:";
+"osc_toolbar.available_items_hint" = "Dra ett objekt och släpp det i den ovanstående boxen för att lägga till det.";
+"osc_toolbar.restore_default" = "Återställ till förval";
 
 "osc_pos.floating" = "Svävande";
 "osc_pos.top" = "Topp";

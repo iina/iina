@@ -662,6 +662,11 @@
 "osc_toolbar.screenshot" = "スクリーンショットを撮る";
 "osc_toolbar.plugins" = "プラグインパネルを表示";
 "osc_toolbar.live_text" = "テキスト認識表示を切り替える";
+"osc_toolbar.current_items" = "現在の項目:";
+"osc_toolbar.current_items_hint" = "項目を削除するには、ボックス外へドラッグします。";
+"osc_toolbar.available_items" = "利用可能な項目:";
+"osc_toolbar.available_items_hint" = "項目を追加するには、上のボックスへドラッグ&ドロップしてください。";
+"osc_toolbar.restore_default" = "デフォルトに戻す";
 
 "osc_pos.floating" = "フローティング";
 "osc_pos.top" = "上";

@@ -662,6 +662,11 @@
 "osc_toolbar.screenshot" = "Captura la pantalla";
 "osc_toolbar.plugins" = "Mostra el tauler de connectors";
 "osc_toolbar.live_text" = "Activa/Desactiva el text en directe";
+"osc_toolbar.current_items" = "Elements actuals:";
+"osc_toolbar.current_items_hint" = "Arrossega un element a fora de la caixa per suprimir-lo.";
+"osc_toolbar.available_items" = "Elements disponibles:";
+"osc_toolbar.available_items_hint" = "Arrossega un element i deixa'l anar a la caixa de sobre per afegir-lo.";
+"osc_toolbar.restore_default" = "Restaura els valors per defecte";
 
 "osc_pos.floating" = "Flotant";
 "osc_pos.top" = "Superior";

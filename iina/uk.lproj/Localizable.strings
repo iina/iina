@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Зробити зняток";
 "osc_toolbar.plugins" = "Показати панель плагінів";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Поточні елементи:";
+"osc_toolbar.current_items_hint" = "Щоб видалити елемент, витягніть його з поля.";
+"osc_toolbar.available_items" = "Наявні елементи:";
+"osc_toolbar.available_items_hint" = "Щоб додати елемент, перетягніть його та відпустіть у полі вище.";
+"osc_toolbar.restore_default" = "Налаштування за замовчуванням";
 
 "osc_pos.floating" = "Вільна";
 "osc_pos.top" = "Вгорі";

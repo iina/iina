@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Tag et skærmbillede";
 "osc_toolbar.plugins" = "Vis tilføjelsespanel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Nuværende emner:";
+"osc_toolbar.current_items_hint" = "Træk et element ud af boksen for at slette det.";
+"osc_toolbar.available_items" = "Tilgængelige emner:";
+"osc_toolbar.available_items_hint" = "Træk en genstand og slip den til ovenstående boks for at tilføje den.";
+"osc_toolbar.restore_default" = "Gendan standardindstillinger";
 
 "osc_pos.floating" = "Flydende";
 "osc_pos.top" = "Top";

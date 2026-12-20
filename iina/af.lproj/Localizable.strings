@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Neem ’n skermkiekie";
 "osc_toolbar.plugins" = "Toon inproppaneel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Huidige items:";
+"osc_toolbar.current_items_hint" = "Sleep ’n item buite die kas om dit te skrap.";
+"osc_toolbar.available_items" = "Beskikbare items:";
+"osc_toolbar.available_items_hint" = "Sleep ’n item en los dit in die bostaande kas om dit toe te voeg.";
+"osc_toolbar.restore_default" = "Herstel verstek";
 
 "osc_pos.floating" = "Swewend";
 "osc_pos.top" = "Bo";

@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "스크린샷 찍기";
 "osc_toolbar.plugins" = "플러그인 패널 보기";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "선택된 항목";
+"osc_toolbar.current_items_hint" = "항목을 지우려면 상자 바깥으로 끌어내십시오.";
+"osc_toolbar.available_items" = "사용할 수 있는 항목";
+"osc_toolbar.available_items_hint" = "추가하려는 항목을 마우스로 끌어 위쪽 상자에 떨구십시오.";
+"osc_toolbar.restore_default" = "기본값으로 복원";
 
 "osc_pos.floating" = "자유 이동";
 "osc_pos.top" = "위쪽";

@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Bildschirmfoto erstellen";
 "osc_toolbar.plugins" = "Plugin-Bereich anzeigen";
 "osc_toolbar.live_text" = "Live-Text ein-/ausschalten";
+"osc_toolbar.current_items" = "Momentane Menüpunkte:";
+"osc_toolbar.current_items_hint" = "Menüpunkt herausziehen um ihn zu löschen.";
+"osc_toolbar.available_items" = "Verfügbare Menüeinträge:";
+"osc_toolbar.available_items_hint" = "Ziehe einen Menüpunkt auf den grauen Kasten oben und lass ihn fallen um ihn hinzuzufügen.";
+"osc_toolbar.restore_default" = "Standard wiederherstellen";
 
 "osc_pos.floating" = "Schwebend";
 "osc_pos.top" = "Oben";

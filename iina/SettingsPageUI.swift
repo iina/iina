@@ -522,7 +522,7 @@ private class OSCToolbarView: SettingsContainer {
   let view: NSView
   let oscToolbarStackView: NSStackView
   let customizeButton: NSButton
-  private let toolbarSettingsSheetController = PrefOSCToolbarSettingsSheetController()
+  private let toolbarSheetController = OSCToolbarSheetController()
 
   init() {
     self.view = NSView()
@@ -545,11 +545,11 @@ private class OSCToolbarView: SettingsContainer {
 
   @objc func customizeOSCToolbarAction(_ sender: NSButton!) {
     let buttons = Preference.oscToolbarButtons
-    toolbarSettingsSheetController.currentItemsView?.initItems(fromItems: buttons)
-    toolbarSettingsSheetController.currentButtonTypes = buttons
-    view.window?.beginSheet(toolbarSettingsSheetController.window!) { response in
+    toolbarSheetController.currentItemsView.initItems(fromItems: buttons)
+    toolbarSheetController.currentButtonTypes = buttons
+    view.window?.beginSheet(toolbarSheetController.window!) { response in
       guard response == .OK else { return }
-      let newItems = self.toolbarSettingsSheetController.currentButtonTypes
+      let newItems = self.toolbarSheetController.currentButtonTypes
       let array = newItems.map { $0.rawValue }
       Preference.set(array, for: .controlBarToolbarButtons)
       self.updateOSCToolbarButtons()

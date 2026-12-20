@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Ekran resmi al";
 "osc_toolbar.plugins" = "Eklentiler Panelini Göster";
 "osc_toolbar.live_text" = "Canlı Metni Aç/Kapat";
+"osc_toolbar.current_items" = "Geçerli öğeler:";
+"osc_toolbar.current_items_hint" = "Öğeyi silmek için kutunun dışına sürükleyin.";
+"osc_toolbar.available_items" = "Kullanılabilir öğeler:";
+"osc_toolbar.available_items_hint" = "Eklemek için istediğiniz öğeyi yukarıdaki kutuya sürükleyin.";
+"osc_toolbar.restore_default" = "Saptanmışlara Dön";
 
 "osc_pos.floating" = "Yüzer";
 "osc_pos.top" = "Üst";

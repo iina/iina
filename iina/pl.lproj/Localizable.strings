@@ -662,6 +662,11 @@
 "osc_toolbar.screenshot" = "Wykonaj zrzut ekranu";
 "osc_toolbar.plugins" = "Pokaż panel ze wtyczkami";
 "osc_toolbar.live_text" = "Przełącz funkcję „Tekst na żywo”";
+"osc_toolbar.current_items" = "Aktywne opcje:";
+"osc_toolbar.current_items_hint" = "Przeciągnij ikonę poza pole, aby usunąć.";
+"osc_toolbar.available_items" = "Dostępne opcje:";
+"osc_toolbar.available_items_hint" = "Przeciągnij ikonę nad obszar powyżej, a następnie opuść, by dodać.";
+"osc_toolbar.restore_default" = "Przywróć domyślne";
 
 "osc_pos.floating" = "Ruchomy";
 "osc_pos.top" = "Góra";

@@ -35,7 +35,6 @@ class MainWindowController: PlayerWindowController {
     window.isRestorable = false
     window.tabbingMode = .disallowed
     window.allowsToolTipsWhenApplicationIsInactive = false
-    window.autorecalculatesKeyViewLoop = false
 
     let contentView = MainWindowContentView()
     window.contentView = contentView

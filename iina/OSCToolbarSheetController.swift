@@ -1,5 +1,5 @@
 //
-//  PrefOSCToolbarSettingsSheetController.swift
+//  OSCToolbarSheetController.swift
 //  iina
 //
 //  Created by Collider LI on 4/2/2018.
@@ -8,28 +8,100 @@
 
 import Cocoa
 
+fileprivate let ui = UIHelper(scope: "osc_toolbar")
+fileprivate let contentWidth: CGFloat = 425
+fileprivate let availableItemsWidth: CGFloat = 240
+fileprivate let margin: CGFloat = 20
+
 extension NSPasteboard.PasteboardType {
   static let iinaOSCAvailableToolbarButtonType = NSPasteboard.PasteboardType("com.collider.iina.iinaOSCAvailableToolbarButtonType")
   static let iinaOSCCurrentToolbarButtonType = NSPasteboard.PasteboardType("com.collider.iina.iinaOSCCurrentToolbarButtonType")
 }
 
-class ToolbarSettingsSheetWindow: NSWindow {
-  override var canBecomeKey: Bool { return true }
-}
-
-class PrefOSCToolbarSettingsSheetController: NSWindowController, PrefOSCToolbarCurrentItemsViewDelegate {
-  override var windowNibName: NSNib.Name {
-    return NSNib.Name("PrefOSCToolbarSettingsSheetController")
-  }
-
+class OSCToolbarSheetController: NSWindowController, PrefOSCToolbarCurrentItemsViewDelegate {
   var currentButtonTypes: [Preference.ToolBarButton] = []
   private var itemViewControllers: [PrefOSCToolbarDraggingItemViewController] = []
 
-  @IBOutlet weak var availableItemsView: PrefOSCToolbarAvailableItemsView!
-  @IBOutlet weak var currentItemsView: PrefOSCToolbarCurrentItemsView!
+  let availableItemsView = PrefOSCToolbarAvailableItemsView()
+  let currentItemsView = PrefOSCToolbarCurrentItemsView()
 
-  override func windowDidLoad() {
-    super.windowDidLoad()
+  init() {
+    let window = NSWindow(
+      contentRect: .zero,
+      styleMask: [.titled, .closable, .fullSizeContentView],
+      backing: .buffered,
+      defer: true
+    )
+    window.isReleasedWhenClosed = false
+    window.allowsToolTipsWhenApplicationIsInactive = false
+    super.init(window: window)
+    setUpViews(in: window.contentView!)
+    setUpItems()
+  }
+
+  required init?(coder: NSCoder) {
+    fatalError("init(coder:) has not been implemented")
+  }
+
+  private func setUpViews(in contentView: NSView) {
+    // Current items
+    let currentLabel = ui.label("current_items", canCompress: false)
+    let currentHint = ui.label("current_items_hint", wrapping: true, isSmall: true, isSecondary: true, canCompress: false)
+    let availableLabel = ui.label("available_items", canCompress: false)
+    let availableHint = ui.label("available_items_hint", wrapping: true, isSmall: true, isSecondary: true, canCompress: false)
+
+    currentItemsView.translatesAutoresizingMaskIntoConstraints = false
+    currentItemsView.orientation = .horizontal
+    currentItemsView.alignment = .centerY
+    currentItemsView.spacing = 0
+
+    let box = NSBox()
+    box.translatesAutoresizingMaskIntoConstraints = false
+    box.titlePosition = .noTitle
+    box.contentViewMargins = .zero
+    box.contentView!.addSubview(currentItemsView)
+    currentItemsView.padding(.vertical).center(.x)
+    NSLayoutConstraint.activate([
+      currentItemsView.widthAnchor.constraint(equalTo: currentItemsView.heightAnchor, multiplier: 5),
+      box.heightAnchor.constraint(greaterThanOrEqualToConstant: 16),
+      box.widthAnchor.constraint(equalTo: box.heightAnchor, multiplier: 5),
+    ])
+
+    // Available items
+    availableItemsView.translatesAutoresizingMaskIntoConstraints = false
+    availableItemsView.orientation = .vertical
+    availableItemsView.alignment = .leading
+    availableItemsView.spacing = 4
+
+    // Buttons
+    let restoreButton = ui.button("restore_default", target: self, action: #selector(restoreDefaultButtonAction(_:)))
+    let cancelButton = UIHelper.shared.button("general.cancel", target: self, action: #selector(cancelButtonAction(_:)))
+    cancelButton.keyEquivalent = "\u{1b}"
+    let doneButton = UIHelper.shared.button("general.done", target: self, action: #selector(okButtonAction(_:)))
+    doneButton.keyEquivalent = "\r"
+
+    for view in [currentLabel, currentHint, box, availableLabel, availableHint, availableItemsView,
+                 restoreButton, cancelButton, doneButton] {
+      contentView.addSubview(view)
+    }
+
+    contentView.widthAnchor.constraint(equalToConstant: contentWidth).isActive = true
+
+    currentLabel.padding(.top(margin), .leading(margin), .trailing(greaterThan: margin))
+    currentHint.spacing(.top(4), to: currentLabel).padding(.horizontal(margin))
+    box.spacing(.top(10), to: currentHint).padding(.horizontal(greaterThan: 0)).center(.x)
+    availableLabel.spacing(.top(margin), to: box).padding(.leading(margin), .trailing(greaterThan: margin))
+    availableHint.spacing(.top(4), to: availableLabel).padding(.horizontal(margin))
+    availableItemsView.spacing(.top(10), to: availableHint).size(width: availableItemsWidth).center(.x)
+
+    restoreButton.spacing(.top(margin), to: availableItemsView).padding(.leading(margin), .bottom(margin))
+    cancelButton.spacing(.top(margin), to: availableItemsView).spacing(.leading(greaterThan: 8), to: restoreButton)
+      .padding(.bottom(margin)).alignBaseline(with: restoreButton)
+    doneButton.spacing(.top(margin), to: availableItemsView).spacing(.leading(12), to: cancelButton)
+      .padding(.trailing(margin), .bottom(margin)).alignBaseline(with: cancelButton)
+  }
+
+  private func setUpItems() {
     currentItemsView.registerForDraggedTypes([.iinaOSCAvailableToolbarButtonType, .iinaOSCCurrentToolbarButtonType])
     currentItemsView.currentItemsViewDelegate = self
     currentItemsView.initItems(fromItems: Preference.oscToolbarButtons)
@@ -52,15 +124,15 @@ class PrefOSCToolbarSettingsSheetController: NSWindowController, PrefOSCToolbarC
     currentButtonTypes = items
   }
 
-  @IBAction func okButtonAction(_ sender: Any) {
+  @objc func okButtonAction(_ sender: Any) {
     window!.sheetParent!.endSheet(window!, returnCode: .OK)
   }
 
-  @IBAction func cancelButtonAction(_ sender: Any) {
+  @objc func cancelButtonAction(_ sender: Any) {
     window!.sheetParent!.endSheet(window!, returnCode: .cancel)
   }
 
-  @IBAction func restoreDefaultButtonAction(_ sender: Any) {
+  @objc func restoreDefaultButtonAction(_ sender: Any) {
     currentButtonTypes = (Preference.defaultPreference[.controlBarToolbarButtons] as! [Int]).compactMap(Preference.ToolBarButton.init(rawValue:))
     currentItemsView.initItems(fromItems: currentButtonTypes)
   }

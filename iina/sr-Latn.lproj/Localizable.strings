@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Take a screenshot";
 "osc_toolbar.plugins" = "Show plugins panel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Trenutne stavke:";
+"osc_toolbar.current_items_hint" = "Prevucite stavku van okvira da biste je izbrisali.";
+"osc_toolbar.available_items" = "Dostupne stavke:";
+"osc_toolbar.available_items_hint" = "Prevucite stavku i otpustite je na gornji okvir da biste je dodali.";
+"osc_toolbar.restore_default" = "Vrati na podrazumеvano";
 
 "osc_pos.floating" = "Plutajući";
 "osc_pos.top" = "Vrh";

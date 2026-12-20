@@ -36,21 +36,26 @@ class SidebarController: NSObject {
     let view: SideBarContainer
 
     var viewType: ViewType = .hidden
+    var isShowing: Bool { viewType != .hidden }
 
-    var widthConstraint: NSLayoutConstraint!
+    fileprivate var widthConstraint: NSLayoutConstraint!
+    var width: CGFloat {
+      get { widthConstraint.constant }
+      set { widthConstraint.constant = newValue }
+    }
 
     /// Pins the sidebar to its window edge: for a right-side panel it pins
     /// the right edge, for a left-side panel it pins the left edge.
     var edgeConstraint: NSLayoutConstraint!
     /// The edge offset is a small value (zero under current design) when it's visible.
     var edgeOffsetVisible: CGFloat { 0 }
-    /// The edge offset is `-width` when hidden beyond the window frame.
-    var edgeOffsetHidden: CGFloat { -widthConstraint.constant }
+    /// The edge offset is `-width` when hidden so it stays beyond the window frame.
+    var edgeOffsetHidden: CGFloat { -width }
 
     /// A constraint added to the video view during animation for freezing its position.
     var videoWidthConstraintForAnimation: NSLayoutConstraint?
 
-    /// The window couldn't expand to open this panel, so hiding it shouldn't shrink the window.
+    /// The window couldn't expand to open this panel, so the sidebar slides in.
     var didFallBackToSlideIn = false
 
     init(side: Side, view: SideBarContainer) {
@@ -60,7 +65,7 @@ class SidebarController: NSObject {
 
     func saveWidth() {
       let key: Preference.Key = side == .leading ? .leadingSidebarWidth : .trailingSidebarWidth
-      Preference.set(Int(widthConstraint.constant), for: key)
+      Preference.set(Int(width), for: key)
     }
   }
 
@@ -71,11 +76,11 @@ class SidebarController: NSObject {
     self.mainWindow = mainWindow
     super.init()
 
-    // observe sidebar positions
+    // If a sidebar's side configuration changed, hide all and re-display it
     prefObserver.addAll(viewControllers.map { $0.leadingPrefKey }) { [unowned self] key in
       guard let vc = viewControllers.first(where: { $0.leadingPrefKey == key }) else { return }
       enqueue { [self] in
-        guard let panel = sideBars.first(where: { $0.viewType == vc.sidebarType }),
+        guard let panel = panels.first(where: { $0.viewType == vc.sidebarType }),
               panel.side != side(for: vc.sidebarType) else { return }
         hideAllImmediately()
         await showSideBar(viewController: vc, type: vc.sidebarType)
@@ -83,35 +88,24 @@ class SidebarController: NSObject {
     }
 
     prefObserver.add(.useLiquidGlassSidebar, runNow: true) { [unowned self] _ in
-      sideBars.forEach {
+      panels.forEach {
         $0.view.setStyle(Preference.liquidGlass(.sidebar) ? .liquidGlass : .visualEffect)
       }
     }
   }
 
-  lazy var leadingSidebar: Panel = Panel(
+  lazy var leading: Panel = Panel(
     side: .leading,
     view: SideBarContainer(mainWindow: mainWindow, isLeading: true)
   )
-  lazy var trailingSidebar: Panel = Panel(
+  lazy var trailing: Panel = Panel(
     side: .trailing,
     view: SideBarContainer(mainWindow: mainWindow, isLeading: false)
   )
-  var sideBars: [Panel] { [leadingSidebar, trailingSidebar] }
+  var panels: [Panel] { [leading, trailing] }
 
-  /// Set while the user is dragging a sidebar's resize handle. Drives cursor change.
-  private(set) var resizingSidebarSide: Side? {
-    didSet {
-      if resizingSidebarSide != nil {
-        mainWindow.window?.disableCursorRects()
-        NSCursor.resizeLeftRight.push()
-      } else {
-        NSCursor.pop()
-        mainWindow.window?.resetCursorRects()
-        mainWindow.window?.enableCursorRects()
-      }
-    }
-  }
+  /// Whether the user is resizing the sidebar on this side.
+  private(set) var resizingSide: Side?
 
   // MARK: - Embedded view controllers
 
@@ -135,9 +129,9 @@ class SidebarController: NSObject {
   // MARK: - Layout setup (called from windowDidLoad)
 
   func install(in contentView: NSView) {
-    contentView.addSubview(trailingSidebar.view)
-    contentView.addSubview(leadingSidebar.view)
-    for panel in sideBars {
+    contentView.addSubview(trailing.view)
+    contentView.addSubview(leading.view)
+    for panel in panels {
       panel.view.padding(.bottom(panel.edgeOffsetVisible), .top(panel.edgeOffsetVisible))
       panel.widthConstraint = panel.view.widthAnchor.constraint(equalToConstant: 60)
       panel.widthConstraint.isActive = true
@@ -158,28 +152,28 @@ class SidebarController: NSObject {
   /// Pin a view between the inner edges of the sidebars, used for the titlebar and osc views.
   func pinBetweenSidebars(_ view: NSView) {
     NSLayoutConstraint.activate([
-      view.leadingAnchor.constraint(equalTo: leadingSidebar.view.trailingAnchor),
-      view.trailingAnchor.constraint(equalTo: trailingSidebar.view.leadingAnchor),
+      view.leadingAnchor.constraint(equalTo: leading.view.trailingAnchor),
+      view.trailingAnchor.constraint(equalTo: trailing.view.leadingAnchor),
     ])
   }
 
   // MARK: - Queries
 
-  func sideBar(for side: Side) -> Panel {
-    side == .leading ? leadingSidebar : trailingSidebar
+  func panel(for side: Side) -> Panel {
+    side == .leading ? leading : trailing
   }
 
   func isShowing(_ type: ViewType, tab: QuickSettingViewController.TabType? = nil) -> Bool {
     if let tab {
-      sideBars.contains { viewController(for: $0.viewType)?.currentTab == tab }
+      panels.contains { viewController(for: $0.viewType)?.currentTab == tab }
     } else {
       // only return whether sidebar type is showing
-      sideBars.contains { $0.viewType == type }
+      panels.contains { $0.viewType == type }
     }
   }
 
   var isAnyVisible: Bool {
-    sideBars.contains { $0.viewType != .hidden }
+    panels.contains { $0.isShowing }
   }
 
   /// Whether the sidebar should show inside the window.
@@ -189,11 +183,11 @@ class SidebarController: NSObject {
 
   /// Views that should swallow mouse events instead of letting them reach the video area.
   var mouseActionDisabledViews: [NSView?] {
-    [trailingSidebar.view, leadingSidebar.view]
+    [trailing.view, leading.view]
   }
 
   func isEventCoveringVisibleSidebar(_ event: NSEvent) -> Bool {
-    sideBars.contains { panel in
+    panels.contains { panel in
       !panel.view.isHidden && event.inAnyOf([panel.view])
     }
   }
@@ -205,13 +199,13 @@ class SidebarController: NSObject {
 
   // MARK: - Transitions
 
-  // Both panels resize the same window. Keep one edge anchored until the other panel
-  // has finished its animation and restored its constraints.
+  // Both panels resize the same window. Keep at least one edge anchored until the
+  // transition has finished its animation and restored its constraints.
   private var pendingTransitions: [@MainActor () async -> Void] = []
   private var isTransitioning = false
 
   private var isIdle: Bool {
-    !isTransitioning && resizingSidebarSide == nil
+    !isTransitioning && resizingSide == nil
   }
 
   private func enqueue(_ transition: @escaping @MainActor () async -> Void) {
@@ -233,13 +227,20 @@ class SidebarController: NSObject {
 
   // MARK: - Mouse routing
 
+  private func panelWithResizeHandle(at location: NSPoint) -> Panel? {
+    panels.first {
+      $0.isShowing && NSPointInRect(location, resizeHandleRect(for: $0.side))
+    }
+  }
+
   /// Returns true if the event was consumed by sidebar logic (caller should NOT call `super`).
   func handleMouseDown(_ event: NSEvent, at location: NSPoint) -> Bool {
-    if let panel = sideBars.first(where: {
-      $0.viewType != .hidden && NSPointInRect(location, resizeHandleRect(for: $0.side))
-    }) {
-      guard !isTransitioning else { return true }
-      resizingSidebarSide = panel.side
+    if let panel = panelWithResizeHandle(at: location) {
+      guard isIdle else { return true }
+      resizingSide = panel.side
+      mainWindow.window?.disableCursorRects()
+      NSCursor.setHiddenUntilMouseMoves(false)
+      NSCursor.resizeLeftRight.set()
       return true
     } else if !isEventCoveringVisibleSidebar(event) && isAnyVisible {
       return true
@@ -249,27 +250,37 @@ class SidebarController: NSObject {
 
   /// Returns true if the event was consumed (an in-progress sidebar resize).
   func handleMouseDragged(_ event: NSEvent) -> Bool {
-    guard let side = resizingSidebarSide, let window = mainWindow.window else { return false }
-    let panel = sideBar(for: side)
+    guard let side = resizingSide, let window = mainWindow.window else { return false }
+    let panel = panel(for: side)
     guard let range = viewController(for: panel.viewType)?.widthRange else { return false }
     let x = event.locationInWindow.x
     let newWidth = (visuallyOnLeft(side) ? x : window.frame.width - x) - 2
     // The sidebar can grow only by the space left above the window's current minSize.
-    let availableWidth = panel.widthConstraint.constant + max(0, window.frame.width - window.minSize.width)
+    let availableWidth = panel.width + max(0, window.frame.width - window.minSize.width)
     let maxWidth = availableWidth.clamped(to: range)
     let width = newWidth.clamped(to: range.lowerBound...maxWidth)
-    guard width != panel.widthConstraint.constant else { return true }
-    panel.widthConstraint.constant = width
+    guard width != panel.width else { return true }
+    panel.width = width
     mainWindow.updateWindowMinSize()
     return true
   }
 
-  /// Closing a window mid-drag can prevent mouseUp from reaching the controller.
+  /// Finish sidebar resizing.
+  ///  - Returns: `true` if resizng has been finished, `false` if sidebars are not being resized.
   @discardableResult
-  func finishResizing() -> Bool {
-    guard let side = resizingSidebarSide else { return false }
-    resizingSidebarSide = nil
-    sideBar(for: side).saveWidth()
+  func finishResizing(at location: NSPoint? = nil) -> Bool {
+    guard let side = resizingSide else { return false }
+    resizingSide = nil
+    let window = mainWindow.window
+    window?.contentView?.layoutSubtreeIfNeeded()
+    if let location, panelWithResizeHandle(at: location) != nil {
+      NSCursor.resizeLeftRight.set()
+    } else {
+      NSCursor.arrow.set()
+    }
+    window?.enableCursorRects()
+    window?.resetCursorRects()
+    panel(for: side).saveWidth()
     processPendingTransitions()
     return true
   }
@@ -277,7 +288,10 @@ class SidebarController: NSObject {
   /// Handles mouseUp for sidebar concerns (finishing a resize, or click-outside-to-dismiss).
   /// Returns true if the event was consumed.
   func handleMouseUp(_ event: NSEvent) -> Bool {
-    if finishResizing() { return true }
+    if finishResizing(at: event.locationInWindow) {
+      mainWindow.updateTimer(for: event)
+      return true
+    }
     let isSingleClick = event.clickCount <= 1 && mainWindow.videoView.lastEventId == event.eventNumber
     if isSingleClick && isAnyVisible && shouldSlideIn && !isEventCoveringVisibleSidebar(event) {
       hideAllSideBars()
@@ -295,13 +309,13 @@ class SidebarController: NSObject {
 
   /// 4pt strip on the sidebar's inner edge (toward the video center) used as the resize handle.
   func resizeHandleRect(for side: Side) -> NSRect {
-    let sf = sideBar(for: side).view.frame
+    let sf = panel(for: side).view.frame
     let originX = visuallyOnLeft(side) ? sf.maxX : sf.minX - 4
     return NSRect(x: originX, y: sf.minY, width: 4, height: sf.height)
   }
 
   func invalidateSlideInFallbacks() {
-    for panel in sideBars {
+    for panel in panels {
       panel.didFallBackToSlideIn = false
     }
   }
@@ -338,47 +352,56 @@ class SidebarController: NSObject {
   }
 
   /// Expand or shrink the window along the sidebar's edge.
-  /// - Returns: The frame after applying `delta`, or `nil` if the sidebar should not slide out.
-  private func windowFrameForSlidingOut(_ panel: Panel, by delta: CGFloat, in window: NSWindow) -> NSRect? {
+  /// - Returns: The frame after sliding out the sidebar, or `nil` if no sidebar should slide out.
+  private func windowFrameForSlidingOut(_ panels: [Panel], showing: Bool, in window: NSWindow) -> NSRect? {
     let frame = mainWindow.fsState.priorWindowedFrame ?? window.frame
-    var newFrame = frame.horizontallyResized(by: delta, fromLeft: visuallyOnLeft(panel.side))
-    if delta > 0 {
-      // fall back to moving the panel inside the window if expansion would exceed the screen.
+    var newFrame = frame
+
+    if showing {
+      // Showing panels
+      for panel in panels {
+        newFrame = newFrame.horizontallyResized(by: panel.width, fromLeft: visuallyOnLeft(panel.side))
+      }
+      // Fall back to moving the panel inside the window if expansion would exceed the screen.
       guard let screenFrame = (window.screen ?? NSScreen.main)?.visibleFrame,
             newFrame.width <= screenFrame.width else {
-        panel.didFallBackToSlideIn = true
+        panels.forEach { $0.didFallBackToSlideIn = true }
         return nil
       }
-
       newFrame.origin.x = newFrame.origin.x
         .clamped(to: screenFrame.minX...(screenFrame.maxX - newFrame.width))
-    } else if panel.didFallBackToSlideIn {
-      return nil
+    } else {
+      // Hiding panels
+      for panel in panels where !panel.didFallBackToSlideIn {
+        newFrame = newFrame.horizontallyResized(by: -panel.width, fromLeft: visuallyOnLeft(panel.side))
+      }
     }
-    return newFrame
+
+    return newFrame == frame ? nil : newFrame
   }
 
   /// Decide the proper animation for showing or hiding the sidebar.
   /// If it should slide out, pin the video view so its layout stays stable during the animation.
   /// - Parameters:
-  ///   - panel: The sidebar panel being animated.
-  ///   - viewController: The sidebar view to show, or `nil` when hiding the panel.
+  ///   - panels: The sidebar to show, or one or both sidebars to hide.
+  ///   - viewController: The sidebar view to show, or `nil` when hiding.
   /// - Returns: The animation to perform, or `nil` if the transition should be cancelled.
-  private func beginAnimation(for panel: Panel, showing viewController: SidebarViewController?) -> AnimationType? {
-    guard let window = mainWindow.window, panel.videoWidthConstraintForAnimation == nil else { return nil }
+  private func beginAnimation(for panels: [Panel], showing viewController: SidebarViewController?) -> AnimationType? {
+    guard let window = mainWindow.window, let panel = panels.first,
+          panels.allSatisfy({ $0.videoWidthConstraintForAnimation == nil }) else { return nil }
 
-    let delta: CGFloat
     if let viewController {
-      delta = viewController.width
-      panel.widthConstraint.constant = delta
-    } else {
-      delta = panel.edgeOffsetHidden
+      panel.width = viewController.width
     }
 
     // Should we show the sidebar outside the window?
-    if !shouldSlideIn, let newFrame = windowFrameForSlidingOut(panel, by: delta, in: window) {
+    if !shouldSlideIn, let newFrame = windowFrameForSlidingOut(panels, showing: viewController != nil, in: window) {
       // If windowed, pin the video view to stabilize its layout during animation.
       if mainWindow.fsState == .windowed {
+        // With a mix of slide-in and slide-out, the video must grow as the inside panel closes.
+        if panels.contains(where: { $0.didFallBackToSlideIn }) {
+          return .slideIn(windowFrame: newFrame)
+        }
         let container = mainWindow.videoViewContainer!
         panel.edgeConstraint.isActive = false
         panel.videoWidthConstraintForAnimation = container.widthAnchor.constraint(equalToConstant: container.frame.width)
@@ -393,12 +416,12 @@ class SidebarController: NSObject {
     // If showing the sidebar inside, also check if the window needs to grow.
     var newFrame: NSRect?
     let remainingWidth = window.frame.width - window.minSize.width
-    if let viewController, mainWindow.fsState == .windowed, delta > remainingWidth {
+    if let viewController, mainWindow.fsState == .windowed, panel.width > remainingWidth {
       // If remaining width is not enough for the sidebar, try reduce its width
-      panel.widthConstraint.constant = max(remainingWidth, viewController.widthRange.lowerBound)
+      panel.width = max(remainingWidth, viewController.widthRange.lowerBound)
       panel.saveWidth()
       if let screen = window.screen ?? NSScreen.main,
-         let size = requiredWindowSizeToShowPanel(width: panel.widthConstraint.constant) {
+         let size = requiredWindowSizeToShowPanel(width: panel.width) {
         let frame = window.frame
         let resizedFrame = frame.centeredResize(to: size).constrain(in: screen.visibleFrame)
         if resizedFrame.width > frame.width {
@@ -414,7 +437,7 @@ class SidebarController: NSObject {
     return .slideIn(windowFrame: newFrame)
   }
 
-  private func animate(_ panel: Panel, using animation: AnimationType, showing: Bool) async {
+  private func animate(_ panels: [Panel], using animation: AnimationType, showing: Bool) async {
     await NSAnimationContext.runAnimationGroup { context in
       context.duration = AccessibilityPreferences.adjustedDuration(SideBarAnimationDuration)
       context.timingFunction = CAMediaTimingFunction(name: .easeIn)
@@ -424,17 +447,17 @@ class SidebarController: NSObject {
         mainWindow.window?.animator().setFrame(frame, display: true)
       }
 
-      // animate the sidebar
-      switch animation {
-      case .slideOut:
-        break
-      case .slideIn:
-        panel.edgeConstraint.animator().constant = showing ?panel.edgeOffsetVisible : panel.edgeOffsetHidden
-      case .fade:
-        if showing {
-          panel.view.animator().isHidden = false
-        } else {
-          panel.view.animator().alphaValue = 0
+      // Animate each anchored sidebar. The pinned video width moves the unanchored panel.
+      for panel in panels where panel.edgeConstraint.isActive {
+        switch animation {
+        case .slideOut, .slideIn:
+          panel.edgeConstraint.animator().constant = showing ? panel.edgeOffsetVisible : panel.edgeOffsetHidden
+        case .fade:
+          if showing {
+            panel.view.animator().isHidden = false
+          } else {
+            panel.view.animator().alphaValue = 0
+          }
         }
       }
     }
@@ -476,15 +499,15 @@ class SidebarController: NSObject {
   }
 
   private func showSideBar(viewController: SidebarViewController, type: ViewType) async {
-    let panel = sideBar(for: side(for: type))
+    let panel = panel(for: side(for: type))
     // Closing the other panel can free enough space to keep the requested width.
-    if let other = sideBars.first(where: { $0.side != panel.side && $0.viewType != .hidden }),
+    if let other = panels.first(where: { $0.side != panel.side && $0.isShowing }),
        shouldHideOtherSidebar(toShow: viewController) {
-      await hideSideBar(other)
+      await hideSideBars([other])
       mainWindow.player.sendOSD(.cannotFitTwoSidebars)
     }
 
-    guard let animation = beginAnimation(for: panel, showing: viewController) else { return }
+    guard let animation = beginAnimation(for: [panel], showing: viewController) else { return }
 
     if case .fade = animation {
       // move the panel directly to its visible position before revealing it
@@ -501,7 +524,7 @@ class SidebarController: NSObject {
     viewController.view.padding(.all)
     viewController.downShift = 0
 
-    await animate(panel, using: animation, showing: true)
+    await animate([panel], using: animation, showing: true)
     endAnimation(for: panel, edgeOffset: panel.edgeOffsetVisible)
     mainWindow.updateWindowMinSize()
     mainWindow.window?.resetCursorRects()
@@ -511,45 +534,48 @@ class SidebarController: NSObject {
 
   // MARK: - Hide
 
-  private func beginHiding(_ panel: Panel) -> AnimationType? {
-    guard let animation = beginAnimation(for: panel, showing: nil) else {
-      return nil
+  private func beginHiding(_ panels: [Panel]) -> AnimationType? {
+    guard let animation = beginAnimation(for: panels, showing: nil) else { return nil }
+    for panel in panels {
+      panel.viewType = .hidden
     }
-    panel.viewType = .hidden
     mainWindow.updateWindowMinSize()
     mainWindow.setWindowToolbar()
     return animation
   }
 
-  private func finishHiding(_ panel: Panel) {
-    endAnimation(for: panel, edgeOffset: panel.edgeOffsetHidden)
-    panel.didFallBackToSlideIn = false
-    panel.view.subviews.removeAll()
-    panel.view.isHidden = true
-    // reset for fade animation
-    panel.view.alphaValue = 1
+  private func finishHiding(_ panels: [Panel], resizeTo frame: NSRect? = nil) {
+    for panel in panels {
+      endAnimation(for: panel, edgeOffset: panel.edgeOffsetHidden)
+      panel.didFallBackToSlideIn = false
+      panel.view.subviews.removeAll()
+      panel.view.isHidden = true
+      // reset for fade animation
+      panel.view.alphaValue = 1
+    }
+    // For an immediate hide, move both panels off-screen before displaying the smaller frame.
+    if let frame {
+      mainWindow.window?.setFrame(frame, display: true)
+    }
     mainWindow.window?.resetCursorRects()
   }
 
-  private func hideSideBar(_ panel: Panel) async {
-    guard let animation = beginHiding(panel) else { return }
-    await animate(panel, using: animation, showing: false)
-    finishHiding(panel)
+  private func hideSideBars(_ panels: [Panel]) async {
+    guard let animation = beginHiding(panels) else { return }
+    await animate(panels, using: animation, showing: false)
+    finishHiding(panels)
     NotificationCenter.default.post(name: .iinaSidebarStatusChanged, object: nil)
   }
 
   private func hideAllImmediately() {
-    for panel in sideBars where panel.viewType != .hidden {
-      guard let animation = beginHiding(panel) else { continue }
-      if let frame = animation.windowFrame {
-        mainWindow.window?.setFrame(frame, display: true)
-      }
-      finishHiding(panel)
+    let panels = panels.filter { $0.isShowing }
+    if let animation = beginHiding(panels) {
+      finishHiding(panels, resizeTo: animation.windowFrame)
     }
     NotificationCenter.default.post(name: .iinaSidebarStatusChanged, object: nil)
   }
 
-  /// Hide both sidebars in sequence, then run `after` on the main thread.
+  /// Hide both sidebars together, then run `after` on the main thread.
   /// A nonanimated hide runs synchronously when no transition or drag is in progress.
   func hideAllSideBars(animate: Bool = true, after: @escaping () -> Void = {}) {
     // Music Mode can move the playlist view synchronously when the window is idle.
@@ -561,9 +587,7 @@ class SidebarController: NSObject {
 
     enqueue { [self] in
       if animate {
-        for panel in sideBars where panel.viewType != .hidden {
-          await hideSideBar(panel)
-        }
+        await hideSideBars(panels.filter { $0.isShowing })
       } else {
         hideAllImmediately()
       }
@@ -573,8 +597,8 @@ class SidebarController: NSObject {
 
   func hide(_ type: ViewType) {
     enqueue { [self] in
-      if let panel = sideBars.first(where: { $0.viewType == type }) {
-        await hideSideBar(panel)
+      if let panel = panels.first(where: { $0.viewType == type }) {
+        await hideSideBars([panel])
       }
     }
   }
@@ -599,17 +623,17 @@ class SidebarController: NSObject {
       let requestedTab = tab.flatMap(view.findTab(named:))
       guard tab == nil || requestedTab != nil else { return }
 
-      if let panel = sideBars.first(where: { $0.viewType == type }) {
+      if let panel = panels.first(where: { $0.viewType == type }) {
         if let requestedTab, view.currentTab.name != requestedTab.name {
           view.pleaseSwitchToTab(requestedTab)
         } else if hideIfAlreadyShown {
-          await hideSideBar(panel)
+          await hideSideBars([panel])
         }
         return
       }
 
       if let requestedTab { view.pleaseSwitchToTab(requestedTab) }
-      let panel = sideBar(for: side(for: type))
+      let panel = panel(for: side(for: type))
       if panel.viewType == .hidden {
         await showSideBar(viewController: view, type: type)
       } else {

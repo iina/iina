@@ -33,7 +33,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     let delegate = AppDelegate()
     withExtendedLifetime(delegate) {
       app.delegate = delegate
-      _ = NSApplicationMain(CommandLine.argc, CommandLine.unsafeArgv)
+      app.run()
     }
   }
 

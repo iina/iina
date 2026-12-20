@@ -144,7 +144,7 @@ class ChapterTableCellView: NSTableCellView {
   }
   
   func update(chapter: MPVChapter, nextChapterTime: VideoTime, row: Int) {
-    let title = chapter.title.isEmpty ? "Chapter \(row)" : chapter.title
+    let title = chapter.title.isEmpty ? String(row) : chapter.title
     titleTextField.stringValue = title
     titleTextField.toolTip = title
     durationTextField.stringValue = "\(chapter.time.stringRepresentation) → \(nextChapterTime.stringRepresentation)"

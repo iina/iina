@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Скасувати";
 "font_picker.ok" = "ОК";
 
+// Open URL window
+"open_url.open" = "Відкрити";
+"open_url.url_placeholder" = "Будь ласка, введіть URL-адресу тут……";
+"open_url.http_auth" = "HTTP-автентифікація";
+"open_url.remember_password" = "Збережіть у Ключарі ім'я та пароль для цього хосту";
+"open_url.loading" = "Завантаження медіа……";
+"open_url.stop_loading" = "Зупинити завантаження";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

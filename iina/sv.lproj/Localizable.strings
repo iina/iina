@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Avbryt";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Öppna";
+"open_url.url_placeholder" = "Vänligen ange URL:en här…";
+"open_url.http_auth" = "HTTP-autentisering";
+"open_url.remember_password" = "Kom ihåg användarnamn och lösenord för denna värd i nyckelringen";
+"open_url.loading" = "Laddar media……";
+"open_url.stop_loading" = "Sluta ladda";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

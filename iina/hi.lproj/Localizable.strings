@@ -785,6 +785,14 @@
 "font_picker.cancel" = "रद्द करें";
 "font_picker.ok" = "ठीक";
 
+// Open URL window
+"open_url.open" = "खोलें";
+"open_url.url_placeholder" = "कृपया यहां यूआरएल दर्ज करें……";
+"open_url.http_auth" = "एचटीटीपी प्रमाणीकरण";
+"open_url.remember_password" = "किचेन में इस होस्ट के लिए उपयोगकर्ता नाम और पासवर्ड याद रखें";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

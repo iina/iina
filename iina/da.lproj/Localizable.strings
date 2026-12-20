@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Annuller";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Åbn";
+"open_url.url_placeholder" = "Indtast URL her……";
+"open_url.http_auth" = "HTTP Godkendelse";
+"open_url.remember_password" = "Husk brugernavn og kode for denne host i nøglering";
+"open_url.loading" = "Indlæser medie......";
+"open_url.stop_loading" = "Stop indlæsning";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

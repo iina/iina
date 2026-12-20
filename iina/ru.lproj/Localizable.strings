@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Отмена";
 "font_picker.ok" = "ОК";
 
+// Open URL window
+"open_url.open" = "Открыть";
+"open_url.url_placeholder" = "Пожалуйста, введите адрес файла или потока здесь…";
+"open_url.http_auth" = "HTTP-аутентификация";
+"open_url.remember_password" = "Запомнить данные пользователя для этого хоста в связке ключей";
+"open_url.loading" = "Загрузка медиа…";
+"open_url.stop_loading" = "Остановить загрузку";
+
 // Sidebar
 
 "sidebar.layout" = "Макет";

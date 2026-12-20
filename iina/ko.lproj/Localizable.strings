@@ -785,6 +785,14 @@
 "font_picker.cancel" = "취소";
 "font_picker.ok" = "승인";
 
+// Open URL window
+"open_url.open" = "열기";
+"open_url.url_placeholder" = "여기에 URL을 입력하십시오……";
+"open_url.http_auth" = "HTTP 인증";
+"open_url.remember_password" = "이 사이트의 사용자 이름과 암호를 키체인에 저장합니다";
+"open_url.loading" = "미디어 불러오는 중……";
+"open_url.stop_loading" = "불러오기 중지";
+
 // Sidebar
 
 "sidebar.layout" = "레이아웃";

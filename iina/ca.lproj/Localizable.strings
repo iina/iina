@@ -786,6 +786,14 @@
 "font_picker.cancel" = "Cancel·la";
 "font_picker.ok" = "D'acord";
 
+// Open URL window
+"open_url.open" = "Obre";
+"open_url.url_placeholder" = "Si us plau introdueix l'enllaç aquí…";
+"open_url.http_auth" = "Autentificació HTTP";
+"open_url.remember_password" = "Recorda el nom d'usuari i contrasenya per aquest dispositiu al Clauer";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

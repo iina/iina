@@ -786,6 +786,14 @@
 "font_picker.cancel" = "取消";
 "font_picker.ok" = "好";
 
+// Open URL window
+"open_url.open" = "打開";
+"open_url.url_placeholder" = "請在此輸入 URL⋯⋯";
+"open_url.http_auth" = "HTTP 認證";
+"open_url.remember_password" = "在我的鑰匙圈中記錄這組連到遠端主機的使用者名稱和密碼";
+"open_url.loading" = "媒體項目讀取中……";
+"open_url.stop_loading" = "停止讀取";
+
 // Sidebar
 
 "sidebar.layout" = "版面";

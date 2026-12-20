@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Mégse";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Megnyitás";
+"open_url.url_placeholder" = "Add meg az URL-t itt……";
+"open_url.http_auth" = "HTTP-hitelesítés";
+"open_url.remember_password" = "Felhasználónév és jelszó megjegyzése a kulcskarikán";
+"open_url.loading" = "Média betöltése……";
+"open_url.stop_loading" = "Betöltés leállítása";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

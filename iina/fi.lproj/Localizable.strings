@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Peruuta";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Avaa";
+"open_url.url_placeholder" = "Syötä URL-osoite tähän……";
+"open_url.http_auth" = "HTTP-todennus";
+"open_url.remember_password" = "Muista käyttäjätunnus ja salasana tälle osoitteelle avainnipussa";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

@@ -83,7 +83,7 @@ struct MenuKeyBinding {
   let l10nKey: String?
 }
 
-/// `MainMenuBuilder` creats all menu items with this class.
+/// `MainMenuBuilder` creates all menu items with this class.
 final class MainMenuItem: NSMenuItem {
   var declaredKeyBinding: MenuKeyBinding?
   /// This array stores update functions to update the menu item before showing. There are 3 possible functions:
@@ -317,7 +317,7 @@ class MenuController: NSObject, NSMenuDelegate {
   /// In this delegate, the updating functions are called in the following order:
   /// 1. The submenu-level `onOpen` is called to rebuild the menu.
   /// 2. Iterate all menu items, and call their update functions in `updates`.
-  /// 3. The submenu-level `isItemChecked` is called to add tick mark to the correc item.
+  /// 3. The submenu-level `isItemChecked` is called to add tick mark to the correct item.
   /// All of these functions are optional.
   func menuWillOpen(_ menu: NSMenu) {
     // If all menu items are disabled do not update the menus.

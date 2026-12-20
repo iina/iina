@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "截图";
 "osc_toolbar.plugins" = "显示插件面板";
 "osc_toolbar.live_text" = "开启或关闭实况文本";
+"osc_toolbar.current_items" = "当前的按钮:";
+"osc_toolbar.current_items_hint" = "把按钮拖拽出方框来删除它。";
+"osc_toolbar.available_items" = "可用项目：";
+"osc_toolbar.available_items_hint" = "把按钮拖拽到上面来添加。";
+"osc_toolbar.restore_default" = "恢复初始设置";
 
 "osc_pos.floating" = "浮动";
 "osc_pos.top" = "顶端";

@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Take a screenshot";
 "osc_toolbar.plugins" = "Show plugins panel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Nykyiset kohteet:";
+"osc_toolbar.current_items_hint" = "Vedä kohde pois laatikosta poistaaksesi sen.";
+"osc_toolbar.available_items" = "Saatavilla olevat kohteet:";
+"osc_toolbar.available_items_hint" = "Vedä kohde ja pudota se yllä olevaan laatikkoon lisätäksesi sen.";
+"osc_toolbar.restore_default" = "Palauta oletusarvot";
 
 "osc_pos.floating" = "Kelluva";
 "osc_pos.top" = "Ylhäällä";

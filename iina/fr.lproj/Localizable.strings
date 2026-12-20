@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Faire une capture d'écran";
 "osc_toolbar.plugins" = "Afficher le panneau des plugins";
 "osc_toolbar.live_text" = "Activer/désactiver le texte en temps réel";
+"osc_toolbar.current_items" = "Éléments actuels :";
+"osc_toolbar.current_items_hint" = "Faites glisser un élément hors de la zone pour le supprimer.";
+"osc_toolbar.available_items" = "Éléments disponibles :";
+"osc_toolbar.available_items_hint" = "Faites glisser un élément et déposez-le dans la zone ci-dessus pour l'ajouter.";
+"osc_toolbar.restore_default" = "Réinitialiser";
 
 "osc_pos.floating" = "Flottant";
 "osc_pos.top" = "En haut";

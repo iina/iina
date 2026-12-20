@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Snimi snimku ekrana";
 "osc_toolbar.plugins" = "Prikaži ploču dodataka";
 "osc_toolbar.live_text" = "Uključi/Isključi tekst uživo";
+"osc_toolbar.current_items" = "Trenutačne stavke:";
+"osc_toolbar.current_items_hint" = "Za brisanje stavke povuci je iz okvira van.";
+"osc_toolbar.available_items" = "Dostupne stavke:";
+"osc_toolbar.available_items_hint" = "Za dodavanje stavke povuci i ispusti je u gornji okvir.";
+"osc_toolbar.restore_default" = "Obnovi standardne vrijednosti";
 
 "osc_pos.floating" = "Prikazivanje ispred svih prozora";
 "osc_pos.top" = "Vrh";

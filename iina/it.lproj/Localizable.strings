@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Cattura la schermata";
 "osc_toolbar.plugins" = "Mostra il pannello dei plug-in";
 "osc_toolbar.live_text" = "Attiva/disattiva testo in tempo reale";
+"osc_toolbar.current_items" = "Comandi attivi:";
+"osc_toolbar.current_items_hint" = "Per eliminare un comando trascinalo fuori dalla casella.";
+"osc_toolbar.available_items" = "Comandi disponibili:";
+"osc_toolbar.available_items_hint" = "Per aggiungere un comando trascinalo nella casella qui sopra.";
+"osc_toolbar.restore_default" = "Ripristina predefiniti";
 
 "osc_pos.floating" = "Mobile";
 "osc_pos.top" = "Sopra";

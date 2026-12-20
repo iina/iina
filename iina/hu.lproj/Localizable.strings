@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Képernyőmentés készítése";
 "osc_toolbar.plugins" = "Bővítmény panel megjelenítése";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Aktuális elemek:";
+"osc_toolbar.current_items_hint" = "A törléshez húzd ki az elemet a dobozból.";
+"osc_toolbar.available_items" = "Elérhető elemek:";
+"osc_toolbar.available_items_hint" = "A hozzáadáshoz húzd és dobd az elemet a fenti dobozra.";
+"osc_toolbar.restore_default" = "Visszaállítás alapértelmezettre";
 
 "osc_pos.floating" = "Lebegő";
 "osc_pos.top" = "Felül";

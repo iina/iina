@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Ambil tangkapan layar";
 "osc_toolbar.plugins" = "Tampilkan panel plugin";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Item saat ini:";
+"osc_toolbar.current_items_hint" = "Seret item keluar kotak untuk menghapus.";
+"osc_toolbar.available_items" = "Item tersedia:";
+"osc_toolbar.available_items_hint" = "Seret item dan letakkan pada box untuk menambahkan.";
+"osc_toolbar.restore_default" = "Kembali ke Pengaturan Awal";
 
 "osc_pos.floating" = "Mengapung";
 "osc_pos.top" = "Atas";

@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Take a screenshot";
 "osc_toolbar.plugins" = "Show plugins panel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "वर्तमान आइटम:";
+"osc_toolbar.current_items_hint" = "इसे हटाने के लिए किसी आइटम को बॉक्स से बाहर खींचें।";
+"osc_toolbar.available_items" = "उपलब्ध आइटम:";
+"osc_toolbar.available_items_hint" = "किसी आइटम को खींचें और उसे जोड़ने के लिए उपरोक्त बॉक्स पर छोड़ दें।";
+"osc_toolbar.restore_default" = "पहले जैसा कर देना";
 
 "osc_pos.floating" = "तैरता";
 "osc_pos.top" = "टॉप";

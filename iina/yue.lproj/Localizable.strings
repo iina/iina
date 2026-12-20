@@ -674,6 +674,11 @@
 "osc_toolbar.screenshot" = "螢幕擷取";
 "osc_toolbar.plugins" = "顯示外掛程式面板";
 "osc_toolbar.live_text" = "啟用原況文字";
+"osc_toolbar.current_items" = "目前的項目：";
+"osc_toolbar.current_items_hint" = "將項目拖移出方框來刪除它。";
+"osc_toolbar.available_items" = "可用的項目：";
+"osc_toolbar.available_items_hint" = "將項目拖移到上面來新增。";
+"osc_toolbar.restore_default" = "回復預設值";
 
 "osc_pos.floating" = "浮動";
 "osc_pos.top" = "頂端";

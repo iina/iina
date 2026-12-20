@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Снимок экрана";
 "osc_toolbar.plugins" = "Показать панель плагинов";
 "osc_toolbar.live_text" = "Включить Сканер текста";
+"osc_toolbar.current_items" = "Текущие элементы:";
+"osc_toolbar.current_items_hint" = "Перетащите элемент из поля, чтобы удалить его.";
+"osc_toolbar.available_items" = "Доступные элементы:";
+"osc_toolbar.available_items_hint" = "Перетащите элемент в поле выше, чтобы добавить его.";
+"osc_toolbar.restore_default" = "Сброс настроек";
 
 "osc_pos.floating" = "Свободное";
 "osc_pos.top" = "Сверху";

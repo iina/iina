@@ -661,6 +661,11 @@
 "osc_toolbar.screenshot" = "Zachytit snímek obrazovky";
 "osc_toolbar.plugins" = "Zobrazit panel plug-inů";
 "osc_toolbar.live_text" = "Živý text";
+"osc_toolbar.current_items" = "Aktuální položky:";
+"osc_toolbar.current_items_hint" = "Smažte položku přetáhnutím ven z pole.";
+"osc_toolbar.available_items" = "Dostupné položky:";
+"osc_toolbar.available_items_hint" = "Přidejte položku přetáhnutím do výše uvedeného pole.";
+"osc_toolbar.restore_default" = "Obnovit výchozí";
 
 "osc_pos.floating" = "Plovoucí";
 "osc_pos.top" = "Nahoře";

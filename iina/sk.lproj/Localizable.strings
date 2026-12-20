@@ -662,6 +662,11 @@ Nočné zostavy sa neodporúčajú používať ako denný ovládač. V súčasno
 "osc_toolbar.screenshot" = "Vytvoriť snímku obrazovky";
 "osc_toolbar.plugins" = "Zobraziť panel doplnkov";
 "osc_toolbar.live_text" = "Prepnúť Živý text";
+"osc_toolbar.current_items" = "Aktuálne položky:";
+"osc_toolbar.current_items_hint" = "Pretiahnite položku von z boxu, aby ste ju vymazali.";
+"osc_toolbar.available_items" = "Dostupné Položky:";
+"osc_toolbar.available_items_hint" = "Pretiahnite položku do boxu hore, aby ste ju pridali.";
+"osc_toolbar.restore_default" = "Obnoviť Pôvodné";
 
 "osc_pos.floating" = "Vznáša sa";
 "osc_pos.top" = "Hore";

@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Otkaži";
 "font_picker.ok" = "U redu";
 
+// Open URL window
+"open_url.open" = "Otvori";
+"open_url.url_placeholder" = "Ovde unеsitе URL adresu……";
+"open_url.http_auth" = "HTTP potvrda identiteta";
+"open_url.remember_password" = "Sačuvaj korisničko ime i lozinku za ovaj host u privesku ključeva";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

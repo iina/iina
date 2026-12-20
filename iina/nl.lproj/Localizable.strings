@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Annuleer";
 "font_picker.ok" = "Oke";
 
+// Open URL window
+"open_url.open" = "Open";
+"open_url.url_placeholder" = "Voer hier de URL in……";
+"open_url.http_auth" = "HTTP-authenticatie";
+"open_url.remember_password" = "Bewaar gebruikersnaam en wachtwoord voor deze host in Sleutelhanger";
+"open_url.loading" = "Media aan het laden……";
+"open_url.stop_loading" = "Stoppen met laden";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

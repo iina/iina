@@ -785,6 +785,14 @@
 "font_picker.cancel" = "ביטול";
 "font_picker.ok" = "אישור";
 
+// Open URL window
+"open_url.open" = "פתח";
+"open_url.url_placeholder" = "אנא הזן את הURL כאן…";
+"open_url.http_auth" = "אימות HTTP";
+"open_url.remember_password" = "שמור במחזיק המפתחות את שם המשתמש והסיסמה עבור הדומיין הזה";
+"open_url.loading" = "טוען מדיה……";
+"open_url.stop_loading" = "עצור טעינה";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

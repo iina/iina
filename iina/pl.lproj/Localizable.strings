@@ -786,6 +786,14 @@
 "font_picker.cancel" = "Anuluj";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Otwórz";
+"open_url.url_placeholder" = "Podaj tutaj adres URL……";
+"open_url.http_auth" = "Uwierzytelnienie HTTP";
+"open_url.remember_password" = "Zapamiętaj nazwę użytkownika i hasło dla tego hosta w pęku kluczy";
+"open_url.loading" = "Ładowanie mediów……";
+"open_url.stop_loading" = "Zatrzymaj Ładowanie";
+
 // Sidebar
 
 "sidebar.layout" = "Układ";

@@ -786,6 +786,14 @@
 "font_picker.cancel" = "キャンセル";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "開く";
+"open_url.url_placeholder" = "ここにURLを入力してください……";
+"open_url.http_auth" = "HTTP認証";
+"open_url.remember_password" = "このホストのユーザ名とパスワードをキーチェーンに保存";
+"open_url.loading" = "メディアを読み込み中……";
+"open_url.stop_loading" = "読み込みを中止";
+
 // Sidebar
 
 "sidebar.layout" = "レイアウト";

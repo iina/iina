@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Vazgeç";
 "font_picker.ok" = "Tamam";
 
+// Open URL window
+"open_url.open" = "Aç";
+"open_url.url_placeholder" = "Lütfen URL’yi buraya girin…";
+"open_url.http_auth" = "HTTP Kimlik Doğrulaması";
+"open_url.remember_password" = "Bu sunucu için kullanıcı adını ve parolayı anımsa";
+"open_url.loading" = "Ortam Yükleniyor…";
+"open_url.stop_loading" = "Yüklemeyi Durdur";
+
 // Sidebar
 
 "sidebar.layout" = "Yerleşim";

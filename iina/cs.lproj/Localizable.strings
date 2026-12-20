@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Zrušit";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Otevřít";
+"open_url.url_placeholder" = "Zadejte zde URL adresu……";
+"open_url.http_auth" = "HTTP autentifikace";
+"open_url.remember_password" = "Uložit uživatele a heslo do svazku klíčů";
+"open_url.loading" = "Načítání souboru……";
+"open_url.stop_loading" = "Zastavit načítání";
+
 // Sidebar
 
 "sidebar.layout" = "Uspořádání";

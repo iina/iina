@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Batalkan";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Buka";
+"open_url.url_placeholder" = "Masukkan URL di sini……";
+"open_url.http_auth" = "Otentikasi HTTP";
+"open_url.remember_password" = "Simpan nama pengguna dan kata sandi untuk host ini di Keychain";
+"open_url.loading" = "Memuat Media……";
+"open_url.stop_loading" = "Berhenti Memuat";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

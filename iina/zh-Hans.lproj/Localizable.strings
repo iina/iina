@@ -785,6 +785,14 @@
 "font_picker.cancel" = "取消";
 "font_picker.ok" = "确认";
 
+// Open URL window
+"open_url.open" = "打开";
+"open_url.url_placeholder" = "在此输入 URL……";
+"open_url.http_auth" = "HTTP 认证";
+"open_url.remember_password" = "在钥匙串中保存该远程主机的用户名和密码";
+"open_url.loading" = "正在加载内容……";
+"open_url.stop_loading" = "停止加载";
+
 // Sidebar
 
 "sidebar.layout" = "显示布局";

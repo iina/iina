@@ -786,6 +786,14 @@ Nočné zostavy sa neodporúčajú používať ako denný ovládač. V súčasno
 "font_picker.cancel" = "Zrušiť";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Otvoriť";
+"open_url.url_placeholder" = "Zadajte URL adresu tu…";
+"open_url.http_auth" = "HTTP Autentifikácia";
+"open_url.remember_password" = "Zapamätať si meno a heslo v kľúčenke";
+"open_url.loading" = "Načítavanie médií……";
+"open_url.stop_loading" = "Zastaviť načítavanie";
+
 // Sidebar
 
 "sidebar.layout" = "Rozloženie";

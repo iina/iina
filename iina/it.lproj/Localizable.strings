@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Annulla";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Apri";
+"open_url.url_placeholder" = "Inserisci qui l'URL…";
+"open_url.http_auth" = "Autenticazione HTTP";
+"open_url.remember_password" = "Salva il nome utente e la password per questo sito";
+"open_url.loading" = "Caricamento Media…";
+"open_url.stop_loading" = "Ferma il caricamento";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

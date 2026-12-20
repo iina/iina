@@ -785,6 +785,14 @@
 "font_picker.cancel" = "Anulează";
 "font_picker.ok" = "OK";
 
+// Open URL window
+"open_url.open" = "Deschide";
+"open_url.url_placeholder" = "Te rog introdu URL aici…";
+"open_url.http_auth" = "Autentificare HTTP";
+"open_url.remember_password" = "Reține numele de utilizator și parola pentru acest host în Portchei.";
+"open_url.loading" = "Se încarcă media……";
+"open_url.stop_loading" = "Oprește încărcarea";
+
 // Sidebar
 
 "sidebar.layout" = "Layout";

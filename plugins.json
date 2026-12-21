@@ -138,6 +138,12 @@
     "id": "dev.redshadow.iina-cast"
   },
   {
+    "name": "IINA Marks",
+    "url": "https://github.com/VailElla/iina-marks",
+    "desc": "Mark points and ranges, add notes, and export the current video’s marks as JSON or CSV.",
+    "id": "io.github.vailella.marks"
+  },
+  {
     "name": "IINA-MediaHub",
     "url": "https://github.com/ztygalaxy/IINA-MediaHub",
     "desc": "Browse local movies and TV shows by poster, pick episodes by season, and resume where you left off.",

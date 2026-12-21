@@ -45,6 +45,7 @@ class OSCController {
   var speedLabelRight: NSTextField!
 
   var volumeView: NSView!
+  var multiOutputVolumeButton: NSButton!
   var toolbarView: NSStackView!
   var sliderView: NSView!
 
@@ -67,10 +68,25 @@ class OSCController {
 
     let muteButton = mainWindow.muteButton!
     let volumeSlider = mainWindow.volumeSlider!
+
+    self.multiOutputVolumeButton = NSButton()
+    multiOutputVolumeButton.translatesAutoresizingMaskIntoConstraints = false
+    multiOutputVolumeButton.bezelStyle = .regularSquare
+    multiOutputVolumeButton.isBordered = false
+    multiOutputVolumeButton.refusesFirstResponder = true
+    multiOutputVolumeButton.image = .sf("airplayaudio", withConfiguration: .init(pointSize: 13, weight: .regular))
+    multiOutputVolumeButton.imageScaling = .scaleProportionallyDown
+    multiOutputVolumeButton.contentTintColor = .labelColor
+    multiOutputVolumeButton.toolTip = NSLocalizedString("multi_output.volume", comment: "Multi-output volume")
+    multiOutputVolumeButton.target = mainWindow
+    multiOutputVolumeButton.action = #selector(MainWindowController.multiOutputVolumeButtonAction(_:))
+
     volumeView.addSubview(muteButton)
     volumeView.addSubview(volumeSlider)
+    volumeView.addSubview(multiOutputVolumeButton)
     muteButton.padding(.vertical, .leading(4)).spacing(.trailing(4), to: volumeSlider)
-    volumeSlider.size(width: 70).center(.y).padding(.trailing(6))
+    volumeSlider.size(width: 70).center(.y).spacing(.trailing(2), to: multiOutputVolumeButton)
+    multiOutputVolumeButton.size(width: 24, height: 24).center(.y).padding(.trailing(4))
 
     self.playControlView = NSStackView()
     playControlView.translatesAutoresizingMaskIntoConstraints = false

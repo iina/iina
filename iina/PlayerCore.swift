@@ -669,11 +669,7 @@ class PlayerCore: NSObject {
     mpv.mpvInit()
     events.emit(.mpvInitialized)
 
-    let audioDevice = Preference.string(for: .audioDevice)!
-    if !getAudioDevices().contains(where: { $0.name == audioDevice }) {
-      log("Audio device configured in settings not found, will default to auto:\n  \(audioDevice)")
-      setAudioDevice("auto")
-    }
+    applyAudioDevicePreference()
   }
 
   func initVideo() {
@@ -1968,6 +1964,25 @@ class PlayerCore: NSObject {
     mpv.setString(MPVProperty.audioDevice, name)
   }
 
+  /// Applies the audio output device configured in settings to mpv.
+  ///
+  /// When multiple devices are selected for simultaneous playback, mpv is pointed at the private
+  /// multi-output aggregate device created by `MultiOutputDeviceManager`. Otherwise the preferred
+  /// audio device from settings is applied, falling back to `auto` when it is no longer available.
+  func applyAudioDevicePreference() {
+    if let multiOutputDevice = MultiOutputDeviceManager.shared.refresh() {
+      setAudioDevice(multiOutputDevice)
+      return
+    }
+    let audioDevice = Preference.string(for: .audioDevice)!
+    if !getAudioDevices().contains(where: { $0.name == audioDevice }) {
+      log("Audio device configured in settings not found, will default to auto:\n  \(audioDevice)")
+      setAudioDevice("auto")
+    } else {
+      setAudioDevice(audioDevice)
+    }
+  }
+
   /** Scale is a double value in [-100, -1] + [1, 100] */
   func setSubScale(_ scale: Double, forPrimary: Bool = true) {
     let option = forPrimary ? MPVOption.Subtitles.subScale : MPVOption.Subtitles.secondarySubScale
@@ -2317,6 +2332,12 @@ class PlayerCore: NSObject {
   ///     see issue [#6034](https://github.com/iina/iina/issues/6034).
   func audioDeviceListChanged() {
     guard info.state.active else { return }
+    // Multi-output device names are owned by MultiOutputDeviceManager, which rebuilds the
+    // aggregate device and re-applies the audio device whenever the device list changes.
+    if MultiOutputDeviceManager.shared.isConfigured {
+      applyAudioDevicePreference()
+      return
+    }
     let devices = getAudioDevices()
     let device = mpv.getString(MPVProperty.audioDevice)
     guard !devices.contains(where: {$0.name == device}) else { return }

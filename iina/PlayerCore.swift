@@ -2147,9 +2147,9 @@ class PlayerCore: NSObject {
             try checkTicket(currentTicket)
             loadExternalSubFile(sub, suppressError: true)
           }
-          // set sub to the first one
+          // select the first matched sub that loaded, or track 1 if none loaded
           try checkTicket(currentTicket)
-          setTrack(1, forType: .sub)
+          setTrack(firstLoadedSubTrackID(of: matchedSubs) ?? 1, forType: .sub)
         }
         autoSearchOnlineSub()
       } catch TicketExpiredError.ticketExpired {
@@ -2647,6 +2647,18 @@ class PlayerCore: NSObject {
     if fabs(windowScale - info.cachedWindowScale) > 10e-10 {
       mainWindow.setWindowScale(windowScale)
     }
+  }
+
+  /// Returns the mpv ID of the track loaded from the first of `urls` that mpv could load.
+  private func firstLoadedSubTrackID(of urls: [URL]) -> Int? {
+    guard let list = mpv.getNode(MPVProperty.trackList) as? [[String: Any]] else { return nil }
+    let subTracks = list.compactMap { MPVTrack($0) }.filter { $0.type == .sub }
+    for url in urls {
+      if let track = subTracks.first(where: { $0.externalFilename == url.mpvStr }) {
+        return track.id
+      }
+    }
+    return nil
   }
 
   private func autoSearchOnlineSub() {

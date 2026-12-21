@@ -952,6 +952,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
   @IBAction func menuSelectAudioDevice(_ sender: NSMenuItem) {
     if let name = sender.representedObject as? String {
+      if !MultiOutputDeviceManager.shared.isMultiOutputDeviceName(name) {
+        MultiOutputDeviceManager.shared.clearSelectionIfNeeded()
+      }
       PlayerCore.active.setAudioDevice(name)
     }
   }

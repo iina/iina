@@ -22,6 +22,7 @@
 * Force Touch, picture-in-picture and advanced Touch Bar support
 * Customizable user interface including multiple color schemes and on screen controller (OSC) layout positioning
 * Standalone Music Mode designed for audio files
+* Simultaneous audio output to multiple devices (e.g. MacBook speakers and HomePod), with per-device volume sliders and automatic AirPlay latency compensation
 * Video thumbnails
 * Online subtitle searching and intelligent local subtitle matching
 * Unlimited playback history

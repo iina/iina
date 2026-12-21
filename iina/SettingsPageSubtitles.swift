@@ -53,6 +53,10 @@ class SettingsPageSubtitles: SettingsPage {
         SettingsItem.PopupButton()
           .image(name: ["bolt.badge.automatic", "bolt.badge.a"])
           .bindTo(.subAutoLoadIINA, ofType: Preference.IINAAutoLoadAction.self)
+        SettingsItem.Switch()
+          .image(name: ["arrow.triangle.2.circlepath.doc", "arrow.triangle.2.circlepath"])
+          .bindTo(.autoReloadSubFiles)
+          .hasDescription()
         SettingsItem.General(title: .text_Advanced)
           .withExpandingDetailView {
             SettingsItem.LongInput()

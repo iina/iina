@@ -282,6 +282,12 @@
     "id": "io.subtandem.iina"
   },
   {
+    "name": "Subtitle Sync",
+    "url": "https://github.com/evgeniy-shamaev/iina-subtitle-sync",
+    "desc": "Automatically synchronize external subtitles to embedded tracks or audio locally; requires FFmpeg and FFsubsync.",
+    "id": "org.iina-subtitle-sync.local"
+  },
+  {
     "name": "Thumbnails",
     "url": "https://github.com/aminozuur/iina-thumbnails",
     "desc": "An IINA plugin that shows clickable thumbnails for each video.",

@@ -26,6 +26,9 @@ fileprivate func formLink(_ value: String) -> NSAttributedString? {
   return NSAttributedString(string: value, attributes: [.link: url])
 }
 
+fileprivate var player: PlayerCore { PlayerCore.lastActive }
+fileprivate var info: PlaybackInfo { player.info }
+
 protocol InspectorTabUpdating {
   func updateInfo(dynamic: Bool)
 }
@@ -64,7 +67,6 @@ class InspectorWindowController: NSWindowController, NSWindowDelegate {
 
     window.contentViewController = InspectorTabController()
 
-    let info = PlayerCore.lastActive.info
     Logger.log("""
       Video tracks:
       \(info.videoTracks.compactMap { String(describing: $0) }.joined(separator: "\n"))
@@ -314,8 +316,7 @@ class GeneralVC: NSViewController, InspectorTabUpdating {
   }
 
   func updateInfo(dynamic: Bool) {
-    let player = PlayerCore.lastActive
-    guard player.info.state.active, let controller = player.mpv else { return }
+    guard info.state.active, let controller = player.mpv else { return }
 
     DispatchQueue.main.async { [self] in
       if !dynamic {
@@ -364,8 +365,7 @@ class GeneralVC: NSViewController, InspectorTabUpdating {
         ? "\(controller.getString(MPVProperty.videoParamsPrimaries) ?? "?") / \(controller.getString(MPVProperty.videoParamsGamma) ?? "?") (\(sigPeak > 1 ? "H" : "S")DR)"
         : ""
 
-      let player = PlayerCore.lastActive
-      if player.mainWindow.loaded && player.info.state.loaded {
+      if player.mainWindow.loaded && info.state.loaded {
         if let colorspace = player.mainWindow.videoView.videoLayer.colorspace {
           let screenColorSpace = player.mainWindow.window?.screen?.colorSpace
           let sdrColorSpace = screenColorSpace?.cgColorSpace ?? VideoView.SRGB
@@ -386,9 +386,9 @@ class GeneralVC: NSViewController, InspectorTabUpdating {
       } else {
         videoColorspace.stringValue = ""
       }
-      videoColorspace.setColor(by: player.info.state.loaded)
+      videoColorspace.setColor(by: info.state.loaded)
 
-      if player.mainWindow.loaded && player.info.state.loaded {
+      if player.mainWindow.loaded && info.state.loaded {
         if let hwPf = controller.getString(MPVProperty.videoParamsHwPixelformat) {
           videoPixelFormat.stringValue = "\(hwPf) (HW)"
         } else if let swPf = controller.getString(MPVProperty.videoParamsPixelformat) {
@@ -397,7 +397,7 @@ class GeneralVC: NSViewController, InspectorTabUpdating {
           videoPixelFormat.stringValue = ""
         }
       }
-      videoPixelFormat.setColor(by: player.info.state.loaded)
+      videoPixelFormat.setColor(by: info.state.loaded)
     }
   }
 }
@@ -476,9 +476,7 @@ class TracksVC: NSViewController, InspectorTabUpdating {
 
   func updateInfo(dynamic: Bool) {
     guard !dynamic else { return }
-    let player = PlayerCore.lastActive
-    guard player.info.state.active else { return }
-    let info = player.info
+    guard info.state.active else { return }
 
     DispatchQueue.main.async { [self] in
       trackPopup.removeAllItems()
@@ -542,6 +540,9 @@ class TracksVC: NSViewController, InspectorTabUpdating {
 
 class FileVC: NSViewController, InspectorTabUpdating {
   let filePath = NSPathControl()
+  // This is to offset ~5pt of NSPathControl's indentation
+  let filePathContainer = NSView()
+  let urlTextField = CommonField(style: .value)
 
   let fileTitle = CommonField(style: .value)
   let fileComment = CommonField(style: .value)
@@ -555,21 +556,39 @@ class FileVC: NSViewController, InspectorTabUpdating {
     let view = NSView()
     self.view = view
 
-    filePath.translatesAutoresizingMaskIntoConstraints = false
     let filePathLabel = CommonField(ui.localized("file_path"), style: .prompt)
     view.addSubview(filePathLabel)
     filePathLabel.padding(leadingPadding, topPadding)
-    view.addSubview(filePath)
-    filePath.spacing(.top(4), to: filePathLabel)
-    filePath.padding(.leading(15), .trailing(15))
-    filePath.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
     filePath.controlSize = .mini
+    filePath.translatesAutoresizingMaskIntoConstraints = false
+    filePath.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+    filePathContainer.translatesAutoresizingMaskIntoConstraints = false
+    filePathContainer.addSubview(filePath)
+    filePath.padding(.leading(-5), .trailing(0), .top(0), .bottom(0))
+
+    urlTextField.lineBreakMode = .byCharWrapping
+    urlTextField.maximumNumberOfLines = 0
+    urlTextField.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
+    let pathVerticalStack = NSStackView(views: [filePathContainer, urlTextField])
+    pathVerticalStack.translatesAutoresizingMaskIntoConstraints = false
+    pathVerticalStack.orientation = .vertical
+    pathVerticalStack.alignment = .leading
+    view.addSubview(pathVerticalStack)
+
+    pathVerticalStack.spacing(.top(4), to: filePathLabel)
+    pathVerticalStack.padding(leadingPadding, .trailing(15))
+    filePathContainer.widthAnchor.constraint(equalTo: pathVerticalStack.widthAnchor).isActive = true
+    urlTextField.widthAnchor.constraint(equalTo: pathVerticalStack.widthAnchor).isActive = true
+
+    urlTextField.isHidden = true
 
     let separator = NSBox()
     separator.boxType = .separator
     separator.translatesAutoresizingMaskIntoConstraints = false
     view.addSubview(separator)
-    separator.spacing(saperatorPadding, to: filePath)
+    separator.spacing(saperatorPadding, to: pathVerticalStack)
     separator.leadingAnchor.constraint(equalTo: filePathLabel.leadingAnchor).isActive = true
     separator.padding(trailingPadding)
 
@@ -591,8 +610,7 @@ class FileVC: NSViewController, InspectorTabUpdating {
 
   func updateInfo(dynamic: Bool) {
     guard !dynamic else { return }
-    let player = PlayerCore.lastActive
-    guard player.info.state.active else { return }
+    guard info.state.active else { return }
     let controller = player.mpv!
 
     DispatchQueue.main.async { [self] in
@@ -627,7 +645,20 @@ class FileVC: NSViewController, InspectorTabUpdating {
       }
 
       if let path = controller.getString(MPVProperty.path) {
-        filePath.url = URL(fileURLWithPath: path)
+        let isNetwork = info.isNetworkResource
+        if isNetwork {
+          if let link = formLink(path) {
+            urlTextField.attributedStringValue = link
+            urlTextField.allowsEditingTextAttributes = true
+          } else {
+            urlTextField.stringValue = path
+            urlTextField.allowsEditingTextAttributes = false
+          }
+        } else {
+          filePath.url = URL(fileURLWithPath: path)
+        }
+        filePathContainer.isHidden = isNetwork
+        urlTextField.isHidden = !isNetwork
       }
 
       let duration = controller.getDouble(MPVProperty.duration)
@@ -811,11 +842,9 @@ class StatusVC: NSViewController, NSTableViewDelegate, NSTableViewDataSource, In
       }
       return cell
     case .value:
-      let player = PlayerCore.lastActive
-
       if let textField = cell.textField {
         textField.allowsEditingTextAttributes = false
-        if player.info.state.active, let value = player.mpv.getString(property) {
+        if info.state.active, let value = player.mpv.getString(property) {
           if let link = formLink(value) {
             textField.attributedStringValue = link
             // Must enable this for the link to be clickable.
@@ -887,8 +916,7 @@ class StatusVC: NSViewController, NSTableViewDelegate, NSTableViewDataSource, In
   }
 
   func updateInfo(dynamic: Bool) {
-    let player = PlayerCore.lastActive
-    guard player.info.state.active else { return }
+    guard info.state.active else { return }
     let controller = player.mpv!
 
     DispatchQueue.main.async { [self] in

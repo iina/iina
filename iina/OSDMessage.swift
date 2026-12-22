@@ -101,6 +101,7 @@ enum OSDMessage {
   case track(MPVTrack)
   case addToPlaylist(Int)
   case clearPlaylist
+  case cannotFitTwoSidebars
 
   case contrast(Int)
   case hue(Int)
@@ -382,6 +383,9 @@ enum OSDMessage {
 
     case .clearPlaylist:
       return (NSLocalizedString("osd.clear_playlist", comment: "Cleared Playlist"), .normal)
+
+    case .cannotFitTwoSidebars:
+      return (NSLocalizedString("osd.cannot_fit_two_sidebars", comment: "Current window size can only fit one sidebar"), .normal)
 
     case .contrast(let value):
       return (

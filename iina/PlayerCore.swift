@@ -237,6 +237,9 @@ class PlayerCore: NSObject {
   var displayOSD: Bool = true
 
   var isInMiniPlayer = false
+  private var isSwitchingToMiniPlayer = false
+  private var deferredVideoSizeChange = false
+
   /// Set this to `true` if user changes "music mode" status manually. This disables `autoSwitchToMusicMode`
   /// functionality for the duration of this player even if the preference is `true`. But if they manually change the
   /// "music mode" status again, change this to `false` so that the preference is honored again.
@@ -556,7 +559,7 @@ class PlayerCore: NSObject {
       AppDelegate.shared.openURLWindow.showLoadingScreen(playerCore: self)
     }
 
-    let _ = mainWindow.window
+    mainWindow.setUpWindowIfNeeded()
     mainWindow.pendingShow = true
     miniPlayer.pendingShow = true
     initialWindow.close()
@@ -775,6 +778,24 @@ class PlayerCore: NSObject {
   /// 2) On user initiated button actions
   ///
   func switchToMiniPlayer(automatically: Bool = false, showMiniPlayer: Bool = true) {
+    guard !isInMiniPlayer, !isSwitchingToMiniPlayer, !mainWindow.interactiveMode.isActive else { return }
+    isSwitchingToMiniPlayer = true
+    mainWindow.sidebars.hideAllSideBars(animate: false) { [self] in
+      isSwitchingToMiniPlayer = false
+      let needsUpdate = deferredVideoSizeChange
+      deferredVideoSizeChange = false
+      guard info.state.active else { return }
+      // A queued crop or a track change may have made this switch obsolete.
+      guard !mainWindow.interactiveMode.isActive,
+            !automatically || (info.isAudio == .isAudio && !mainWindow.fsState.isFullscreen) else {
+        if needsUpdate { notifyWindowVideoSizeChanged() }
+        return
+      }
+      completeSwitchToMiniPlayer(automatically: automatically, showMiniPlayer: showMiniPlayer || needsUpdate)
+    }
+  }
+
+  private func completeSwitchToMiniPlayer(automatically: Bool, showMiniPlayer: Bool) {
     log("Switch to mini player, automatically=\(automatically)")
     if !automatically {
       // Toggle manual override
@@ -792,7 +813,7 @@ class PlayerCore: NSObject {
     mainWindow.window?.orderOut(self)
 
     let needRestoreLayout = !miniPlayer.loaded
-    let _ = miniPlayer.window
+    miniPlayer.setUpWindowIfNeeded()
 
     miniPlayer.updateTitle()
     refreshSyncUITimer()
@@ -802,11 +823,6 @@ class PlayerCore: NSObject {
     let videoView = mainWindow.videoView
     // reset down shift for playlistView
     mainWindow.sidebars.playlistView.downShift = 0
-    // hide sidebar
-    if mainWindow.sidebars.isAnyVisible {
-      mainWindow.sidebars.hideAllSideBars(animate: false)
-    }
-
     // move playlist view
     playlistView.view.removeFromSuperview()
     miniPlayer.playlistWrapperView.addSubview(playlistView.view)
@@ -868,6 +884,7 @@ class PlayerCore: NSObject {
   /// 3) When closing the mini player
   ///
   func switchBackFromMiniPlayer(automatically: Bool = false, showMainWindow: Bool = true) {
+    guard isInMiniPlayer else { return }
     log("Switch to normal window from mini player, automatically=\(automatically)")
     if !automatically {
       overrideAutoSwitchToMusicMode = !overrideAutoSwitchToMusicMode
@@ -1642,7 +1659,7 @@ class PlayerCore: NSObject {
   func playChapter(_ pos: Int) -> MPVChapter? {
     log("Seeking to chapter \(pos)", level: .verbose)
     let chapters = info.chapters
-    guard pos < chapters.count else {
+    guard chapters.indices.contains(pos) else {
       return nil
     }
     let chapter = chapters[pos]
@@ -2009,13 +2026,9 @@ class PlayerCore: NSObject {
       mpv.command(.writeWatchLaterConfig, level: .verbose)
     }
     if let url = info.currentURL {
-      Preference.set(url, for: .iinaLastPlayedFilePath)
       // Write to cache directly (rather than calling `refreshCachedVideoProgress`).
       // If user only closed the window but didn't quit the app, this can make sure playlist displays the correct progress.
       info.setCachedVideoDurationAndProgress(url.path, (duration: info.videoDuration?.second, progress: info.videoPosition?.second))
-    }
-    if let position = info.videoPosition?.second {
-      Preference.set(position, for: .iinaLastPlayedFilePosition)
     }
   }
 
@@ -2770,6 +2783,12 @@ class PlayerCore: NSObject {
   }
 
   func notifyWindowVideoSizeChanged() {
+    // Audio-only files may send their only size update while the sidebar is still animating.
+    // Let the destination controller handle it once the playlist and video views have moved.
+    if isSwitchingToMiniPlayer {
+      deferredVideoSizeChange = true
+      return
+    }
     currentController.handleVideoSizeChange()
     if currentController.pendingShow {
       currentController.pendingShow = false

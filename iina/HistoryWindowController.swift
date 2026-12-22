@@ -106,7 +106,7 @@ class HistoryWindowController: NSWindowController, NSOutlineViewDelegate, NSOutl
     window.contentView?.addSubview(scrollView)
     scrollView.padding(.all)
 
-    outlineView.style = .plain
+    outlineView.style = .inset
     outlineView.usesAutomaticRowHeights = true
     outlineView.columnAutoresizingStyle = .firstColumnOnlyAutoresizingStyle
     outlineView.allowsMultipleSelection = true
@@ -400,6 +400,24 @@ class HistoryWindowController: NSWindowController, NSOutlineViewDelegate, NSOutl
       .replacingOccurrences(of: "(?<!h)h(?!h)", with: "hh", options: .regularExpression)
       .replacingOccurrences(of: "(?<!H)H(?!H)", with: "HH", options: .regularExpression)
     return formatter.string(from: entry.addedDate)
+  }
+
+  // MARK: - Revealing
+
+  func reveal(_ entry: PlaybackHistory) {
+    showWindow(nil)
+    if let searchField = searchToolbarItem?.searchField, !searchField.stringValue.isEmpty {
+      searchField.stringValue = ""
+      reloadData()
+    }
+    let key = getKey[groupBy]!(entry)
+    if let groupRow = (0..<outlineView.numberOfRows).first(where: { outlineView.item(atRow: $0) as? String == key }) {
+      outlineView.expandItem(outlineView.item(atRow: groupRow))
+    }
+    let row = outlineView.row(forItem: entry)
+    guard row >= 0 else { return }
+    outlineView.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
+    outlineView.scrollRowToVisible(row)
   }
 
   // MARK: - Searching

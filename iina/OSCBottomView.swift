@@ -20,8 +20,6 @@ class OSCBottomView: NSView {
 
   private var translucentView: TranslucentView!
   private var container: NSView!
-  private var leadingConstraint: NSLayoutConstraint!
-  private var trailingConstraint: NSLayoutConstraint!
   private var verticalConstraint: NSLayoutConstraint!
 
   init(mainWindow: MainWindowController) {
@@ -43,10 +41,6 @@ class OSCBottomView: NSView {
 
     addSubview(translucentView)
     translucentView.padding(.vertical)
-    leadingConstraint = translucentView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 0)
-    leadingConstraint.isActive = true
-    trailingConstraint = trailingAnchor.constraint(equalTo: translucentView.trailingAnchor, constant: 0)
-    trailingConstraint.isActive = true
 
     prefObserver.add(.useLiquidGlassOSC, runNow: true) { [unowned self] _ in
       translucentView.setStyle(Preference.liquidGlass(.osc) ? .liquidGlass : .visualEffect)
@@ -57,20 +51,9 @@ class OSCBottomView: NSView {
     fatalError("init(coder:) has not been implemented")
   }
 
-  func setLeadingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      leadingConstraint.animator().constant = constant
-    } else {
-      leadingConstraint.constant = constant
-    }
-  }
-
-  func setTrailingConstraint(_ constant: CGFloat, animated: Bool = true) {
-    if animated {
-      trailingConstraint.animator().constant = constant
-    } else {
-      trailingConstraint.constant = constant
-    }
+  func setupConstraints() {
+    padding(.horizontal)
+    mainWindow.sidebars.pinBetweenSidebars(translucentView)
   }
 
   func updateVerticalConstraint(isDisplaying: Bool) {
@@ -84,5 +67,23 @@ class OSCBottomView: NSView {
       verticalConstraint = topAnchor.constraint(equalTo: superview.bottomAnchor)
     }
     verticalConstraint.isActive = true
+  }
+}
+
+
+extension OSCBottomView: OSCViewContainer {
+  var oscViews: [NSView?] {
+    [self]
+  }
+
+  func setup(osc: OSCController, isActive: Bool) {
+    updateVerticalConstraint(isDisplaying: isActive)
+    guard isActive else { return }
+
+    osc.attachComponents(in: oscView)
+  }
+
+  func detachAllComponents() {
+    oscView.views.forEach(oscView.removeView)
   }
 }

@@ -351,11 +351,11 @@ class MPVController: NSObject {
                   verboseIfDefault: true) { key in
       let format: Preference.ScreenshotFormat = Preference.enum(for: key)
       // Workaround for mpv issue  #15107, HDR screenshots are unimplemented (gpu/gpu-next).
-      // If the screenshot format is set to JPEG XL then set the screenshot-sw option to yes. This
-      // causes the screenshot to be rendered by software instead of the VO. If a HDR video is being
-      // displayed in HDR then the resulting screenshot will be HDR.
-      self.chkErr(self.setOptionFlag(MPVOption.Screenshot.screenshotSw, format == .jxl,
-                                     verboseIfDefault: true))
+      // If the screenshot format is set to AVIF or JPEG XL then set the screenshot-sw option to
+      // yes. This causes the screenshot to be rendered by software instead of the VO. If a HDR
+      // video is being played then the resulting screenshot will be in HDR.
+      self.chkErr(self.setOptionFlag(MPVOption.Screenshot.screenshotSw,
+                                     format == .avif || format == .jxl, verboseIfDefault: true))
       return String(describing: format)
     }
 

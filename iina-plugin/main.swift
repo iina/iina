@@ -99,13 +99,11 @@ func createPlugin(_ args: ArraySlice<String>) -> Bool {
   // plugin directory
   
   var pluginDir = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-#if MACOS_13_AVAILABLE
   if #available(macOS 13.0, *) {
     pluginDir.append(component: name)
+  } else {
+    pluginDir.appendPathComponent(name)
   }
-#else
-  pluginDir.appendPathComponent(name)
-#endif
   
   func printErrorAndExit(_ message: String) -> Never {
     print(message)

@@ -46,6 +46,7 @@
 "initial.resume" = "Resume";
 "initial.open" = "Open…";
 "initial.want_to_rollback" = "Want to rollback?";
+"initial.reveal_in_history" = "Show in History";
 
 // Inspector Window
 "inspector.error" = "Error";
@@ -196,6 +197,7 @@
 "osd.subtitle_scale" = "Subtitle Scale: %@x";
 "osd.add_to_playlist" = "Added %i Files to Playlist";
 "osd.clear_playlist" = "Cleared Playlist";
+"osd.cannot_fit_two_sidebars" = "Current window size can only fit one sidebar";
 "osd.video_eq.contrast" = "Contrast: %i";
 "osd.video_eq.gamma" = "Gamma: %i";
 "osd.video_eq.hue" = "Hue: %i";
@@ -252,6 +254,7 @@
 "menu.exit_fullscreen" = "Exit Full Screen";
 "menu.pip" = "Enter Picture-in-Picture";
 "menu.exit_pip" = "Exit Picture-in-Picture";
+"pip.playing_in_pip" = "This video is playing in picture in picture";
 "menu.mini_player" = "Enter Music Mode";
 "menu.exit_mini_player" = "Exit Music Mode";
 "menu.pause" = "Pause";
@@ -492,6 +495,7 @@
 "osc_pos.floating" = "Floating";
 "osc_pos.top" = "Top";
 "osc_pos.bottom" = "Bottom";
+"osc_pos.minimal" = "Minimal";
 
 "mini_player.album_art" = "Toggle album art";
 "mini_player.loop" = "Repeat";
@@ -927,6 +931,7 @@
 "settings.oscPosition.items.0" = "Floating";
 "settings.oscPosition.items.1" = "Top";
 "settings.oscPosition.items.2" = "Bottom";
+"settings.oscPosition.items.3" = "Minimal";
 "settings.oscPosition.label" = "On Screen Controller";
 "settings.osdTextSize.label" = "Text size";
 "settings.pauseWhenPip.label" = "Automatically pause playback";

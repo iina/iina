@@ -16,21 +16,34 @@ fileprivate let UIAnimationDuration = 0.25
 fileprivate let OSDAnimationDuration = 0.5
 fileprivate let CropAnimationDuration = 0.2
 
-fileprivate extension NSStackView.VisibilityPriority {
-  static let detachEarly = NSStackView.VisibilityPriority(rawValue: 850)
-  static let detachEarlier = NSStackView.VisibilityPriority(rawValue: 800)
-  static let detachEarliest = NSStackView.VisibilityPriority(rawValue: 750)
-}
-
 // The minimum distance that the user must drag before their click or tap gesture is interpreted as a drag gesture:
 fileprivate let minimumInitialDragDistance: CGFloat = 3.0
 
 fileprivate let layoutSides: [NSLayoutConstraint.Attribute] = [.top, .bottom, .leading, .trailing]
 
+fileprivate let ui = UIHelper.shared
+
 class MainWindowController: PlayerWindowController {
 
-  override var windowNibName: NSNib.Name {
-    return NSNib.Name("MainWindowController")
+  override func makeWindow() -> NSWindow {
+    let window = MainWindow(
+      contentRect: NSRect(x: 196, y: 240, width: 640, height: 400),
+      styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+      backing: .buffered,
+      defer: true
+    )
+    window.isRestorable = false
+    window.tabbingMode = .disallowed
+    window.allowsToolTipsWhenApplicationIsInactive = false
+    window.autorecalculatesKeyViewLoop = false
+
+    let contentView = MainWindowContentView()
+    window.contentView = contentView
+
+    contentView.addSubview(pipOverlayView)
+    pipOverlayView.padding(.all)
+
+    return window
   }
 
   /** For Force Touch. */
@@ -71,23 +84,12 @@ class MainWindowController: PlayerWindowController {
   var videoViewContainer: NSView!
   var titleBarView: Titlebar!
   var titleBarHeightConstraint: NSLayoutConstraint!
+
+  var osc: OSCController!
+  var currentControlBar: NSView?
   var oscBottomView: OSCBottomView!
   var oscFloatingView: OSCFloatingView!
-
-  var currentControlBar: NSView?
-
-  var oscPlayControlView: NSStackView!
-  var oscPlayControlMiddleView: NSStackView!
-  var leftArrowButton: NSButton!
-  var rightArrowButton: NSButton!
-  var oscSpeedLabelLeftContainer: NSView!
-  var oscSpeedLabelRightContainer: NSView!
-  var oscSpeedLabelLeft: NSTextField!
-  var oscSpeedLabelRight: NSTextField!
-
-  var oscVolumeView: NSView!
-  var oscToolbarView: NSStackView!
-  var oscSliderView: NSView!
+  var oscMinimalView: OSCMinimalView!
 
   var osdView: OSDView!
   var additionalInfoView: AdditionalInfoView!
@@ -319,7 +321,7 @@ class MainWindowController: PlayerWindowController {
     case PK.arrowButtonAction.rawValue:
       if let newValue = change[.newKey] as? Int {
         arrowBtnFunction = Preference.ArrowButtonAction(rawValue: newValue)!
-        updateArrowButtons()
+        osc.updateArrowButtons(arrowBtnFunction)
       }
     case PK.pinchAction.rawValue:
       if let newValue = change[.newKey] as? Int {
@@ -349,15 +351,14 @@ class MainWindowController: PlayerWindowController {
         fadeableViews.update()
       }
     case PK.controlBarToolbarButtons.rawValue:
-      if let newValue = change[.newKey] as? [Int] {
-        setupOSCToolbarButtons(newValue.compactMap(Preference.ToolBarButton.init(rawValue:)))
-      }
+      osc.setupOSCToolbarButtons()
     case PK.alwaysShowOnTopIcon.rawValue:
       titleBarView.updateOnTopIcon()
     case PK.dockedControlBarAndTitlebar.rawValue:
       setupVideoContainerConstraints()
       fadeableViews.update()
     case PK.edgeToEdgeVideo.rawValue:
+      sidebars.invalidateSlideInFallbacks()
       setupVideoContainerConstraints()
       fallthrough
     case PK.unlockWindowAspectRatio.rawValue:
@@ -372,10 +373,7 @@ class MainWindowController: PlayerWindowController {
       }
     case PK.enableLiveText.rawValue:
       if #available(macOS 13, *), let newValue = change[.newKey] as? Bool {
-        let buttons = oscToolbarView.subviews as! [NSButton]
-        if let btn = buttons.first(where: { $0.tag == Preference.ToolBarButton.liveText.rawValue }) {
-          btn.image = newValue ? Preference.ToolBarButton.liveText.alternateImage() : Preference.ToolBarButton.liveText.image()
-        }
+        osc.highlightToolbarButton(.liveText, newValue)
         if newValue {
           liveText.requestAnalysis()
         } else {
@@ -402,7 +400,7 @@ class MainWindowController: PlayerWindowController {
     fadeableWindowButtons = standardWindowButtons
     fadeableWindowButtons.forEach {
       fadeableViews.add($0) { [unowned self] in
-        if sidebars.leadingSidebar.status != .hidden {
+        if sidebars.leading.isShowing {
           return .alwaysShown
         }
         return fsState == .windowed && !Preference.isDocked ? .auto : .alwaysShown
@@ -417,7 +415,28 @@ class MainWindowController: PlayerWindowController {
     }
   }
 
-  @IBOutlet weak var pipOverlayView: NSVisualEffectView!
+  private(set) lazy var pipOverlayView: NSVisualEffectView = {
+    let view = NSVisualEffectView()
+    view.translatesAutoresizingMaskIntoConstraints = false
+    view.isHidden = true
+    view.blendingMode = .behindWindow
+    view.material = .underWindowBackground
+    view.state = .active
+
+    let imageView = NSImageView()
+    imageView.translatesAutoresizingMaskIntoConstraints = false
+    imageView.imageScaling = .scaleProportionallyDown
+    imageView.image = NSImage(systemSymbolName: "pip", accessibilityDescription: nil)
+    imageView.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 80, weight: .thin)
+    view.addSubview(imageView)
+
+    let label = ui.label("pip.playing_in_pip")
+    view.addSubview(label)
+
+    imageView.center()
+    label.center(.x).spacing(.top(20), to: imageView)
+    return view
+  }()
 
   lazy var pluginOverlayViewContainer: NSView! = {
     guard let window, let cv = window.contentView else { return nil }
@@ -432,7 +451,7 @@ class MainWindowController: PlayerWindowController {
   private var videoContainerConstraints: [NSLayoutConstraint.Attribute: NSLayoutConstraint] = [:]
 
   override var mouseActionDisabledViews: [NSView?] {
-    sidebars.mouseActionDisabledViews + [currentControlBar, titleBarView]
+    sidebars.mouseActionDisabledViews + osc.currentOSCViews + [titleBarView]
   }
 
   // MARK: - PIP
@@ -451,12 +470,12 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
-    super.windowDidLoad()
+  override func setUpWindow() {
+    super.setUpWindow()
     MemoryUsage.shared.logUsage("after window loaded")
 
     guard let window, let cv = window.contentView else { return }
-
+    window.delegate = self
     window.styleMask.insert(.fullSizeContentView)
 
     // need to deal with control bar, so we handle it manually
@@ -505,6 +524,8 @@ class MainWindowController: PlayerWindowController {
     cv.addSubview(oscBottomView)
     oscFloatingView = OSCFloatingView(mainWindow: self)
     cv.addSubview(oscFloatingView)
+    oscMinimalView = OSCMinimalView(mainWindow: self)
+    cv.addSubview(oscMinimalView)
     osdView = OSDView(mainWindow: self)
     cv.addSubview(osdView)
     additionalInfoView = AdditionalInfoView(mainWindow: self)
@@ -513,7 +534,7 @@ class MainWindowController: PlayerWindowController {
     cv.addSubview(bufferIndicatorView)
     titleBarView = Titlebar(mainWindow: self)
     cv.addSubview(titleBarView)
-    sidebars.installSubviews(in: cv)
+    sidebars.install(in: cv)
 
     // thumbnail peek view
     thumbnailPeekView = ThumbnailPeekView()
@@ -526,99 +547,22 @@ class MainWindowController: PlayerWindowController {
 
     // osc
 
-    oscBottomView.padding(.horizontal)
-
-    self.oscVolumeView = NSView()
-    oscVolumeView.translatesAutoresizingMaskIntoConstraints = false
-
-    volumeSlider.size(width: 70)
-
-    oscVolumeView.addSubview(muteButton)
-    oscVolumeView.addSubview(volumeSlider)
-    muteButton.size(width: 24, height: 24)
-      .padding(.vertical, .leading(4)).spacing(.trailing(4), to: volumeSlider)
-    volumeSlider.size(width: 70).center(.y)
-      .padding(.trailing(6))
-
-    self.oscPlayControlView = NSStackView()
-    oscPlayControlView.translatesAutoresizingMaskIntoConstraints = false
-    oscPlayControlView.orientation = .horizontal
-    oscPlayControlView.alignment = .centerY
-    oscPlayControlView.spacing = 0
-
-    self.leftArrowButton = NSButton(image: .speedl, target: self, action: #selector(leftButtonAction))
-    leftArrowButton.maxAcceleratorLevel = 5
-
-    self.rightArrowButton = NSButton(image: .speed, target: self, action: #selector(rightButtonAction))
-    rightArrowButton.maxAcceleratorLevel = 5
-
-    [playButton, leftArrowButton, rightArrowButton].forEach { button in
-      button!.translatesAutoresizingMaskIntoConstraints = false
-      button!.bezelStyle = .smallSquare
-      button!.isBordered = false
-      button!.size(width: 24, height: 24)
-    }
-
-    self.oscSpeedLabelLeftContainer = NSView()
-    self.oscSpeedLabelRightContainer = NSView()
-    [oscSpeedLabelLeftContainer, oscSpeedLabelRightContainer].forEach { view in
-      view!.translatesAutoresizingMaskIntoConstraints = false
-      view!.size(width: 30)  // label: 26 + padding: 8
-    }
-
-    self.oscSpeedLabelLeft = NSTextField(labelWithString: "")
-    self.oscSpeedLabelRight = NSTextField(labelWithString: "")
-    [oscSpeedLabelLeft, oscSpeedLabelRight].forEach { label in
-      label!.translatesAutoresizingMaskIntoConstraints = false
-      label!.font = .systemFont(ofSize: 10)
-      label!.textColor = .secondaryLabelColor
-    }
-    oscSpeedLabelLeftContainer.addSubview(oscSpeedLabelLeft)
-    oscSpeedLabelLeft.padding(.vertical, .trailing(8))
-    oscSpeedLabelRightContainer.addSubview(oscSpeedLabelRight)
-    oscSpeedLabelRight.padding(.vertical, .leading(8))
-
-    self.oscPlayControlMiddleView = NSStackView(views: [leftArrowButton, playButton, rightArrowButton])
-    oscPlayControlMiddleView.translatesAutoresizingMaskIntoConstraints = false
-    oscPlayControlMiddleView.orientation = .horizontal
-    oscPlayControlMiddleView.alignment = .centerY
-    oscPlayControlMiddleView.spacing = 24
-
-    self.oscToolbarView = NSStackView()
-    oscToolbarView.translatesAutoresizingMaskIntoConstraints = false
-    oscToolbarView.orientation = .horizontal
-    oscToolbarView.alignment = .centerY
-    oscToolbarView.spacing = 0
-    oscToolbarView.size(height: 24)
-
-    self.oscSliderView = TimeLabelOverflowedView()
-    [leftLabel, rightLabel].forEach { label in
-      label!.textColor = .secondaryLabelColor
-      label!.alignment = .center
-      label!.font = .monospacedDigitSystemFont(ofSize: 11, weight: .regular)
-      label!.widthAnchor.constraint(greaterThanOrEqualToConstant: 46).isActive = true
-    }
-    oscSliderView.translatesAutoresizingMaskIntoConstraints = false
-    oscSliderView.addSubview(leftLabel)
-    oscSliderView.addSubview(rightLabel)
-    oscSliderView.addSubview(playSlider)
-    leftLabel.padding(.leading(2)).spacing(.trailing(2), to: playSlider)
-      .center(.y, with: playSlider)
-    rightLabel.padding(.trailing(2)).spacing(.leading(2), to: playSlider)
-      .center(.y, with: playSlider)
-    playSlider.padding(.vertical(6))
+    oscBottomView.setupConstraints()
+    oscMinimalView.setupConstraints()
+    self.osc = OSCController(mainWindow: self)
+    osc.initialize()
 
     // osd
 
     osdView.padding(.trailing(greaterThan: 8), .bottom(greaterThan: 8))
       .spacing(.top(8), to: titleBarView)
-      .spacing(.leading(8), to: sidebars.leadingSidebar.view)
+      .spacing(.leading(8), to: sidebars.leading.view)
 
     // additional info view
 
     additionalInfoView.padding(.leading(greaterThan: 8), .bottom(greaterThan: 8))
       .spacing(.top(8), to: titleBarView)
-      .spacing(.trailing(8), to: sidebars.trailingSidebar.view)
+      .spacing(.trailing(8), to: sidebars.trailing.view)
     additionalInfoView.isHidden = true
 
     // buffer indicator view
@@ -632,7 +576,7 @@ class MainWindowController: PlayerWindowController {
 
     // titlebar
 
-    titleBarView.padding(.horizontal)
+    titleBarView.setupConstraints()
 
     // video view
 
@@ -643,18 +587,7 @@ class MainWindowController: PlayerWindowController {
     player.initVideo()
     videoView.postsFrameChangedNotifications = true
 
-    // osc views
-
     oscFloatingView.setupConstraints()
-    oscPlayControlView.addView(oscSpeedLabelLeftContainer, in: .center)
-    oscPlayControlView.addView(oscPlayControlMiddleView, in: .center)
-    oscPlayControlView.addView(oscSpeedLabelRightContainer, in: .center)
-    // Video controllers and timeline indicators should not flip in a right-to-left language.
-    oscPlayControlView.userInterfaceLayoutDirection = .leftToRight
-    setupOnScreenController(withPosition: oscPosition, forced: true)
-    let buttons = (Preference.array(for: .controlBarToolbarButtons) as? [Int] ?? []).compactMap(Preference.ToolBarButton.init(rawValue:))
-    updateArrowButtons()
-    setupOSCToolbarButtons(buttons)
 
     // fade-able views
 
@@ -684,21 +617,20 @@ class MainWindowController: PlayerWindowController {
       }
     }
 
+    fadeableViews.add(oscMinimalView) { [unowned self] in
+      oscPosition == .minimal ? .auto : .alwaysHidden
+    }
+
     fadeableViews.add(oscFloatingView) { [unowned self] in
       oscPosition == .floating ? .auto : .alwaysHidden
     }
 
-    fadeableViews.update()
+    setupOnScreenController(withPosition: oscPosition, forced: true)
 
     // other initialization
     cachedScreens = NSScreen.screens
-    [pipOverlayView].forEach {
-      $0?.state = .active
-    }
     // hide other views
     osdView.isHidden = true
-    oscSpeedLabelLeft.isHidden = true
-    oscSpeedLabelRight.isHidden = true
     pipOverlayView.isHidden = true
 
     if player.disableUI { hideUI() }
@@ -817,7 +749,7 @@ class MainWindowController: PlayerWindowController {
     guard let window else { return }
 
     let compactUI = Preference.bool(for: .compactUI)
-    let hasLeadingSidebar = sidebars.leadingSidebar.status != .hidden
+    let hasLeadingSidebar = sidebars.leading.isShowing
 
     if (compactUI && !hasLeadingSidebar) || fsState != .windowed {
       window.toolbar = nil
@@ -891,9 +823,9 @@ class MainWindowController: PlayerWindowController {
       videoContainerConstraints[.bottom] = videoViewContainer.bottomAnchor
         .constraint(equalTo: docked ? oscBottomView.topAnchor : cv.bottomAnchor)
       videoContainerConstraints[.leading] = videoViewContainer.leadingAnchor
-        .constraint(equalTo: sidebars.leadingSidebar.view.trailingAnchor)
+        .constraint(equalTo: sidebars.leading.view.trailingAnchor)
       videoContainerConstraints[.trailing] = videoViewContainer.trailingAnchor
-        .constraint(equalTo: sidebars.trailingSidebar.view.leadingAnchor)
+        .constraint(equalTo: sidebars.trailing.view.leadingAnchor)
     }
     layoutSides.forEach { videoContainerConstraints[$0]?.isActive = true }
   }
@@ -919,48 +851,19 @@ class MainWindowController: PlayerWindowController {
     window.setFrame(newFrame, display: true, animate: true)
   }
 
-  private func setupOSCToolbarButtons(_ buttons: [Preference.ToolBarButton]) {
-    let effectiveButtons = buttons.filter { $0 != .liveText || Preference.isLiveTextEnabled }
-    oscToolbarView.views.forEach { oscToolbarView.removeView($0) }
-    let liveTextEnabled = Preference.bool(for: .enableLiveText)
-    for buttonType in effectiveButtons {
-      let button = NSButton()
-      OSCToolbarButton.setStyle(of: button, buttonType: buttonType, reducedWidth: false)
-      if buttonType == .liveText && liveTextEnabled {
-        button.image = Preference.ToolBarButton.liveText.alternateImage()
-      }
-      button.action = #selector(self.toolBarButtonAction(_:))
-      oscToolbarView.addView(button, in: .trailing)
-    }
-
-//    let menuButton = NSButton()
-//    menuButton.bezelStyle = .regularSquare
-//    menuButton.image = .sf("chevron.forward.2")
-//    menuButton.isBordered = false
-//    menuButton.refusesFirstResponder = true
-//    menuButton.size(width: Preference.ToolBarButton.frameSize, height: Preference.ToolBarButton.frameSize)
-//    oscToolbarView.addView(menuButton, in: .trailing)
-  }
-
   @objc
   private func updateOSCToolbarButtons(_ notification: Notification) {
-    func highlight(_ button: Preference.ToolBarButton, _ isHighlighted: Bool) {
-      let buttons = oscToolbarView.subviews as! [NSButton]
-      let currentButton = buttons.first(where: { $0.tag == button.rawValue })
-      currentButton?.image = isHighlighted ? button.alternateImage() : button.image()
-    }
-
     let enable = (notification.userInfo?["enable"] as? Bool ?? false)
     switch notification.name {
     case .iinaPIPStatusChanged:
-      highlight(.pip, enable)
+      osc.highlightToolbarButton(.pip, enable)
     case .iinaFullscreenChanged:
-      highlight(.fullScreen, enable)
+      osc.highlightToolbarButton(.fullScreen, enable)
     case .iinaSidebarStatusChanged:
       // no userInfo is provided in this notification
-      highlight(.settings, sidebars.isShowing(.settings))
-      highlight(.plugins, sidebars.isShowing(.plugins))
-      highlight(.playlist, sidebars.isShowing(.playlist))
+      osc.highlightToolbarButton(.settings, sidebars.isShowing(.settings))
+      osc.highlightToolbarButton(.plugins, sidebars.isShowing(.plugins))
+      osc.highlightToolbarButton(.playlist, sidebars.isShowing(.playlist))
       fadeableViews.update()
     default:
       break
@@ -970,24 +873,12 @@ class MainWindowController: PlayerWindowController {
   private func setupOnScreenController(withPosition newPosition: Preference.OSCPosition, forced: Bool = false) {
     guard forced || oscPosition != newPosition else { return }
 
+    oscFloatingView.isHidden = true
+    oscBottomView.isHidden = true
+    oscMinimalView.isHidden = true
+
     let isSwitchingToTop = newPosition == .top
     let isSwitchingFromTop = oscPosition == .top
-    let isFloating = newPosition == .floating
-
-    // reset
-    [oscFloatingView, oscBottomView].forEach { $0.isHidden = true }
-
-    oscFloatingView.isDragging = false
-
-    // detach all fragment views
-    [oscFloatingView.oscTopView, titleBarView.oscView, oscBottomView.oscView].forEach { stackView in
-      stackView!.views.forEach {
-        stackView!.removeView($0)
-      }
-    }
-    [oscSliderView, oscPlayControlView, oscToolbarView, oscVolumeView].forEach {
-        $0!.removeFromSuperview()
-    }
 
     let isInFullScreen = fsState.isFullscreen
     titleBarView.update(hasOSC: isSwitchingToTop, inFullScreen: isInFullScreen)
@@ -996,56 +887,8 @@ class MainWindowController: PlayerWindowController {
       titleBarView.isHidden = true
     }
 
-    oscBottomView.updateVerticalConstraint(isDisplaying: newPosition == .bottom)
-
+    osc.updatePosition(from: oscPosition, to: newPosition, forced: forced)
     oscPosition = newPosition
-
-    // add fragment views
-    switch oscPosition {
-    case .floating:
-      currentControlBar = oscFloatingView
-      oscPlayControlView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscSpeedLabelLeftContainer)
-      oscPlayControlView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscSpeedLabelRightContainer)
-      oscFloatingView.oscTopView.addView(oscVolumeView, in: .leading)
-      oscFloatingView.oscTopView.addView(oscToolbarView, in: .trailing)
-      oscFloatingView.oscTopView.addView(oscPlayControlView, in: .center)
-      oscFloatingView.oscTopView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscVolumeView)
-      oscFloatingView.oscTopView.setVisibilityPriority(.detachOnlyIfNecessary, for: oscToolbarView)
-      oscFloatingView.oscTopView.setClippingResistancePriority(.defaultLow, for: .horizontal)
-      oscFloatingView.oscBottomView.addSubview(oscSliderView)
-      Utility.quickConstraints(["H:|[v]|", "V:|[v]|"], ["v": oscSliderView])
-      Utility.quickConstraints(["H:|-(>=0)-[v]-(>=0)-|"], ["v": oscPlayControlView])
-      oscFloatingView.initPosition()
-    case .top:
-      let oscTopMainView = titleBarView.oscView!
-      currentControlBar = nil
-      oscPlayControlView.setVisibilityPriority(.notVisible, for: oscSpeedLabelLeftContainer)
-      oscPlayControlView.setVisibilityPriority(.notVisible, for: oscSpeedLabelRightContainer)
-      oscTopMainView.addView(oscVolumeView, in: .trailing)
-      oscTopMainView.addView(oscToolbarView, in: .trailing)
-      oscTopMainView.addView(oscPlayControlView, in: .leading)
-      oscTopMainView.addView(oscSliderView, in: .leading)
-      oscTopMainView.setClippingResistancePriority(.defaultLow, for: .horizontal)
-      oscTopMainView.setVisibilityPriority(.mustHold, for: oscSliderView)
-      oscTopMainView.setVisibilityPriority(.detachEarly, for: oscVolumeView)
-      oscTopMainView.setVisibilityPriority(.detachEarlier, for: oscToolbarView)
-    case .bottom:
-      oscBottomView.isHidden = false
-      let oscBottomMainView = oscBottomView.oscView!
-      currentControlBar = oscBottomView
-      oscPlayControlView.setVisibilityPriority(.notVisible, for: oscSpeedLabelLeftContainer)
-      oscPlayControlView.setVisibilityPriority(.notVisible, for: oscSpeedLabelRightContainer)
-      oscBottomMainView.addView(oscVolumeView, in: .trailing)
-      oscBottomMainView.addView(oscToolbarView, in: .trailing)
-      oscBottomMainView.addView(oscPlayControlView, in: .leading)
-      oscBottomMainView.addView(oscSliderView, in: .leading)
-      oscBottomMainView.setClippingResistancePriority(.defaultLow, for: .horizontal)
-      oscBottomMainView.setVisibilityPriority(.mustHold, for: oscSliderView)
-      oscBottomMainView.setVisibilityPriority(.detachEarly, for: oscVolumeView)
-      oscBottomMainView.setVisibilityPriority(.detachEarlier, for: oscToolbarView)
-    }
-
-    oscPlayControlMiddleView.spacing = isFloating ? 24: 16
 
     fadeableViews.update()
     showUI()
@@ -1070,12 +913,12 @@ class MainWindowController: PlayerWindowController {
   @discardableResult
   override func handleKeyBinding(_ keyBinding: KeyMapping) -> Bool {
     let success = super.handleKeyBinding(keyBinding)
-    if success && keyBinding.action.first! == MPVCommand.screenshot.rawValue {
+    if success && keyBinding.action.first == MPVCommand.screenshot.rawValue {
       player.sendOSD(.screenshot)
     }
 
-    if !keyBinding.isIINACommand {
-      switch keyBinding.action.first! {
+    if !keyBinding.isIINACommand, let command = keyBinding.action.first {
+      switch command {
       case MPVCommand.showProgress.rawValue:
         player.sendOSD(.showTime(player.info.progress))
       default: ()
@@ -1104,7 +947,7 @@ class MainWindowController: PlayerWindowController {
   /// This erroneous behavior has been reported to Apple as: "Regression in NSCursor.setHiddenUntilMouseMoves"
   /// Feedback number FB11963121
   private func workaroundCursorDefect() {
-    guard animationState == .hidden else { return }
+    guard animationState == .hidden, sidebars.resizingSide == nil else { return }
     NSCursor.setHiddenUntilMouseMoves(true)
   }
 
@@ -1112,11 +955,11 @@ class MainWindowController: PlayerWindowController {
     if Logger.isEmitting(.verbose) {
       log("MainWindow mouseDown @ \(event.locationInWindow)", level: .verbose)
     }
-    workaroundCursorDefect()
     // do nothing if it's related to floating OSC
     guard !oscFloatingView.isDragging else { return }
     mousePosRelatedToWindow = event.locationInWindow
     let consumedBySidebar = sidebars.handleMouseDown(event, at: event.locationInWindow)
+    workaroundCursorDefect()
     // currently, it only passes the event to plugins in super
     if !consumedBySidebar {
       super.mouseDown(with: event)
@@ -1152,7 +995,7 @@ class MainWindowController: PlayerWindowController {
 
   override func mouseUp(with event: NSEvent) {
     if Logger.isEmitting(.verbose) {
-      log("MainWindow mouseUp @ \(event.locationInWindow), isDragging: \(isDragging), resizingSidebar: \(String(describing: sidebars.resizingSidebarSide)), clickCount: \(event.clickCount)", level: .verbose)
+      log("MainWindow mouseUp @ \(event.locationInWindow), isDragging: \(isDragging), resizingSidebar: \(String(describing: sidebars.resizingSide)), clickCount: \(event.clickCount)", level: .verbose)
     }
     workaroundCursorDefect()
     mousePosRelatedToWindow = nil
@@ -1246,7 +1089,7 @@ class MainWindowController: PlayerWindowController {
     } else if event.inAnyOf([volumeSlider]) && volumeSlider.isEnabled {
       volumeOverride = true
     } else {
-      guard !event.inAnyOf([currentControlBar]) else { return }
+      guard !event.inAnyOf(osc.currentOSCViews) else { return }
     }
 
     guard !event.inAnyOf(sidebars.mouseActionDisabledViews + [titleBarView])
@@ -1305,12 +1148,7 @@ class MainWindowController: PlayerWindowController {
     if isMouseInWindow {
       showUI()
     }
-    // check whether mouse is in osc
-    if event.inAnyOf([currentControlBar, titleBarView]) {
-      destroyTimer()
-    } else {
-      updateTimer()
-    }
+    updateTimer(for: event)
   }
 
   @objc func handleMagnifyGesture(recognizer: NSMagnificationGestureRecognizer) {
@@ -1345,7 +1183,7 @@ class MainWindowController: PlayerWindowController {
         let newHeight = newWidth / frameWhenStartedPinching.size.aspect
 
         //Check against max & min threshold
-        if newHeight < screenFrame.height && newHeight > AppData.mainWindowMinSize.height && newWidth > AppData.mainWindowMinSize.width {
+        if newHeight < screenFrame.height && newHeight > window.minSize.height && newWidth > window.minSize.width {
           let newSize = NSSize(width: newWidth, height: newHeight);
           window.setFrame(frameWhenStartedPinching.centeredResize(to: newSize), display: true)
         }
@@ -1442,19 +1280,31 @@ class MainWindowController: PlayerWindowController {
       cameraHousingWindow = nil
     }
     player.stop()
-    // stop tracking mouse event
-    guard let w = self.window, let cv = w.contentView else { return }
-    cv.trackingAreas.forEach(cv.removeTrackingArea)
-    playSlider.trackingAreas.forEach(playSlider.removeTrackingArea)
-    UserDefaults.standard.set(NSStringFromRect(window!.frame), forKey: "MainWindowLastPosition")
-    // Reset default visibilities
-    thumbnailPeekView.isHidden = true
-    timePreviewView.isHidden = true
+    if loaded {
+      sidebars.finishResizing()
+      // stop tracking mouse event
+      guard let w = self.window, let cv = w.contentView else { return }
+      cv.trackingAreas.forEach(cv.removeTrackingArea)
+      playSlider.trackingAreas.forEach(playSlider.removeTrackingArea)
+      UserDefaults.standard.set(NSStringFromRect(w.frame), forKey: "MainWindowLastPosition")
+      // Reset default visibilities
+      thumbnailPeekView.isHidden = true
+      timePreviewView.isHidden = true
+    }
 
     player.events.emit(.windowWillClose)
   }
 
   // MARK: - Window delegate: Full screen
+
+  private var frameAfterExitingFullScreen: NSRect {
+    let frame = fsState.priorWindowedFrame!
+    guard let window, frame.width < window.minSize.width else { return frame }
+    // A sidebar may have opened or widened since the windowed frame was saved.
+    // Grow to the new minSize if it has been updated.
+    let size = frame.size.grow(toSize: window.minSize)
+    return frame.centeredResize(to: size).constrain(in: window.selectDefaultScreen().visibleFrame)
+  }
 
   func customWindowsToEnterFullScreen(for window: NSWindow) -> [NSWindow]? {
     return [window]
@@ -1475,7 +1325,7 @@ class MainWindowController: PlayerWindowController {
     if NSMenu.menuBarVisible() {
       NSMenu.setMenuBarVisible(false)
     }
-    let priorWindowedFrame = fsState.priorWindowedFrame!
+    let priorWindowedFrame = frameAfterExitingFullScreen
 
     NSAnimationContext.runAnimationGroup({ context in
       context.duration = duration
@@ -1689,7 +1539,7 @@ class MainWindowController: PlayerWindowController {
     if Preference.bool(for: PK.disableAnimations) {
       // When animation is not used exiting full screen does not restore the previous size of the
       // window. Restore it now.
-      window!.setFrame(fsState.priorWindowedFrame!, display: true, animate: false)
+      window!.setFrame(frameAfterExitingFullScreen, display: true, animate: false)
     }
 
     window?.titlebarAppearsTransparent = true
@@ -1807,10 +1657,10 @@ class MainWindowController: PlayerWindowController {
         log("Requesting AppKit enter full screen mode")
         window.toggleFullScreen(self)
       }
-    case let .fullscreen(legacy, oldFrame):
+    case let .fullscreen(legacy, _):
       if legacy {
         log("Will exit legacy full screen mode")
-        self.legacyAnimateToWindowed(framePriorToBeingInFullscreen: oldFrame)
+        self.legacyAnimateToWindowed(frame: frameAfterExitingFullScreen)
       } else {
         log("Requesting AppKit exit full screen mode")
         window.toggleFullScreen(self)
@@ -1831,7 +1681,7 @@ class MainWindowController: PlayerWindowController {
     NSApp.presentationOptions.remove(.autoHideDock)
   }
 
-  private func legacyAnimateToWindowed(framePriorToBeingInFullscreen: NSRect) {
+  private func legacyAnimateToWindowed(frame: NSRect) {
     guard let window = self.window else { fatalError("make sure the window exists before animating") }
 
     // call delegate
@@ -1860,7 +1710,7 @@ class MainWindowController: PlayerWindowController {
       window.setFrame(aspectFrame, display: true, animate: false)
     }
     // then animate to the original frame
-    window.setFrame(framePriorToBeingInFullscreen, display: true, animate: useAnimation)
+    window.setFrame(frame, display: true, animate: useAnimation)
     setWindowAspectRatio(aspectRatio)
     cameraHousingWindow?.orderOut(self)
     cameraHousingWindow = nil
@@ -1936,7 +1786,7 @@ class MainWindowController: PlayerWindowController {
     // and left/right buttons will not be centered after the OSC expands to full size. Forcing
     // layout corrects this. See issue #5244.
     if oscPosition == .floating {
-      oscPlayControlView.needsLayout = true
+      osc.playControlView.needsLayout = true
     }
 
     // call delegate
@@ -1944,6 +1794,17 @@ class MainWindowController: PlayerWindowController {
   }
 
   // MARK: - Window delegate: Size
+
+  func updateWindowMinSize() {
+    guard let window else { return }
+    // Minimum width = base window width + the widths of visible sidebars
+    var minSize = AppData.mainWindowMinSize
+    for panel in sidebars.panels where panel.isShowing {
+      minSize.width += panel.width
+    }
+    window.minSize = minSize
+  }
+
 
   func windowWillResize(_ sender: NSWindow, to frameSize: NSSize) -> NSSize {
     guard loaded, let window else { return frameSize }
@@ -1954,8 +1815,12 @@ class MainWindowController: PlayerWindowController {
     if !window.inLiveResize {
       liveText.clearAnalysis()
     }
-    if frameSize.height <= AppData.mainWindowMinSize.height || frameSize.width <= AppData.mainWindowMinSize.width {
-      return currentWindowAspectRatio.grow(toSize: AppData.mainWindowMinSize)
+    let minSize = window.minSize
+    if frameSize.height <= minSize.height || frameSize.width <= minSize.width {
+      if Preference.unlockWindowAspectRatio {
+        return NSSize(width: max(frameSize.width, minSize.width), height: max(frameSize.height, minSize.height))
+      }
+      return window.aspectRatio.grow(toSize: minSize)
     }
     return frameSize
   }
@@ -2077,8 +1942,8 @@ class MainWindowController: PlayerWindowController {
   // MARK: - UI: Show / Hide
 
   @objc func hideUIAndCursor() {
-    // don't hide UI when dragging control bar
-    if oscFloatingView.isDragging { return }
+    // Don't hide the UI or cursor while dragging the control bar or resizing a sidebar.
+    if oscFloatingView.isDragging || sidebars.resizingSide != nil { return }
     hideUI()
     NSCursor.setHiddenUntilMouseMoves(true)
   }
@@ -2147,6 +2012,15 @@ class MainWindowController: PlayerWindowController {
   }
 
   // MARK: - UI: Show / Hide Timer
+
+  func updateTimer(for event: NSEvent) {
+    // check whether mouse is in osc
+    if !isMouseInWindow || event.inAnyOf(osc.currentOSCViews + [titleBarView]) {
+      destroyTimer()
+    } else {
+      updateTimer()
+    }
+  }
 
   func updateTimer() {
     destroyTimer()
@@ -2343,7 +2217,7 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - UI: Window size / aspect
 
-  private var currentWindowAspectRatio: NSSize {
+  var currentWindowAspectRatio: NSSize {
     guard let window else { return .zero }
     return Preference.unlockWindowAspectRatio ? window.frame.size : window.aspectRatio
   }
@@ -2359,17 +2233,18 @@ class MainWindowController: PlayerWindowController {
   }
 
   /// Calculate the window frame from a parsed struct of mpv's `geometry` option.
+  /// - Parameters:
+  ///   - newSize: The returned frame will use this size instead of window's current size.
   func windowFrameFromGeometry(newSize: NSSize? = nil, screen: NSScreen? = nil) -> NSRect? {
-    guard let geometry = cachedGeometry ?? player.getGeometry(),
-      let screenFrame = (screen ?? window?.screen)?.visibleFrame else { return nil }
+    guard let window, let geometry = cachedGeometry ?? player.getGeometry(),
+      let screenFrame = (screen ?? window.screen)?.visibleFrame else { return nil }
 
     cachedGeometry = geometry
-    var winFrame = window!.frame
-    if let ns = newSize {
-      winFrame.size.width = ns.width
-      winFrame.size.height = ns.height
-    }
+    var winFrame = window.frame
+    winFrame.size = newSize ?? window.frame.size
     let winAspect = winFrame.size.aspect
+    // theoretically we don't need to check minSize here, but keep it for future
+    let minSize = winFrame.size.grow(toSize: window.minSize)
     var widthOrHeightIsSet = false
     // w and h can't take effect at same time
     if let strw = geometry.w, strw != "0" {
@@ -2379,7 +2254,7 @@ class MainWindowController: PlayerWindowController {
       } else {
         w = CGFloat(Int(strw)!)
       }
-      w = max(AppData.mainWindowMinSize.width, w)
+      w = max(minSize.width, w)
       winFrame.size.width = w
       winFrame.size.height = w / winAspect
       widthOrHeightIsSet = true
@@ -2390,7 +2265,7 @@ class MainWindowController: PlayerWindowController {
       } else {
         h = CGFloat(Int(strh)!)
       }
-      h = max(AppData.mainWindowMinSize.height, h)
+      h = max(minSize.height, h)
       winFrame.size.height = h
       winFrame.size.width = h * winAspect
       widthOrHeightIsSet = true
@@ -2543,7 +2418,7 @@ class MainWindowController: PlayerWindowController {
       videoSize = videoSize.satisfyMaxSizeWithSameAspectRatio(screenSize)
       // guard min size
       // must be slightly larger than the min size, or it will crash when the min size is auto saved as window frame size.
-      videoSize = videoSize.satisfyMinSizeWithSameAspectRatio(AppData.mainWindowMinSize)
+      videoSize = videoSize.satisfyMinSizeWithSameAspectRatio(window.minSize)
       if shouldApplyInitialWindowSize {
         // check if have geometry set (initial window position/size)
         if let wfg = windowFrameFromGeometry(newSize: videoSize, screen: screen) {
@@ -2565,7 +2440,7 @@ class MainWindowController: PlayerWindowController {
       log("Centered original sized window in screen: \(rect)")
     } else {
       // user is navigating in playlist. remain same window area.
-      rect = frame.areaPreservingResized(newWidth: CGFloat(width), height: CGFloat(height))
+      rect = frame.areaPreservingResized(newWidth: CGFloat(width), height: CGFloat(height), minSize: window.minSize)
       log("Adjusted height of window preserving area: \(rect)")
     }
 
@@ -2644,7 +2519,7 @@ class MainWindowController: PlayerWindowController {
       newFrame = window.frame.centeredResize(to: window.frame.size.shrink(toSize: screenFrame.size)).constrain(in: screenFrame)
     } else {
       // otherwise, resize the window normally
-      newFrame = window.frame.centeredResize(to: finalSize.satisfyMinSizeWithSameAspectRatio(AppData.mainWindowMinSize)).constrain(in: screenFrame)
+      newFrame = window.frame.centeredResize(to: finalSize.satisfyMinSizeWithSameAspectRatio(window.minSize)).constrain(in: screenFrame)
     }
     window.setFrame(newFrame, display: true, animate: true)
     MemoryUsage.shared.logUsage("after window scale changed (\(newFrame.width)x\(newFrame.height))")
@@ -2790,30 +2665,6 @@ class MainWindowController: PlayerWindowController {
     syncPIPPlaybackState()
   }
 
-  /// Configure the OSC arrow buttons based on IINA's `Use left/right button for` setting.
-  ///
-  /// For most settings the button is configured to be a
-  /// [momentaryPushIn](https://developer.apple.com/documentation/appkit/nsbutton/buttontype/momentarypushin)
-  /// button. However if the button is set to control playback speed the button is configured to be a
-  /// [multiLevelAccelerator](https://developer.apple.com/documentation/appkit/nsbutton/buttontype/multilevelaccelerator)
-  /// button. This allows the user to control the speed using pressure when using devices that support pressure sensitivity.
-  func updateArrowButtons() {
-    if arrowBtnFunction == .playlist {
-      leftArrowButton.image = #imageLiteral(resourceName: "nextl")
-      rightArrowButton.image = #imageLiteral(resourceName: "nextr")
-    } else {
-      leftArrowButton.image = #imageLiteral(resourceName: "speedl")
-      rightArrowButton.image = #imageLiteral(resourceName: "speed")
-    }
-    if arrowBtnFunction == .speed {
-      leftArrowButton.setButtonType(.multiLevelAccelerator)
-      rightArrowButton.setButtonType(.multiLevelAccelerator)
-    } else {
-      leftArrowButton.setButtonType(.momentaryPushIn)
-      rightArrowButton.setButtonType(.momentaryPushIn)
-    }
-  }
-
   override func updateVolume() {
     guard loaded else { return }
     super.updateVolume()
@@ -2948,19 +2799,19 @@ class MainWindowController: PlayerWindowController {
 
   func updateSpeedLabel(speed: Double) {
     if (speed == 1) {
-      oscSpeedLabelLeft.isHidden = true
-      oscSpeedLabelRight.isHidden = true
+      osc.speedLabelLeft.isHidden = true
+      osc.speedLabelRight.isHidden = true
     } else if speed < 1 {
-      oscSpeedLabelLeft.isHidden = false
-      oscSpeedLabelRight.isHidden = true
-      oscSpeedLabelLeft.stringValue = String(format: "%.2fx", speed)
+      osc.speedLabelLeft.isHidden = false
+      osc.speedLabelRight.isHidden = true
+      osc.speedLabelLeft.stringValue = String(format: "%.2fx", speed)
     } else if speed > 1 {
-      oscSpeedLabelLeft.isHidden = true
-      oscSpeedLabelRight.isHidden = false
+      osc.speedLabelLeft.isHidden = true
+      osc.speedLabelRight.isHidden = false
       let fmt = NumberFormatter()
       fmt.numberStyle = .decimal
       fmt.maximumSignificantDigits = 3
-      oscSpeedLabelRight.stringValue = fmt.string(for: speed)! + "x"
+      osc.speedLabelRight.stringValue = fmt.string(for: speed)! + "x"
     }
   }
 

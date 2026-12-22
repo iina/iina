@@ -58,7 +58,8 @@ class SidebarChaptersPane: NSView, SidebarPane {
   }
 
   @objc func doubleAction(_ sender: AnyObject) {
-    let index = tableView.selectedRow
+    let index = tableView.clickedRow
+    guard index >= 0 else { return }
     player.playChapter(index)
     tableView.deselectAll(self)
     tableView.reloadData()
@@ -143,7 +144,7 @@ class ChapterTableCellView: NSTableCellView {
   }
   
   func update(chapter: MPVChapter, nextChapterTime: VideoTime, row: Int) {
-    let title = chapter.title.isEmpty ? "Chapter \(row)" : chapter.title
+    let title = chapter.title.isEmpty ? String(row) : chapter.title
     titleTextField.stringValue = title
     titleTextField.toolTip = title
     durationTextField.stringValue = "\(chapter.time.stringRepresentation) → \(nextChapterTime.stringRepresentation)"

@@ -194,7 +194,8 @@ class UIHelper {
 
   func localized(_ key: String, _ args: String...) -> String {
     let key = if let scope { "\(scope).\(key)" } else { key }
-    let val = String(format: NSLocalizedString(key, tableName: table, comment: key), arguments: args)
+    let format = NSLocalizedString(key, tableName: table, comment: key)
+    let val = args.isEmpty ? format : String(format: format, arguments: args)
     if val == key {
       let verbatimVal = NSLocalizedString(key, tableName: "VerbatimStrings", comment: key)
       if verbatimVal != key {

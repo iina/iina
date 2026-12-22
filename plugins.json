@@ -18,6 +18,12 @@
     "id": "com.yorkyang2333.AnimeEnhancer"
   },
   {
+    "name": "AudioBoost",
+    "url": "https://github.com/Mo-Shakib/iina-audioboost",
+    "desc": "Offline dialogue clarity, dynamic compression, volume gain, bass adjustment, and peak limiting.",
+    "id": "org.audioboost.iina"
+  },
+  {
     "name": "Auto Crop",
     "url": "https://github.com/roody102/iina-auto-crop",
     "desc": "Remove top and bottom black bars in local videos for ultrawide viewing, with optional manual Forced Crop; requires FFmpeg/FFprobe.",
@@ -38,7 +44,7 @@
   {
     "name": "Bookmarks Pro",
     "url": "https://github.com/aminozuur/iina-bookmarks-pro",
-    "desc": "Bookmark moments with thumbs, browse them in a library, and save 5, 10 or 30 second clips.",
+    "desc": "Bookmark moments with thumbs, browse them in a library, and save 10 second, 30 second or 1 minute clips.",
     "id": "com.amin.bookmarks"
   },
   {
@@ -46,6 +52,12 @@
     "url": "https://github.com/D0CA/iina-cinemode",
     "desc": "Fullscreen pause overlay and skip intro; optional Stremio next-episode shortcut.",
     "id": "com.doca.iina-cinemode"
+  },
+  {
+    "name": "ClearVoice",
+    "url": "https://github.com/janvier-s/clearvoice-iina",
+    "desc": "Analyzes speech locally and applies a tailored voice-clarity chain (EQ, hum removal, denoise, dynamics, loudness) with IINA's FFmpeg filters. Works out of the box; with ffmpeg installed, analysis is instant.",
+    "id": "io.github.janvier-s.clearvoice"
   },
   {
     "name": "Clickable Subtitles",
@@ -124,6 +136,12 @@
     "url": "https://github.com/RedShadow0111/iina-cast",
     "desc": "Send the file IINA is playing to an Apple TV, a Chromecast, or a DLNA television.",
     "id": "dev.redshadow.iina-cast"
+  },
+  {
+    "name": "IINA-MediaHub",
+    "url": "https://github.com/ztygalaxy/IINA-MediaHub",
+    "desc": "Browse local movies and TV shows by poster, pick episodes by season, and resume where you left off.",
+    "id": "top.tyzhang.plugin.iinamediahub"
   },
   {
     "name": "Interactive Zoom",
@@ -244,6 +262,12 @@
     "url": "https://github.com/florinungur/iina-sleep-timer",
     "desc": "Pause playback after a set number of minutes.",
     "id": "com.florinungur.sleep-timer"
+  },
+  {
+    "name": "Smart Caption for IINA",
+    "url": "https://github.com/Ledyce-Lee/IINA-Smart-Caption",
+    "desc": "Search and translate subtitles, jump to generated chapters, and turn video frames into illustrated notes.",
+    "id": "com.ledyce.iina.subtitle-ai"
   },
   {
     "name": "SubTandem",

@@ -186,6 +186,9 @@ class SidebarViewController: NSViewController {
         updateTabActiveStatus()
       }
     }
+    prefObserver.add(.edgeToEdgeVideo) { [unowned self] _ in
+      updateTabButtonLayout()
+    }
 
     NotificationCenter.default
       .addObserver(forName: .iinaFullscreenChanged, object: nil, queue: .main) { [unowned self] n in
@@ -329,16 +332,17 @@ class SidebarViewController: NSViewController {
       tabButtonsStackView.removeArrangedSubview($0)
       $0.removeFromSuperview()
     }
-    let isInFullScreen = player.mainWindow.fsState.isFullscreen
+    let isInFullScreen = mainWindow.fsState.isFullscreen
+    let closesTowardEdge = isInFullScreen || mainWindow.sidebars.shouldSlideIn
+    let towardLeadingEdge = isLeading == closesTowardEdge
+    closeSidebarBtn.image = .sf(towardLeadingEdge ? "chevron.backward" : "chevron.forward")
     if isLeading {
-      closeSidebarBtn.image = .sf("chevron.backward")
       tabButtonsLeadingConstraint.constant = isInFullScreen ? 10 : 96
       tabButtonsTrailingConstraint.constant = 10
       tabButtonsStackView.distribution = .equalSpacing
       tabButtonsStackView.addArrangedSubview(tabButtonsSegmentControl)
       tabButtonsStackView.addArrangedSubview(closeSidebarBtn)
     } else {
-      closeSidebarBtn.image = .sf("chevron.forward")
       tabButtonsLeadingConstraint.constant = 10
       tabButtonsTrailingConstraint.constant = 10
       tabButtonsStackView.distribution = .equalSpacing

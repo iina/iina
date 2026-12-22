@@ -532,8 +532,9 @@ extension SidebarPlaylistPane: NSMenuDelegate, NSMenuItemValidation {
   @IBAction func contextMenuPlayInNewWindow(_ sender: NSMenuItem) {
     let files = {
       self.player.info.$playlist.withLock { playlist in
-        self.selectedRows!.enumerated().map { (_, i) in
-          URL(fileURLWithPath: playlist[i].filename)
+        self.selectedRows!.compactMap { i -> URL? in
+          let item = playlist[i]
+          return item.isNetworkResource ? URL(string: item.filename) : URL(fileURLWithPath: item.filename)
         }}
     }()
     PlayerCore.newPlayerCore.openURLs(files, shouldAutoLoad: false)

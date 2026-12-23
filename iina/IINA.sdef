@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+
+<dictionary title="IINA Terminology">
+
+  <!--
+    Apple's Standard Suite (/System/Library/ScriptingDefinitions/CocoaStandard.sdef), without
+    documents, saving, printing, and the commands that create, delete, duplicate or move objects.
+  -->
+  <suite name="Standard Suite" code="????" description="Common classes and commands for all applications.">
+
+    <command name="open" code="aevtodoc" description="Open media files.">
+      <direct-parameter description="The file(s) to be opened.">
+        <type type="file"/>
+        <type type="file" list="yes"/>
+      </direct-parameter>
+    </command>
+
+    <command name="close" code="coreclos" description="Close a window or a player.">
+      <cocoa class="NSCloseCommand"/>
+      <access-group identifier="*"/>
+      <direct-parameter type="specifier" requires-access="r" description="The window(s) or player(s) to close."/>
+    </command>
+
+    <command name="quit" code="aevtquit" description="Quit the application.">
+      <cocoa class="NSQuitCommand"/>
+    </command>
+
+    <command name="count" code="corecnte" description="Return the number of elements of a particular class within an object.">
+      <cocoa class="NSCountCommand"/>
+      <access-group identifier="*"/>
+      <direct-parameter type="specifier" requires-access="r" description="The objects to be counted."/>
+      <parameter name="each" code="kocl" type="type" optional="yes" description="The class of objects to be counted." hidden="yes">
+        <cocoa key="ObjectClass"/>
+      </parameter>
+      <result type="integer" description="The count."/>
+    </command>
+
+    <command name="exists" code="coredoex" description="Verify that an object exists.">
+      <cocoa class="NSExistsCommand"/>
+      <access-group identifier="*"/>
+      <direct-parameter type="any" requires-access="r" description="The object(s) to check."/>
+      <result type="boolean" description="Did the object(s) exist?"/>
+    </command>
+
+    <class name="application" code="capp" description="The application's top-level scripting object.">
+      <cocoa class="NSApplication"/>
+      <property name="name" code="pnam" type="text" access="r" description="The name of the application."/>
+      <property name="frontmost" code="pisf" type="boolean" access="r" description="Is this the active application?">
+        <cocoa key="isActive"/>
+      </property>
+      <property name="version" code="vers" type="text" access="r" description="The version number of the application."/>
+      <element type="window" access="r">
+        <cocoa key="orderedWindows"/>
+      </element>
+      <responds-to command="open">
+        <cocoa method="handleOpenScriptCommand:"/>
+      </responds-to>
+      <responds-to command="quit">
+        <cocoa method="handleQuitScriptCommand:"/>
+      </responds-to>
+    </class>
+
+    <class name="window" code="cwin" description="A window.">
+      <cocoa class="NSWindow"/>
+      <property name="name" code="pnam" type="text" access="r" description="The title of the window.">
+        <cocoa key="title"/>
+      </property>
+      <property name="id" code="ID  " type="integer" access="r" description="The unique identifier of the window.">
+        <cocoa key="uniqueID"/>
+      </property>
+      <property name="index" code="pidx" type="integer" description="The index of the window, ordered front to back.">
+        <cocoa key="orderedIndex"/>
+      </property>
+      <property name="bounds" code="pbnd" type="rectangle" description="The bounding rectangle of the window.">
+        <cocoa key="boundsAsQDRect"/>
+      </property>
+      <property name="closeable" code="hclb" type="boolean" access="r" description="Does the window have a close button?">
+        <cocoa key="hasCloseBox"/>
+      </property>
+      <property name="miniaturizable" code="ismn" type="boolean" access="r" description="Does the window have a minimize button?">
+        <cocoa key="isMiniaturizable"/>
+      </property>
+      <property name="miniaturized" code="pmnd" type="boolean" description="Is the window minimized right now?">
+        <cocoa key="isMiniaturized"/>
+      </property>
+      <property name="resizable" code="prsz" type="boolean" access="r" description="Can the window be resized?">
+        <cocoa key="isResizable"/>
+      </property>
+      <property name="visible" code="pvis" type="boolean" description="Is the window visible right now?">
+        <cocoa key="isVisible"/>
+      </property>
+      <property name="zoomable" code="iszm" type="boolean" access="r" description="Does the window have a zoom button?">
+        <cocoa key="isZoomable"/>
+      </property>
+      <property name="zoomed" code="pzum" type="boolean" description="Is the window zoomed right now?">
+        <cocoa key="isZoomed"/>
+      </property>
+      <responds-to command="close">
+        <cocoa method="handleCloseScriptCommand:"/>
+      </responds-to>
+    </class>
+
+  </suite>
+
+  <!--
+    Apple reserves all-lowercase four-character codes, so the codes of IINA's own terms contain
+    an uppercase letter.
+  -->
+  <suite name="IINA Suite" code="IINA" description="Classes and commands for controlling playback in IINA.">
+
+    <command name="open URL" code="GURLGURL" description="Open a URL.">
+      <cocoa class="IINA.OpenURLScriptCommand"/>
+      <direct-parameter type="text" description="The URL to be opened."/>
+    </command>
+
+    <command name="play" code="IINAPlay" description="Start or resume playback.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to play. Defaults to the frontmost player."/>
+    </command>
+
+    <command name="pause" code="IINAPaus" description="Pause playback.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to pause. Defaults to the frontmost player."/>
+    </command>
+
+    <command name="playpause" code="IINAPlPs" description="Toggle between playing and paused.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to toggle. Defaults to the frontmost player."/>
+    </command>
+
+    <command name="stop" code="IINAStop" description="Stop playback and close the player.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to stop. Defaults to the frontmost player."/>
+    </command>
+
+    <command name="seek" code="IINASeek" description="Seek forward or backward from the current time.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to seek. Defaults to the frontmost player."/>
+      <parameter name="by" code="SkBy" type="real" description="The number of seconds to seek by. A negative number seeks backward.">
+        <cocoa key="seconds"/>
+      </parameter>
+    </command>
+
+    <command name="next frame" code="IINANxFr" description="Pause and advance to the next frame.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to step. Defaults to the frontmost player."/>
+    </command>
+
+    <command name="previous frame" code="IINAPvFr" description="Pause and go back to the previous frame.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to step. Defaults to the frontmost player."/>
+    </command>
+
+    <command name="next media" code="IINANxMd" description="Play the next item in the playlist.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to advance. Defaults to the frontmost player."/>
+    </command>
+
+    <command name="previous media" code="IINAPvMd" description="Play the previous item in the playlist.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to go back in. Defaults to the frontmost player."/>
+    </command>
+
+    <class-extension extends="application">
+      <element type="player" access="r" description="The players that have media open, ordered front to back.">
+        <cocoa key="scriptingPlayers"/>
+      </element>
+    </class-extension>
+
+    <class name="player" code="Plyr" description="A player with media open in its window.">
+      <cocoa class="IINA.PlayerCore"/>
+      <property name="id" code="ID  " type="integer" access="r" description="The unique identifier of the player.">
+        <cocoa key="scriptingID"/>
+      </property>
+      <property name="name" code="pnam" type="text" access="r" description="The title of the current media.">
+        <cocoa key="scriptingName"/>
+      </property>
+      <property name="file" code="file" access="r" description="The file being played, or missing value if the media is not a local file.">
+        <cocoa key="scriptingFile"/>
+        <type type="file"/>
+        <type type="missing value"/>
+      </property>
+      <property name="URL" code="pURL" type="text" access="r" description="The URL of the current media.">
+        <cocoa key="scriptingURL"/>
+      </property>
+      <property name="playing" code="Plyg" type="boolean" access="r" description="Is the player playing?">
+        <cocoa key="scriptingIsPlaying"/>
+      </property>
+      <property name="current time" code="CTim" type="real" description="The playback position in seconds.">
+        <cocoa key="scriptingCurrentTime"/>
+      </property>
+      <property name="duration" code="Durn" type="real" access="r" description="The duration of the current media in seconds, or 0 if it is not known.">
+        <cocoa key="scriptingDuration"/>
+      </property>
+      <property name="speed" code="Sped" type="real" description="The playback speed, from 0.01 to 100, where 1 is normal speed.">
+        <cocoa key="scriptingSpeed"/>
+      </property>
+      <property name="audio volume" code="AVol" type="real" description="The volume, from 0 to the &quot;Maximum volume&quot; setting, which is 100 by default.">
+        <cocoa key="scriptingVolume"/>
+      </property>
+      <property name="muted" code="Mutd" type="boolean" description="Is the audio muted?">
+        <cocoa key="scriptingIsMuted"/>
+      </property>
+      <property name="full screen" code="FScr" type="boolean" description="Is the player in full screen?">
+        <cocoa key="scriptingIsFullScreen"/>
+      </property>
+      <property name="window" code="cwin" type="window" access="r" description="The window of the player.">
+        <cocoa key="scriptingWindow"/>
+      </property>
+      <responds-to command="play">
+        <cocoa method="handlePlayScriptCommand:"/>
+      </responds-to>
+      <responds-to command="pause">
+        <cocoa method="handlePauseScriptCommand:"/>
+      </responds-to>
+      <responds-to command="playpause">
+        <cocoa method="handlePlayPauseScriptCommand:"/>
+      </responds-to>
+      <responds-to command="stop">
+        <cocoa method="handleStopScriptCommand:"/>
+      </responds-to>
+      <responds-to command="close">
+        <cocoa method="handleCloseScriptCommand:"/>
+      </responds-to>
+      <responds-to command="seek">
+        <cocoa method="handleSeekScriptCommand:"/>
+      </responds-to>
+      <responds-to command="next frame">
+        <cocoa method="handleNextFrameScriptCommand:"/>
+      </responds-to>
+      <responds-to command="previous frame">
+        <cocoa method="handlePreviousFrameScriptCommand:"/>
+      </responds-to>
+      <responds-to command="next media">
+        <cocoa method="handleNextMediaScriptCommand:"/>
+      </responds-to>
+      <responds-to command="previous media">
+        <cocoa method="handlePreviousMediaScriptCommand:"/>
+      </responds-to>
+    </class>
+
+  </suite>
+
+</dictionary>

@@ -618,6 +618,8 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSAppleScriptEnabled</key>
+	<true/>
 	<key>NSPrefersDisplaySafeAreaCompatibilityMode</key>
 	<false/>
 	<key>NSServices</key>
@@ -636,6 +638,8 @@
 			</array>
 		</dict>
 	</array>
+	<key>OSAScriptingDefinition</key>
+	<string>IINA.sdef</string>
 	<key>SUFeedURL</key>
 	<string>https://www.iina.io/appcast.xml</string>
 	<key>SUPublicDSAKeyFile</key>

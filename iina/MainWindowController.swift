@@ -23,7 +23,7 @@ fileprivate let layoutSides: [NSLayoutConstraint.Attribute] = [.top, .bottom, .l
 
 fileprivate let ui = UIHelper.shared
 
-class MainWindowController: PlayerWindowController {
+class MainWindowController: PlayerWindowController, NSPopoverDelegate {
 
   override func makeWindow() -> NSWindow {
     let window = MainWindow(
@@ -90,6 +90,7 @@ class MainWindowController: PlayerWindowController {
   var oscBottomView: OSCBottomView!
   var oscFloatingView: OSCFloatingView!
   var oscMinimalView: OSCMinimalView!
+  private var multiOutputVolumePopover: NSPopover?
 
   var osdView: OSDView!
   var additionalInfoView: AdditionalInfoView!
@@ -2661,6 +2662,24 @@ class MainWindowController: PlayerWindowController {
   @IBAction override func muteButtonAction(_ sender: NSButton) {
     super.muteButtonAction(sender)
     player.sendOSD(player.info.isMuted ? .mute : .unMute)
+  }
+
+  @objc func multiOutputVolumeButtonAction(_ sender: NSButton) {
+    if let popover = multiOutputVolumePopover, popover.isShown {
+      popover.performClose(sender)
+      return
+    }
+    let popover = NSPopover()
+    popover.animates = true
+    popover.behavior = .transient
+    popover.contentViewController = MultiOutputVolumeViewController()
+    popover.delegate = self
+    multiOutputVolumePopover = popover
+    popover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .maxY)
+  }
+
+  func popoverDidClose(_ notification: Notification) {
+    multiOutputVolumePopover = nil
   }
 
   /// User has triggered the left button in the OSC.

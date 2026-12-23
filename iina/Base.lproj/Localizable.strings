@@ -760,7 +760,10 @@
 "settings.gaplessAudio.items.2.desc" = "The audio device is opened using parameters chosen for the first file played and is then kept open for gapless playback. Following files may be resampled.";
 "settings.gaplessAudio.label" = "Gapless audio";
 "settings.maxVolume.desc" = "(100-1000)";
+"multi_output.volume" = "Multi-output volume";
 "settings.maxVolume.label" = "Maximum volume";
+"settings.multiOutputDevice.desc" = "Play audio on multiple devices at the same time.";
+"settings.multiOutputDevice.label" = "Multi-output device";
 "settings.preferredAudioDevice.label" = "Preferred audio device";
 "settings.replayGain.desc" = "Adjust volume gain according to ReplayGain values stored in the file metadata.";
 "settings.replayGain.items.0" = "No adjustment";

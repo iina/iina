@@ -1049,7 +1049,7 @@ class PlayerCore: NSObject {
   }
 
   func seek(absoluteSecond: Double) {
-    mpv.command(.seek, args: ["\(absoluteSecond)", "absolute+exact"])
+    mpv.command(.seek, args: ["\(absoluteSecond)", "absolute+exact"], checkError: false)
   }
 
   func frameStep(backwards: Bool) {
@@ -1058,9 +1058,9 @@ class PlayerCore: NSObject {
     // mpv_render_report_swap.
     mainWindow.videoView.displayActive()
     if backwards {
-      mpv.command(.frameBackStep)
+      mpv.command(.frameBackStep, checkError: false)
     } else {
-      mpv.command(.frameStep)
+      mpv.command(.frameStep, checkError: false)
     }
   }
 

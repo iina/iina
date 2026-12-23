@@ -96,6 +96,12 @@
     "id": "com.fxd0h.detached-playlist"
   },
   {
+    "name": "Discord Rich Presence",
+    "url": "https://github.com/someconfusednoises/iina-discord-rpc",
+    "desc": "Show what you're watching or listening to in IINA on your Discord profile.",
+    "id": "io.github.someconfusednoises.discord-rpc"
+  },
+  {
     "name": "Emby Browser",
     "url": "https://github.com/fjkfwz/iina-emby",
     "desc": "Browse and play media from Emby servers with subtitle and playback progress sync.",

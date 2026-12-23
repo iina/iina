@@ -162,6 +162,17 @@
       <direct-parameter type="player" optional="yes" description="The player to go back in. Defaults to the frontmost player."/>
     </command>
 
+    <command name="take screenshot" code="IINAScSh" description="Take a screenshot of the video, following the screenshot settings.">
+      <cocoa class="IINA.PlayerScriptCommand"/>
+      <direct-parameter type="player" optional="yes" description="The player to take a screenshot of. Defaults to the frontmost player."/>
+    </command>
+
+    <enumeration name="loop mode" code="eLpM" description="What a player repeats.">
+      <enumerator name="no loop" code="LpNo" description="Play the playlist once."/>
+      <enumerator name="file loop" code="LpFl" description="Repeat the current media."/>
+      <enumerator name="playlist loop" code="LpPl" description="Repeat the playlist."/>
+    </enumeration>
+
     <class-extension extends="application">
       <element type="player" access="r" description="The players that have media open, ordered front to back.">
         <cocoa key="scriptingPlayers"/>
@@ -176,6 +187,12 @@
       <property name="name" code="pnam" type="text" access="r" description="The title of the current media.">
         <cocoa key="scriptingName"/>
       </property>
+      <property name="artist" code="pArt" type="text" access="r" description="The artist of the current media, or an empty string if it has none.">
+        <cocoa key="scriptingArtist"/>
+      </property>
+      <property name="album" code="pAlb" type="text" access="r" description="The album of the current media, or an empty string if it has none.">
+        <cocoa key="scriptingAlbum"/>
+      </property>
       <property name="file" code="file" access="r" description="The file being played, or missing value if the media is not a local file.">
         <cocoa key="scriptingFile"/>
         <type type="file"/>
@@ -186,6 +203,9 @@
       </property>
       <property name="playing" code="Plyg" type="boolean" access="r" description="Is the player playing?">
         <cocoa key="scriptingIsPlaying"/>
+      </property>
+      <property name="loading" code="Ldng" type="boolean" access="r" description="Is the player still loading the current media?">
+        <cocoa key="scriptingIsLoading"/>
       </property>
       <property name="current time" code="CTim" type="real" description="The playback position in seconds.">
         <cocoa key="scriptingCurrentTime"/>
@@ -202,8 +222,47 @@
       <property name="muted" code="Mutd" type="boolean" description="Is the audio muted?">
         <cocoa key="scriptingIsMuted"/>
       </property>
+      <property name="loop mode" code="LpMd" type="loop mode" description="What the player repeats.">
+        <cocoa key="scriptingLoopMode"/>
+      </property>
+      <property name="shuffled" code="Shfl" type="boolean" description="Is the playlist shuffled?">
+        <cocoa key="scriptingIsShuffled"/>
+      </property>
+      <property name="audio delay" code="ADly" type="real" description="The delay of the audio in seconds.">
+        <cocoa key="scriptingAudioDelay"/>
+      </property>
+      <property name="subtitle delay" code="SDly" type="real" description="The delay of the subtitles in seconds.">
+        <cocoa key="scriptingSubtitleDelay"/>
+      </property>
+      <property name="subtitles visible" code="SVis" type="boolean" description="Are the subtitles shown?">
+        <cocoa key="scriptingIsSubtitleVisible"/>
+      </property>
+      <property name="video width" code="VWid" type="integer" access="r" description="The width of the video or cover art in pixels, or 0 if there is neither.">
+        <cocoa key="scriptingVideoWidth"/>
+      </property>
+      <property name="video height" code="VHgt" type="integer" access="r" description="The height of the video or cover art in pixels, or 0 if there is neither.">
+        <cocoa key="scriptingVideoHeight"/>
+      </property>
+      <property name="aspect ratio" code="Aspt" type="text" description="The aspect ratio applied to the video, such as &quot;16:9&quot;, or &quot;Default&quot; to use the video's own.">
+        <cocoa key="scriptingAspectRatio"/>
+      </property>
+      <property name="rotation" code="Rotn" type="integer" description="The clockwise rotation of the video in degrees: 0, 90, 180 or 270.">
+        <cocoa key="scriptingRotation"/>
+      </property>
+      <property name="deinterlaced" code="Dint" type="boolean" description="Is the video deinterlaced?">
+        <cocoa key="scriptingIsDeinterlaced"/>
+      </property>
       <property name="full screen" code="FScr" type="boolean" description="Is the player in full screen?">
         <cocoa key="scriptingIsFullScreen"/>
+      </property>
+      <property name="music mode" code="MMod" type="boolean" description="Is the player in music mode?">
+        <cocoa key="scriptingIsInMusicMode"/>
+      </property>
+      <property name="picture in picture" code="PiPm" type="boolean" description="Is the video shown in Picture in Picture? Not available in music mode.">
+        <cocoa key="scriptingIsInPictureInPicture"/>
+      </property>
+      <property name="float on top" code="FlOT" type="boolean" description="Does the window of the player float on top of other windows?">
+        <cocoa key="scriptingIsFloatingOnTop"/>
       </property>
       <property name="window" code="cwin" type="window" access="r" description="The window of the player.">
         <cocoa key="scriptingWindow"/>
@@ -237,6 +296,9 @@
       </responds-to>
       <responds-to command="previous media">
         <cocoa method="handlePreviousMediaScriptCommand:"/>
+      </responds-to>
+      <responds-to command="take screenshot">
+        <cocoa method="handleTakeScreenshotScriptCommand:"/>
       </responds-to>
     </class>
 

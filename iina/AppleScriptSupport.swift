@@ -52,6 +52,14 @@ extension PlayerCore {
     getMediaTitle()
   }
 
+  @objc var scriptingArtist: String {
+    getMusicMetadata().artist
+  }
+
+  @objc var scriptingAlbum: String {
+    getMusicMetadata().album
+  }
+
   @objc var scriptingFile: URL? {
     guard let url = info.currentURL, url.isFileURL else { return nil }
     return url
@@ -63,6 +71,10 @@ extension PlayerCore {
 
   @objc var scriptingIsPlaying: Bool {
     info.state == .playing
+  }
+
+  @objc var scriptingIsLoading: Bool {
+    !info.state.loaded
   }
 
   @objc var scriptingCurrentTime: Double {
@@ -109,12 +121,125 @@ extension PlayerCore {
     set { toggleMute(newValue) }
   }
 
+  @objc var scriptingLoopMode: FourCharCode {
+    get {
+      switch getLoopMode() {
+      case .off: return ScriptingLoopMode.off
+      case .file: return ScriptingLoopMode.file
+      case .playlist: return ScriptingLoopMode.playlist
+      }
+    }
+    set {
+      switch newValue {
+      case ScriptingLoopMode.off: setLoopMode(.off)
+      case ScriptingLoopMode.file: setLoopMode(.file)
+      case ScriptingLoopMode.playlist: setLoopMode(.playlist)
+      default: break
+      }
+    }
+  }
+
+  @objc var scriptingIsShuffled: Bool {
+    get { info.isShuffled }
+    set {
+      guard newValue != info.isShuffled else { return }
+      toggleShuffle()
+    }
+  }
+
+  @objc var scriptingAudioDelay: Double {
+    get { mpv.getDouble(MPVOption.Audio.audioDelay) }
+    set {
+      guard requireFinite(newValue) else { return }
+      setAudioDelay(newValue)
+    }
+  }
+
+  @objc var scriptingSubtitleDelay: Double {
+    get { mpv.getDouble(MPVOption.Subtitles.subDelay) }
+    set {
+      guard requireFinite(newValue) else { return }
+      setSubDelay(newValue)
+    }
+  }
+
+  @objc var scriptingIsSubtitleVisible: Bool {
+    get { mpv.getFlag(MPVOption.Subtitles.subVisibility) }
+    set { toggleSubVisibility(newValue) }
+  }
+
+  @objc var scriptingVideoWidth: Int {
+    info.videoWidth ?? 0
+  }
+
+  @objc var scriptingVideoHeight: Int {
+    info.videoHeight ?? 0
+  }
+
+  @objc var scriptingAspectRatio: String {
+    get { info.unsureAspect }
+    set {
+      // `setVideoAspect` resets the aspect ratio to the default when given any other text.
+      let isDefault = newValue.caseInsensitiveCompare("Default") == .orderedSame
+      let isRatio = Aspect(string: newValue).map { $0.width > 0 && $0.height > 0 } ?? false
+      guard isDefault || isRatio else {
+        return failScriptCommand("The aspect ratio must be two positive numbers separated by a colon, or \"Default\".")
+      }
+      setVideoAspect(newValue)
+    }
+  }
+
+  @objc var scriptingRotation: Int {
+    get { mpv.getInt(MPVOption.Video.videoRotate) }
+    set {
+      guard AppData.rotations.contains(newValue) else {
+        return failScriptCommand("The rotation must be 0, 90, 180 or 270.")
+      }
+      setVideoRotate(newValue)
+    }
+  }
+
+  @objc var scriptingIsDeinterlaced: Bool {
+    get { mpv.getFlag(MPVOption.Video.deinterlace) }
+    set { toggleDeinterlace(newValue) }
+  }
+
   @objc var scriptingIsFullScreen: Bool {
     get { mainWindow.fsState.isFullscreen }
     set {
       guard newValue != mainWindow.fsState.isFullscreen else { return }
       mainWindow.toggleWindowFullScreen()
     }
+  }
+
+  @objc var scriptingIsInMusicMode: Bool {
+    get { isInMiniPlayer }
+    set {
+      if newValue {
+        // IINA does not support Picture in Picture in music mode.
+        guard mainWindow.pipStatus == .notInPIP else { return }
+        switchToMiniPlayer()
+      } else {
+        switchBackFromMiniPlayer()
+      }
+    }
+  }
+
+  @objc var scriptingIsInPictureInPicture: Bool {
+    get { mainWindow.pipStatus == .inPIP }
+    set {
+      if newValue {
+        guard mainWindow.loaded, !isInMiniPlayer, mainWindow.pipStatus == .notInPIP else { return }
+        mainWindow.enterPIP()
+      } else {
+        mainWindow.exitPIP()
+      }
+    }
+  }
+
+  @objc var scriptingIsFloatingOnTop: Bool {
+    get { currentController.isOntop }
+    set { currentController.setWindowFloatingOnTop(newValue) }
   }
 
   @objc var scriptingWindow: NSWindow? {
@@ -135,6 +260,13 @@ private func requireFinite(_ value: Double, number: Int = errOSACantAssign) -> B
     failScriptCommand("The number must be finite.", number: number)
   }
   return value.isFinite
+}
+
+/// The four-character codes of the `loop mode` values in IINA.sdef.
+private enum ScriptingLoopMode {
+  static let off: FourCharCode = "LpNo".utf8.reduce(0) { $0 << 8 | FourCharCode($1) }
+  static let file: FourCharCode = "LpFl".utf8.reduce(0) { $0 << 8 | FourCharCode($1) }
+  static let playlist: FourCharCode = "LpPl".utf8.reduce(0) { $0 << 8 | FourCharCode($1) }
 }
 
 // MARK: - Commands
@@ -212,6 +344,11 @@ extension PlayerCore {
   @objc func handlePreviousMediaScriptCommand(_ command: NSScriptCommand) {
     guard info.state.loaded else { return }
     navigateInPlaylist(nextMedia: false)
+  }
+
+  @objc func handleTakeScreenshotScriptCommand(_ command: NSScriptCommand) {
+    guard info.state.loaded else { return }
+    screenshot()
   }
 }
 

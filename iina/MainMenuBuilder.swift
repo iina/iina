@@ -35,18 +35,33 @@ struct MainMenuBuilder {
 
   private func appMenu() -> NSMenuItem {
     menu("iina") {
-      item("iina.about_iina", #selector(AppDelegate.showAboutWindow(_:)), target: appDelegate)
-      item("iina.check_for_updates", #selector(SPUStandardUpdaterController.checkForUpdates(_:)), target: appDelegate.updaterController)
+      item("iina.about_iina",
+           #selector(AppDelegate.showAboutWindow(_:)),
+           target: appDelegate)
+      item("iina.check_for_updates",
+           #selector(SPUStandardUpdaterController.checkForUpdates(_:)),
+           target: appDelegate.updaterController)
       separator()
-      item("iina.preferences", #selector(AppDelegate.showPreferences(_:)), target: appDelegate, keyEquivalent: ",")
+      item("iina.preferences",
+           #selector(AppDelegate.showPreferences(_:)),
+           target: appDelegate,
+           keyEquivalent: ",")
       separator()
       menu("iina.services", systemMenu: \.servicesMenu)
       separator()
-      item("iina.hide_iina", #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-      item("iina.hide_others", #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h", modifiers: [.option, .command])
-      item("iina.show_all", #selector(NSApplication.unhideAllApplications(_:)))
+      item("iina.hide_iina",
+           #selector(NSApplication.hide(_:)),
+           keyEquivalent: "h")
+      item("iina.hide_others",
+           #selector(NSApplication.hideOtherApplications(_:)),
+           keyEquivalent: "h",
+           modifiers: [.option, .command])
+      item("iina.show_all",
+           #selector(NSApplication.unhideAllApplications(_:)))
       separator()
-      item("iina.quit_iina", #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+      item("iina.quit_iina",
+           #selector(NSApplication.terminate(_:)),
+           keyEquivalent: "q")
     }
   }
 
@@ -55,35 +70,65 @@ struct MainMenuBuilder {
   private func fileMenu() -> NSMenuItem {
     let showNewWindow = Preference.bool(for: .enableCmdN)
     return menu("file") {
-      item("file.open", #selector(AppDelegate.openFile(_:)), target: appDelegate, keyEquivalent: "o")
+      item("file.open",
+           #selector(AppDelegate.openFile(_:)),
+           target: appDelegate,
+           keyEquivalent: "o")
         .title { ui.localized(Preference.bool(for: .alwaysOpenInNewWindow) ? "file.open_in_new_window" : "file.open") }
-      item("file.open_in_new_window", #selector(AppDelegate.openFile(_:)), target: appDelegate, keyEquivalent: "o", modifiers: [.option, .command], tag: 1)
+      item("file.open_in_new_window",
+           #selector(AppDelegate.openFile(_:)),
+           target: appDelegate,
+           keyEquivalent: "o",
+           modifiers: [.option, .command],
+           tag: 1)
         .alternate()
         .title { ui.localized(Preference.bool(for: .alwaysOpenInNewWindow) ? "file.open" : "file.open_in_new_window") }
-      item("file.open_url", #selector(AppDelegate.openURL(_:)), target: appDelegate, keyEquivalent: "O", modifiers: [.shift, .command])
+      item("file.open_url",
+           #selector(AppDelegate.openURL(_:)),
+           target: appDelegate,
+           keyEquivalent: "O",
+           modifiers: [.shift, .command])
         .title { ui.localized(Preference.bool(for: .alwaysOpenInNewWindow) ? "file.open_url_in_new_window" : "file.open_url") }
-      item("file.open_url_in_new_window", #selector(AppDelegate.openURL(_:)), target: appDelegate, keyEquivalent: "O", modifiers: [.option, .shift, .command], tag: 1)
+      item("file.open_url_in_new_window",
+           #selector(AppDelegate.openURL(_:)),
+           target: appDelegate,
+           keyEquivalent: "O",
+           modifiers: [.option, .shift, .command],
+           tag: 1)
         .alternate()
         .title { ui.localized(Preference.bool(for: .alwaysOpenInNewWindow) ? "file.open_url" : "file.open_url_in_new_window") }
       menu("file.open_recent") {
-        item("file.open_recent.clear_menu", #selector(NSDocumentController.clearRecentDocuments(_:)))
+        item("file.open_recent.clear_menu",
+             #selector(NSDocumentController.clearRecentDocuments(_:)))
       }
       .recentDocumentsMenu()
       separator()
         .hidden(!showNewWindow)
-      item("file.new_window", #selector(AppDelegate.menuNewWindow(_:)), target: appDelegate, keyEquivalent: "n")
+      item("file.new_window",
+           #selector(AppDelegate.menuNewWindow(_:)),
+           target: appDelegate,
+           keyEquivalent: "n")
         .hidden(!showNewWindow)
       separator()
-      item("file.playback_history", #selector(AppDelegate.showHistoryWindow(_:)), target: appDelegate, keyEquivalent: "H", modifiers: [.shift, .command])
+      item("file.playback_history",
+           #selector(AppDelegate.showHistoryWindow(_:)),
+           target: appDelegate,
+           keyEquivalent: "H",
+           modifiers: [.shift, .command])
       separator()
-      item("file.show_current_file_in_finder", #selector(MainMenuActionHandler.menuShowCurrentFileInFinder(_:)))
+      item("file.show_current_file_in_finder",
+           #selector(MainMenuActionHandler.menuShowCurrentFileInFinder(_:)))
         .keyBinding(iina: .showCurrentFileInFinder)
-      item("file.delete_current_file", #selector(MainMenuActionHandler.menuDeleteCurrentFile(_:)))
+      item("file.delete_current_file",
+           #selector(MainMenuActionHandler.menuDeleteCurrentFile(_:)))
         .keyBinding(iina: .deleteCurrentFile)
-      item("file.save_current_playlist", #selector(MainMenuActionHandler.menuSavePlaylist(_:)))
+      item("file.save_current_playlist",
+           #selector(MainMenuActionHandler.menuSavePlaylist(_:)))
         .keyBinding(iina: .saveCurrentPlaylist)
       separator()
-      item("file.close", #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+      item("file.close",
+           #selector(NSWindow.performClose(_:)),
+           keyEquivalent: "w")
 
       // Holds extra items for key bindings whose action is already bound to another menu item.
       menu("file.other_actions_from_key_bindings", storedAt: mc.otherKeyBindingsMenu)
@@ -95,23 +140,43 @@ struct MainMenuBuilder {
 
   private func editMenu() -> NSMenuItem {
     menu("edit") {
-      item("edit.undo", Selector(("undo:")), keyEquivalent: "z")
-      item("edit.redo", Selector(("redo:")), keyEquivalent: "Z")
+      item("edit.undo",
+           Selector(("undo:")),
+           keyEquivalent: "z")
+      item("edit.redo",
+           Selector(("redo:")),
+           keyEquivalent: "Z")
       separator()
-      item("edit.cut", #selector(NSText.cut(_:)), keyEquivalent: "x")
-      item("edit.copy", #selector(NSText.copy(_:)), keyEquivalent: "c")
-      item("edit.paste", #selector(NSText.paste(_:)), keyEquivalent: "v")
-      item("edit.delete", #selector(NSText.delete(_:)), keyEquivalent: "\u{8}", modifiers: [])
-      item("edit.select_all", #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+      item("edit.cut",
+           #selector(NSText.cut(_:)),
+           keyEquivalent: "x")
+      item("edit.copy",
+           #selector(NSText.copy(_:)),
+           keyEquivalent: "c")
+      item("edit.paste",
+           #selector(NSText.paste(_:)),
+           keyEquivalent: "v")
+      item("edit.delete",
+           #selector(NSText.delete(_:)),
+           keyEquivalent: "\u{8}",
+           modifiers: [])
+      item("edit.select_all",
+           #selector(NSText.selectAll(_:)),
+           keyEquivalent: "a")
       separator()
       menu("edit.transformations") {
-        item("edit.transformations.make_upper_case", #selector(NSResponder.uppercaseWord(_:)))
-        item("edit.transformations.make_lower_case", #selector(NSResponder.lowercaseWord(_:)))
-        item("edit.transformations.capitalize", #selector(NSResponder.capitalizeWord(_:)))
+        item("edit.transformations.make_upper_case",
+             #selector(NSResponder.uppercaseWord(_:)))
+        item("edit.transformations.make_lower_case",
+             #selector(NSResponder.lowercaseWord(_:)))
+        item("edit.transformations.capitalize",
+             #selector(NSResponder.capitalizeWord(_:)))
       }
       menu("edit.speech") {
-        item("edit.speech.start_speaking", #selector(NSTextView.startSpeaking(_:)))
-        item("edit.speech.stop_speaking", #selector(NSTextView.stopSpeaking(_:)))
+        item("edit.speech.start_speaking",
+             #selector(NSTextView.startSpeaking(_:)))
+        item("edit.speech.stop_speaking",
+             #selector(NSTextView.stopSpeaking(_:)))
       }
     }
   }
@@ -120,82 +185,115 @@ struct MainMenuBuilder {
 
   private func playbackMenu() -> NSMenuItem {
     menu("playback") {
-      item("playback.pause", #selector(MainMenuActionHandler.menuTogglePause(_:)))
+      item("playback.pause",
+           #selector(MainMenuActionHandler.menuTogglePause(_:)))
         .keyBinding(mpv: "cycle", "pause")
         .title { activePlayer.info.state == .paused ? Constants.String.resume : Constants.String.pause }
-      item("playback.stop_and_clear_playlists", #selector(MainMenuActionHandler.menuStop(_:)))
+      item("playback.stop_and_clear_playlists",
+           #selector(MainMenuActionHandler.menuStop(_:)))
         .keyBinding(mpv: "stop")
       separator()
 
       // Seeking
-      item("playback.step_forward_5s", #selector(MainMenuActionHandler.menuStep(_:)))
+      item("playback.step_forward_5s",
+           #selector(MainMenuActionHandler.menuStep(_:)))
         .keyBinding(mpv: "seek", "5", range: 5.0...60.0, l10nKey: "menu.seek_forward")
-      item("playback.next_frame", #selector(MainMenuActionHandler.menuStepFrame(_:)))
+      item("playback.next_frame",
+           #selector(MainMenuActionHandler.menuStepFrame(_:)))
         .alternate()
         .keyBinding(mpv: "frame-step")
-      item("playback.step_backward_5s", #selector(MainMenuActionHandler.menuStep(_:)), tag: 1)
+      item("playback.step_backward_5s",
+           #selector(MainMenuActionHandler.menuStep(_:)),
+           tag: 1)
         .keyBinding(mpv: "seek", "-5", range: -60.0...(-5.0), l10nKey: "menu.seek_backward")
-      item("playback.previous_frame", #selector(MainMenuActionHandler.menuStepFrame(_:)), tag: 1)
+      item("playback.previous_frame",
+           #selector(MainMenuActionHandler.menuStepFrame(_:)),
+           tag: 1)
         .alternate()
         .keyBinding(mpv: "frame-back-step")
-      item("playback.jump_to_beginning", #selector(MainMenuActionHandler.menuJumpToBegin(_:)))
-      item("playback.jump_to", #selector(MainMenuActionHandler.menuJumpTo(_:)), keyEquivalent: "j")
+      item("playback.jump_to_beginning",
+           #selector(MainMenuActionHandler.menuJumpToBegin(_:)))
+      item("playback.jump_to",
+           #selector(MainMenuActionHandler.menuJumpTo(_:)),
+           keyEquivalent: "j")
       separator()
 
       // Speed
       header { UIHelper.shared.localized("menu.speed", activePlayer.info.playSpeed.groupedStringUpTo6Decimals) }
-      item("playback.speed_up_to_2x", #selector(MainMenuActionHandler.menuChangeSpeed(_:)))
+      item("playback.speed_up_to_2x",
+           #selector(MainMenuActionHandler.menuChangeSpeed(_:)))
         .keyBinding(mpv: "multiply", "speed", "2.0", range: 1.5...3.0, l10nKey: "menu.speed_up")
-      item("playback.speed_up_to_1_1x", #selector(MainMenuActionHandler.menuChangeSpeed(_:)), tag: 2)
+      item("playback.speed_up_to_1_1x",
+           #selector(MainMenuActionHandler.menuChangeSpeed(_:)),
+           tag: 2)
         .alternate()
         .keyBinding(mpv: "multiply", "speed", "1.1", range: 1.01...1.49, l10nKey: "menu.speed_up")
-      item("playback.speed_down_to_0_5x", #selector(MainMenuActionHandler.menuChangeSpeed(_:)), tag: 1)
+      item("playback.speed_down_to_0_5x",
+           #selector(MainMenuActionHandler.menuChangeSpeed(_:)),
+           tag: 1)
         .keyBinding(mpv: "multiply", "speed", "0.5", range: 0...0.7, l10nKey: "menu.speed_down")
-      item("playback.speed_down_to_0_9x", #selector(MainMenuActionHandler.menuChangeSpeed(_:)), tag: 3)
+      item("playback.speed_down_to_0_9x",
+           #selector(MainMenuActionHandler.menuChangeSpeed(_:)),
+           tag: 3)
         .alternate()
         .keyBinding(mpv: "multiply", "speed", "0.9", range: 0.71...0.99, l10nKey: "menu.speed_down")
-      item("playback.reset_speed", #selector(MainMenuActionHandler.menuChangeSpeed(_:)), tag: 5)
+      item("playback.reset_speed",
+           #selector(MainMenuActionHandler.menuChangeSpeed(_:)),
+           tag: 5)
         .keyBinding(mpv: "set", "speed", "1.0", numeric: true)
       separator()
 
       // Screenshot
-      item("playback.take_a_screenshot", #selector(MainMenuActionHandler.menuSnapshot(_:)), keyEquivalent: "S", modifiers: [.shift, .command])
+      item("playback.take_a_screenshot",
+           #selector(MainMenuActionHandler.menuSnapshot(_:)),
+           keyEquivalent: "S",
+           modifiers: [.shift, .command])
         .keyBinding(mpv: "screenshot")
-      item("playback.go_to_screenshot_folder", #selector(AppDelegate.menuOpenScreenshotFolder(_:)))
+      item("playback.go_to_screenshot_folder",
+           #selector(AppDelegate.menuOpenScreenshotFolder(_:)))
       item("playback.advanced_screenshot")
         .hidden()
       separator()
 
       // Loop, playlist and chapters
-      item("playback.a_b_loop", #selector(MainMenuActionHandler.menuABLoop(_:)))
+      item("playback.a_b_loop",
+           #selector(MainMenuActionHandler.menuABLoop(_:)))
         .keyBinding(mpv: "ab-loop")
         .isChecked { activePlayer.isABLoopActive }
-      item("playback.file_loop", #selector(MainMenuActionHandler.menuFileLoop(_:)))
+      item("playback.file_loop",
+           #selector(MainMenuActionHandler.menuFileLoop(_:)))
         .keyBinding(mpv: "cycle-values", "loop", "\"inf\"", "\"no\"")
         .isChecked { activePlayer.getLoopMode() == .file }
       separator()
-      item("playback.show_playlist_panel", #selector(MainWindowController.menuShowPlaylistPanel(_:)))
+      item("playback.show_playlist_panel",
+           #selector(MainWindowController.menuShowPlaylistPanel(_:)))
         .keyBinding(iina: .playlistPanel)
         .title { activePlayer.isPlaylistVisible(tab: .playlist) ? Constants.String.hidePlaylistPanel : Constants.String.playlistPanel }
-      item("playback.playlist_loop", #selector(MainMenuActionHandler.menuPlaylistLoop(_:)))
+      item("playback.playlist_loop",
+           #selector(MainMenuActionHandler.menuPlaylistLoop(_:)))
         .isChecked { activePlayer.getLoopMode() == .playlist }
       menu("playback.playlist")
         .onOpen(mc.updatePlaylist)
       separator()
-      item("playback.next_media", #selector(MainMenuActionHandler.menuNextMedia(_:)))
+      item("playback.next_media",
+           #selector(MainMenuActionHandler.menuNextMedia(_:)))
         .keyBinding(mpv: "playlist-next")
-      item("playback.previous_media", #selector(MainMenuActionHandler.menuPreviousMedia(_:)))
+      item("playback.previous_media",
+           #selector(MainMenuActionHandler.menuPreviousMedia(_:)))
         .keyBinding(mpv: "playlist-prev")
       separator()
-      item("playback.show_chapters_panel", #selector(MainWindowController.menuShowChaptersPanel(_:)))
+      item("playback.show_chapters_panel",
+           #selector(MainWindowController.menuShowChaptersPanel(_:)))
         .keyBinding(iina: .chapterPanel)
         .title { activePlayer.isPlaylistVisible(tab: .chapters) ? Constants.String.hideChaptersPanel : Constants.String.chaptersPanel }
       menu("playback.chapters")
         .onOpen(mc.updateChapterList)
       separator()
-      item("playback.next_chapter", #selector(MainMenuActionHandler.menuNextChapter(_:)))
+      item("playback.next_chapter",
+           #selector(MainMenuActionHandler.menuNextChapter(_:)))
         .keyBinding(mpv: "add", "chapter", "1")
-      item("playback.previous_chapter", #selector(MainMenuActionHandler.menuPreviousChapter(_:)))
+      item("playback.previous_chapter",
+           #selector(MainMenuActionHandler.menuPreviousChapter(_:)))
         .keyBinding(mpv: "add", "chapter", "-1")
     }
   }
@@ -204,99 +302,143 @@ struct MainMenuBuilder {
 
   private func videoMenu() -> NSMenuItem {
     menu("video") {
-      item("video.show_video_panel", #selector(MainWindowController.menuShowVideoQuickSettings(_:)))
+      item("video.show_video_panel",
+           #selector(MainWindowController.menuShowVideoQuickSettings(_:)))
         .keyBinding(iina: .videoPanel)
         .title { activePlayer.mainWindow.sidebars.isShowing(.settings, tab: .video) ? Constants.String.hideVideoPanel : Constants.String.videoPanel }
       separator()
-      item("video.cycle_video_tracks", #selector(MainMenuActionHandler.menuCycleTrack(_:)), tag: 0)
+      item("video.cycle_video_tracks",
+           #selector(MainMenuActionHandler.menuCycleTrack(_:)),
+           tag: 0)
         .keyBinding(mpv: "cycle", "video")
       menu("video.video_track")
         .onOpen { mc.updateTracks(forMenu: $0, type: .video) }
       separator()
 
       // The tag is the size option handled by `menuChangeWindowSize(_:)`.
-      item("video.half_size", #selector(MainWindowController.menuChangeWindowSize(_:)), tag: 0)
+      item("video.half_size",
+           #selector(MainWindowController.menuChangeWindowSize(_:)),
+           tag: 0)
         .keyBinding(mpv: "set", "window-scale", "0.5", numeric: true)
-      item("video.normal_size", #selector(MainWindowController.menuChangeWindowSize(_:)), tag: 1)
+      item("video.normal_size",
+           #selector(MainWindowController.menuChangeWindowSize(_:)),
+           tag: 1)
         .keyBinding(mpv: "set", "window-scale", "1", numeric: true)
-      item("video.normal_size_retina", #selector(MainWindowController.menuChangeWindowSize(_:)), keyEquivalent: "1", modifiers: [.option, .command], tag: -1)
+      item("video.normal_size_retina",
+           #selector(MainWindowController.menuChangeWindowSize(_:)),
+           keyEquivalent: "1",
+           modifiers: [.option, .command],
+           tag: -1)
         .hidden()
         .alternate()
-      item("video.double_size", #selector(MainWindowController.menuChangeWindowSize(_:)), tag: 2)
+      item("video.double_size",
+           #selector(MainWindowController.menuChangeWindowSize(_:)),
+           tag: 2)
         .keyBinding(mpv: "set", "window-scale", "2", numeric: true)
-      item("video.fit_to_screen", #selector(MainWindowController.menuChangeWindowSize(_:)), tag: 3)
+      item("video.fit_to_screen",
+           #selector(MainWindowController.menuChangeWindowSize(_:)),
+           tag: 3)
         .keyBinding(iina: .fitToScreen)
       separator()
-      item("video.bigger_size", #selector(MainWindowController.menuChangeWindowSize(_:)), tag: 11)
+      item("video.bigger_size",
+           #selector(MainWindowController.menuChangeWindowSize(_:)),
+           tag: 11)
         .keyBinding(iina: .biggerWindow)
-      item("video.smaller_size", #selector(MainWindowController.menuChangeWindowSize(_:)), tag: 10)
+      item("video.smaller_size",
+           #selector(MainWindowController.menuChangeWindowSize(_:)),
+           tag: 10)
         .keyBinding(iina: .smallerWindow)
       separator()
 
       // Screen
-      item("video.enter_picture_in_picture", #selector(MainWindowController.menuTogglePIP(_:)))
+      item("video.enter_picture_in_picture",
+           #selector(MainWindowController.menuTogglePIP(_:)))
         .keyBinding(iina: .togglePIP)
         .title { activePlayer.mainWindow.pipStatus == .inPIP ? Constants.String.exitPIP : Constants.String.pip }
-      item("video.enter_full_screen", #selector(MainWindowController.menuToggleFullScreen(_:)))
+      item("video.enter_full_screen",
+           #selector(MainWindowController.menuToggleFullScreen(_:)))
         .keyBinding(mpv: "cycle", "fullscreen")
         .title { activePlayer.mainWindow.fsState.isFullscreen ? Constants.String.exitFullScreen : Constants.String.fullScreen }
-      item("video.float_on_top", #selector(MainWindowController.menuAlwaysOnTop(_:)))
+      item("video.float_on_top",
+           #selector(MainWindowController.menuAlwaysOnTop(_:)))
         .keyBinding(mpv: "cycle", "ontop")
         .isChecked {
           let player = activePlayer
           return player.isInMiniPlayer ? player.miniPlayer.isOntop : player.mainWindow.isOntop
         }
-      item("video.lock_window_aspect_ratio", #selector(MainWindowController.menuLockAspectRatio(_:)))
+      item("video.lock_window_aspect_ratio",
+           #selector(MainWindowController.menuLockAspectRatio(_:)))
         .isChecked { !Preference.unlockWindowAspectRatio }
         .onUpdate { $0.isEnabled = Preference.bool(for: .edgeToEdgeVideo) }
       if Preference.isLiveTextAvailable {
-        item("video.live_text", #selector(MainWindowController.menuToggleLiveText(_:)))
+        item("video.live_text",
+             #selector(MainWindowController.menuToggleLiveText(_:)))
           .keyBinding(iina: .liveText)
           .isChecked { Preference.isLiveTextEnabled }
       }
       separator()
-      item("video.enter_music_mode", #selector(MainWindowController.menuSwitchToMiniPlayer(_:)))
+      item("video.enter_music_mode",
+           #selector(MainWindowController.menuSwitchToMiniPlayer(_:)))
         .keyBinding(iina: .toggleMusicMode)
         .title { activePlayer.isInMiniPlayer ? Constants.String.exitMiniPlayer : Constants.String.miniPlayer }
       separator()
 
       // `representedObject` is set separately from the title, since `Constants.String.default` etc. may be localized.
       menu("video.aspect_ratio") {
-        item(verbatim: Constants.String.default, #selector(MainMenuActionHandler.menuChangeAspect(_:)), object: "Default")
+        item(verbatim: Constants.String.default,
+             #selector(MainMenuActionHandler.menuChangeAspect(_:)),
+             object: "Default")
         for aspect in AppData.aspects {
-          item(verbatim: aspect, #selector(MainMenuActionHandler.menuChangeAspect(_:)), object: aspect)
+          item(verbatim: aspect,
+               #selector(MainMenuActionHandler.menuChangeAspect(_:)),
+               object: aspect)
         }
       }
       .checkedItems { activePlayer.info.unsureAspect == $0.representedObject as? String }
       menu("video.crop") {
-        item(verbatim: Constants.String.none, #selector(MainMenuActionHandler.menuChangeCrop(_:)), object: "None")
+        item(verbatim: Constants.String.none,
+             #selector(MainMenuActionHandler.menuChangeCrop(_:)),
+             object: "None")
         for aspect in AppData.aspects {
-          item(verbatim: aspect, #selector(MainMenuActionHandler.menuChangeCrop(_:)), object: aspect)
+          item(verbatim: aspect,
+               #selector(MainMenuActionHandler.menuChangeCrop(_:)),
+               object: aspect)
         }
         separator()
-        item(verbatim: Constants.String.custom, #selector(MainMenuActionHandler.menuChangeCrop(_:)), object: "Custom")
+        item(verbatim: Constants.String.custom,
+             #selector(MainMenuActionHandler.menuChangeCrop(_:)),
+             object: "Custom")
       }
       .checkedItems { activePlayer.info.unsureCrop == $0.representedObject as? String }
       menu("video.rotation") {
         for rotation in AppData.rotations {
-          item(verbatim: "\(rotation)\(Constants.String.degree)", #selector(MainMenuActionHandler.menuChangeRotation(_:)), object: rotation)
+          item(verbatim: "\(rotation)\(Constants.String.degree)",
+               #selector(MainMenuActionHandler.menuChangeRotation(_:)),
+               object: rotation)
         }
       }
       .checkedItems { activePlayer.info.rotation == $0.representedObject as? Int }
       menu("video.flip") {
-        item("video.flip.horizontal_mirror", #selector(MainMenuActionHandler.menuToggleMirror(_:)))
+        item("video.flip.horizontal_mirror",
+             #selector(MainMenuActionHandler.menuToggleMirror(_:)))
           .keyBinding(iina: .mirror)
           .isChecked { activePlayer.info.mirrorFilter != nil }
-        item("video.flip.vertical_flip", #selector(MainMenuActionHandler.menuToggleFlip(_:)))
+        item("video.flip.vertical_flip",
+             #selector(MainMenuActionHandler.menuToggleFlip(_:)))
           .keyBinding(iina: .flip)
           .isChecked { activePlayer.info.flipFilter != nil }
       }
-      item("video.deinterlace", #selector(MainMenuActionHandler.menuToggleDeinterlace(_:)))
+      item("video.deinterlace",
+           #selector(MainMenuActionHandler.menuToggleDeinterlace(_:)))
         .isChecked { activePlayer.info.deinterlace }
-      item("video.delogo", #selector(MainWindowController.menuSetDelogo(_:)))
+      item("video.delogo",
+           #selector(MainWindowController.menuSetDelogo(_:)))
         .isChecked { activePlayer.info.delogoFilter != nil }
       separator()
-      item("video.video_filters", #selector(AppDelegate.showVideoFilterWindow(_:)), keyEquivalent: "F", modifiers: [.shift, .command])
+      item("video.video_filters",
+           #selector(AppDelegate.showVideoFilterWindow(_:)),
+           keyEquivalent: "F",
+           modifiers: [.shift, .command])
       menu("video.saved_video_filters")
         .rebuild(on: .savedVideoFilters) { mc.updateSavedFilters($0, type: MPVProperty.vf) }
         .onOpen { mc.updateSavedFilterStates($0, type: MPVProperty.vf) }
@@ -307,15 +449,19 @@ struct MainMenuBuilder {
 
   private func audioMenu() -> NSMenuItem {
     menu("audio") {
-      item("audio.show_audio_panel", #selector(MainWindowController.menuShowAudioQuickSettings(_:)))
+      item("audio.show_audio_panel",
+           #selector(MainWindowController.menuShowAudioQuickSettings(_:)))
         .keyBinding(iina: .audioPanel)
         .title { activePlayer.mainWindow.sidebars.isShowing(.settings, tab: .audio) ? Constants.String.hideAudioPanel : Constants.String.audioPanel }
       separator()
-      item("audio.cycle_audio_tracks", #selector(MainMenuActionHandler.menuCycleTrack(_:)), tag: 1)
+      item("audio.cycle_audio_tracks",
+           #selector(MainMenuActionHandler.menuCycleTrack(_:)),
+           tag: 1)
         .keyBinding(mpv: "cycle", "audio")
       menu("audio.audio_track")
         .onOpen { mc.updateTracks(forMenu: $0, type: .audio) }
-      item("audio.load_external_audio", #selector(MainMenuActionHandler.menuLoadExternalAudio(_:)))
+      item("audio.load_external_audio",
+           #selector(MainMenuActionHandler.menuLoadExternalAudio(_:)))
       separator()
 
       // Volume
@@ -324,40 +470,57 @@ struct MainMenuBuilder {
         let key = info.isMuted ? "menu.volume_muted" : "menu.volume"
         return UIHelper.shared.localized(key, info.volume.groupedStringUpTo6Decimals)
       }
-      item("audio.volume_plus_5_percent", #selector(MainMenuActionHandler.menuChangeVolume(_:)), tag: 10)
+      item("audio.volume_plus_5_percent",
+           #selector(MainMenuActionHandler.menuChangeVolume(_:)),
+           tag: 10)
         .keyBinding(mpv: "add", "volume", "5", range: 5.0...10.0, l10nKey: "menu.volume_up")
-      item("audio.volume_plus_1_percent", #selector(MainMenuActionHandler.menuChangeVolume(_:)), tag: 1)
+      item("audio.volume_plus_1_percent",
+           #selector(MainMenuActionHandler.menuChangeVolume(_:)),
+           tag: 1)
         .alternate()
         .keyBinding(mpv: "add", "volume", "1", range: 1.0...2.0, l10nKey: "menu.volume_up")
-      item("audio.volume_minus_5_percent", #selector(MainMenuActionHandler.menuChangeVolume(_:)), tag: 10)
+      item("audio.volume_minus_5_percent",
+           #selector(MainMenuActionHandler.menuChangeVolume(_:)),
+           tag: 10)
         .keyBinding(mpv: "add", "volume", "-5", range: -10.0...(-5.0), l10nKey: "menu.volume_down")
-      item("audio.volume_minus_1_percent", #selector(MainMenuActionHandler.menuChangeVolume(_:)), tag: 1)
+      item("audio.volume_minus_1_percent",
+           #selector(MainMenuActionHandler.menuChangeVolume(_:)),
+           tag: 1)
         .alternate()
         .keyBinding(mpv: "add", "volume", "-1", range: -2.0...(-1.0), l10nKey: "menu.volume_down")
-      item("audio.mute", #selector(MainMenuActionHandler.menuToggleMute(_:)))
+      item("audio.mute",
+           #selector(MainMenuActionHandler.menuToggleMute(_:)))
         .keyBinding(mpv: "cycle", "mute")
         .isChecked { activePlayer.info.isMuted }
       separator()
 
       // Audio delay
       header { UIHelper.shared.localized("menu.audio_delay", activePlayer.info.audioDelay.groupedStringUpTo6Decimals) }
-      item("audio.audio_delay_plus_0_5s", #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
+      item("audio.audio_delay_plus_0_5s",
+           #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
         .keyBinding(mpv: "add", "audio-delay", "0.5", l10nKey: "menu.audio_delay_up")
-      item("audio.audio_delay_plus_0_1s", #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
+      item("audio.audio_delay_plus_0_1s",
+           #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
         .alternate()
         .keyBinding(mpv: "add", "audio-delay", "0.1", l10nKey: "menu.audio_delay_up")
-      item("audio.audio_delay_minus_0_5s", #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
+      item("audio.audio_delay_minus_0_5s",
+           #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
         .keyBinding(mpv: "add", "audio-delay", "-0.5", l10nKey: "menu.audio_delay_down")
-      item("audio.audio_delay_minus_0_1s", #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
+      item("audio.audio_delay_minus_0_1s",
+           #selector(MainMenuActionHandler.menuChangeAudioDelay(_:)))
         .alternate()
         .keyBinding(mpv: "add", "audio-delay", "-0.1", l10nKey: "menu.audio_delay_down")
-      item("audio.reset_audio_delay", #selector(MainMenuActionHandler.menuResetAudioDelay(_:)))
+      item("audio.reset_audio_delay",
+           #selector(MainMenuActionHandler.menuResetAudioDelay(_:)))
         .keyBinding(mpv: "set", "audio-delay", "0", numeric: true)
       separator()
       menu("audio.audio_device")
         .onOpen(mc.updateAudioDevice)
       separator()
-      item("audio.audio_filters", #selector(AppDelegate.showAudioFilterWindow(_:)), keyEquivalent: "G", modifiers: [.shift, .command])
+      item("audio.audio_filters",
+           #selector(AppDelegate.showAudioFilterWindow(_:)),
+           keyEquivalent: "G",
+           modifiers: [.shift, .command])
       menu("audio.saved_audio_filters")
         .rebuild(on: .savedAudioFilters) { mc.updateSavedFilters($0, type: MPVProperty.af) }
         .onOpen { mc.updateSavedFilterStates($0, type: MPVProperty.af) }
@@ -368,25 +531,32 @@ struct MainMenuBuilder {
 
   private func subtitlesMenu() -> NSMenuItem {
     menu("subtitles") {
-      item("subtitles.show_subtitles_panel", #selector(MainWindowController.menuShowSubQuickSettings(_:)))
+      item("subtitles.show_subtitles_panel",
+           #selector(MainWindowController.menuShowSubQuickSettings(_:)))
         .keyBinding(iina: .subPanel)
         .title { activePlayer.mainWindow.sidebars.isShowing(.settings, tab: .sub) ? Constants.String.hideSubtitlesPanel : Constants.String.subtitlesPanel }
       separator()
-      item("subtitles.cycle_subtitles", #selector(MainMenuActionHandler.menuCycleTrack(_:)), tag: 2)
+      item("subtitles.cycle_subtitles",
+           #selector(MainMenuActionHandler.menuCycleTrack(_:)),
+           tag: 2)
         .keyBinding(mpv: "cycle", "sub")
       menu("subtitles.subtitle")
         .onOpen { mc.updateTracks(forMenu: $0, type: .sub) }
-      item("subtitles.hide_subtitles", #selector(MainMenuActionHandler.menuToggleSubVisibility(_:)))
+      item("subtitles.hide_subtitles",
+           #selector(MainMenuActionHandler.menuToggleSubVisibility(_:)))
         .keyBinding(mpv: "cycle", "sub-visibility")
         .title { activePlayer.info.isSubVisible ? Constants.String.hideSubtitles : Constants.String.showSubtitles }
       menu("subtitles.secondary_subtitle")
         .onOpen { mc.updateTracks(forMenu: $0, type: .secondSub) }
-      item("subtitles.hide_secondary_subtitles", #selector(MainMenuActionHandler.menuToggleSecondSubVisibility(_:)))
+      item("subtitles.hide_secondary_subtitles",
+           #selector(MainMenuActionHandler.menuToggleSecondSubVisibility(_:)))
         .keyBinding(mpv: "cycle", "secondary-sub-visibility")
         .title { activePlayer.info.isSecondSubVisible ? Constants.String.hideSecondSubtitles : Constants.String.showSecondSubtitles }
-      item("subtitles.load_external_subtitle", #selector(MainMenuActionHandler.menuLoadExternalSub(_:)))
+      item("subtitles.load_external_subtitle",
+           #selector(MainMenuActionHandler.menuLoadExternalSub(_:)))
       separator()
-      item("subtitles.find_online_subtitles", #selector(MainMenuActionHandler.menuFindOnlineSub(_:)))
+      item("subtitles.find_online_subtitles",
+           #selector(MainMenuActionHandler.menuFindOnlineSub(_:)))
         .keyBinding(iina: .findOnlineSubs)
         .title {
           let providerID = Preference.string(for: .onlineSubProvider) ?? OnlineSubtitle.Providers.openSub.id
@@ -394,47 +564,63 @@ struct MainMenuBuilder {
         }
       menu("subtitles.find_online_subtitles_from")
         .onOpen(mc.updateOnlineSubSourceMenu)
-      item("subtitles.save_downloaded_subtitle", #selector(MainMenuActionHandler.saveDownloadedSub(_:)))
+      item("subtitles.save_downloaded_subtitle",
+           #selector(MainMenuActionHandler.saveDownloadedSub(_:)))
         .keyBinding(iina: .saveDownloadedSub)
       separator()
       menu("subtitles.encoding") {
         // The first encoding is Auto, separated from the others.
         if let auto = AppData.encodings.first {
-          item(verbatim: auto.title, #selector(MainMenuActionHandler.menuSetSubEncoding(_:)), object: auto.code)
+          item(verbatim: auto.title,
+               #selector(MainMenuActionHandler.menuSetSubEncoding(_:)),
+               object: auto.code)
           separator()
         }
         for encoding in AppData.encodings.dropFirst() {
-          item(verbatim: encoding.title, #selector(MainMenuActionHandler.menuSetSubEncoding(_:)), object: encoding.code)
+          item(verbatim: encoding.title,
+               #selector(MainMenuActionHandler.menuSetSubEncoding(_:)),
+               object: encoding.code)
         }
       }
       .checkedItems { activePlayer.info.subEncoding == $0.representedObject as? String }
       separator()
 
       // Text size
-      item("subtitles.scale_up", #selector(MainMenuActionHandler.menuChangeSubScale(_:)), tag: 5)
+      item("subtitles.scale_up",
+           #selector(MainMenuActionHandler.menuChangeSubScale(_:)),
+           tag: 5)
         .keyBinding(mpv: "multiply", "sub-scale", "1.1", range: 1.01...1.49)
-      item("subtitles.scale_down", #selector(MainMenuActionHandler.menuChangeSubScale(_:)), tag: -5)
+      item("subtitles.scale_down",
+           #selector(MainMenuActionHandler.menuChangeSubScale(_:)),
+           tag: -5)
         .keyBinding(mpv: "multiply", "sub-scale", "0.9", range: 0.71...0.99)
-      item("subtitles.reset_subtitle_scale", #selector(MainMenuActionHandler.menuChangeSubScale(_:)))
+      item("subtitles.reset_subtitle_scale",
+           #selector(MainMenuActionHandler.menuChangeSubScale(_:)))
         .keyBinding(mpv: "set", "sub-scale", "1", numeric: true)
       separator()
 
       // Subtitle delay
       header { UIHelper.shared.localized("menu.sub_delay", activePlayer.info.subDelay.groupedStringUpTo6Decimals) }
-      item("subtitles.subtitle_delay_plus_0_5s", #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
+      item("subtitles.subtitle_delay_plus_0_5s",
+           #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
         .keyBinding(mpv: "add", "sub-delay", "0.5", l10nKey: "menu.sub_delay_up")
-      item("subtitles.subtitle_delay_plus_0_1s", #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
+      item("subtitles.subtitle_delay_plus_0_1s",
+           #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
         .alternate()
         .keyBinding(mpv: "add", "sub-delay", "0.1", l10nKey: "menu.sub_delay_up")
-      item("subtitles.subtitle_delay_minus_0_5s", #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
+      item("subtitles.subtitle_delay_minus_0_5s",
+           #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
         .keyBinding(mpv: "add", "sub-delay", "-0.5", l10nKey: "menu.sub_delay_down")
-      item("subtitles.subtitle_delay_minus_0_1s", #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
+      item("subtitles.subtitle_delay_minus_0_1s",
+           #selector(MainMenuActionHandler.menuChangeSubDelay(_:)))
         .alternate()
         .keyBinding(mpv: "add", "sub-delay", "-0.1", l10nKey: "menu.sub_delay_down")
-      item("subtitles.reset_subtitle_delay", #selector(MainMenuActionHandler.menuResetSubDelay(_:)))
+      item("subtitles.reset_subtitle_delay",
+           #selector(MainMenuActionHandler.menuResetSubDelay(_:)))
         .keyBinding(mpv: "set", "sub-delay", "0", numeric: true)
       separator()
-      item("subtitles.font", #selector(MainMenuActionHandler.menuSubFont(_:)))
+      item("subtitles.font",
+           #selector(MainMenuActionHandler.menuSubFont(_:)))
     }
   }
 
@@ -458,17 +644,28 @@ struct MainMenuBuilder {
 
   private func windowMenu() -> NSMenuItem {
     menu("window", systemMenu: \.windowsMenu) {
-      item("window.minimize", #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
-      item("window.zoom", #selector(NSWindow.performZoom(_:)))
+      item("window.minimize",
+           #selector(NSWindow.performMiniaturize(_:)),
+           keyEquivalent: "m")
+      item("window.zoom",
+           #selector(NSWindow.performZoom(_:)))
       separator()
         .hidden()
-      item("window.custom_touch_bar", #selector(NSApplication.toggleTouchBarCustomizationPalette(_:)))
+      item("window.custom_touch_bar",
+           #selector(NSApplication.toggleTouchBarCustomizationPalette(_:)))
         .hidden()
       separator()
-      item("window.inspector", #selector(MainMenuActionHandler.menuShowInspector(_:)), keyEquivalent: "i")
-      item("window.log_viewer", #selector(AppDelegate.showLogWindow(_:)), target: appDelegate, keyEquivalent: "l", modifiers: [.control, .command])
+      item("window.inspector",
+           #selector(MainMenuActionHandler.menuShowInspector(_:)),
+           keyEquivalent: "i")
+      item("window.log_viewer",
+           #selector(AppDelegate.showLogWindow(_:)),
+           target: appDelegate,
+           keyEquivalent: "l",
+           modifiers: [.control, .command])
       separator()
-      item("window.bring_all_to_front", #selector(NSApplication.arrangeInFront(_:)))
+      item("window.bring_all_to_front",
+           #selector(NSApplication.arrangeInFront(_:)))
     }
   }
 
@@ -476,14 +673,26 @@ struct MainMenuBuilder {
 
   private func helpMenu() -> NSMenuItem {
     menu("help", systemMenu: \.helpMenu) {
-      item("help.iina_help", #selector(AppDelegate.helpAction(_:)), target: appDelegate, keyEquivalent: "?")
-      item("help.dump_debug_info", #selector(AppDelegate.dumpDebugInfo(_:)), target: appDelegate, modifiers: .option)
+      item("help.iina_help",
+           #selector(AppDelegate.helpAction(_:)),
+           target: appDelegate,
+           keyEquivalent: "?")
+      item("help.dump_debug_info",
+           #selector(AppDelegate.dumpDebugInfo(_:)),
+           target: appDelegate,
+           modifiers: .option)
         .alternate()
       separator()
-      item("help.release_highlights", #selector(AppDelegate.showHighlights(_:)), target: appDelegate)
+      item("help.release_highlights",
+           #selector(AppDelegate.showHighlights(_:)),
+           target: appDelegate)
       separator()
-      item("help.github", #selector(AppDelegate.githubAction(_:)), target: appDelegate)
-      item("help.website", #selector(AppDelegate.websiteAction(_:)), target: appDelegate)
+      item("help.github",
+           #selector(AppDelegate.githubAction(_:)),
+           target: appDelegate)
+      item("help.website",
+           #selector(AppDelegate.websiteAction(_:)),
+           target: appDelegate)
     }
   }
 

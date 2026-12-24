@@ -2804,8 +2804,10 @@ class PlayerCore: NSObject {
         log("Resuming playback now that file has been loaded")
         mainWindow.videoView.displayActive()
         mpv.setFlag(MPVOption.PlaybackControl.pause, false, level: .verbose)
+        info.state = .playing
+      } else {
+        info.state = paused ? .paused : .playing
       }
-      info.state = Preference.bool(for: .pauseWhenOpen) ? .paused : .playing
       syncUI(.playButton)
       if Preference.bool(for: .fullScreenWhenOpen) && !mainWindow.fsState.isFullscreen && !isInMiniPlayer {
         mainWindow.toggleWindowFullScreen()

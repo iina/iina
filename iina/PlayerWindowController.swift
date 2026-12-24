@@ -328,6 +328,14 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
         abLoop()
         returnValue = 0
 
+      case MPVCommand.playlistNext.rawValue:
+        player.navigateInPlaylist(nextMedia: true)
+        returnValue = 0
+
+      case MPVCommand.playlistPrev.rawValue:
+        player.navigateInPlaylist(nextMedia: false)
+        returnValue = 0
+
       case MPVCommand.quit.rawValue:
         // Initiate application termination. AppKit requires this be done from the main thread,
         // however the main dispatch queue must not be used to avoid blocking the queue as per

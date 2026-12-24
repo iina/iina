@@ -275,16 +275,14 @@ class AutoFileMatcher {
           }
         }
         try player.info.$matchedSubs.withLock { subs in
-          try matchedSubs
+          let prioritizedURLs = Set(matchedSubs
             .filter { $0.priorityStringOccurrences > minOccurrences }  // eliminate false positives in filenames
-            .compactMap { subs[video.path]!.firstIndex(of: $0.url) }   // get index
-            .forEach { // move the sub with index to first
-              try checkTicket()
-              log("Move \(subs[video.path]![$0]) to front", level: .verbose)
-              if let s = subs[video.path]?.remove(at: $0) {
-                subs[video.path]!.insert(s, at: 0)
-              }
-            }
+            .map { $0.url })
+          guard !prioritizedURLs.isEmpty, let currentSubs = subs[video.path] else { return }
+          try checkTicket()
+          let prioritized = currentSubs.filter { prioritizedURLs.contains($0) }
+          log("Move \(prioritized) to front", level: .verbose)
+          subs[video.path] = prioritized + currentSubs.filter { !prioritizedURLs.contains($0) }
         }
         log("Finished", level: .verbose)
       }

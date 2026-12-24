@@ -134,6 +134,9 @@ func *(lhs: VideoTime, rhs: Double) -> VideoTime {
 
 func /(lhs: VideoTime?, rhs: VideoTime?) -> Double? {
   if let lhs, let rhs {
+    // A zero (or non-finite) duration would yield ±Inf/NaN, which surfaces as a broken seek bar /
+    // progress value (grill F31). Return nil so callers fall back to their own default.
+    guard rhs.second != 0, rhs.second.isFinite else { return nil }
     return lhs.second / rhs.second
   } else {
     return nil

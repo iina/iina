@@ -52,4 +52,25 @@ final class VideoTimeTests: XCTestCase {
     XCTAssertFalse(VideoTime(10) < VideoTime(5))
     XCTAssertTrue(VideoTime(7) == VideoTime(7))
   }
+
+  // MARK: - F31: division by a zero / non-finite duration must not yield Inf/NaN
+
+  func testDivisionByZeroDurationReturnsNil() {
+    // A zero duration (audio-only / mid-load) previously produced ±Inf in the seek bar.
+    XCTAssertNil(VideoTime(5) / VideoTime(0))
+    XCTAssertNil(VideoTime(0) / VideoTime(0))
+  }
+
+  func testDivisionByNonFiniteDurationReturnsNil() {
+    XCTAssertNil(VideoTime(5) / VideoTime(Double.infinity))  // non-finite denominator -> nil
+  }
+
+  func testDivisionByNilOperandReturnsNil() {
+    XCTAssertNil(VideoTime(5) / nil)
+    XCTAssertNil(nil / VideoTime(5))
+  }
+
+  func testNormalDivisionUnchanged() {
+    XCTAssertEqual((VideoTime(30) / VideoTime(120))!, 0.25, accuracy: 0.0001)
+  }
 }

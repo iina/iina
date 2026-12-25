@@ -71,8 +71,14 @@ class LiveTextController: NSObject {
     // Seeking temporarily pauses playback. Do not recreate the overlay while the progress
     // slider is handling that interaction, otherwise it can compete with the OSC for events.
     guard #available(macOS 13.0, *), Preference.isLiveTextEnabled, isAvailable,
-          !mainWindow.isMouseInSlider else { return }
+          !isMouseOverPlaySlider else { return }
     requestAnalysisImpl()
+  }
+
+  private var isMouseOverPlaySlider: Bool {
+    guard let window = mainWindow.window, let slider = mainWindow.playSlider,
+          !slider.isHiddenOrHasHiddenAncestor else { return false }
+    return slider.bounds.contains(slider.convert(window.mouseLocationOutsideOfEventStream, from: nil))
   }
 
   func clearAnalysis() {

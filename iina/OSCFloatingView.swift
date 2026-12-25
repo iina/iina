@@ -140,10 +140,10 @@ private final class OSCFloatingContentView: NSView {
   override func hitTest(_ point: NSPoint) -> NSView? {
     guard bounds.contains(point), let mainWindow else { return nil }
 
-    var controls: [NSView] = mainWindow.oscToolbarView?.subviews ?? []
+    var controls: [NSView] = mainWindow.osc?.toolbarView?.subviews ?? []
     controls.append(contentsOf: [mainWindow.volumeSlider, mainWindow.muteButton,
-                                 mainWindow.leftArrowButton, mainWindow.playButton,
-                                 mainWindow.rightArrowButton, mainWindow.leftLabel,
+                                 mainWindow.osc.leftArrowButton, mainWindow.playButton,
+                                 mainWindow.osc.rightArrowButton, mainWindow.leftLabel,
                                  mainWindow.rightLabel, mainWindow.playSlider].compactMap { $0 })
     for control in controls.reversed()
       where control.isDescendant(of: self) && !control.isHiddenOrHasHiddenAncestor {
@@ -378,8 +378,8 @@ extension OSCFloatingView: OSCViewContainer {
     isDragging = false
     guard isActive else { return }
 
-    osc.playControlView.setVisibilityPriority(.detachOnlyIfNecessary, for: osc.speedLabelLeftContainer)
-    osc.playControlView.setVisibilityPriority(.detachOnlyIfNecessary, for: osc.speedLabelRightContainer)
+    osc.playControlView.setVisibilityPriority(.notVisible, for: osc.speedLabelLeftContainer)
+    osc.playControlView.setVisibilityPriority(.notVisible, for: osc.speedLabelRightContainer)
     oscTopView.addView(osc.volumeView, in: .leading)
     oscTopView.addView(osc.toolbarView, in: .trailing)
     oscTopView.addView(osc.playControlView, in: .center)

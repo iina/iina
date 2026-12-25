@@ -24,12 +24,6 @@ fileprivate let layoutSides: [NSLayoutConstraint.Attribute] = [.top, .bottom, .l
 fileprivate let ui = UIHelper.shared
 
 class MainWindowController: PlayerWindowController {
-  private enum DockedOSCLayout {
-    static let volumeSliderWidth: CGFloat = 70
-    static let playSliderInset: CGFloat = 6
-    static let transportSpacing: CGFloat = 16
-  }
-
   override func makeWindow() -> NSWindow {
     let window = MainWindow(
       contentRect: NSRect(x: 196, y: 240, width: 640, height: 400),
@@ -91,7 +85,6 @@ class MainWindowController: PlayerWindowController {
   var titleBarHeightConstraint: NSLayoutConstraint!
 
   var osc: OSCController!
-  var currentControlBar: NSView?
   var oscBottomView: OSCBottomView!
   var oscFloatingView: OSCFloatingView!
   var oscMinimalView: OSCMinimalView!
@@ -884,6 +877,7 @@ class MainWindowController: PlayerWindowController {
       titleBarView.isHidden = true
     }
 
+    configureQuickTimeOSC(newPosition == .floating)
     osc.updatePosition(from: oscPosition, to: newPosition, forced: forced)
     oscPosition = newPosition
 
@@ -893,27 +887,24 @@ class MainWindowController: PlayerWindowController {
 
   private func configureQuickTimeOSC(_ enabled: Bool) {
     muteButton.setQuickTimeStyle(enabled)
-    (leftArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
+    (osc.leftArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
     (playButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .primary)
-    (rightArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
+    (osc.rightArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
     playSlider.setQuickTimeStyle(enabled)
     (volumeSlider as? VolumeSlider)?.setQuickTimeStyle(enabled)
-    oscVolumeSliderWidthConstraint?.constant = enabled ? 80 : DockedOSCLayout.volumeSliderWidth
-    oscPlaySliderTopConstraint?.constant = enabled ? 4 : DockedOSCLayout.playSliderInset
-    oscPlaySliderBottomConstraint?.constant = enabled ? 4 : DockedOSCLayout.playSliderInset
 
-    let labelColor = enabled ? NSColor.white.withAlphaComponent(0.68) : NSColor.secondaryLabelColor
+    let labelColor = enabled ? NSColor.white.withAlphaComponent(0.68) : NSColor.labelColor
     leftLabel.textColor = labelColor
     rightLabel.textColor = labelColor
-    oscSpeedLabelLeft.textColor = labelColor
-    oscSpeedLabelRight.textColor = labelColor
+    osc.speedLabelLeft.textColor = labelColor
+    osc.speedLabelRight.textColor = labelColor
 
     if enabled {
       playButton.image = quickTimePlayButtonImage(paused: player.info.state != .playing)
     } else {
-      playButton.image = NSImage(named: player.info.state == .playing ? "pause" : "play")
+      super.updatePlayButtonState(paused: player.info.state != .playing)
     }
-    updateArrowButtons()
+    osc.updateArrowButtons(arrowBtnFunction)
   }
 
   private func quickTimePlayButtonImage(paused: Bool) -> NSImage? {

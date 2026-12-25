@@ -238,7 +238,8 @@ class PlayerCore: NSObject {
 
   var isInMiniPlayer = false
   private var isSwitchingToMiniPlayer = false
-  private var deferredVideoSizeChange = false
+  private enum VideoSizeChange { case resize, rotation }
+  private var deferredVideoSizeChange: VideoSizeChange?
 
   /// Set this to `true` if user changes "music mode" status manually. This disables `autoSwitchToMusicMode`
   /// functionality for the duration of this player even if the preference is `true`. But if they manually change the
@@ -782,16 +783,16 @@ class PlayerCore: NSObject {
     isSwitchingToMiniPlayer = true
     mainWindow.sidebars.hideAllSideBars(animate: false) { [self] in
       isSwitchingToMiniPlayer = false
-      let needsUpdate = deferredVideoSizeChange
-      deferredVideoSizeChange = false
+      let pendingChange = deferredVideoSizeChange
+      deferredVideoSizeChange = nil
       guard info.state.active else { return }
       // A queued crop or a track change may have made this switch obsolete.
       guard !mainWindow.interactiveMode.isActive,
             !automatically || (info.isAudio == .isAudio && !mainWindow.fsState.isFullscreen) else {
-        if needsUpdate { notifyWindowVideoSizeChanged() }
+        if let pendingChange { notifyWindowVideoSizeChanged(pendingChange) }
         return
       }
-      completeSwitchToMiniPlayer(automatically: automatically, showMiniPlayer: showMiniPlayer || needsUpdate)
+      completeSwitchToMiniPlayer(automatically: automatically, showMiniPlayer: showMiniPlayer || pendingChange != nil)
     }
   }
 
@@ -2611,16 +2612,24 @@ class PlayerCore: NSObject {
     guard info.state.loaded else { return }
     var dwidth = mpv.getInt(MPVProperty.dwidth)
     var dheight = mpv.getInt(MPVProperty.dheight)
-    if info.rotation == 90 || info.rotation == 270 {
+    // Read the rotation synchronously. The video-rotate change notification updates
+    // info.rotation asynchronously, so it can still hold the previous value here.
+    let rotation = mpv.getInt(MPVOption.Video.videoRotate)
+    info.rotation = rotation
+    if rotation == 90 || rotation == 270 {
       swap(&dwidth, &dheight)
     }
     if dwidth != info.displayWidth! || dheight != info.displayHeight! {
       // filter the last video-reconfig event before quit
       if dwidth == 0 && dheight == 0 && mpv.getFlag(MPVProperty.coreIdle) { return }
+      // If the new size is the transpose of the old one, the video was rotated in 90°
+      // steps. Only update the window's aspect ratio, keeping its size and position,
+      // instead of resizing it as if a new video was opened (#1172).
+      let rotationChangedOnly = dwidth == info.displayHeight! && dheight == info.displayWidth!
       // video size changed
       info.displayWidth = dwidth
       info.displayHeight = dheight
-      notifyWindowVideoSizeChanged()
+      notifyWindowVideoSizeChanged(rotationChangedOnly ? .rotation : .resize)
     }
   }
 
@@ -2782,14 +2791,21 @@ class PlayerCore: NSObject {
     )
   }
 
-  func notifyWindowVideoSizeChanged() {
+  private func notifyWindowVideoSizeChanged(_ change: VideoSizeChange = .resize) {
     // Audio-only files may send their only size update while the sidebar is still animating.
     // Let the destination controller handle it once the playlist and video views have moved.
     if isSwitchingToMiniPlayer {
-      deferredVideoSizeChange = true
+      // If the switch is canceled, a pending resize takes priority over rotation.
+      if deferredVideoSizeChange != .resize {
+        deferredVideoSizeChange = change
+      }
       return
     }
-    currentController.handleVideoSizeChange()
+    if change == .rotation && !isInMiniPlayer {
+      mainWindow.handleVideoSizeChange(keepWindowSize: true)
+    } else {
+      currentController.handleVideoSizeChange()
+    }
     if currentController.pendingShow {
       currentController.pendingShow = false
       currentController.showWindow(self)

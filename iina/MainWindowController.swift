@@ -24,7 +24,6 @@ fileprivate let layoutSides: [NSLayoutConstraint.Attribute] = [.top, .bottom, .l
 fileprivate let ui = UIHelper.shared
 
 class MainWindowController: PlayerWindowController {
-
   override func makeWindow() -> NSWindow {
     let window = MainWindow(
       contentRect: NSRect(x: 196, y: 240, width: 640, height: 400),
@@ -86,7 +85,6 @@ class MainWindowController: PlayerWindowController {
   var titleBarHeightConstraint: NSLayoutConstraint!
 
   var osc: OSCController!
-  var currentControlBar: NSView?
   var oscBottomView: OSCBottomView!
   var oscFloatingView: OSCFloatingView!
   var oscMinimalView: OSCMinimalView!
@@ -307,7 +305,7 @@ class MainWindowController: PlayerWindowController {
       }
     case PK.showChapterPos.rawValue:
       if let newValue = change[.newKey] as? Bool {
-        (playSlider.cell as! PlaySliderCell).drawChapters = newValue
+        playSlider.drawChapters = newValue
       }
     case PK.verticalScrollAction.rawValue:
       if let newValue = change[.newKey] as? Int {
@@ -879,11 +877,39 @@ class MainWindowController: PlayerWindowController {
       titleBarView.isHidden = true
     }
 
+    configureQuickTimeOSC(newPosition == .floating)
     osc.updatePosition(from: oscPosition, to: newPosition, forced: forced)
     oscPosition = newPosition
 
     fadeableViews.update()
     showUI()
+  }
+
+  private func configureQuickTimeOSC(_ enabled: Bool) {
+    muteButton.setQuickTimeStyle(enabled)
+    (osc.leftArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
+    (playButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .primary)
+    (osc.rightArrowButton as? OSCButton)?.setQuickTimeStyle(enabled, role: .transport)
+    playSlider.setQuickTimeStyle(enabled)
+    (volumeSlider as? VolumeSlider)?.setQuickTimeStyle(enabled)
+
+    let labelColor = enabled ? NSColor.white.withAlphaComponent(0.68) : NSColor.labelColor
+    leftLabel.textColor = labelColor
+    rightLabel.textColor = labelColor
+    osc.speedLabelLeft.textColor = labelColor
+    osc.speedLabelRight.textColor = labelColor
+
+    if enabled {
+      playButton.image = quickTimePlayButtonImage(paused: player.info.state != .playing)
+    } else {
+      super.updatePlayButtonState(paused: player.info.state != .playing)
+    }
+    osc.updateArrowButtons(arrowBtnFunction)
+  }
+
+  private func quickTimePlayButtonImage(paused: Bool) -> NSImage? {
+    .sf(paused ? "play.fill" : "pause.fill",
+        withConfiguration: .init(pointSize: 32, weight: .medium))
   }
 
   // MARK: - Mouse / Trackpad events
@@ -947,7 +973,14 @@ class MainWindowController: PlayerWindowController {
     if Logger.isEmitting(.verbose) {
       log("MainWindow mouseDown @ \(event.locationInWindow)", level: .verbose)
     }
-    // do nothing if it's related to floating OSC
+    if oscPosition == .floating,
+       !oscFloatingView.isHiddenOrHasHiddenAncestor,
+       event.inAnyOf([oscFloatingView]),
+       oscFloatingView.routeMouseDown(event) {
+      mousePosRelatedToWindow = nil
+      return
+    }
+    // do nothing if it's related to floating OSC dragging
     guard !oscFloatingView.isDragging else { return }
     mousePosRelatedToWindow = event.locationInWindow
     let consumedBySidebar = sidebars.handleMouseDown(event, at: event.locationInWindow)
@@ -2632,6 +2665,9 @@ class MainWindowController: PlayerWindowController {
 
   override func updatePlayButtonState(paused: Bool) {
     super.updatePlayButtonState(paused: paused)
+    if oscPosition == .floating {
+      playButton.image = quickTimePlayButtonImage(paused: paused)
+    }
     if paused {
       speedValueIndex = AppData.availableSpeedValues.count / 2
     }

@@ -40,6 +40,10 @@ class JavascriptPluginInstance {
   }()
 
   var menuItems: [JavascriptPluginMenuItem] = []
+
+  var allMenuItems: [JavascriptPluginMenuItem] {
+    (plugin.globalInstance?.menuItems ?? []) + menuItems
+  }
   
   let input = PluginInputManager()
 

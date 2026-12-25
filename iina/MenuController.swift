@@ -214,7 +214,7 @@ class MenuController: NSObject {
     for (index, instance) in PlayerCore.active.plugins.enumerated() {
       var counter = 0
       var rootMenu: NSMenu! = pluginMenu
-      let menuItems = (instance.plugin.globalInstance?.menuItems ?? []) + instance.menuItems
+      let menuItems = instance.allMenuItems
 
       if !menuItems.isEmpty {
         if index != 0 {
@@ -289,21 +289,18 @@ class MenuController: NSObject {
 
     menuItem.isEnabled = item.enabled
     menuItem.state = item.selected ? .on : .off
-    if let key = item.keyBinding, let stroke = MPVKey.stroke(from: key) {
-      if PlayerCore.keyBindings[stroke] != nil {
-        errorList.append((plugin.plugin.name, key))
-      } else if let (kEqv, kMdf) = stroke.keyEquivalent {
-        menuItem.keyEquivalent = kEqv
-        menuItem.keyEquivalentModifierMask = kMdf
-      }
+    item.nsMenuItem = menuItem
+    if let shortcut = item.mpvKey, let stroke = shortcut.stroke, PlayerCore.keyBindings[stroke] != nil {
+      errorList.append((plugin.plugin.name, shortcut.raw))
     }
+    item.updateKeyEquivalent()
     if !item.items.isEmpty {
       menuItem.submenu = NSMenu()
+      menuItem.submenu?.autoenablesItems = false
       for submenuItem in item.items {
         add(menuItemDef: submenuItem, to: menuItem.submenu!, for: plugin, errorList: &errorList)
       }
     }
-    item.nsMenuItem = menuItem
     return menuItem
   }
 
@@ -372,6 +369,7 @@ class MenuController: NSObject {
     }
 
     updateOtherKeyBindings(replacingAllWith: otherActionsMenuItems)
+    if IINA_ENABLE_PLUGIN_SYSTEM && !pluginMenu.items.isEmpty { updatePluginMenu() }
   }
 
   /// Updates the key equivalent of the given menu item.

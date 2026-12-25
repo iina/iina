@@ -38,38 +38,43 @@ class JavascriptAPIInput: JavascriptAPI, JavascriptAPIInputExportable {
     context.evaluateScript("""
     iina.input.PRIORITY_LOW = \(PluginInputManager.Priority.low.rawValue);
     iina.input.PRIORITY_HIGH = \(PluginInputManager.Priority.high.rawValue);
-    iina.input.MOUSE = "\(PluginInputManager.Input.mouse)";
-    iina.input.RIGHT_MOUSE = "\(PluginInputManager.Input.rightMouse)";
-    iina.input.OTHER_MOUSE = "\(PluginInputManager.Input.otherMouse)";
+    iina.input.MOUSE = "\(PluginInputManager.Button.left.rawValue)";
+    iina.input.RIGHT_MOUSE = "\(PluginInputManager.Button.right.rawValue)";
+    iina.input.OTHER_MOUSE = "\(PluginInputManager.Button.other.rawValue)";
     """)
   }
   
   func onKeyDown(_ key: String, _ callback: JSValue, _ priority: JSValue) {
-    addListener(.keyDown, key, callback, priority)
+    guard let stroke = MPVKey.stroke(from: key) else { return }
+    addListener(.keyDown, .key(stroke), callback, priority)
   }
   
   func onKeyUp(_ key: String,  _ callback: JSValue, _ priority: JSValue) {
-    addListener(.keyUp, key, callback, priority)
+    guard let stroke = MPVKey.stroke(from: key) else { return }
+    addListener(.keyUp, .key(stroke), callback, priority)
   }
   
   func onMouseUp(_ button: String, _ callback: JSValue, _ priority: JSValue) {
-    addListener(.mouseUp, button, callback, priority, normalizeKey: false)
+    guard let button = PluginInputManager.Button(rawValue: button) else { return }
+    addListener(.mouseUp, .button(button), callback, priority)
   }
 
   func onMouseDown(_ button: String, _ callback: JSValue, _ priority: JSValue) {
-    addListener(.mouseDown, button, callback, priority, normalizeKey: false)
+    guard let button = PluginInputManager.Button(rawValue: button) else { return }
+    addListener(.mouseDown, .button(button), callback, priority)
   }
 
   func onMouseDrag(_ button: String, _ callback: JSValue, _ priority: JSValue) {
-    addListener(.mouseDrag, button, callback, priority, normalizeKey: false)
+    guard let button = PluginInputManager.Button(rawValue: button) else { return }
+    addListener(.mouseDrag, .button(button), callback, priority)
   }
 
   fileprivate func addListener(
     _ event: PluginInputManager.Event,
-    _ key: String,  _ callback: JSValue, _ priority: JSValue, normalizeKey: Bool = true
+    _ input: PluginInputManager.Input, _ callback: JSValue, _ priority: JSValue
   ) {
     pluginInstance.input.addListener(
-      forInput: normalizeKey ? normalizeKeyCode(key) : key,
+      forInput: input,
       event: event,
       callback: callback,
       priority: priority.isNumber ? Int(priority.toInt32()) : PluginInputManager.Priority.low.rawValue,

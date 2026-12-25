@@ -395,7 +395,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       return
     }
     PluginInputManager.handle(
-      input: MPVKey.string(for: press.stroke), event: .keyDown, player: player, arguments: keyEventArgs(event),
+      input: .key(press.stroke), event: .keyDown, player: player, arguments: keyEventArgs(event),
       handler: { self.handleKeyPress(press) },
       defaultHandler: { super.keyDown(with: event) }
     )
@@ -403,7 +403,22 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
   func hasKeypadBinding(for stroke: KeyStroke) -> Bool {
     guard stroke.isKeypad, !AppDelegate.shared.menuController.isDisabled else { return false }
-    return PlayerCore.keyBindings[stroke] != nil
+    return PlayerCore.keyBindings[stroke] != nil || pluginKeypadBinding(for: stroke) != nil
+  }
+
+  private func pluginKeypadBinding(for stroke: KeyStroke) -> JavascriptPluginMenuItem? {
+    guard IINA_ENABLE_PLUGIN_SYSTEM else { return nil }
+    func find(in items: [JavascriptPluginMenuItem]) -> JavascriptPluginMenuItem? {
+      for item in items {
+        if item.mpvKey?.stroke == stroke, item.action != nil { return item }
+        if item.enabled, let match = find(in: item.items) { return match }
+      }
+      return nil
+    }
+    for plugin in player.plugins {
+      if let item = find(in: plugin.allMenuItems) { return item }
+    }
+    return nil
   }
 
   private func handleKeyPress(_ press: KeyPress) -> Bool {
@@ -411,6 +426,12 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     if stroke.isKeypad, AppDelegate.shared.menuController.isDisabled { return false }
     if let binding = PlayerCore.keyBindings[stroke] {
       return handleKeyBinding(binding)
+    }
+    if stroke.isKeypad, let item = pluginKeypadBinding(for: stroke) {
+      if item.enabled, !item.callAction() {
+        log("Action of the menu item \"\(item.title)\" is not a function", level: .error)
+      }
+      return true
     }
     guard let fallback = press.keypadFallbackStroke, let binding = PlayerCore.keyBindings[fallback] else { return false }
     return handleKeyBinding(binding)
@@ -422,13 +443,13 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       return
     }
     PluginInputManager.handle(
-      input: MPVKey.string(for: press.stroke), event: .keyUp, player: player, arguments: keyEventArgs(event)
+      input: .key(press.stroke), event: .keyUp, player: player, arguments: keyEventArgs(event)
     )
   }
 
   override func mouseDown(with event: NSEvent) {
     PluginInputManager.handle(
-      input: PluginInputManager.Input.mouse, event: .mouseDown,
+      input: .button(.left), event: .mouseDown,
       player: player, arguments: mouseEventArgs(event)
     )
     // we don't call super here because before adding the plugin system,
@@ -439,7 +460,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     guard !event.inAnyOf(mouseActionDisabledViews) else { return }
 
     PluginInputManager.handle(
-      input: PluginInputManager.Input.mouse, event: .mouseUp, player: player,
+      input: .button(.left), event: .mouseUp, player: player,
       arguments: mouseEventArgs(event), defaultHandler: { [self] in
       // default handler
       if event.clickCount == 1 {
@@ -462,14 +483,14 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   /// This method is provided soly for invoking plugin input handlers.
   func informPluginMouseDragged(with event: NSEvent) {
     PluginInputManager.handle(
-      input: PluginInputManager.Input.mouse, event: .mouseDrag, player: player,
+      input: .button(.left), event: .mouseDrag, player: player,
       arguments: mouseEventArgs(event)
     )
   }
 
   override func rightMouseDown(with event: NSEvent) {
     PluginInputManager.handle(
-      input: PluginInputManager.Input.rightMouse, event: .mouseDown,
+      input: .button(.right), event: .mouseDown,
       player: player, arguments: mouseEventArgs(event)
     )
   }
@@ -478,7 +499,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     guard !event.inAnyOf(mouseActionDisabledViews) else { return }
 
     PluginInputManager.handle(
-      input: PluginInputManager.Input.rightMouse, event: .mouseUp, player: player,
+      input: .button(.right), event: .mouseUp, player: player,
       arguments: mouseEventArgs(event), defaultHandler: {
       self.performMouseAction(Preference.enum(for: .rightClickAction))
     })
@@ -488,7 +509,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     guard !event.inAnyOf(mouseActionDisabledViews) else { return }
     
     PluginInputManager.handle(
-      input: PluginInputManager.Input.otherMouse, event: .mouseUp, player: player,
+      input: .button(.other), event: .mouseUp, player: player,
       arguments: mouseEventArgs(event), defaultHandler: {
       if event.type == .otherMouseUp {
         self.performMouseAction(Preference.enum(for: .middleClickAction))

@@ -10,10 +10,15 @@ import Foundation
 import JavaScriptCore
 
 class PluginInputManager: NSObject {
-  struct Input {
-    static let mouse = "*mouse"
-    static let rightMouse = "*rightMouse"
-    static let otherMouse = "*otherMouse"
+  enum Input: Hashable {
+    case key(KeyStroke)
+    case button(Button)
+  }
+
+  enum Button: String {
+    case left = "*mouse"
+    case right = "*rightMouse"
+    case other = "*otherMouse"
   }
   
   enum Event: Int {
@@ -40,7 +45,7 @@ class PluginInputManager: NSObject {
     }
   }
   
-  struct Listener {
+  private struct Listener {
     let callback: JSManagedValue?
     let priority: Priority
     
@@ -50,43 +55,32 @@ class PluginInputManager: NSObject {
   }
   
   // { input: { event: listener } }
-  var listeners: [String: [Event: Listener]] = [:]
+  private var listeners: [Input: [Event: Listener]] = [:]
   
-  func listener(forInput input: String, event: Event) -> Listener? {
-    return listeners[input]?[event]
-  }
-  
-  func addListener(forInput input: String, event: Event, callback: JSValue?, priority: Int, owner: Any) {
-    if listeners[input] == nil {
-      listeners[input] = [:]
-    }
-    if let previousCallback = listeners[input]![event] {
+  func addListener(forInput input: Input, event: Event, callback: JSValue?, priority: Int, owner: Any) {
+    if let previousCallback = listeners[input]?.removeValue(forKey: event)?.callback {
       JSContext.current()!.virtualMachine.removeManagedReference(previousCallback, withOwner: owner)
     }
     if let callback, callback.isObject {
       let managed = JSManagedValue(value: callback)!
-      listeners[input]![event] = Listener(callback: managed,
-                                          priority: Priority(rawValue: priority))
+      listeners[input, default: [:]][event] = Listener(callback: managed, priority: Priority(rawValue: priority))
       JSContext.current()!.virtualMachine.addManagedReference(managed, withOwner: owner)
     }
   }
   
-  func callListener(forInput input: String, event: Event, withArgs args: [Any]) {
-    listeners[input]?[event]?.callback?.value.call(withArguments: args)
-  }
-  
   /// Handle an input event including calling user-installed listeners.
-  /// Listenrs with priority >= high will be called before the `handler`.
+  /// Listeners with priority >= high will be called before the `handler`.
   /// - Parameters:
-  ///   - input: the input name (keycode / mouse button)
+  ///   - input: the keystroke or mouse button
   ///   - event: the event name (keydown etc)
   ///   - player: the PlayerCore instance
   ///   - arguments: arguments to be passed to user-installed listeners
   ///   - handler: the normal handler for this event in IINA
   ///   - defaultHandler: the fallback handler for this event if it's not handled by the normal handler
-  static func handle(input: String, event: PluginInputManager.Event, player: PlayerCore, arguments: [Any], handler: (() -> Bool)? = nil, defaultHandler: (() -> Void)? = nil) {
+  static func handle(input: Input, event: Event, player: PlayerCore,
+                     arguments: [Any], handler: (() -> Bool)? = nil, defaultHandler: (() -> Void)? = nil) {
     let listeners = player.plugins.compactMap {
-      $0.input.listener(forInput: input, event: event)
+      $0.input.listeners[input]?[event]
     }.sorted(by: { $0.priority > $1.priority })
     
     // call listeners with high priority

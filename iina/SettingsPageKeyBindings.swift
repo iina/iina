@@ -277,7 +277,7 @@ fileprivate class ConfigEditor: SettingsAccessory.Base {
 
     if !initialSetup {
       Preference.set(currentConfName, for: .currentInputConfigName)
-      setKeybindingsForPlayerCore()
+      PlayerCore.setKeyBindings(mapping)
     }
 
     isLoadingConfig = false
@@ -302,10 +302,7 @@ fileprivate class ConfigEditor: SettingsAccessory.Base {
     let predicate = mappingController.filterPredicate
     mappingController.filterPredicate = nil
     let keyMappings = mappingController.arrangedObjects as! [KeyMapping]
-    for mapping in keyMappings {
-      mapping.rawKey = KeyCodeHelper.escapeReservedMpvKeys(mapping.rawKey)
-    }
-    setKeybindingsForPlayerCore()
+    PlayerCore.setKeyBindings(keyMappings)
     mappingController.filterPredicate = predicate
     do {
       try KeyMapping.generateInputConf(from: keyMappings).write(toFile: currentConfFilePath, atomically: true, encoding: .utf8)
@@ -468,8 +465,7 @@ fileprivate class ConfigEditor: SettingsAccessory.Base {
     panel.addButton(withTitle: NSLocalizedString("general.cancel", comment: "Cancel"))
     panel.beginSheetModal(for: kbTableView.window!) { respond in
       if respond == .alertFirstButtonReturn {
-        let rawKey = KeyCodeHelper.escapeReservedMpvKeys(keyRecordViewController.keyCode)
-        ok(rawKey, keyRecordViewController.action)
+        ok(keyRecordViewController.keyCode, keyRecordViewController.action)
       }
     }
   }
@@ -501,8 +497,11 @@ fileprivate class ConfigEditor: SettingsAccessory.Base {
     return KC.defaultConfigs[currentConfName] == nil
   }
 
-  private func setKeybindingsForPlayerCore() {
-    PlayerCore.setKeyBindings(mappingController.arrangedObjects as! [KeyMapping])
+  fileprivate func displayKey(for mapping: KeyMapping) -> String {
+    guard !Preference.bool(for: .displayKeyBindingRawValues), let stroke = mapping.stroke else {
+      return mapping.rawKey
+    }
+    return stroke.displayName
   }
 
   private func getFilePath(forConfig conf: String, showAlert: Bool = true) -> String? {
@@ -610,7 +609,9 @@ fileprivate class KeyMappingCell: NSTableCellView {
       actionLabel.font = .systemFont(ofSize: NSFont.systemFontSize, weight: .regular)
     }
 
-    keyLabel.attributedStringValue = km.attributedKeyForDisplay
+    // Preserve the label color over the custom key box when the row is selected.
+    keyLabel.attributedStringValue = NSAttributedString(string: editor.displayKey(for: km),
+                                                        attributes: [.foregroundColor: NSColor.textColor])
     actionLabel.stringValue = km.actionForDisplay
     removeButton.object = km
     editButton.object = km

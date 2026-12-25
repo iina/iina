@@ -312,11 +312,10 @@ extension InitialWindowController: NSTableViewDelegate, NSTableViewDataSource {
   }
 
   override func keyDown(with event: NSEvent) {
-    let keyChar = KeyCodeHelper.keyMap[event.keyCode]?.0
-    switch keyChar {
-      case "ENTER", "KP_ENTER":  // RETURN or (keypad ENTER)
+    switch KeyPress(event)?.stroke.key {
+      case .named(.returnKey), .named(.keypadEnter):  // RETURN or (keypad ENTER)
         openHistoryItemFromTable(playbackHistoryTableView.selectedRow)
-      case "DOWN", "UP":  // DOWN or UP arrow: the table moves the selection and scrolls
+      case .named(.downArrow), .named(.upArrow):  // DOWN or UP arrow: the table moves the selection and scrolls
         playbackHistoryTableView.keyDown(with: event)
       default:
         super.keyDown(with: event)

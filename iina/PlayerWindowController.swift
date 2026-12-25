@@ -390,33 +390,42 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   }
 
   override func keyDown(with event: NSEvent) {
-    let keyCode = KeyCodeHelper.mpvKeyCode(from: event)
-    let normalizedKeyCode = KeyCodeHelper.normalizeMpv(keyCode)
-    
-    PluginInputManager.handle(
-      input: normalizedKeyCode, event: .keyDown, player: player,
-      arguments: keyEventArgs(event), handler: {
-      if let kb = PlayerCore.keyBindings[normalizedKeyCode] {
-        self.handleKeyBinding(kb)
-        return true
-      }
-      return false
-    }, defaultHandler: {
+    guard let press = KeyPress(event) else {
       super.keyDown(with: event)
-    })
-  }
-  
-  override func keyUp(with event: NSEvent) {
-    let keyCode = KeyCodeHelper.mpvKeyCode(from: event)
-    let normalizedKeyCode = KeyCodeHelper.normalizeMpv(keyCode)
-    
+      return
+    }
     PluginInputManager.handle(
-      input: normalizedKeyCode, event: .keyUp, player: player,
-      arguments: keyEventArgs(event)
+      input: MPVKey.string(for: press.stroke), event: .keyDown, player: player, arguments: keyEventArgs(event),
+      handler: { self.handleKeyPress(press) },
+      defaultHandler: { super.keyDown(with: event) }
     )
   }
-  
-  
+
+  func hasKeypadBinding(for stroke: KeyStroke) -> Bool {
+    guard stroke.isKeypad, !AppDelegate.shared.menuController.isDisabled else { return false }
+    return PlayerCore.keyBindings[stroke] != nil
+  }
+
+  private func handleKeyPress(_ press: KeyPress) -> Bool {
+    let stroke = press.stroke
+    if stroke.isKeypad, AppDelegate.shared.menuController.isDisabled { return false }
+    if let binding = PlayerCore.keyBindings[stroke] {
+      return handleKeyBinding(binding)
+    }
+    guard let fallback = press.keypadFallbackStroke, let binding = PlayerCore.keyBindings[fallback] else { return false }
+    return handleKeyBinding(binding)
+  }
+
+  override func keyUp(with event: NSEvent) {
+    guard let press = KeyPress(event) else {
+      super.keyUp(with: event)
+      return
+    }
+    PluginInputManager.handle(
+      input: MPVKey.string(for: press.stroke), event: .keyUp, player: player, arguments: keyEventArgs(event)
+    )
+  }
+
   override func mouseDown(with event: NSEvent) {
     PluginInputManager.handle(
       input: PluginInputManager.Input.mouse, event: .mouseDown,
@@ -741,10 +750,22 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       AppDelegate.shared.openFile(self)
     case .openURL:
       AppDelegate.shared.openURL(self)
+    case .saveCurrentPlaylist:
+      menuActionHandler.menuSavePlaylist()
+    case .showCurrentFileInFinder:
+      menuActionHandler.menuShowCurrentFileInFinder()
     case .deleteCurrentFile:
-      menuActionHandler.menuDeleteCurrentFile(.dummy)
+      menuActionHandler.menuDeleteCurrentFile()
     case .deleteCurrentFileHard:
-      menuActionHandler.menuDeleteCurrentFileHard(.dummy)
+      menuActionHandler.menuDeleteCurrentFileHard()
+    case .flip:
+      menuActionHandler.menuToggleFlip()
+    case .mirror:
+      menuActionHandler.menuToggleMirror()
+    case .findOnlineSubs:
+      menuActionHandler.menuFindOnlineSub()
+    case .saveDownloadedSub:
+      menuActionHandler.saveDownloadedSub()
     default:
       break
     }

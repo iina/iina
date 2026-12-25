@@ -1381,8 +1381,8 @@ class RemoteCommandController {
   /// backward and seek forward buttons. The interval may be shown inside the button icons.
   /// - Parameter key: Media key the value is for.
   /// - Returns: Value to use for` preferredIntervals`.
-  private func formPreferredIntervalsValue(_ key: String) -> [NSNumber] {
-    guard let keyBinding = PlayerCore.keyBindings[key] else { return [15] }
+  private func formPreferredIntervalsValue(_ key: KeyStroke.Name) -> [NSNumber] {
+    guard let keyBinding = PlayerCore.keyBindings[KeyStroke(key)] else { return [15] }
     guard !keyBinding.isIINACommand else { return [] }
     let action = keyBinding.action
     guard action.count > 1, action[0] == MPVCommand.seek.rawValue else { return [] }
@@ -1426,7 +1426,7 @@ class RemoteCommandController {
 
     // For each command, apply a configured keybinding or fallback to default values.
     remoteCommand.playCommand.addTarget { _ in
-      if let action = PlayerCore.keyBindings["PLAYONLY"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.playOnly)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.resume()
@@ -1434,7 +1434,7 @@ class RemoteCommandController {
       return .success
     }
     remoteCommand.pauseCommand.addTarget { _ in
-      if let action = PlayerCore.keyBindings["PAUSEONLY"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.pauseOnly)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.pause()
@@ -1442,7 +1442,7 @@ class RemoteCommandController {
       return .success
     }
     remoteCommand.togglePlayPauseCommand.addTarget { _ in
-      if let action = PlayerCore.keyBindings["PLAYPAUSE"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.playPause)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.togglePause()
@@ -1450,7 +1450,7 @@ class RemoteCommandController {
       return .success
     }
     remoteCommand.stopCommand.addTarget { _ in
-      if let action = PlayerCore.keyBindings["STOP"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.stop)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.stop()
@@ -1458,7 +1458,7 @@ class RemoteCommandController {
       return .success
     }
     remoteCommand.nextTrackCommand.addTarget { _ in
-      if let action = PlayerCore.keyBindings["NEXT"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.nextTrack)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.navigateInPlaylist(nextMedia: true)
@@ -1466,25 +1466,25 @@ class RemoteCommandController {
       return .success
     }
     remoteCommand.previousTrackCommand.addTarget { _ in
-      if let action = PlayerCore.keyBindings["PREV"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.previousTrack)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.navigateInPlaylist(nextMedia: false)
       }
       return .success
     }
-    remoteCommand.skipForwardCommand.preferredIntervals = formPreferredIntervalsValue("FORWARD")
+    remoteCommand.skipForwardCommand.preferredIntervals = formPreferredIntervalsValue(.fastForward)
     remoteCommand.skipForwardCommand.addTarget { event in
-      if let action = PlayerCore.keyBindings["FORWARD"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.fastForward)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.seek(relativeSecond: (event as! MPSkipIntervalCommandEvent).interval, option: .exact)
       }
       return .success
     }
-    remoteCommand.skipBackwardCommand.preferredIntervals = formPreferredIntervalsValue("REWIND")
+    remoteCommand.skipBackwardCommand.preferredIntervals = formPreferredIntervalsValue(.rewind)
     remoteCommand.skipBackwardCommand.addTarget { event in
-      if let action = PlayerCore.keyBindings["REWIND"] {
+      if let action = PlayerCore.keyBindings[KeyStroke(.rewind)] {
         PlayerCore.lastActive.mainWindow.handleKeyBinding(action)
       } else {
         PlayerCore.lastActive.seek(relativeSecond: -(event as! MPSkipIntervalCommandEvent).interval, option: .exact)

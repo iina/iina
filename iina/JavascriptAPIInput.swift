@@ -23,11 +23,14 @@ import JavaScriptCore
 
 class JavascriptAPIInput: JavascriptAPI, JavascriptAPIInputExportable {
   func normalizeKeyCode(_ code: String) -> String {
-    return KeyCodeHelper.normalizeMpv(code)
+    return MPVKey(code).normalized
   }
   
   func getAllKeyBindings() -> JSValue {
-    let keyBindings = PlayerCore.keyBindings.mapValues { $0.toDict() }
+    var keyBindings: [String: [String: Any]] = [:]
+    for mapping in PlayerCore.keyBindings.values {
+      keyBindings[mapping.normalizedMpvKey] = mapping.toDict()
+    }
     return JSValue(object: keyBindings, in: JSContext.current()!)
   }
   
@@ -66,7 +69,7 @@ class JavascriptAPIInput: JavascriptAPI, JavascriptAPIInputExportable {
     _ key: String,  _ callback: JSValue, _ priority: JSValue, normalizeKey: Bool = true
   ) {
     pluginInstance.input.addListener(
-      forInput: normalizeKey ? KeyCodeHelper.normalizeMpv(key) : key,
+      forInput: normalizeKey ? normalizeKeyCode(key) : key,
       event: event,
       callback: callback,
       priority: priority.isNumber ? Int(priority.toInt32()) : PluginInputManager.Priority.low.rawValue,

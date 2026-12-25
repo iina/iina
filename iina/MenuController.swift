@@ -289,10 +289,10 @@ class MenuController: NSObject {
 
     menuItem.isEnabled = item.enabled
     menuItem.state = item.selected ? .on : .off
-    if let key = item.keyBinding {
-      if PlayerCore.keyBindings[key] != nil {
+    if let key = item.keyBinding, let stroke = MPVKey.stroke(from: key) {
+      if PlayerCore.keyBindings[stroke] != nil {
         errorList.append((plugin.plugin.name, key))
-      } else if let (kEqv, kMdf) = KeyCodeHelper.macOSKeyEquivalent(from: key) {
+      } else if let (kEqv, kMdf) = stroke.keyEquivalent {
         menuItem.keyEquivalent = kEqv
         menuItem.keyEquivalentModifierMask = kMdf
       }
@@ -339,23 +339,24 @@ class MenuController: NSObject {
       for kb in keyBindings {
         guard kb.isIINACommand == binding.isIINACommand else { continue }
         let (sameAction, value, extraData) = sameKeyAction(kb.action, binding.action, binding.normalizeLastNum, binding.numRange)
-        if sameAction, let (kEqv, kMdf) = KeyCodeHelper.macOSKeyEquivalent(from: kb.normalizedMpvKey) {
-          /// If we got here, `KeyMapping`'s action qualifies for being bound to `menuItem`.
-          let kbMenuItem: NSMenuItem
+        guard sameAction, let equivalent = kb.stroke?.keyEquivalent else { continue }
+        /// If we got here, `KeyMapping`'s action qualifies for being bound to `menuItem`.
+        let kbMenuItem: NSMenuItem
 
-          if didBindMenuItem {
-            /// This `KeyMapping` matches a menu item whose key equivalent was set from a different `KeyMapping`.
-            /// There can only be one key equivalent per menu item, so we will create a duplicate menu item and put it in a hidden menu.
-            kbMenuItem = NSMenuItem(title: menuItem.title, action: menuItem.action, keyEquivalent: "")
-            kbMenuItem.tag = menuItem.tag
-            otherActionsMenuItems.append(kbMenuItem)
-          } else {
-            /// This `KeyMapping` was the first match found for this menu item.
-            kbMenuItem = menuItem
-            didBindMenuItem = true
-          }
-          updateMenuItem(kbMenuItem, kEqv: kEqv, kMdf: kMdf, l10nKey: binding.l10nKey, value: value, extraData: extraData)
+        if !didBindMenuItem {
+          /// This `KeyMapping` was the first match found for this menu item.
+          kbMenuItem = menuItem
+          didBindMenuItem = true
+        } else {
+          /// This `KeyMapping` matches a menu item whose key equivalent was set from a different `KeyMapping`.
+          /// There can only be one key equivalent per menu item, so we will create a duplicate menu item and put it in a hidden menu.
+          kbMenuItem = NSMenuItem(title: menuItem.title, action: menuItem.action, keyEquivalent: "")
+          kbMenuItem.target = menuItem.target
+          kbMenuItem.tag = menuItem.tag
+          otherActionsMenuItems.append(kbMenuItem)
         }
+        updateMenuItem(kbMenuItem, kEqv: equivalent.key, kMdf: equivalent.modifiers,
+                       l10nKey: binding.l10nKey, value: value, extraData: extraData)
       }
 
       if !didBindMenuItem {

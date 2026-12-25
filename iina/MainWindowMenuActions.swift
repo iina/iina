@@ -11,23 +11,23 @@ import Cocoa
 extension MainWindowController {
 
   @objc func menuShowPlaylistPanel(_ sender: NSMenuItem) {
-    sidebars.show(tab: "playlist")
+    handleIINACommand(.playlistPanel)
   }
 
   @objc func menuShowChaptersPanel(_ sender: NSMenuItem) {
-    sidebars.show(tab: "chapters")
+    handleIINACommand(.chapterPanel)
   }
 
   @objc func menuShowVideoQuickSettings(_ sender: NSMenuItem) {
-    sidebars.show(tab: "video")
+    handleIINACommand(.videoPanel)
   }
 
   @objc func menuShowAudioQuickSettings(_ sender: NSMenuItem) {
-    sidebars.show(tab: "audio")
+    handleIINACommand(.audioPanel)
   }
 
   @objc func menuShowSubQuickSettings(_ sender: NSMenuItem) {
-    sidebars.show(tab: "sub")
+    handleIINACommand(.subPanel)
   }
 
   @objc func menuChangeWindowSize(_ sender: NSMenuItem) {
@@ -38,32 +38,32 @@ extension MainWindowController {
     //  3: fit screen
     //  10: smaller size
     //  11: bigger size
-    let size = sender.tag
-    guard let window, !fsState.isFullscreen else { return }
-
-    let screenFrame = (window.screen ?? NSScreen.main!).visibleFrame
-    let newFrame: NSRect
-    let sizeMap: [Double] = [0.5, 1, 2]
-    let scaleStep: CGFloat = 25
-
-    switch size {
-    // scale
+    switch sender.tag {
     case 0, 1, 2:
-      setWindowScale(sizeMap[size])
-      return
-    // fit screen
+      setWindowScale([0.5, 1, 2][sender.tag])
     case 3:
-      window.center()
-      newFrame = window.frame.centeredResize(to: window.frame.size.shrink(toSize: screenFrame.size))
-    // bigger size
+      fitWindowToScreen()
     case 10, 11:
-      let newWidth = window.frame.width + scaleStep * (size == 10 ? -1 : 1)
-      let newHeight = newWidth / currentWindowAspectRatio.aspect
-      newFrame = window.frame.centeredResize(to: NSSize(width: newWidth, height: newHeight).satisfyMinSizeWithSameAspectRatio(window.minSize))
+      stepWindowSize(bigger: sender.tag == 11)
     default:
       return
     }
+  }
 
+  func fitWindowToScreen() {
+    guard let window, !fsState.isFullscreen else { return }
+    let screenFrame = (window.screen ?? NSScreen.main!).visibleFrame
+    window.center()
+    let newFrame = window.frame.centeredResize(to: window.frame.size.shrink(toSize: screenFrame.size))
+    window.setFrame(newFrame, display: true, animate: true)
+  }
+
+  func stepWindowSize(bigger: Bool) {
+    guard let window, !fsState.isFullscreen else { return }
+    let newWidth = window.frame.width + (bigger ? 25 : -25)
+    let newHeight = newWidth / currentWindowAspectRatio.aspect
+    let newSize = NSSize(width: newWidth, height: newHeight).satisfyMinSizeWithSameAspectRatio(window.minSize)
+    let newFrame = window.frame.centeredResize(to: newSize)
     window.setFrame(newFrame, display: true, animate: true)
   }
 
@@ -77,14 +77,7 @@ extension MainWindowController {
   }
 
   @objc func menuTogglePIP(_ sender: NSMenuItem) {
-    switch pipStatus {
-    case .notInPIP:
-      enterPIP()
-    case .inPIP:
-      exitPIP()
-    default:
-      return
-    }
+    togglePIP()
   }
 
   @objc func menuToggleFullScreen(_ sender: NSMenuItem) {

@@ -8,6 +8,20 @@
 
 import Cocoa
 
+/// Parse a numeric mpv argument, including fractions like `1/1.1`.
+fileprivate func parseMPVNumber(_ argument: String) -> Double? {
+  if let number = Double(argument) {
+    return number.isFinite ? number : nil
+  }
+
+  let parts = argument.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false)
+  guard parts.count == 2,
+        let numerator = Double(parts[0]),
+        let denominator = Double(parts[1]), denominator.isFinite, denominator != 0 else { return nil }
+  let value = numerator / denominator
+  return value.isFinite ? value : nil
+}
+
 fileprivate func sameKeyAction(_ lhs: [String], _ rhs: [String], _ normalizeLastNum: Bool, _ numRange: ClosedRange<Double>?) -> (Bool, Double?, Any?) {
   var lhs = lhs
   var extraData: Any? = nil
@@ -51,7 +65,7 @@ fileprivate func sameKeyAction(_ lhs: [String], _ rhs: [String], _ normalizeLast
         return (false, nil, nil)
       }
     }
-    guard let ld = Double(lhs.last!), let rd = Double(rhs.last!) else {
+    guard let ld = lhs.last.flatMap(parseMPVNumber), let rd = rhs.last.flatMap(parseMPVNumber) else {
       return (false, nil, nil)
     }
     if let range = numRange {

@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Pogrešan format URL adrese.";
 
 "alert.error_open" = "Neuspjelo otvaranje datoteke ili prijenosa!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Nije moguće pronaći datoteku %@!";
 "alert.error_loading_script" = "Nije moguće učitati skripta %@!";
 "alert.error_saving_file" = "Došlo je do greške prilikom spremanja %@: %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "Ovaj dodatak omogućuje prikaz dodatnog sadržaja na vrhu videa.";
 "permissions.file-system.name" = "Pristupi datotečnom sustavu";
 "permissions.file-system.desc" = "Ovaj dodatak omogućuje čitanje ili pisanje datoteke na tvoj disk, uključujući osjetljive podatke. Također može pozvati druge programe ili aplikacije koje mogu oštetiti tvoje računalo. Stoga svakako provjeri izvor.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Instaliraj";
 "plugin.local" = "Instalirano lokalno";

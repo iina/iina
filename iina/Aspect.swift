@@ -10,7 +10,7 @@ import Cocoa
 
 class Aspect: NSObject {
 
-  private var size: NSSize!
+  private var size: NSSize
 
   var width: CGFloat {
     get {
@@ -41,14 +41,17 @@ class Aspect: NSObject {
   }
 
   init?(string: String) {
-    if Regex.aspect.matches(string) {
-      let wh = string.components(separatedBy: ":")
-      if let cropW = Float(wh[0]), let cropH = Float(wh[1]) {
-        self.size = NSMakeSize(CGFloat(cropW), CGFloat(cropH))
-      }
-    } else {
+    guard Regex.aspect.matches(string) else { return nil }
+    let wh = string.components(separatedBy: ":")
+    // Return nil (rather than an Aspect with an unset or degenerate size) whenever a valid
+    // ratio cannot be formed. Both dimensions must parse and be positive, so `value`
+    // (width / height) is always finite and non-zero for any non-nil Aspect.
+    guard wh.count == 2,
+          let cropW = Float(wh[0]), let cropH = Float(wh[1]),
+          cropW > 0, cropH > 0 else {
       return nil
     }
+    self.size = NSMakeSize(CGFloat(cropW), CGFloat(cropH))
   }
 
 }

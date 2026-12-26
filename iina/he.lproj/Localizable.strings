@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "פורמט כתובת אתר שגוי.";
 
 "alert.error_open" = "שגיאה בפתיחת קובץ/זרם!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "הקובץ %@ לא נמצא!";
 "alert.error_loading_script" = "טעינת הסקריפט %@ נכשלה!";
 "alert.error_saving_file" = "אירעה שגיאה בעת שמירת %@: %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "תוסף זה יכול להציג תוכן נוסף בחלק העליון של הסרטון.";
 "permissions.file-system.name" = "גישה למערכת הקבצים";
 "permissions.file-system.desc" = "תוסף זה יכול לקרוא או לכתוב קבצים בדיסק שלך, שעשויים לכלול מידע רגיש. הוא יכול גם להפעיל תוכניות או יישומים אחרים שיכולים להזיק למחשב שלך, אז הקפד לאמת את המקור.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "התקנה";
 "plugin.local" = "מותקן מקומית";

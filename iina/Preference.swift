@@ -1320,6 +1320,59 @@ struct Preference {
     return String(describing: value)
   }
 
+  // MARK: - Validation
+
+  /// Numeric preferences whose stored value has a well-defined valid range, paired with that range.
+  ///
+  /// The ranges are intentionally generous — wide enough that no legitimate user-chosen value is
+  /// ever rejected — so this table only trips on values that are genuinely corrupt, out of range, or
+  /// written by a newer (forward-version) IINA with a wider range (grill F27).
+  private static let validatedIntRanges: [(Key, ClosedRange<Int>)] = [
+    (.logLevel, 0...3),                        // Logger.Level has exactly four cases (0...3)
+    (.maxVolume, 100...1000),                  // mpv volume-max; below 100 or absurdly high is invalid
+    (.softVolume, 0...1000),
+    (.initialVolume, 0...1000),
+    (.thumbnailWidth, 1...8192),               // pixels
+    (.maxThumbnailPreviewCacheSize, 1...100000), // MB
+    (.timeDisplayPrecision, 0...9),            // fractional-second digits
+  ]
+
+  private static let validatedFloatRanges: [(Key, ClosedRange<Float>)] = [
+    (.osdAutoHideTimeout, 0...3600),           // seconds
+    (.osdTextSize, 1...1000),                  // points
+  ]
+
+  /// Validates critical numeric preferences at startup, reporting (and clamping) any value that
+  /// falls outside its valid range (grill F27).
+  ///
+  /// The accessor API silently coerces a missing/ill-typed value to a type default and performs no
+  /// range checking, so a corrupt, out-of-range, or forward-version preference would otherwise be
+  /// used (or silently coerced) with no indication anything was wrong. This surfaces the problem as a
+  /// warning — which the always-on diagnostic buffer retains even when file logging is disabled
+  /// (F20) — and clamps the stored value back into range so downstream math stays well-defined.
+  static func validateNumericPreferences() {
+    for (key, range) in validatedIntRanges {
+      // Only inspect values the user (or a migration) has actually written; an unset key correctly
+      // resolves to its registered default.
+      guard ud.object(forKey: key.rawValue) != nil else { continue }
+      let value = integer(for: key)
+      guard !range.contains(value) else { continue }
+      let clamped = value.clamped(to: range)
+      Logger.log("Preference \(key.rawValue)=\(value) is outside the valid range \(range); clamping to \(clamped)",
+                 level: .warning)
+      set(clamped, for: key)
+    }
+    for (key, range) in validatedFloatRanges {
+      guard ud.object(forKey: key.rawValue) != nil else { continue }
+      let value = float(for: key)
+      guard !range.contains(value) else { continue }
+      let clamped = value.clamped(to: range)
+      Logger.log("Preference \(key.rawValue)=\(value) is outside the valid range \(range); clamping to \(clamped)",
+                 level: .warning)
+      set(clamped, for: key)
+    }
+  }
+
   // MARK: - Logging
 
   /// Log the value of settings that have been changed from their default value.

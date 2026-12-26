@@ -106,8 +106,11 @@ class PlaybackInfo {
 
   var rotation: Int = 0
 
-  var videoPosition: VideoTime?
-  var videoDuration: VideoTime?
+  // Atomic to match the other cross-thread playback fields (aid/sid/vid, subTracks): these are
+  // written from the mpv event thread and read on the main thread, so a plain stored reference
+  // risks a torn read. Always assigned wholesale; `.second` is mutated via a local binding.
+  @Atomic var videoPosition: VideoTime?
+  @Atomic var videoDuration: VideoTime?
 
   var progress: Double {
     guard let progress = videoPosition / videoDuration else { return 0 }
@@ -124,8 +127,14 @@ class PlaybackInfo {
 
   func constrainVideoPosition() {
     guard let duration = videoDuration, let position = videoPosition else { return }
+    // libmpv can report NaN/±Inf position or duration for live or un-seekable streams.
+    // NaN fails every comparison, so the original min/max clamps silently let it through
+    // to downstream `Int(_: Double)` conversions, which trap. Force a finite value first.
+    if !position.second.isFinite { position.second = 0 }
     if position.second < 0 { position.second = 0 }
-    if position.second > duration.second { position.second = duration.second }
+    if duration.second.isFinite, position.second > duration.second {
+      position.second = duration.second
+    }
   }
 
   var isAudio: MediaIsAudioStatus {
@@ -185,8 +194,8 @@ class PlaybackInfo {
   var cacheTime: Int = 0
   var bufferingState: Int = 0
 
-  var audioTracks: [MPVTrack] = []
-  var videoTracks: [MPVTrack] = []
+  @Atomic var audioTracks: [MPVTrack] = []
+  @Atomic var videoTracks: [MPVTrack] = []
   @Atomic var subTracks: [MPVTrack] = []
 
   var abLoopStatus: LoopStatus = .cleared

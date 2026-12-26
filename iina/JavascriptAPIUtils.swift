@@ -93,7 +93,11 @@ class JavascriptAPIUtils: JavascriptAPI, JavascriptAPIUtilsExportable {
   }
 
   func exec(_ file: String, _ args_: Any, _ cwd: JSValue?, _ stdoutHook_: JSValue?, _ stderrHook_: JSValue?) -> JSValue? {
-    guard permitted(to: .accessFileSystem) else {
+    // Running external programs is a strictly more dangerous capability than reading or
+    // writing files, so it requires its own `execute` permission rather than riding on
+    // `file-system`. Granting file access must not implicitly grant arbitrary code execution.
+    guard permitted(to: .executeProcess) else {
+      throwError(withMessage: "To call iina.utils.exec, the plugin must declare permission \"execute\" in its Info.json. File-system access alone no longer permits running programs.")
       return nil
     }
     

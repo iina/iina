@@ -306,6 +306,47 @@ print(asset["browser_download_url"])
   return $status
 }
 
+# IINA separated the "execute" capability (running external programs via
+# iina.utils.exec) out of the broad "file-system" permission, for least privilege
+# (see JavascriptPlugin.Permission.executeProcess). The official plugins still declare
+# only "file-system" in their upstream manifests, so add "execute" here until their
+# releases ship it. Without this, bundled plugins (ytdl/opensub/userscript) lose exec
+# access and features such as YouTube playback break on a fresh install.
+patch_plugin_execute_permission() {
+  local plgz="$1"
+  local workdir info
+  workdir=$(mktemp -d) || return 1
+  if ! unzip -q -o "$plgz" -d "$workdir"; then
+    echo -e "${RED}Could not unpack ${plgz} to add the 'execute' permission.${NC}" >&2
+    rm -rf "$workdir"
+    return 1
+  fi
+  info="$workdir/Info.json"
+  if [[ -f "$info" ]] && python3 - "$info" <<'PY'
+import json, sys
+path = sys.argv[1]
+with open(path) as f:
+    data = json.load(f)
+perms = data.get("permissions")
+if isinstance(perms, list) and "file-system" in perms and "execute" not in perms:
+    perms.append("execute")
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    sys.exit(0)   # patched
+sys.exit(10)      # nothing to change
+PY
+  then
+    if ! ( rm -f "$plgz" && cd "$workdir" && zip -q -r -X "$plgz" . ); then
+      echo -e "${RED}Could not repack ${plgz} after adding 'execute'.${NC}" >&2
+      rm -rf "$workdir"
+      return 1
+    fi
+    echo -e "${GREEN}Added 'execute' permission to $(basename "$plgz")${NC}"
+  fi
+  rm -rf "$workdir"
+  return 0
+}
+
 download_plugin() {
   local repo="$1"
   local prefix="$2"
@@ -333,6 +374,7 @@ download_plugin() {
   find "$PLUGIN_PATH" -maxdepth 1 -type f -name "${prefix}-*.iinaplgz" -delete
   mv "$tmp_path" "${PLUGIN_PATH}/${asset_name}"
   echo -e "${GREEN}Downloaded ${asset_name}${NC}"
+  patch_plugin_execute_permission "${PLUGIN_PATH}/${asset_name}" || return 1
 }
 
 download_plugin "iina/plugin-online-media" "iina-plugin-ytdl" || exit 1

@@ -42,6 +42,11 @@ class VideoTime {
       return "End"
     }
 
+    // libmpv reports NaN/±Inf for `duration`/`time-pos` on live or un-seekable streams.
+    // `Int(_: Double)` traps on non-finite input, so sanitize to 0 before any conversion
+    // below. This runs on the main-thread UI timer, so a trap here crashes the app.
+    let second = self.second.isFinite ? self.second : 0
+
     // Whether to include fractional seconds.
     let precise = precision >= 1 && precision <= 3
 
@@ -107,14 +112,20 @@ class VideoTime {
 
 extension VideoTime: Comparable { }
 
+fileprivate extension VideoTime {
+  /// `second` sanitized to a finite value. libmpv can report NaN/±Inf for live or
+  /// un-seekable streams, and `Int(_: Double)` traps on non-finite input.
+  var finiteSecond: Double { second.isFinite ? second : 0 }
+}
+
 func <(lhs: VideoTime, rhs: VideoTime) -> Bool {
   // ignore additional digits and compare the time in milliseconds
-  return Int(lhs.second * 1000) < Int(rhs.second * 1000)
+  return Int(lhs.finiteSecond * 1000) < Int(rhs.finiteSecond * 1000)
 }
 
 func ==(lhs: VideoTime, rhs: VideoTime) -> Bool {
   // ignore additional digits and compare the time in milliseconds
-  return Int(lhs.second * 1000) == Int(rhs.second * 1000)
+  return Int(lhs.finiteSecond * 1000) == Int(rhs.finiteSecond * 1000)
 }
 
 func *(lhs: VideoTime, rhs: Double) -> VideoTime {
@@ -123,6 +134,9 @@ func *(lhs: VideoTime, rhs: Double) -> VideoTime {
 
 func /(lhs: VideoTime?, rhs: VideoTime?) -> Double? {
   if let lhs, let rhs {
+    // A zero (or non-finite) duration would yield ±Inf/NaN, which surfaces as a broken seek bar /
+    // progress value (grill F31). Return nil so callers fall back to their own default.
+    guard rhs.second != 0, rhs.second.isFinite else { return nil }
     return lhs.second / rhs.second
   } else {
     return nil

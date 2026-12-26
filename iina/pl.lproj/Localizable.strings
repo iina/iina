@@ -317,6 +317,7 @@
 "alert.wrong_url_format" = "Nieprawidłowy format adresu URL.";
 
 "alert.error_open" = "Nie można otworzyć pliku lub strumienia!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Nie odnaleziono %@!";
 "alert.error_loading_script" = "Nie można załadować skryptu %@!";
 "alert.error_saving_file" = "Podczas zapisywania %@ wystąpił błąd: %@";
@@ -537,6 +538,8 @@
 "permissions.video-overlay.desc" = "Ta wtyczka może renderować dodatkowe treści nałożone na film.";
 "permissions.file-system.name" = "Dostęp do systemu plików";
 "permissions.file-system.desc" = "Ta wtyczka może odczytywać i zapisywać pliki na dysku, w tym poufne informacje. Może także wywoływać inne programy lub aplikacje, które mogą uszkodzić komputer. Dlatego koniecznie sprawdź źródło.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Zainstaluj";
 "plugin.local" = "Zainstalowane lokalnie";

@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Verkeerde URL-structuur.";
 
 "alert.error_open" = "Kan bestand of stream niet openen.";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Kan bestand %@ niet vinden.";
 "alert.error_loading_script" = "Kan script %@ niet laden.";
 "alert.error_saving_file" = "Fout bij het bewaren van %@: %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "Deze plugin kan extra inhoud weergeven bovenop de video.";
 "permissions.file-system.name" = "Toegang tot het bestandssysteem";
 "permissions.file-system.desc" = "Deze plug-in kan bestanden op uw harde schijf lezen of schrijven die gevoelige informatie kunnen bevatten. Het kan ook andere programma's of toepassingen uitvoeren die schadelijk kunnen zijn voor uw computer. Controleer dus de bron.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Installeren";
 "plugin.local" = "Lokaal geïnstalleerd";

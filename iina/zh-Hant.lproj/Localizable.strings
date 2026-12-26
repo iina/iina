@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "URL 格式錯誤";
 
 "alert.error_open" = "無法打開檔案或媒體串流";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "找不到 %@";
 "alert.error_loading_script" = "無法載入工序指令：%@";
 "alert.error_saving_file" = "儲存檔案 %@ 時發生錯誤：%@";
@@ -537,6 +538,8 @@
 "permissions.video-overlay.desc" = "此外掛可以在影片上渲染額外內容。";
 "permissions.file-system.name" = "存取檔案系統";
 "permissions.file-system.desc" = "此外掛可以讀取或寫入你的磁碟上的檔案，包含敏感資訊。它也可以呼叫其他可能破壞電腦的程式或軟體。請確定你有驗證此外掛的來源。";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "安裝";
 "plugin.local" = "已安裝於本機";

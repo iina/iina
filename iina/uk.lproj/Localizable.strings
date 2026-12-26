@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Неправильний формат URL.";
 
 "alert.error_open" = "Не можу відкрити файл або потік!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Не можу знайти файл %@!";
 "alert.error_loading_script" = "Не можу завантажити сценарій %@!";
 "alert.error_saving_file" = "Помилка при збереженні %@: %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "Цей плагін може відображувати додатковий контент поверх відео.";
 "permissions.file-system.name" = "Доступ до файлової системи";
 "permissions.file-system.desc" = "Цей плагін може читати або записувати файли на вашому диску, включаючи конфіденційну інформацію. Також він може викликати інші програми чи програми, які можуть зашкодити комп'ютеру - обов'язково перевіряйте джерело.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Встановити";
 "plugin.local" = "Встановлено локально";

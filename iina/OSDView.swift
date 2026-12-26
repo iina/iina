@@ -96,7 +96,7 @@ class OSDView: TranslucentView {
     }
 
     let (osdString, osdType) = message.titleAndType()
-    let renderedLabel = try! (try! Template(string: osdString)).render(osdData)
+    let renderedLabel = OSDView.renderTemplate(osdString, with: osdData)
     if let attrString = message.attributedTitle(renderedLabel, fontSize: textSize, smallFontSize: smallTextSize) {
       label.attributedStringValue = attrString
     } else {
@@ -138,10 +138,26 @@ class OSDView: TranslucentView {
       fallthrough
     case .withText(let text):
       stackView.setVisibilityPriority(.mustHold, for: secondaryLabel)
-      secondaryLabel.stringValue = try! (try! Template(string: text)).render(osdData)
+      secondaryLabel.stringValue = OSDView.renderTemplate(text, with: osdData)
     }
   }
 
+
+  /// Render a Mustache template for the OSD, degrading gracefully instead of crashing.
+  ///
+  /// OSD template strings are not all trusted: `OSDMessage.fileStart` passes the raw media
+  /// filename as the template, so a file named e.g. `movie {{.mp4` or `{{#x}}.mkv` yields an
+  /// invalid Mustache template. The old `try! (try! Template(string:)).render(_:)` trapped on
+  /// such input, crashing the app on open. Here a parse or render failure falls back to the
+  /// literal string, so a pathological filename is simply shown verbatim.
+  static func renderTemplate(_ string: String, with data: [String: String]) -> String {
+    do {
+      return try Template(string: string).render(data)
+    } catch {
+      Logger.log("Failed to render OSD template, showing it verbatim: \(error)", level: .warning)
+      return string
+    }
+  }
 
   func addAccessoryView(_ view: NSView) {
     removeAccessoryView()

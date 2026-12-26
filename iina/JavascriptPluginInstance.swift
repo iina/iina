@@ -57,6 +57,10 @@ class JavascriptPluginInstance {
   init(player: PlayerCore?, plugin: JavascriptPlugin) {
     self.plugin = plugin
 
+    // Trust-on-first-use integrity check before any plugin code runs (grill F12). Non-fatal:
+    // it pins/compares a content hash and warns on a mismatch, but never prevents loading.
+    plugin.verifyIntegrity()
+
     if let player {
       // normal plugin instance
       self.player = player

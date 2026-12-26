@@ -12,4 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: crate-ci/typos@main
+      # Pin to a released tag rather than the mutable `@main`, so a push to the action's
+      # default branch cannot silently change what runs in CI (supply-chain hardening).
+      - uses: crate-ci/typos@v1.52.2

@@ -56,7 +56,12 @@ class OpenSub {
             let remaining = String(downloadResponse.remaining)
             let requests = String(downloadResponse.requests)
             log("Download #\(requests), remaining quota \(remaining), quota resets in \(downloadResponse.resetTime)")
-            let subFilename = "[\(self.index)]\(downloadResponse.fileName)"
+            // The server controls `fileName`, so reduce it to a single path component: a crafted
+            // name containing "/" or ".." must not let the write escape the temp directory (grill
+            // F30). `lastPathComponent` drops any directory part; the `[index]` prefix then also
+            // keeps the result from ever being "." or "..".
+            let safeName = (downloadResponse.fileName as NSString).lastPathComponent
+            let subFilename = "[\(self.index)]\(safeName.isEmpty ? "subtitle" : safeName)"
             guard let url = data.saveToFolder(Utility.tempDirURL, filename: subFilename) else {
               resolver.reject(OnlineSubtitle.CommonError.fsError)
               return

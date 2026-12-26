@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Formato errado de URL.";
 
 "alert.error_open" = "Impossível abrir arquivo ou stream!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Não encontro o arquivo %@!";
 "alert.error_loading_script" = "Não carreguei o script %@!";
 "alert.error_saving_file" = "Erro ocorreu ao salvar %@: %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "Este plugin pode renderizar conteúdo adicional no topo do vídeo.";
 "permissions.file-system.name" = "Acessar o sistema de arquivos";
 "permissions.file-system.desc" = "Esse plugin pode ler ou escrever arquivos em seu disco, incluindo informações sensíveis. Ele também pode chamar outros programas ou aplicativos que podem danificar seu computador. Portanto, certifique-se de verificar a origem.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Instalar";
 "plugin.local" = "Localmente instalado";

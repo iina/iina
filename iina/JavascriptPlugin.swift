@@ -9,6 +9,7 @@
 import Foundation
 import JavaScriptCore
 import Just
+import CryptoKit
 
 fileprivate let githubRepoRegex = Regex("^[\\w-]+/[\\w-]+$")
 fileprivate let idRegex = Regex("^([\\w-_]+\\.)+[\\w-_]+$")
@@ -20,10 +21,14 @@ class JavascriptPlugin: NSObject {
     case showAlert = "show-alert"
     case displayVideoOverlay = "video-overlay"
     case accessFileSystem = "file-system"
+    /// Run external programs via `iina.utils.exec`. Kept separate from `accessFileSystem`
+    /// so that granting a plugin file access does not implicitly grant arbitrary code
+    /// execution (least privilege).
+    case executeProcess = "execute"
 
     var isDangerous: Bool {
       switch self {
-      case .networkRequest, .accessFileSystem:
+      case .networkRequest, .accessFileSystem, .executeProcess:
         return true
       default:
         return false
@@ -74,6 +79,10 @@ class JavascriptPlugin: NSObject {
   let desc: String?
   /// The plugin is a symlink of an external folder, mainly by the CLI
   var isExternal: Bool = false
+
+  /// Set once the trust-on-first-use integrity check has run for this plugin object, so it is
+  /// done at most once regardless of how many instances (per-player + global) are created.
+  private var integrityVerified = false
 
   var root: URL
   let entryPath: String
@@ -181,6 +190,28 @@ class JavascriptPlugin: NSObject {
     UserDefaults.standard.set((values ?? plugins).map({ $0.identifier }), forKey: "PluginOrder")
   }
 
+  /// Move the entries of `sourceDir` into `destDir` without invoking a shell.
+  ///
+  /// When `descendingIntoSingleDirectory` is true (GitHub source archives wrap every
+  /// file in a single `<repo>-<branch>/` folder), the contents of that one wrapper
+  /// directory are moved instead of the wrapper itself.
+  private static func moveContents(of sourceDir: URL, into destDir: URL,
+                                   descendingIntoSingleDirectory: Bool) throws {
+    let fm = FileManager.default
+    var source = sourceDir
+    if descendingIntoSingleDirectory {
+      let entries = try fm.contentsOfDirectory(at: sourceDir, includingPropertiesForKeys: [.isDirectoryKey])
+      let dirs = entries.filter { (try? $0.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true }
+      guard dirs.count == 1, let wrapper = dirs.first else {
+        throw PluginError.cannotUnpackage("", "Unexpected archive layout: expected a single top-level directory")
+      }
+      source = wrapper
+    }
+    for item in try fm.contentsOfDirectory(at: source, includingPropertiesForKeys: nil) {
+      try fm.moveItem(at: item, to: destDir.appendingPathComponent(item.lastPathComponent))
+    }
+  }
+
   @discardableResult
   static func create(fromPackageURL url: URL) throws -> JavascriptPlugin {
     guard FileManager.default.fileExists(atPath: url.path) else {
@@ -189,34 +220,47 @@ class JavascriptPlugin: NSObject {
 
     Logger.log("Installing plugin from file: \(url.path)", level: .debug)
 
+    let fm = FileManager.default
     let pluginsRoot = Utility.pluginsURL
     let tempFolder = ".temp.\(UUID().uuidString)"
-    let tempZipFile = "\(tempFolder).zip"
-    let tempDecompressDir = "\(tempFolder)-1"
+    let tempFolderURL = pluginsRoot.appendingPathComponent(tempFolder)
+    let tempDecompressURL = pluginsRoot.appendingPathComponent("\(tempFolder)-1")
 
     defer {
-      [tempZipFile, tempDecompressDir].forEach { item in
-        try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(item))
-      }
+      try? fm.removeItem(at: tempDecompressURL)
     }
 
     func removeTempPluginFolder() {
-      try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(tempFolder))
+      try? fm.removeItem(at: tempFolderURL)
     }
 
-    let cmd = [
-      "cp '\(url.path)' '\(tempZipFile)'",
-      "mkdir '\(tempFolder)' '\(tempDecompressDir)'",
-      "unzip '\(tempZipFile)' -d '\(tempDecompressDir)'",
-      "mv '\(tempDecompressDir)'/* '\(tempFolder)'/"
-    ].joined(separator: " && ")
-    let (process, stdout, stderr) = Process.run(["/bin/sh", "-c", cmd], at: pluginsRoot)
+    do {
+      try fm.createDirectory(at: tempFolderURL, withIntermediateDirectories: true)
+      try fm.createDirectory(at: tempDecompressURL, withIntermediateDirectories: true)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotUnpackage("", "Cannot create temporary directories: \(error.localizedDescription)")
+    }
+
+    // Unpack without a shell: the package path is a literal argv argument to `unzip`,
+    // so a filename containing shell metacharacters (quotes, `$(...)`, `;`, …) is treated
+    // as data, never interpreted. This closes the command-injection vector that existed
+    // when the path was interpolated into a `/bin/sh -c` string.
+    let (process, stdout, stderr) = Process.run(
+      ["/usr/bin/unzip", "-q", "-o", url.path, "-d", tempDecompressURL.path])
 
     guard process.terminationStatus == 0 else {
       let outText = String(data: stdout.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       let errText = String(data: stderr.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       removeTempPluginFolder()
       throw PluginError.cannotUnpackage(outText, errText)
+    }
+
+    do {
+      try moveContents(of: tempDecompressURL, into: tempFolderURL, descendingIntoSingleDirectory: false)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotUnpackage("", "Cannot move plugin files: \(error.localizedDescription)")
     }
 
     guard let plugin = JavascriptPlugin(filename: tempFolder) else {
@@ -250,16 +294,17 @@ class JavascriptPlugin: NSObject {
 
     Logger.log("Installing plugin from GitHub URL: \(url)", level: .debug)
 
+    let fm = FileManager.default
     let pluginsRoot = Utility.pluginsURL
     let tempFolder = ".temp.\(UUID().uuidString)"
-    let tempZipFile = "\(tempFolder).zip"
-    let tempDecompressDir = "\(tempFolder)-1"
+    let tempFolderURL = pluginsRoot.appendingPathComponent(tempFolder)
+    let tempZipURL = pluginsRoot.appendingPathComponent("\(tempFolder).zip")
+    let tempDecompressURL = pluginsRoot.appendingPathComponent("\(tempFolder)-1")
     let githubMasterURL = url.appendingPathComponent("archive/main.zip").absoluteString
 
     defer {
-      [tempZipFile, tempDecompressDir].forEach { item in
-        try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(item))
-      }
+      try? fm.removeItem(at: tempZipURL)
+      try? fm.removeItem(at: tempDecompressURL)
     }
     
     // If there is a iinaplgz file inside the latest release, use the plgz file
@@ -287,22 +332,40 @@ class JavascriptPlugin: NSObject {
     Logger.log("Installing from source", level: .debug)
 
     func removeTempPluginFolder() {
-      try? FileManager.default.removeItem(at: pluginsRoot.appendingPathComponent(tempFolder))
+      try? fm.removeItem(at: tempFolderURL)
     }
 
-    let cmd = [
-      "curl -fsSL '\(githubMasterURL)' > '\(tempZipFile)'",
-      "mkdir '\(tempFolder)' '\(tempDecompressDir)'",
-      "unzip '\(tempZipFile)' -d '\(tempDecompressDir)'",
-      "mv '\(tempDecompressDir)'/*/* '\(tempFolder)'/"
-    ].joined(separator: " && ")
-    let (process, stdout, stderr) = Process.run(["/bin/sh", "-c", cmd], at: pluginsRoot)
+    // Download and unpack without a shell. `Just.get` fetches the archive (no `curl`
+    // subprocess, no `>` redirect) and the paths are passed to `unzip` as literal argv
+    // arguments, so neither the URL nor the temp paths can be interpreted by a shell.
+    let downloadResponse = Just.get(githubMasterURL)
+    guard downloadResponse.ok, let content = downloadResponse.content else {
+      throw PluginError.cannotDownload("None", "Failed to download \(githubMasterURL)")
+    }
+    do {
+      try fm.createDirectory(at: tempFolderURL, withIntermediateDirectories: true)
+      try fm.createDirectory(at: tempDecompressURL, withIntermediateDirectories: true)
+      try content.write(to: tempZipURL)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotDownload("None", "Cannot prepare download: \(error.localizedDescription)")
+    }
+
+    let (process, stdout, stderr) = Process.run(
+      ["/usr/bin/unzip", "-q", "-o", tempZipURL.path, "-d", tempDecompressURL.path])
 
     guard process.terminationStatus == 0 else {
       let outText = String(data: stdout.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       let errText = String(data: stderr.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? "None"
       removeTempPluginFolder()
       throw PluginError.cannotDownload(outText, errText)
+    }
+
+    do {
+      try moveContents(of: tempDecompressURL, into: tempFolderURL, descendingIntoSingleDirectory: true)
+    } catch {
+      removeTempPluginFolder()
+      throw PluginError.cannotDownload("None", "Cannot move plugin files: \(error.localizedDescription)")
     }
 
     guard let plugin = JavascriptPlugin(filename: tempFolder) else {
@@ -493,9 +556,25 @@ class JavascriptPlugin: NSObject {
       }
       self.preferencesPageURL = resolvePath(preferencesPage, root: root)
       self.helpPageURL = resolvePath(helpPage, root: root, allowNetwork: true)
+      // Authoritatively (re)pin the integrity hash now that the plugin is at its final root.
+      // This covers first install and update (update produces a new plugin that is normalized
+      // here), so a subsequent load sees a matching pin rather than a false tamper warning.
+      PluginIntegrity.pin(identifier: identifier, root: root, githubRepo: githubRepo, version: version)
+      integrityVerified = true
     } catch let error {
       Utility.showAlert(error.localizedDescription)
     }
+  }
+
+  /// Trust-on-first-use integrity check (grill F12: plugins install/update from GitHub with no
+  /// signature or checksum). The first time a plugin is seen its content hash is pinned; if the
+  /// on-disk files later differ from the pin without going through install/update, this logs a
+  /// security warning. Idempotent per plugin object and intentionally non-fatal — it never blocks
+  /// loading, so a hashing edge case cannot brick a user's plugins.
+  func verifyIntegrity() {
+    guard !integrityVerified else { return }
+    integrityVerified = true
+    PluginIntegrity.verify(identifier: identifier, root: root, githubRepo: githubRepo, version: version)
   }
 
   @discardableResult
@@ -505,6 +584,7 @@ class JavascriptPlugin: NSObject {
       JavascriptPlugin.plugins.remove(at: pos)
     }
     try? FileManager.default.removeItem(at: root)
+    PluginIntegrity.clear(identifier: identifier)
     return pos
   }
 
@@ -619,5 +699,114 @@ fileprivate func resolvePath(_ path: String?, root: URL, allowNetwork: Bool = fa
       Logger.log("The file path \(path) is invalid", level: .error)
       return nil
     }
+  }
+}
+
+
+/// Trust-on-first-use (TOFU) integrity tracking for JavaScript plugins (grill F12).
+///
+/// Plugins install and auto-update from a GitHub repository with no signature or checksum, so a
+/// tampered plugin directory — from a compromised update, or from another process modifying the
+/// files after the user granted permissions — would run unnoticed. This records a deterministic
+/// content hash (the "pin") when a plugin is installed, updated, or first seen, and detects when
+/// the on-disk files no longer match what was pinned. Detection is non-fatal by design: it logs a
+/// warning rather than blocking, so a hashing edge case can never render a user's plugins
+/// unloadable. Enforcement (refusing to load a mismatched, dangerously-permissioned plugin) can be
+/// layered on later once the hash is proven stable across the real plugin ecosystem.
+enum PluginIntegrity {
+  private static let defaultsKey = "PluginIntegrity"
+
+  struct Record: Codable {
+    var sha256: String
+    var githubRepo: String?
+    var version: String
+    var pinnedAt: Date
+  }
+
+  /// Deterministic SHA-256 over every regular file under `root`: for each file, in sorted order of
+  /// its path relative to `root`, the relative path bytes then the file bytes are hashed. Sorting
+  /// and including the relative path make the digest stable across runs and independent of
+  /// filesystem enumeration order.
+  static func hash(ofDirectory root: URL) throws -> String {
+    let fm = FileManager.default
+    guard let enumerator = fm.enumerator(at: root,
+                                         includingPropertiesForKeys: [.isRegularFileKey],
+                                         options: [.skipsHiddenFiles]) else {
+      throw CocoaError(.fileReadUnknown)
+    }
+    let base = root.standardizedFileURL.path
+    var files: [(rel: String, url: URL)] = []
+    for case let url as URL in enumerator {
+      guard (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
+      var rel = url.standardizedFileURL.path
+      if rel.hasPrefix(base + "/") { rel.removeFirst(base.count + 1) }
+      files.append((rel, url))
+    }
+    files.sort { $0.rel < $1.rel }
+    var hasher = SHA256()
+    for file in files {
+      hasher.update(data: Data(file.rel.utf8))
+      hasher.update(data: try Data(contentsOf: file.url))
+    }
+    return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+  }
+
+  static func record(for identifier: String) -> Record? {
+    guard let dict = UserDefaults.standard.dictionary(forKey: defaultsKey),
+          let data = dict[identifier] as? Data,
+          let record = try? JSONDecoder().decode(Record.self, from: data) else { return nil }
+    return record
+  }
+
+  private static func store(_ record: Record?, for identifier: String) {
+    var dict = UserDefaults.standard.dictionary(forKey: defaultsKey) ?? [:]
+    if let record, let data = try? JSONEncoder().encode(record) {
+      dict[identifier] = data
+    } else {
+      dict.removeValue(forKey: identifier)
+    }
+    UserDefaults.standard.set(dict, forKey: defaultsKey)
+  }
+
+  /// Authoritatively record the current content hash as trusted. Called on install and update,
+  /// after the plugin is at its final location. Warns if it changes the pinned GitHub source for
+  /// an identifier (a silent source switch is suspicious).
+  static func pin(identifier: String, root: URL, githubRepo: String?, version: String) {
+    guard let sha = try? hash(ofDirectory: root) else {
+      Logger.log("Could not hash plugin \(identifier) to pin its integrity", level: .warning)
+      return
+    }
+    if let previous = record(for: identifier), previous.githubRepo != githubRepo {
+      Logger.log("Plugin \(identifier) changed its GitHub source from \(previous.githubRepo ?? "none") to \(githubRepo ?? "none")",
+                 level: .warning)
+    }
+    store(Record(sha256: sha, githubRepo: githubRepo, version: version, pinnedAt: Date()), for: identifier)
+  }
+
+  /// Trust-on-first-use verification. With no prior pin, the current hash is pinned (first use is
+  /// trusted). With a prior pin, a hash mismatch is reported as possible tampering. Never throws
+  /// and never blocks the caller.
+  static func verify(identifier: String, root: URL, githubRepo: String?, version: String) {
+    guard let sha = try? hash(ofDirectory: root) else {
+      Logger.log("Could not hash plugin \(identifier) to verify its integrity", level: .warning)
+      return
+    }
+    guard let previous = record(for: identifier) else {
+      // First time we have seen this plugin (e.g. installed before integrity tracking existed, or
+      // a bundled plugin). Trust and pin it.
+      store(Record(sha256: sha, githubRepo: githubRepo, version: version, pinnedAt: Date()), for: identifier)
+      return
+    }
+    if previous.sha256 != sha {
+      Logger.log("""
+        Integrity check FAILED for plugin \(identifier): on-disk files do not match the pinned \
+        hash recorded on \(previous.pinnedAt). The plugin may have been modified outside of IINA's \
+        install/update. Re-install it from a trusted source if you did not expect this.
+        """, level: .warning)
+    }
+  }
+
+  static func clear(identifier: String) {
+    store(nil, for: identifier)
   }
 }

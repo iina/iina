@@ -218,6 +218,9 @@ class PlayerCore: NSObject {
   var mpv: MPVController!
 
   var receivedEndFileWhileLoading: Bool = false
+  /// Human-readable mpv error reason from the most recent end-file-while-loading event, when it
+  /// was an actual error (otherwise nil). Used to tell the user *why* a file failed to open.
+  var receivedEndFileErrorReason: String? = nil
 
   var plugins: [JavascriptPluginInstance] = []
   private var pluginMap: [String: JavascriptPluginInstance] = [:]
@@ -1355,7 +1358,9 @@ class PlayerCore: NSObject {
   }
 
   func setVideoRotate(_ degree: Int) {
-    if AppData.rotations.firstIndex(of: degree)! >= 0 {
+    // Only accept a whitelisted rotation. `firstIndex(of:)!` trapped on any other value
+    // (e.g. a rotate requested from a plugin or restored from stale state).
+    if AppData.rotations.contains(degree) {
       mpv.setInt(MPVOption.Video.videoRotate, degree)
     }
   }
@@ -2277,12 +2282,13 @@ class PlayerCore: NSObject {
     }
   }
 
-  func fileEnded(_ dueToStopCommand: Bool) {
+  func fileEnded(_ dueToStopCommand: Bool, errorReason: String? = nil) {
     // if receive end-file when loading file, might be error
     // wait for idle
     if info.state == .loading || info.state == .starting {
       if !dueToStopCommand {
         receivedEndFileWhileLoading = true
+        receivedEndFileErrorReason = errorReason
       }
     } else {
       info.shouldAutoLoadFiles = false
@@ -2370,10 +2376,13 @@ class PlayerCore: NSObject {
 
   func idleActiveChanged() {
     if receivedEndFileWhileLoading && info.state == .starting {
+      let errorReason = receivedEndFileErrorReason
       DispatchQueue.main.async { [unowned self] in
         currentController.close()
         if AppDelegate.shared.openURLWindow.window?.isVisible == true {
           AppDelegate.shared.openURLWindow.failedToLoadURL()
+        } else if let errorReason {
+          Utility.showAlert("error_open.detailed", arguments: [errorReason])
         } else {
           Utility.showAlert("error_open")
         }
@@ -2382,6 +2391,7 @@ class PlayerCore: NSObject {
       info.isNetworkResource = false
     }
     receivedEndFileWhileLoading = false
+    receivedEndFileErrorReason = nil
     // close the window if stopped
     if info.state.loaded ||  // stopped by mpv
         (info.state == .stopping && (currentWindow?.isVisible ?? false)) {  // user sent stop command
@@ -3010,36 +3020,35 @@ class PlayerCore: NSObject {
   // MARK: - Getting info
 
   func getTrackInfo() {
-    info.audioTracks.removeAll(keepingCapacity: true)
-    info.videoTracks.removeAll(keepingCapacity: true)
-    info.$subTracks.withLock {
-      $0.removeAll(keepingCapacity: true)
-      let raw = mpv.getNode(MPVProperty.trackList)
-      guard let list = raw as? [[String: Any]] else {
-        // Internal error, should not occur.
-        log("Cast of mpv node failed while getting track list: \(String(describing: raw))",
-            level: .error)
-        return
-      }
+    // Build the three lists locally, then assign each wholesale. audioTracks/videoTracks/subTracks
+    // are all @Atomic; a single set per array means a concurrent reader always sees a complete
+    // list, never one being appended to element-by-element.
+    var audio: [MPVTrack] = []
+    var video: [MPVTrack] = []
+    var sub: [MPVTrack] = []
+    let raw = mpv.getNode(MPVProperty.trackList)
+    if let list = raw as? [[String: Any]] {
       for dict in list {
         guard let track = MPVTrack(dict) else {
           // Internal error, should not occur.
           log("Unable to construct MPVTrack from mpv node map: \(dict)", level: .error)
           continue
         }
-        // add to lists
         switch track.type {
-        case .audio:
-          info.audioTracks.append(track)
-        case .video:
-          info.videoTracks.append(track)
-        case .sub:
-          $0.append(track)
-        default:
-          break
+        case .audio: audio.append(track)
+        case .video: video.append(track)
+        case .sub: sub.append(track)
+        default: break
         }
       }
+    } else {
+      // Internal error, should not occur.
+      log("Cast of mpv node failed while getting track list: \(String(describing: raw))",
+          level: .error)
     }
+    info.audioTracks = audio
+    info.videoTracks = video
+    info.subTracks = sub
   }
 
   func getSelectedTracks() {
@@ -3054,7 +3063,13 @@ class PlayerCore: NSObject {
       playlist.removeAll()
       let playlistCount = mpv.getInt(MPVProperty.playlistCount)
       for index in 0..<playlistCount {
-        let playlistItem = MPVPlaylistItem(filename: mpv.getString(MPVProperty.playlistNFilename(index))!,
+        // A playlist entry with no filename is unusable; skip it rather than trapping the
+        // previous force-unwrap when mpv fails to return the property.
+        guard let filename = mpv.getString(MPVProperty.playlistNFilename(index)) else {
+          log("Skipping playlist entry \(index): mpv returned no filename", level: .warning)
+          continue
+        }
+        let playlistItem = MPVPlaylistItem(filename: filename,
                                            isCurrent: mpv.getFlag(MPVProperty.playlistNCurrent(index)),
                                            isPlaying: mpv.getFlag(MPVProperty.playlistNPlaying(index)),
                                            title: mpv.getString(MPVProperty.playlistNTitle(index)))

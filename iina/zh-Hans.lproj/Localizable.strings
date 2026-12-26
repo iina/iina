@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "URL 格式错误。";
 
 "alert.error_open" = "无法打开文件或流媒体！";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "无法找到文件 %@！";
 "alert.error_loading_script" = "无法加载脚本 %@！";
 "alert.error_saving_file" = "保存 %@时出错： %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "此插件可以在视频顶部渲染附加内容。";
 "permissions.file-system.name" = "访问文件系统";
 "permissions.file-system.desc" = "此插件可以在磁盘上读取或写入文件，其中可能包括敏感信息。 它也可以执行其他可能伤害您的计算机的程序或应用程序。所以肯定要验证源。";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "安装";
 "plugin.local" = "已安装本地文件";

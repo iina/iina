@@ -179,8 +179,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   // MARK: - App Delegate
 
   func applicationWillFinishLaunching(_ notification: Notification) {
+    // Install the uncaught-exception handler as early as possible so a crash during the rest of
+    // launch still leaves a trail (grill F20).
+    Logger.setupCrashReporting()
+
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
+
+    // Seed the cached log level from preferences once, before the observers below are registered and
+    // outside any KVO callback. `Logger.Level.preferred` deliberately does not read preferences from
+    // its own initializer: doing so re-enters observeValue via CFPreferences KVO delivery and
+    // recursively trips its dispatch_once initializer (a libdispatch "lock recursively" trap).
+    Logger.Level.preferred = Logger.Level(rawValue: Preference.integer(for: .logLevel).clamped(to: 0...3))!
 
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)
@@ -215,6 +225,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     logPlatformDetails()
     logScreenDetails()
     Preference.logSettings()
+
+    // Report and clamp any numeric preference that is out of range / forward-version (grill F27).
+    Preference.validateNumericPreferences()
 
     Logger.log("App will launch")
 

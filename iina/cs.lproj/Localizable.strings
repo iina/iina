@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Chybný formát URL.";
 
 "alert.error_open" = "Nelze otevřít soubor nebo stream!";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Soubor %@ nelze nalézt!";
 "alert.error_loading_script" = "Skript %@ nelze načíst!";
 "alert.error_saving_file" = "Při ukládání %@ došlo k chybě: %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "Tento plug-in může vykreslovat přes video další obsah.";
 "permissions.file-system.name" = "Přístup k souborovému systému";
 "permissions.file-system.desc" = "Tento plug-in může číst nebo zapisovat soubory na disk, které mohou obsahovat citlivé informace. Může také spouštět jiné programy nebo aplikace, které mohou poškodit váš počítač. Ujistěte se, že jste ověřili jeho zdroj.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Instalovat";
 "plugin.local" = "Nainstalován místně";

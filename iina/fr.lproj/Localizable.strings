@@ -316,6 +316,7 @@
 "alert.wrong_url_format" = "Mauvais format d'URL.";
 
 "alert.error_open" = "Impossible d'ouvrir ce fichier / stream !";
+"alert.error_open.detailed" = "Cannot open file or stream: %@";
 "alert.error_finding_file" = "Impossible de trouver le fichier %@ !";
 "alert.error_loading_script" = "Impossible de charger le script %@ !";
 "alert.error_saving_file" = "Une erreur est survenue lors de l'enregistrement de %@ : %@";
@@ -536,6 +537,8 @@
 "permissions.video-overlay.desc" = "Ce module externe peut afficher du contenu supplémentaire par-dessus la vidéo.";
 "permissions.file-system.name" = "Accéder au système de fichiers";
 "permissions.file-system.desc" = "Ce module externe peut lire ou écrire des fichiers sur votre disque, y compris des informations sensibles. Il peut également exécuter d'autres programmes ou applications susceptibles de nuire à votre ordinateur. Veillez donc à en vérifier la source.";
+"permissions.execute.name" = "Execute programs";
+"permissions.execute.desc" = "This plugin can run other programs or applications on your computer, which may harm your system or access sensitive data. So be sure to verify the source.";
 
 "plugin.install" = "Installer";
 "plugin.local" = "Installée localement";

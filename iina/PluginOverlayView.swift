@@ -9,6 +9,14 @@
 import Cocoa
 @preconcurrency import WebKit
 
+/// Fills the window above the video, so it must let clicks through unless an overlay handles them.
+class PluginOverlayContainerView: NSView {
+  override func hitTest(_ point: NSPoint) -> NSView? {
+    let view = super.hitTest(point)
+    return view === self ? nil : view
+  }
+}
+
 class PluginOverlayView: WKWebView, WKNavigationDelegate {
   weak private var pluginInstance: JavascriptPluginInstance!
 

@@ -30,9 +30,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   /// App entry point.
   static func main() {
     let app = NSApplication.shared
-    let delegate = AppDelegate()
-    withExtendedLifetime(delegate) {
+    let delegate = autoreleasepool {
+      let delegate = AppDelegate()
       app.delegate = delegate
+      return delegate
+    }
+    withExtendedLifetime(delegate) {
       app.run()
     }
   }
@@ -197,7 +200,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
 
-    NSApp.mainMenu = MainMenuBuilder(appDelegate: self).makeMainMenu()
+    let mainMenu = MainMenuBuilder(appDelegate: self).makeMainMenu()
+    menuController.mainMenu = mainMenu
+    NSApp.mainMenu = mainMenu.menu
 
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)

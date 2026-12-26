@@ -2,6 +2,9 @@
 //  MainMenuBuilder.swift
 //  iina
 //
+//  Created by Yuze Jiang on 2026/12/26.
+//  Copyright © 2026 lhc. All rights reserved.
+//
 
 import Cocoa
 import Sparkle
@@ -14,26 +17,25 @@ struct MainMenuBuilder {
   let appDelegate: AppDelegate
   private var mc: MenuController { appDelegate.menuController }
 
-  func makeMainMenu() -> NSMenu {
-    let mainMenu = NSMenu()
-    [
-      appMenu(),
-      fileMenu(),
-      editMenu(),
-      playbackMenu(),
-      videoMenu(),
-      audioMenu(),
-      subtitlesMenu(),
-      pluginMenu(),
-      windowMenu(),
-      helpMenu(),
-    ].forEach(mainMenu.addItem)
-    return mainMenu
+  /// The result must be kept alive, since the wrappers are the menus' delegates.
+  func makeMainMenu() -> MenuWrapper {
+    MenuWrapper(NSMenu(), controller: mc) {
+      appMenu()
+      fileMenu()
+      editMenu()
+      playbackMenu()
+      videoMenu()
+      audioMenu()
+      subtitlesMenu()
+      pluginMenu()
+      windowMenu()
+      helpMenu()
+    }
   }
 
   // MARK: - IINA
 
-  private func appMenu() -> NSMenuItem {
+  private func appMenu() -> MenuWrapper {
     menu("iina") {
       item("iina.about_iina",
            #selector(AppDelegate.showAboutWindow(_:)),
@@ -67,7 +69,7 @@ struct MainMenuBuilder {
 
   // MARK: - File
 
-  private func fileMenu() -> NSMenuItem {
+  private func fileMenu() -> MenuWrapper {
     let showNewWindow = Preference.bool(for: .enableCmdN)
     return menu("file") {
       item("file.open",
@@ -138,7 +140,7 @@ struct MainMenuBuilder {
 
   // MARK: - Edit
 
-  private func editMenu() -> NSMenuItem {
+  private func editMenu() -> MenuWrapper {
     menu("edit") {
       item("edit.undo",
            Selector(("undo:")),
@@ -183,7 +185,7 @@ struct MainMenuBuilder {
 
   // MARK: - Playback
 
-  private func playbackMenu() -> NSMenuItem {
+  private func playbackMenu() -> MenuWrapper {
     menu("playback") {
       item("playback.pause",
            #selector(MainMenuActionHandler.menuTogglePause(_:)))
@@ -300,7 +302,7 @@ struct MainMenuBuilder {
 
   // MARK: - Video
 
-  private func videoMenu() -> NSMenuItem {
+  private func videoMenu() -> MenuWrapper {
     menu("video") {
       item("video.show_video_panel",
            #selector(MainWindowController.menuShowVideoQuickSettings(_:)))
@@ -447,7 +449,7 @@ struct MainMenuBuilder {
 
   // MARK: - Audio
 
-  private func audioMenu() -> NSMenuItem {
+  private func audioMenu() -> MenuWrapper {
     menu("audio") {
       item("audio.show_audio_panel",
            #selector(MainWindowController.menuShowAudioQuickSettings(_:)))
@@ -529,7 +531,7 @@ struct MainMenuBuilder {
 
   // MARK: - Subtitles
 
-  private func subtitlesMenu() -> NSMenuItem {
+  private func subtitlesMenu() -> MenuWrapper {
     menu("subtitles") {
       item("subtitles.show_subtitles_panel",
            #selector(MainWindowController.menuShowSubQuickSettings(_:)))
@@ -626,7 +628,7 @@ struct MainMenuBuilder {
 
   // MARK: - Plugin
 
-  private func pluginMenu() -> NSMenuItem {
+  private func pluginMenu() -> MenuWrapper {
     if IINA_ENABLE_PLUGIN_SYSTEM {
       // Plugins enable and disable their own items.
       return menu("plugin", storedAt: mc.pluginMenu, autoenablesItems: false)
@@ -642,7 +644,7 @@ struct MainMenuBuilder {
 
   // MARK: - Window
 
-  private func windowMenu() -> NSMenuItem {
+  private func windowMenu() -> MenuWrapper {
     menu("window", systemMenu: \.windowsMenu) {
       item("window.minimize",
            #selector(NSWindow.performMiniaturize(_:)),
@@ -671,7 +673,7 @@ struct MainMenuBuilder {
 
   // MARK: - Help
 
-  private func helpMenu() -> NSMenuItem {
+  private func helpMenu() -> MenuWrapper {
     menu("help", systemMenu: \.helpMenu) {
       item("help.iina_help",
            #selector(AppDelegate.helpAction(_:)),
@@ -698,126 +700,123 @@ struct MainMenuBuilder {
 
   // MARK: - Factories
 
-  /// Use `onOpen(_:)`, `checkedItems(_:)` and `rebuild(on:_:)` on the result to update the submenu's content.
+  /// Use `onOpen(_:)`, `checkedItems(_:)` and `rebuild(on:_:)` on the result to update the menu's content.
   /// - Parameters:
-  ///   - storedMenu: A menu stored elsewhere (e.g. by `MenuController`) to use as the submenu instead of creating one.
-  ///   - systemMenu: The `NSApplication` property to register the submenu with (Services, Window, Help).
-  ///   - autoenablesItems: Whether the submenu automatically enables and disables its items.
+  ///   - storedMenu: A menu stored elsewhere (e.g. by `MenuController`) to use instead of creating one.
+  ///   - systemMenu: The `NSApplication` property to register the menu with (Services, Window, Help).
+  ///   - autoenablesItems: Whether the menu automatically enables and disables its items.
   private func menu(_ titleKey: String,
-                    storedAt storedMenu: UpdatingMenu? = nil,
+                    storedAt storedMenu: NSMenu? = nil,
                     systemMenu: ReferenceWritableKeyPath<NSApplication, NSMenu?>? = nil,
                     autoenablesItems: Bool = true,
-                    @MenuItemsBuilder _ content: () -> [NSMenuItem] = { [] }) -> NSMenuItem {
-    let menu = storedMenu ?? UpdatingMenu()
+                    @MenuItemsBuilder _ content: () -> [MenuItemWrapper] = { [] }) -> MenuWrapper {
+    let menu = storedMenu ?? NSMenu()
     menu.title = ui.localized(titleKey)
     menu.autoenablesItems = autoenablesItems
-    content().forEach(menu.addItem)
+    let wrapper = MenuWrapper(menu, controller: mc, items: content)
     if let systemMenu {
-      // AppKit manages these menus; they don't need `MenuController` as delegate.
+      // AppKit manages these menus; they don't need the wrapper as delegate.
       NSApp[keyPath: systemMenu] = menu
     } else {
-      menu.delegate = mc
+      menu.delegate = wrapper
     }
-    let item = NSMenuItem(title: menu.title, action: nil, keyEquivalent: "")
-    item.submenu = menu
-    return item
+    return wrapper
   }
 
   private func item(_ titleKey: String, _ action: Selector? = nil, target: AnyObject? = nil,
                     keyEquivalent: String = "", modifiers: NSEvent.ModifierFlags = .command,
-                    tag: Int = 0) -> MainMenuItem {
-    let item = MainMenuItem(title: ui.localized(titleKey), action: action, keyEquivalent: keyEquivalent)
+                    tag: Int = 0) -> MenuItemWrapper {
+    let item = NSMenuItem(title: ui.localized(titleKey), action: action, keyEquivalent: keyEquivalent)
     item.keyEquivalentModifierMask = modifiers
     item.target = target
     item.tag = tag
-    return item
+    return MenuItemWrapper(item)
   }
 
   /// For items with verbatim titles and a `representedObject`.
-  private func item(verbatim title: String, _ action: Selector?, object: Any?) -> NSMenuItem {
+  private func item(verbatim title: String, _ action: Selector?, object: Any?) -> MenuItemWrapper {
     let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
     item.representedObject = object
-    return item
+    return MenuItemWrapper(item)
   }
 
-  private func separator() -> NSMenuItem { NSMenuItem.separator() }
+  private func separator() -> MenuItemWrapper { MenuItemWrapper(.separator()) }
 
-  private func header(_ makeTitle: @escaping @MainActor () -> String) -> MainMenuItem {
-    let item: MainMenuItem
+  private func header(_ makeTitle: @escaping @MainActor () -> String) -> MenuItemWrapper {
+    let item: NSMenuItem
     if #available(macOS 14.0, *) {
-      item = MainMenuItem.sectionHeader(title: "") as! MainMenuItem
+      item = .sectionHeader(title: "")
     } else {
-      item = MainMenuItem(title: "", action: nil, keyEquivalent: "")
+      item = NSMenuItem(title: "", action: nil, keyEquivalent: "")
       item.isEnabled = false
     }
-    return item.title(makeTitle)
+    return MenuItemWrapper(item).title(makeTitle)
   }
 }
 
 @resultBuilder
 enum MenuItemsBuilder {
-  static func buildExpression(_ item: NSMenuItem) -> [NSMenuItem] { [item] }
-  static func buildExpression(_ items: [NSMenuItem]) -> [NSMenuItem] { items }
-  static func buildBlock(_ components: [NSMenuItem]...) -> [NSMenuItem] { components.flatMap { $0 } }
-  static func buildOptional(_ component: [NSMenuItem]?) -> [NSMenuItem] { component ?? [] }
-  static func buildEither(first component: [NSMenuItem]) -> [NSMenuItem] { component }
-  static func buildEither(second component: [NSMenuItem]) -> [NSMenuItem] { component }
-  static func buildArray(_ components: [[NSMenuItem]]) -> [NSMenuItem] { components.flatMap { $0 } }
-  static func buildLimitedAvailability(_ component: [NSMenuItem]) -> [NSMenuItem] { component }
+  static func buildExpression(_ item: MenuItemWrapper) -> [MenuItemWrapper] { [item] }
+  static func buildExpression(_ menu: MenuWrapper) -> [MenuItemWrapper] { [MenuItemWrapper(menu.item, submenu: menu)] }
+  static func buildBlock(_ components: [MenuItemWrapper]...) -> [MenuItemWrapper] { components.flatMap { $0 } }
+  static func buildOptional(_ component: [MenuItemWrapper]?) -> [MenuItemWrapper] { component ?? [] }
+  static func buildEither(first component: [MenuItemWrapper]) -> [MenuItemWrapper] { component }
+  static func buildEither(second component: [MenuItemWrapper]) -> [MenuItemWrapper] { component }
+  static func buildArray(_ components: [[MenuItemWrapper]]) -> [MenuItemWrapper] { components.flatMap { $0 } }
+  static func buildLimitedAvailability(_ component: [MenuItemWrapper]) -> [MenuItemWrapper] { component }
 }
 
 // MARK: - Modifiers
 
-fileprivate extension NSMenuItem {
-  /// Marks this item's submenu as the Open Recent menu, so `NSDocumentController` fills it with recent documents
-  /// each time it opens.
+fileprivate extension MenuWrapper {
+  /// Marks this menu as the Open Recent menu, so `NSDocumentController` fills it with recent documents each time it
+  /// opens.
   func recentDocumentsMenu() -> Self {
     let setMenuName = NSSelectorFromString("_setMenuName:")
-    if let submenu, submenu.responds(to: setMenuName) {
-      submenu.perform(setMenuName, with: "NSRecentDocumentsMenu")
+    if menu.responds(to: setMenuName) {
+      menu.perform(setMenuName, with: "NSRecentDocumentsMenu")
     }
     return self
   }
 
-  private var updatingSubmenu: UpdatingMenu {
-    guard let menu = submenu as? UpdatingMenu else {
-      fatalError("Submenu modifiers require a submenu created by MainMenuBuilder")
-    }
-    return menu
-  }
-
   func onOpen(_ update: @escaping @MainActor (NSMenu) -> Void) -> Self {
-    updatingSubmenu.onOpen = update
+    onOpen = update
     return self
   }
 
   func checkedItems(_ isChecked: @escaping @MainActor (NSMenuItem) -> Bool) -> Self {
-    updatingSubmenu.isItemChecked = isChecked
+    isItemChecked = isChecked
     return self
   }
 
   func rebuild(on key: Preference.Key, _ rebuild: @escaping @MainActor (NSMenu) -> Void) -> Self {
-    let menu = updatingSubmenu
+    let menu = self.menu
     let observer = Preference.Observer()
-    observer.add(key, runNow: true) { [unowned menu] _ in
+    observer.add(key, runNow: true) { _ in
       MainActor.assumeIsolated { rebuild(menu) }
     }
-    menu.preferenceObserver = observer
+    preferenceObserver = observer
     return self
   }
 
+  /// Hides the item that shows this menu in its parent menu.
   func hidden(_ isHidden: Bool = true) -> Self {
-    self.isHidden = isHidden
-    return self
-  }
-
-  func alternate() -> Self {
-    isAlternate = true
+    item.isHidden = isHidden
     return self
   }
 }
 
-fileprivate extension MainMenuItem {
+fileprivate extension MenuItemWrapper {
+  func hidden(_ isHidden: Bool = true) -> Self {
+    item.isHidden = isHidden
+    return self
+  }
+
+  func alternate() -> Self {
+    item.isAlternate = true
+    return self
+  }
+
   func onUpdate(_ update: @escaping @MainActor (NSMenuItem) -> Void) -> Self {
     updates.append(update)
     return self
@@ -832,8 +831,8 @@ fileprivate extension MainMenuItem {
   }
 
   func keyBinding(iina command: IINACommand) -> Self {
-    declaredKeyBinding = MenuKeyBinding(isIINACommand: true, action: [command.rawValue],
-                                        normalizeLastNum: false, numRange: nil, l10nKey: nil)
+    keyBinding = MenuKeyBinding(isIINACommand: true, action: [command.rawValue],
+                                normalizeLastNum: false, numRange: nil, l10nKey: nil)
     return self
   }
 
@@ -845,9 +844,9 @@ fileprivate extension MainMenuItem {
   ///   - l10nKey: Localization key of a format string for the title, filled in with the matched value.
   func keyBinding(mpv command: String..., numeric: Bool = false, range: ClosedRange<Double>? = nil,
                   l10nKey: String? = nil) -> Self {
-    declaredKeyBinding = MenuKeyBinding(isIINACommand: false, action: command,
-                                        normalizeLastNum: numeric || range != nil || l10nKey != nil,
-                                        numRange: range, l10nKey: l10nKey)
+    keyBinding = MenuKeyBinding(isIINACommand: false, action: command,
+                                normalizeLastNum: numeric || range != nil || l10nKey != nil,
+                                numRange: range, l10nKey: l10nKey)
     return self
   }
 }

@@ -83,34 +83,90 @@ struct MenuKeyBinding {
   let l10nKey: String?
 }
 
-/// `MainMenuBuilder` creates all menu items with this class.
-final class MainMenuItem: NSMenuItem {
-  var declaredKeyBinding: MenuKeyBinding?
-  /// This array stores update functions to update the menu item before showing. There are 3 possible functions:
+final class MenuItemWrapper {
+  let item: NSMenuItem
+  let submenu: MenuWrapper?
+  var keyBinding: MenuKeyBinding?
+  /// Functions that update the item before its menu opens. There are 3 kinds:
   /// 1. `.title { ... }` returns a string and sets the menu item title.
   /// 2. `.isChecked { ... }` returns a Bool and sets the check mark.
   /// 3. `.onUpdate { item in ... }`. This is the generic one which can do anything.
   var updates: [@MainActor (NSMenuItem) -> Void] = []
+
+  init(_ item: NSMenuItem, submenu: MenuWrapper? = nil) {
+    self.item = item
+    self.submenu = submenu
+  }
+
+  @MainActor func update() {
+    for update in updates {
+      update(item)
+    }
+  }
 }
 
-/// `MainMenuBuilder` creates all its submenus with this class.
-final class UpdatingMenu: NSMenu {
-  /// This function is called before opening the menu. Can be used to rebuild the menu.
+final class MenuWrapper: NSObject, NSMenuDelegate {
+  let menu: NSMenu
+  let items: [MenuItemWrapper]
+  /// The item that shows this menu as a submenu in its parent menu.
+  private(set) lazy var item: NSMenuItem = {
+    let item = NSMenuItem(title: self.menu.title, action: nil, keyEquivalent: "")
+    item.submenu = self.menu
+    return item
+  }()
+
+  /// Called before the menu is displayed. Can be used to rebuild the menu.
   var onOpen: (@MainActor (NSMenu) -> Void)?
   /// If set, called for each item in the menu to decide whether the item is checked.
   var isItemChecked: (@MainActor (NSMenuItem) -> Bool)?
   /// Keeps a preference observer that rebuilds this menu.
   var preferenceObserver: Preference.Observer?
+
+  private unowned let controller: MenuController
+
+  init(_ menu: NSMenu, controller: MenuController, @MenuItemsBuilder items: () -> [MenuItemWrapper]) {
+    self.menu = menu
+    self.controller = controller
+    self.items = items()
+    super.init()
+    self.items.forEach { menu.addItem($0.item) }
+  }
+
+  /// Updates the menu before it is displayed, in the following order:
+  /// 1. `onOpen` is called to rebuild the menu.
+  /// 2. The declared items call their update functions in `updates`.
+  /// 3. `isItemChecked` is called to add tick mark to the correct items.
+  /// All of these functions are optional.
+  ///
+  /// AppKit also calls this before searching the menu for a key equivalent, since the wrapper doesn't implement
+  /// `menuHasKeyEquivalent(_:for:target:action:)`. That search only needs key equivalents, so the update is skipped:
+  /// the items that have key equivalents (declared, saved filter and plugin items) are kept up to date without it,
+  /// and rebuilding e.g. the playlist menu or sending plugins `.menuUpdate` on every key press would be wasteful.
+  func menuNeedsUpdate(_ menu: NSMenu) {
+    // If all menu items are disabled do not update the menus.
+    guard !controller.isDisabled, menu.propertiesToUpdate.contains(.propertyItemTitle) else { return }
+    onOpen?(menu)
+    for item in items {
+      item.update()
+    }
+    if let isItemChecked {
+      for item in menu.items {
+        item.state = isItemChecked(item) ? .on : .off
+      }
+    }
+  }
 }
 
-class MenuController: NSObject, NSMenuDelegate {
+class MenuController: NSObject {
+  /// The main menu built by `MainMenuBuilder`. Keeps the wrappers alive, since they are the menus' delegates.
+  var mainMenu: MenuWrapper?
   /// The hidden menu holding extra items for key bindings, see `updateKeyEquivalentsFrom(_:)`.
-  let otherKeyBindingsMenu = UpdatingMenu()
+  let otherKeyBindingsMenu = NSMenu()
   /// The Plugin menu, rebuilt by `updatePluginMenu()` whenever plugins or the active player change.
-  let pluginMenu = UpdatingMenu()
+  let pluginMenu = NSMenu()
 
   /// If `true` then all menu items are disabled.
-  private var isDisabled = false
+  private(set) var isDisabled = false
 
   // MARK: - Update Menus
 
@@ -312,27 +368,6 @@ class MenuController: NSObject, NSMenuDelegate {
     return menuItem
   }
 
-  // MARK: - Menu delegate
-
-  /// In this delegate, the updating functions are called in the following order:
-  /// 1. The submenu-level `onOpen` is called to rebuild the menu.
-  /// 2. Iterate all menu items, and call their update functions in `updates`.
-  /// 3. The submenu-level `isItemChecked` is called to add tick mark to the correct item.
-  /// All of these functions are optional.
-  func menuWillOpen(_ menu: NSMenu) {
-    // If all menu items are disabled do not update the menus.
-    guard !isDisabled, let menu = menu as? UpdatingMenu else { return }
-    menu.onOpen?(menu)
-    for item in menu.items {
-      (item as? MainMenuItem)?.updates.forEach { $0(item) }
-    }
-    if let isItemChecked = menu.isItemChecked {
-      for item in menu.items {
-        item.state = isItemChecked(item) ? .on : .off
-      }
-    }
-  }
-
   // MARK: - Others
 
   func updateSavedFilters(_ menu: NSMenu, type: String) {
@@ -355,7 +390,7 @@ class MenuController: NSObject, NSMenuDelegate {
   /// A menu item gets the key equivalent of the first key binding whose action matches its own. Key bindings with the
   /// same action as an already bound item get a duplicate item in the hidden "Other Actions From Key Bindings" menu.
   func updateKeyEquivalentsFrom(_ keyBindings: [KeyMapping]) {
-    guard let mainMenu = NSApp.mainMenu else { return }
+    guard let mainMenu else { return }
     var otherActionsMenuItems: [NSMenuItem] = []
 
     /// Loop over all menu items which can be matched with one or more `KeyMapping`s
@@ -407,13 +442,13 @@ class MenuController: NSObject, NSMenuDelegate {
   }
 
   /// All items in `menu` and its submenus that declare a key binding, in menu order.
-  private func keyBindableMenuItems(in menu: NSMenu) -> [(NSMenuItem, MenuKeyBinding)] {
+  private func keyBindableMenuItems(in menu: MenuWrapper) -> [(NSMenuItem, MenuKeyBinding)] {
     var result: [(NSMenuItem, MenuKeyBinding)] = []
-    for item in menu.items {
-      if let binding = (item as? MainMenuItem)?.declaredKeyBinding {
-        result.append((item, binding))
+    for child in menu.items {
+      if let binding = child.keyBinding {
+        result.append((child.item, binding))
       }
-      if let submenu = item.submenu {
+      if let submenu = child.submenu {
         result += keyBindableMenuItems(in: submenu)
       }
     }

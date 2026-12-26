@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "Перезавантажити всі плагіни";
 "menu.show_plugins_panel" = "Показати панель плагінів";
 "menu.hide_plugins_panel" = "Приховати панель плагінів";
+"menu.dock_open" = "Відкрити…";
+"menu.dock_open_url" = "Відкрити URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Про IINA";
+"mainmenu.iina.check_for_updates" = "Перевірити оновлення…";
+"mainmenu.iina.preferences" = "Параметри…";
+"mainmenu.iina.services" = "Сервіси";
+"mainmenu.iina.hide_iina" = "Сховати IINA";
+"mainmenu.iina.hide_others" = "Сховати решту";
+"mainmenu.iina.show_all" = "Показати все";
+"mainmenu.iina.quit_iina" = "Завершити IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Файл";
+"mainmenu.file.open" = "Відкрити…";
+"mainmenu.file.open_in_new_window" = "Відкрити в новому вікні…";
+"mainmenu.file.open_url" = "Відкрити URL…";
+"mainmenu.file.open_url_in_new_window" = "Відкрити URL у новому вікні…";
+"mainmenu.file.open_recent" = "Відкрити останні";
+"mainmenu.file.open_recent.clear_menu" = "Очистити меню";
+"mainmenu.file.new_window" = "Нове вікно";
+"mainmenu.file.playback_history" = "Історія перегляду";
+"mainmenu.file.show_current_file_in_finder" = "Показати поточний файл у Finder";
+"mainmenu.file.delete_current_file" = "Видалити поточний файл";
+"mainmenu.file.save_current_playlist" = "Зберегти поточний плейлист…";
+"mainmenu.file.close" = "Закрити";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Редагування";
+"mainmenu.edit.undo" = "Відмінити";
+"mainmenu.edit.redo" = "Повторити";
+"mainmenu.edit.cut" = "Вирізати";
+"mainmenu.edit.copy" = "Копіювати";
+"mainmenu.edit.paste" = "Вставити";
+"mainmenu.edit.delete" = "Видалити";
+"mainmenu.edit.select_all" = "Виділити все";
+"mainmenu.edit.transformations" = "Перетворення";
+"mainmenu.edit.transformations.make_upper_case" = "У верхній регістр";
+"mainmenu.edit.transformations.make_lower_case" = "У нижній регістр";
+"mainmenu.edit.transformations.capitalize" = "Великі перші літери";
+"mainmenu.edit.speech" = "Читання вголос";
+"mainmenu.edit.speech.start_speaking" = "Розпочати читання";
+"mainmenu.edit.speech.stop_speaking" = "Зупинити читання";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Перегляд";
+"mainmenu.playback.pause" = "Пауза";
+"mainmenu.playback.stop_and_clear_playlists" = "Зупинити та очистити плейлисти";
+"mainmenu.playback.step_forward_5s" = "Вперед на 5 с";
+"mainmenu.playback.next_frame" = "Наступний кадр";
+"mainmenu.playback.step_backward_5s" = "Назад на 5 с";
+"mainmenu.playback.previous_frame" = "Попередній кадр";
+"mainmenu.playback.jump_to_beginning" = "Перейти на початок";
+"mainmenu.playback.jump_to" = "Перейти до…";
+"mainmenu.playback.speed" = "Швидкість:";
+"mainmenu.playback.speed_up_to_2x" = "Прискорити до 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Прискорити на 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Сповільнити до 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Сповільнити до 0,9x";
+"mainmenu.playback.reset_speed" = "Початкова швидкість";
+"mainmenu.playback.take_a_screenshot" = "Зробити зняток";
+"mainmenu.playback.go_to_screenshot_folder" = "Перейти до папки знімків екрана";
+"mainmenu.playback.advanced_screenshot" = "Розширений зняток…";
+"mainmenu.playback.a_b_loop" = "Цикл A—B";
+"mainmenu.playback.file_loop" = "Зациклити";
+"mainmenu.playback.show_playlist_panel" = "Панель списку награвання";
+"mainmenu.playback.playlist_loop" = "Зациклити плейлист";
+"mainmenu.playback.playlist" = "Плейлист";
+"mainmenu.playback.next_media" = "Наступний файл";
+"mainmenu.playback.previous_media" = "Попередній файл";
+"mainmenu.playback.show_chapters_panel" = "Панель розділів";
+"mainmenu.playback.chapters" = "Розділи";
+"mainmenu.playback.next_chapter" = "Наступний розділ";
+"mainmenu.playback.previous_chapter" = "Попередній розділ";
+
+// Main Menu: Video
+"mainmenu.video" = "Відео";
+"mainmenu.video.show_video_panel" = "Показати панель відео";
+"mainmenu.video.cycle_video_tracks" = "Зациклити відеодоріжки";
+"mainmenu.video.video_track" = "Відеодоріжка";
+"mainmenu.video.half_size" = "Половина розміру";
+"mainmenu.video.normal_size" = "Нормальний розмір";
+"mainmenu.video.normal_size_retina" = "Нормальний розмір (Retina)";
+"mainmenu.video.double_size" = "Подвійний розмір";
+"mainmenu.video.fit_to_screen" = "Допасувати до розмірів екрана";
+"mainmenu.video.bigger_size" = "Збільшити розмір";
+"mainmenu.video.smaller_size" = "Зменшити розмір";
+"mainmenu.video.enter_picture_in_picture" = "Режим «Кадр у кадрі»";
+"mainmenu.video.enter_full_screen" = "Увійти до повноекранного режиму";
+"mainmenu.video.float_on_top" = "Плаває зверху";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Режим музики";
+"mainmenu.video.aspect_ratio" = "Пропорції";
+"mainmenu.video.crop" = "Обрізати";
+"mainmenu.video.rotation" = "Обертання";
+"mainmenu.video.flip" = "Перевернути";
+"mainmenu.video.flip.horizontal_mirror" = "Горизонтально";
+"mainmenu.video.flip.vertical_flip" = "Вертикально";
+"mainmenu.video.deinterlace" = "Черезрядкова розгортка";
+"mainmenu.video.delogo" = "Без логотипів";
+"mainmenu.video.video_filters" = "Відеофільтри…";
+"mainmenu.video.saved_video_filters" = "Зберегти відеофільтри";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Аудіо";
+"mainmenu.audio.show_audio_panel" = "Показати панель аудіо";
+"mainmenu.audio.cycle_audio_tracks" = "Зациклити аудіодоріжки";
+"mainmenu.audio.audio_track" = "Аудіодоріжка";
+"mainmenu.audio.load_external_audio" = "Завантажити Зовнішнє Аудіо…";
+"mainmenu.audio.volume" = "Гучність: ";
+"mainmenu.audio.volume_plus_5_percent" = "Гучність +5 %";
+"mainmenu.audio.volume_plus_1_percent" = "Гучність +1 %";
+"mainmenu.audio.volume_minus_5_percent" = "Гучність на –5 %";
+"mainmenu.audio.volume_minus_1_percent" = "Гучність -1 %";
+"mainmenu.audio.mute" = "Вимкнути звук";
+"mainmenu.audio.audio_delay" = "Затримка звуку:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Затримка звуку на +0,5 с";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Затримка звуку на +0,1 с";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Затримка звуку на -0,5 с";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Затримка звуку на -0,1 с";
+"mainmenu.audio.reset_audio_delay" = "Скинути затримку звуку";
+"mainmenu.audio.audio_device" = "Аудіопристрій";
+"mainmenu.audio.audio_filters" = "Аудіофільтри…";
+"mainmenu.audio.saved_audio_filters" = "Збережені аудіофільтри";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Субтитри";
+"mainmenu.subtitles.show_subtitles_panel" = "Показати панель субтитрів";
+"mainmenu.subtitles.cycle_subtitles" = "Зациклити субтитри";
+"mainmenu.subtitles.subtitle" = "Субтитри";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Додаткові Субтитри";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Завантажити субтитри…";
+"mainmenu.subtitles.find_online_subtitles" = "Знайти субтитри в Інтернеті…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Знайти онлайн субтитри з";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Зберегти завантажені субтитри…";
+"mainmenu.subtitles.encoding" = "Кодування";
+"mainmenu.subtitles.scale_up" = "Збільшити розмір";
+"mainmenu.subtitles.scale_down" = "Зменшити розмір";
+"mainmenu.subtitles.reset_subtitle_scale" = "Скинути масштабування субтитрів";
+"mainmenu.subtitles.subtitle_delay" = "Затримка субтитрів: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Затримка субтитрів на +0,5 с";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Затримка субтитрів на +0,1 с";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Затримка субтитрів на -0,5 с";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Затримка субтитрів на –0,1 с";
+"mainmenu.subtitles.reset_subtitle_delay" = "Скинути затримку субтитрів";
+"mainmenu.subtitles.font" = "Шрифт…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Вікно";
+"mainmenu.window.minimize" = "Згорнути";
+"mainmenu.window.zoom" = "Оптимізувати";
+"mainmenu.window.custom_touch_bar" = "Настроїти Touch Bar…";
+"mainmenu.window.inspector" = "Інспектор";
+"mainmenu.window.log_viewer" = "Переглядач журналу";
+"mainmenu.window.bring_all_to_front" = "Усі наперед";
+
+// Main Menu: Help
+"mainmenu.help" = "Довідка";
+"mainmenu.help.iina_help" = "Довідка IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = " Основні моменти релізу";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Веб-сайт";
 
 "track.audio" = "Аудіо";
 "track.none" = "<—>";

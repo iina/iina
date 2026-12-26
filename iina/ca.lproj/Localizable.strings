@@ -291,6 +291,178 @@
 "menu.reload_plugins" = "Recarrega tots els plugins";
 "menu.show_plugins_panel" = " Mostra el panell de plugins";
 "menu.hide_plugins_panel" = "Amaga el Tauler de Connectors";
+"menu.dock_open" = "Obre...";
+"menu.dock_open_url" = "Obre enllaç…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Quant a IINA";
+"mainmenu.iina.check_for_updates" = "Cerca actualitzacions...";
+"mainmenu.iina.preferences" = "Preferències…";
+"mainmenu.iina.services" = "Serveis";
+"mainmenu.iina.hide_iina" = "Amaga IINA";
+"mainmenu.iina.hide_others" = "Amaga altres";
+"mainmenu.iina.show_all" = "Mostra-ho to";
+"mainmenu.iina.quit_iina" = "Surt d'IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Fitxer";
+"mainmenu.file.open" = "Obre…";
+"mainmenu.file.open_in_new_window" = "Obre en una finestra nova…";
+"mainmenu.file.open_url" = "Obre un enllaç…";
+"mainmenu.file.open_url_in_new_window" = "Obre un enllaç en una nova finestra…";
+"mainmenu.file.open_recent" = "Obre un fitxer recent";
+"mainmenu.file.open_recent.clear_menu" = "Neteja menú";
+"mainmenu.file.new_window" = "Nova finestra";
+"mainmenu.file.playback_history" = "Historial de reproducció";
+"mainmenu.file.show_current_file_in_finder" = "Show Current File in Finder";
+"mainmenu.file.delete_current_file" = "Surprimeix fitxer actual";
+"mainmenu.file.save_current_playlist" = "Desa llista de reproducció actual...";
+"mainmenu.file.close" = "Tanca";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Edita";
+"mainmenu.edit.undo" = "Desfés";
+"mainmenu.edit.redo" = "Refés";
+"mainmenu.edit.cut" = "Talla";
+"mainmenu.edit.copy" = "Copia";
+"mainmenu.edit.paste" = "Enganxa";
+"mainmenu.edit.delete" = "Suprimeix";
+"mainmenu.edit.select_all" = "Selecciona-ho tot";
+"mainmenu.edit.transformations" = "Transformacions";
+"mainmenu.edit.transformations.make_upper_case" = "Converteix a majúscules";
+"mainmenu.edit.transformations.make_lower_case" = "Converteix a minúscules";
+"mainmenu.edit.transformations.capitalize" = "Converteix a majúscules";
+"mainmenu.edit.speech" = "Parla";
+"mainmenu.edit.speech.start_speaking" = "Comença a parlar";
+"mainmenu.edit.speech.stop_speaking" = "Deixa de parlar";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Reproducció";
+"mainmenu.playback.pause" = "Pausa";
+"mainmenu.playback.stop_and_clear_playlists" = "Atura i neteja la llista de reproducció";
+"mainmenu.playback.step_forward_5s" = "Avança 5s";
+"mainmenu.playback.next_frame" = "Fotograma següent";
+"mainmenu.playback.step_backward_5s" = "Retrocedeix 5s";
+"mainmenu.playback.previous_frame" = "Fotograma anterior";
+"mainmenu.playback.jump_to_beginning" = "Salta al començament";
+"mainmenu.playback.jump_to" = "Salta a…";
+"mainmenu.playback.speed" = "Velocitat:";
+"mainmenu.playback.speed_up_to_2x" = "Incrementa velocitat a 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Increment velocitat a 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Redueix velocitat a 0.5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Redueix velocitat a 0.9x";
+"mainmenu.playback.reset_speed" = "Reinicia la velocitat";
+"mainmenu.playback.take_a_screenshot" = "Fes una captura de pantalla";
+"mainmenu.playback.go_to_screenshot_folder" = "Vés a la carpeta de captures de pantalla";
+"mainmenu.playback.advanced_screenshot" = "Captures de pantalla avançada...";
+"mainmenu.playback.a_b_loop" = "Bucle A-B";
+"mainmenu.playback.file_loop" = "Bucle del fitxer";
+"mainmenu.playback.show_playlist_panel" = "Mostra panell de la llista de reproducció";
+"mainmenu.playback.playlist_loop" = "Bucle de la llista de reproducció";
+"mainmenu.playback.playlist" = "Llista de reproducció";
+"mainmenu.playback.next_media" = "Següent fitxer";
+"mainmenu.playback.previous_media" = "Fitxer anterior";
+"mainmenu.playback.show_chapters_panel" = "Mostra panell de capítols";
+"mainmenu.playback.chapters" = "Capítols";
+"mainmenu.playback.next_chapter" = "Capítol següent";
+"mainmenu.playback.previous_chapter" = "Capítols anterior";
+
+// Main Menu: Video
+"mainmenu.video" = "Vídeo";
+"mainmenu.video.show_video_panel" = "Mostra el panell de vídeo";
+"mainmenu.video.cycle_video_tracks" = "Cicle de les pistes de vídeo";
+"mainmenu.video.video_track" = "Pista de vídeo";
+"mainmenu.video.half_size" = "Meitat de la mida";
+"mainmenu.video.normal_size" = "Mida normal";
+"mainmenu.video.normal_size_retina" = "Mida normal (Retina)";
+"mainmenu.video.double_size" = "Mida doble";
+"mainmenu.video.fit_to_screen" = "Ajusta a la pantalla";
+"mainmenu.video.bigger_size" = "Augmenta la mida";
+"mainmenu.video.smaller_size" = "Redueix mida";
+"mainmenu.video.enter_picture_in_picture" = "Canvia a Picture in Picture";
+"mainmenu.video.enter_full_screen" = "Canvia a pantalla completa";
+"mainmenu.video.float_on_top" = "Sempre per damunt";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Mode música";
+"mainmenu.video.aspect_ratio" = "Relació d'aspecte";
+"mainmenu.video.crop" = "Escapça";
+"mainmenu.video.rotation" = "Rotació";
+"mainmenu.video.flip" = "Inverteix";
+"mainmenu.video.flip.horizontal_mirror" = "Horitzontal (Mirall)";
+"mainmenu.video.flip.vertical_flip" = "Vertical (Inverteix)";
+"mainmenu.video.deinterlace" = "Desentrellaçament";
+"mainmenu.video.delogo" = "Delogo";
+"mainmenu.video.video_filters" = "Filtres de vídeo…";
+"mainmenu.video.saved_video_filters" = "Filtres de vídeo desats";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Àudio";
+"mainmenu.audio.show_audio_panel" = "Mostra el Tauler de Vídeo";
+"mainmenu.audio.cycle_audio_tracks" = "Cicle de les pistes d'àudio";
+"mainmenu.audio.audio_track" = "Pista d'àudio";
+"mainmenu.audio.load_external_audio" = "Load External Audio…";
+"mainmenu.audio.volume" = "Volum:";
+"mainmenu.audio.volume_plus_5_percent" = "Volum + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volum + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volum - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volum - 1%";
+"mainmenu.audio.mute" = "Silencia";
+"mainmenu.audio.audio_delay" = "Retard de l'àudio:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Retarda àudio + 0.5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Retarda l'àudio + 0.1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Retarda àudio - 0.5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Retarda àudio - 0.1s";
+"mainmenu.audio.reset_audio_delay" = "Reinicia retard d'àudio";
+"mainmenu.audio.audio_device" = "Dispositiu d'àudio";
+"mainmenu.audio.audio_filters" = "Filtres d'àudio…";
+"mainmenu.audio.saved_audio_filters" = "Filtres d'àudio desats";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Subtítols";
+"mainmenu.subtitles.show_subtitles_panel" = "Mostra el panell de subtítols";
+"mainmenu.subtitles.cycle_subtitles" = "Cicle dels subtítols";
+"mainmenu.subtitles.subtitle" = "Subtítols";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Secondary Subtitle";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Carrega subtítols externs…";
+"mainmenu.subtitles.find_online_subtitles" = "Cerca subtítols en línia…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Cerca subtítols en línia a";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Desa els subtítols baixats…";
+"mainmenu.subtitles.encoding" = "Codificació";
+"mainmenu.subtitles.scale_up" = "Augmenta mida";
+"mainmenu.subtitles.scale_down" = "Redueix escala";
+"mainmenu.subtitles.reset_subtitle_scale" = "Reinicia escala dels subtítols";
+"mainmenu.subtitles.subtitle_delay" = "Retard dels subtítols: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Retarda subtítols + 0.5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Retarda subtítols + 0.1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Retarda subtítols - 0.5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Retarda subtítols - 0.1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Reinicia retard dels subtítols";
+"mainmenu.subtitles.font" = "Tipus de lletra...";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Finestra";
+"mainmenu.window.minimize" = "Minimitza";
+"mainmenu.window.zoom" = "Escala";
+"mainmenu.window.custom_touch_bar" = "Personalitza Touch Bar...";
+"mainmenu.window.inspector" = "Inspector";
+"mainmenu.window.log_viewer" = "Visor d'informes";
+"mainmenu.window.bring_all_to_front" = "Porta-ho tot al davant";
+
+// Main Menu: Help
+"mainmenu.help" = "Ajuda";
+"mainmenu.help.iina_help" = "Ajuda d'IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Pàgina web";
 
 "track.audio" = "Àudio";
 "track.none" = "<Cap>";

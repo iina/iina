@@ -290,6 +290,178 @@
 "menu.reload_plugins" = "טען מחדש את כל התוספים";
 "menu.show_plugins_panel" = "הצג פאנל תוספים";
 "menu.hide_plugins_panel" = "הסתר פאנל תוספים";
+"menu.dock_open" = "פתח קובץ…";
+"menu.dock_open_url" = "פתח URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "אודות IINA";
+"mainmenu.iina.check_for_updates" = "חפש עדכונים…";
+"mainmenu.iina.preferences" = "העדפות…";
+"mainmenu.iina.services" = "שירותים";
+"mainmenu.iina.hide_iina" = "הסתר את IINA";
+"mainmenu.iina.hide_others" = "הסתר אחרים";
+"mainmenu.iina.show_all" = "הצג הכול";
+"mainmenu.iina.quit_iina" = "צא מ-IINA";
+
+// Main Menu: File
+"mainmenu.file" = "קובץ";
+"mainmenu.file.open" = "פתח קובץ…";
+"mainmenu.file.open_in_new_window" = "פתח קובץ בחלון חדש…";
+"mainmenu.file.open_url" = "פתח URL…";
+"mainmenu.file.open_url_in_new_window" = "פתח URL בחלון חדש…";
+"mainmenu.file.open_recent" = "נפתח לאחרונה";
+"mainmenu.file.open_recent.clear_menu" = "ניקוי תפריט";
+"mainmenu.file.new_window" = "חלון חדש";
+"mainmenu.file.playback_history" = "היסטוריית השמעה";
+"mainmenu.file.show_current_file_in_finder" = "הצג את הקובץ הנוכחי ב-Finer";
+"mainmenu.file.delete_current_file" = "מחק קובץ נוכחי";
+"mainmenu.file.save_current_playlist" = "שמור את רשימת ההשמעה הנוכחית…";
+"mainmenu.file.close" = "סגור";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "עריכה";
+"mainmenu.edit.undo" = "ביטול";
+"mainmenu.edit.redo" = "ביצוע חוזר";
+"mainmenu.edit.cut" = "חיתוך";
+"mainmenu.edit.copy" = "העתקה";
+"mainmenu.edit.paste" = "הדבק";
+"mainmenu.edit.delete" = "מחיקה";
+"mainmenu.edit.select_all" = "בחר הכל";
+"mainmenu.edit.transformations" = "טרנספורמציות";
+"mainmenu.edit.transformations.make_upper_case" = "הפוך לאותיות גדולות";
+"mainmenu.edit.transformations.make_lower_case" = "הפוך לאותיות קטנות";
+"mainmenu.edit.transformations.capitalize" = "הפוך לאותיות רישיות";
+"mainmenu.edit.speech" = "דיבור";
+"mainmenu.edit.speech.start_speaking" = "התחל הקראה";
+"mainmenu.edit.speech.stop_speaking" = "הפסק הקראה";
+
+// Main Menu: Playback
+"mainmenu.playback" = "השמעה";
+"mainmenu.playback.pause" = "השהה";
+"mainmenu.playback.stop_and_clear_playlists" = "עצור ונקה רשימות השמעה";
+"mainmenu.playback.step_forward_5s" = "דילוג 5 שניות קדימה";
+"mainmenu.playback.next_frame" = "פריים הבא";
+"mainmenu.playback.step_backward_5s" = "חזרה 5 שניות אחורה";
+"mainmenu.playback.previous_frame" = "פריים קודם";
+"mainmenu.playback.jump_to_beginning" = "קפוץ להתחלה";
+"mainmenu.playback.jump_to" = "קפיצה אל…";
+"mainmenu.playback.speed" = "מהירות:";
+"mainmenu.playback.speed_up_to_2x" = "הגבר מהירות ל-x2";
+"mainmenu.playback.speed_up_to_1_1x" = "הגבר מהירות ל-x1.1";
+"mainmenu.playback.speed_down_to_0_5x" = "האט מהירות ל-x0.5";
+"mainmenu.playback.speed_down_to_0_9x" = "האט מהירות ל-x0.9";
+"mainmenu.playback.reset_speed" = "איפוס מהירות";
+"mainmenu.playback.take_a_screenshot" = "צילום מסך";
+"mainmenu.playback.go_to_screenshot_folder" = "פתח את תיקיית צילומי המסך";
+"mainmenu.playback.advanced_screenshot" = "צילום מסך מתקדם…";
+"mainmenu.playback.a_b_loop" = "לולאת א-ב";
+"mainmenu.playback.file_loop" = "חזרה על קובץ";
+"mainmenu.playback.show_playlist_panel" = "הצג פאנל רשימת השמעה";
+"mainmenu.playback.playlist_loop" = "חזרה על רשימת השמעה";
+"mainmenu.playback.playlist" = "רשימת השמעה";
+"mainmenu.playback.next_media" = "מדיה הבאה";
+"mainmenu.playback.previous_media" = "מדיה קודמת";
+"mainmenu.playback.show_chapters_panel" = "הצג פאנל פרקים";
+"mainmenu.playback.chapters" = "פרקים";
+"mainmenu.playback.next_chapter" = "פרק הבא";
+"mainmenu.playback.previous_chapter" = "פרק קודם";
+
+// Main Menu: Video
+"mainmenu.video" = "וידאו";
+"mainmenu.video.show_video_panel" = "הצג פאנל וידאו";
+"mainmenu.video.cycle_video_tracks" = "חזרה על רצועות וידאו";
+"mainmenu.video.video_track" = "רצועת וידאו";
+"mainmenu.video.half_size" = "חצי גודל";
+"mainmenu.video.normal_size" = "גודל רגיל";
+"mainmenu.video.normal_size_retina" = "גודל רגיל (Retina)";
+"mainmenu.video.double_size" = "גודל כפול";
+"mainmenu.video.fit_to_screen" = "התאמה למסך";
+"mainmenu.video.bigger_size" = "גודל גדול יותר";
+"mainmenu.video.smaller_size" = "גודל קטן יותר";
+"mainmenu.video.enter_picture_in_picture" = "היכנס למצב תמונה בתוך תמונה";
+"mainmenu.video.enter_full_screen" = "עבור למסך מלא";
+"mainmenu.video.float_on_top" = "צף מעל שאר החלונות";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "מצב מוזיקה";
+"mainmenu.video.aspect_ratio" = "יחס גובה-רוחב";
+"mainmenu.video.crop" = "חיתוך";
+"mainmenu.video.rotation" = "הטיה";
+"mainmenu.video.flip" = "היפוך";
+"mainmenu.video.flip.horizontal_mirror" = "אופקי (מראה)";
+"mainmenu.video.flip.vertical_flip" = "אנכי (הפוך)";
+"mainmenu.video.deinterlace" = "ביטול שזירה";
+"mainmenu.video.delogo" = "הסרת סימן מים";
+"mainmenu.video.video_filters" = "מסנני וידאו…";
+"mainmenu.video.saved_video_filters" = "מסנני וידאו שמורים";
+
+// Main Menu: Audio
+"mainmenu.audio" = "שמע";
+"mainmenu.audio.show_audio_panel" = "הצג פאנל אודיו";
+"mainmenu.audio.cycle_audio_tracks" = "חזרה על רצועות שמע";
+"mainmenu.audio.audio_track" = "רצועת שמע";
+"mainmenu.audio.load_external_audio" = "טען רצועת שמע חיצונית…";
+"mainmenu.audio.volume" = "עוצמת שמע:";
+"mainmenu.audio.volume_plus_5_percent" = "עוצמת שמע: הוסף 5%";
+"mainmenu.audio.volume_plus_1_percent" = "עוצמת שמע: הוסף 1%";
+"mainmenu.audio.volume_minus_5_percent" = "עוצמת שמע: הפחת 5%";
+"mainmenu.audio.volume_minus_1_percent" = "עוצמת שמע: הפחת 1%";
+"mainmenu.audio.mute" = "השתקה";
+"mainmenu.audio.audio_delay" = "עיכוב שמע:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "עיכוב שמע: הוסף 0.5 שניות";
+"mainmenu.audio.audio_delay_plus_0_1s" = "עיכוב שמע: הוסף 0.1 שניות";
+"mainmenu.audio.audio_delay_minus_0_5s" = "עיכוב שמע: הפחת 0.5 שניות";
+"mainmenu.audio.audio_delay_minus_0_1s" = "עיכוב שמע: הפחת 0.1 שניות";
+"mainmenu.audio.reset_audio_delay" = "אפס עיכוב שמע";
+"mainmenu.audio.audio_device" = "התקן שמע";
+"mainmenu.audio.audio_filters" = "מסנני שמע…";
+"mainmenu.audio.saved_audio_filters" = "מסנני שמע שמורים";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "כתוביות";
+"mainmenu.subtitles.show_subtitles_panel" = "הצג פאנל כתוביות";
+"mainmenu.subtitles.cycle_subtitles" = "חזרה על כתוביות";
+"mainmenu.subtitles.subtitle" = "כתוביות";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "כתוביות משניות";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "טען כתוביות חיצוניות…";
+"mainmenu.subtitles.find_online_subtitles" = "מצא כתוביות מקוונות…";
+"mainmenu.subtitles.find_online_subtitles_from" = "מצא כתוביות מקוונות מ…";
+"mainmenu.subtitles.save_downloaded_subtitle" = "שמור כתוביות שהורדו…";
+"mainmenu.subtitles.encoding" = "קידוד";
+"mainmenu.subtitles.scale_up" = "הגדל קנה מידה";
+"mainmenu.subtitles.scale_down" = "הקטן קנה מידה";
+"mainmenu.subtitles.reset_subtitle_scale" = "אפס את קנה המידה של הכתוביות";
+"mainmenu.subtitles.subtitle_delay" = "עיכוב כתוביות: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "עיכוב כתוביות: הוסף 0.5 שניות";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "עיכוב כתוביות: הוסף 0.1 שניות";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "עיכוב כתוביות: הפחת 0.5 שניות";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "עיכוב כתוביות: הפחת 0.1 שניות";
+"mainmenu.subtitles.reset_subtitle_delay" = "אפס עיכוב כתוביות";
+"mainmenu.subtitles.font" = "גופן…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "חלון";
+"mainmenu.window.minimize" = "מזעור";
+"mainmenu.window.zoom" = "הגדלה";
+"mainmenu.window.custom_touch_bar" = "סרגל מגע מותאם אישית…";
+"mainmenu.window.inspector" = "מפקח";
+"mainmenu.window.log_viewer" = "תצוגת יומן";
+"mainmenu.window.bring_all_to_front" = "הבא הכל לחזית";
+
+// Main Menu: Help
+"mainmenu.help" = "עזרה";
+"mainmenu.help.iina_help" = "ויקי IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "אתר אינטרנט";
 
 "track.audio" = "שמע";
 "track.none" = "<ללא>";

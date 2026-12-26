@@ -19,12 +19,26 @@ fileprivate let NormalMenuItemTag = 0
 /** Tags for "Open File/URL in New Window" when "Always open URL" when "Open file in new windows" is off. Vice versa. */
 fileprivate let AlternativeMenuItemTag = 1
 
+fileprivate let ui = UIHelper(scope: "menu")
 
-@NSApplicationMain
+@main
 class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
   /// The `AppDelegate` singleton object.
   static var shared: AppDelegate { NSApp.delegate as! AppDelegate }
+
+  /// App entry point.
+  static func main() {
+    let app = NSApplication.shared
+    let delegate = autoreleasepool {
+      let delegate = AppDelegate()
+      app.delegate = delegate
+      return delegate
+    }
+    withExtendedLifetime(delegate) {
+      app.run()
+    }
+  }
 
   /** Whether performed some basic initialization, like bind menu items. */
   var isReady = false
@@ -78,12 +92,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   /// Whether the shutdown sequence timed out.
   private var timedOut = false
 
-  @IBOutlet var menuController: MenuController!
+  let menuController = MenuController()
 
-  @IBOutlet weak var dockMenu: NSMenu!
+  lazy var dockMenu: NSMenu = {
+    let menu = NSMenu()
+    menu.addItem(withTitle: ui.localized("dock_open"), action: #selector(openFile(_:)), keyEquivalent: "").target = self
+    menu.addItem(withTitle: ui.localized("dock_open_url"), action: #selector(openURL(_:)), keyEquivalent: "").target = self
+    return menu
+  }()
 
   private func getReady() {
-    menuController.bindMenuItems()
     PlayerCore.loadKeyBindings()
     isReady = true
   }
@@ -170,17 +188,21 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   }
 
   // MARK: - SPUUpdaterDelegate
-  @IBOutlet var updaterController: SPUStandardUpdaterController!
+  @objc private(set) lazy var updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self,
+                                                                               userDriverDelegate: nil)
 
   func feedURLString(for updater: SPUUpdater) -> String? {
     return Preference.bool(for: .receiveBetaUpdate) ? AppData.appcastBetaLink : AppData.appcastLink
   }
 
   // MARK: - App Delegate
-
   func applicationWillFinishLaunching(_ notification: Notification) {
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
+
+    let mainMenu = MainMenuBuilder(appDelegate: self).makeMainMenu()
+    menuController.mainMenu = mainMenu
+    NSApp.mainMenu = mainMenu.menu
 
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)
@@ -416,7 +438,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
     NSApplication.shared.servicesProvider = self
 
-    AppDelegate.shared.menuController?.updatePluginMenu()
+    AppDelegate.shared.menuController.updatePluginMenu()
 
     MemoryUsage.shared.logUsage("after launching finished")
   }

@@ -291,6 +291,178 @@
 "menu.reload_plugins" = "Przeładuj wszystkie wtyczki";
 "menu.show_plugins_panel" = "Pokaż panel wtyczek";
 "menu.hide_plugins_panel" = "Ukryj panel wtyczek";
+"menu.dock_open" = "Otwórz…";
+"menu.dock_open_url" = "Otwórz URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "O IINA";
+"mainmenu.iina.check_for_updates" = "Sprawdź aktualizacje…";
+"mainmenu.iina.preferences" = "Preferencje…";
+"mainmenu.iina.services" = "Usługi";
+"mainmenu.iina.hide_iina" = "Ukryj IINA";
+"mainmenu.iina.hide_others" = "Ukryj pozostałe";
+"mainmenu.iina.show_all" = "Pokaż wszystkie";
+"mainmenu.iina.quit_iina" = "Zakończ IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Plik";
+"mainmenu.file.open" = "Otwórz…";
+"mainmenu.file.open_in_new_window" = "Otwórz w nowym oknie…";
+"mainmenu.file.open_url" = "Otwórz URL…";
+"mainmenu.file.open_url_in_new_window" = "Otwórz URL w nowym oknie…";
+"mainmenu.file.open_recent" = "Otwórz ostatnie";
+"mainmenu.file.open_recent.clear_menu" = "Wyczyść menu";
+"mainmenu.file.new_window" = "Nowe okno";
+"mainmenu.file.playback_history" = "Historia odtwarzania";
+"mainmenu.file.show_current_file_in_finder" = "Pokaż bieżący plik w Finderze";
+"mainmenu.file.delete_current_file" = "Przenieś plik do kosza";
+"mainmenu.file.save_current_playlist" = "Zapisz obecną playlistę…";
+"mainmenu.file.close" = "Zamknij";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Edytuj";
+"mainmenu.edit.undo" = "Cofnij";
+"mainmenu.edit.redo" = "Powtórz";
+"mainmenu.edit.cut" = "Wytnij";
+"mainmenu.edit.copy" = "Kopiuj";
+"mainmenu.edit.paste" = "Wklej";
+"mainmenu.edit.delete" = "Usuń";
+"mainmenu.edit.select_all" = "Zaznacz wszystko";
+"mainmenu.edit.transformations" = "Transformacje";
+"mainmenu.edit.transformations.make_upper_case" = "Zamień na wielkie litery";
+"mainmenu.edit.transformations.make_lower_case" = "Zamień na małe litery";
+"mainmenu.edit.transformations.capitalize" = "Zamień na wielkie litery";
+"mainmenu.edit.speech" = "Mowa";
+"mainmenu.edit.speech.start_speaking" = "Zacznij mówić";
+"mainmenu.edit.speech.stop_speaking" = "Przestań mówić";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Odtwarzaj";
+"mainmenu.playback.pause" = "Pauza";
+"mainmenu.playback.stop_and_clear_playlists" = "Zatrzymaj i wyczyść playlistę";
+"mainmenu.playback.step_forward_5s" = "Przewiń 5s do przodu";
+"mainmenu.playback.next_frame" = "Następna klatka";
+"mainmenu.playback.step_backward_5s" = "Przewiń do tyłu 5s";
+"mainmenu.playback.previous_frame" = "Poprzednia klatka";
+"mainmenu.playback.jump_to_beginning" = "Skocz do początku";
+"mainmenu.playback.jump_to" = "Skocz do…";
+"mainmenu.playback.speed" = "Prędkość:";
+"mainmenu.playback.speed_up_to_2x" = "Prędkość odtwarzania 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Prędkość odtwarzania 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Zwolnij do 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Prędkość odtwarzania 0.9x";
+"mainmenu.playback.reset_speed" = "Normalna prędkość odtwarzania";
+"mainmenu.playback.take_a_screenshot" = "Zrzut ekranu";
+"mainmenu.playback.go_to_screenshot_folder" = "Otwórz folder zrzutów ekranu";
+"mainmenu.playback.advanced_screenshot" = "Zaawansowany zrzut ekranu…";
+"mainmenu.playback.a_b_loop" = "Pętla A-B";
+"mainmenu.playback.file_loop" = "Powtarzaj";
+"mainmenu.playback.show_playlist_panel" = "Panel playlisty";
+"mainmenu.playback.playlist_loop" = "Powtarzanie playlisty";
+"mainmenu.playback.playlist" = "Playlista";
+"mainmenu.playback.next_media" = "Następny plik";
+"mainmenu.playback.previous_media" = "Poprzedni plik";
+"mainmenu.playback.show_chapters_panel" = "Panel rozdziałów";
+"mainmenu.playback.chapters" = "Rozdział";
+"mainmenu.playback.next_chapter" = "Następny rozdział";
+"mainmenu.playback.previous_chapter" = "Poprzedni rozdział";
+
+// Main Menu: Video
+"mainmenu.video" = "Obraz";
+"mainmenu.video.show_video_panel" = "Pokaż panel wideo";
+"mainmenu.video.cycle_video_tracks" = "Wybierz kolejną ścieżkę video";
+"mainmenu.video.video_track" = "Ścieżka video";
+"mainmenu.video.half_size" = "Połowa rozmiaru";
+"mainmenu.video.normal_size" = "Normalny rozmiar";
+"mainmenu.video.normal_size_retina" = "Normalny rozmiar (Retina)";
+"mainmenu.video.double_size" = "Podwójny rozmiar";
+"mainmenu.video.fit_to_screen" = "Dopasuj do ekranu";
+"mainmenu.video.bigger_size" = "Większy rozmiar";
+"mainmenu.video.smaller_size" = "Mniejszy rozmiar";
+"mainmenu.video.enter_picture_in_picture" = "Otwórz Obraz w Obrazie";
+"mainmenu.video.enter_full_screen" = "Pełny ekran";
+"mainmenu.video.float_on_top" = "Przenieś na górę";
+"mainmenu.video.lock_window_aspect_ratio" = "Zablokuj współczynnik proporcji okna";
+"mainmenu.video.live_text" = "Tekst na żywo";
+"mainmenu.video.enter_music_mode" = "Odtwarzacz muzyki";
+"mainmenu.video.aspect_ratio" = "Proporcje obrazu";
+"mainmenu.video.crop" = "Przytnij";
+"mainmenu.video.rotation" = "Rotacja";
+"mainmenu.video.flip" = "Obróć";
+"mainmenu.video.flip.horizontal_mirror" = "W poziomie";
+"mainmenu.video.flip.vertical_flip" = "W pionie";
+"mainmenu.video.deinterlace" = "Usuwanie przeplotu";
+"mainmenu.video.delogo" = "Usunięcie Logo";
+"mainmenu.video.video_filters" = "Filtry video…";
+"mainmenu.video.saved_video_filters" = "Zapisane filtry obrazu";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Dźwięk";
+"mainmenu.audio.show_audio_panel" = "Pokaż panel audio";
+"mainmenu.audio.cycle_audio_tracks" = "Wybierz kolejną ścieżkę audio";
+"mainmenu.audio.audio_track" = "Ścieżka audio";
+"mainmenu.audio.load_external_audio" = "Wczytaj zewnętrzną ścieżkę dźwiękową…";
+"mainmenu.audio.volume" = "Głośność:";
+"mainmenu.audio.volume_plus_5_percent" = "Głośność +5%";
+"mainmenu.audio.volume_plus_1_percent" = "Głośność +1%";
+"mainmenu.audio.volume_minus_5_percent" = "Głośność -5%";
+"mainmenu.audio.volume_minus_1_percent" = "Głośność -1%";
+"mainmenu.audio.mute" = "Wycisz";
+"mainmenu.audio.audio_delay" = "Opóźnienie dźwięku:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Opóźnienie dźwięku +0.5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Opóźnienie dźwięku +0.1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Opóźnienie dźwięku -0.5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Opóźnienie dźwięku -0.1s";
+"mainmenu.audio.reset_audio_delay" = "Zrestartuj opóźnienie dźwięku";
+"mainmenu.audio.audio_device" = "Urządzenie audio";
+"mainmenu.audio.audio_filters" = "Filtry audio…";
+"mainmenu.audio.saved_audio_filters" = "Zapisane filtry audio";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Napisy";
+"mainmenu.subtitles.show_subtitles_panel" = "Pokaż panel napisów";
+"mainmenu.subtitles.cycle_subtitles" = "Kolejne napisy";
+"mainmenu.subtitles.subtitle" = "Napisy";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Dodatkowe napisy";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Wczytaj zewnętrzne napisy…";
+"mainmenu.subtitles.find_online_subtitles" = "Znajdź napisy online…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Znajdź napisy online z";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Zapisz pobrane napisy…";
+"mainmenu.subtitles.encoding" = "Kodowanie";
+"mainmenu.subtitles.scale_up" = "Powiększ";
+"mainmenu.subtitles.scale_down" = "Pomniejsz";
+"mainmenu.subtitles.reset_subtitle_scale" = "Zrestartuj rozmiar napisów";
+"mainmenu.subtitles.subtitle_delay" = "Opóźnienie napisów:";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Opóźnienie napisów +0.5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Opóźnienie napisów +0.1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Opóźnienie napisów -0.5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Opóźnienie napisów -0.1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Zrestartuj opóźnienie napisów";
+"mainmenu.subtitles.font" = "Czcionka…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Okno";
+"mainmenu.window.minimize" = "Minimalizuj";
+"mainmenu.window.zoom" = "Powiększ";
+"mainmenu.window.custom_touch_bar" = "Dostosuj pasek Touch Bar…";
+"mainmenu.window.inspector" = "Inspektor";
+"mainmenu.window.log_viewer" = "Przeglądarka dziennika";
+"mainmenu.window.bring_all_to_front" = "Przenieś wszystkie na przód";
+
+// Main Menu: Help
+"mainmenu.help" = "Pomoc";
+"mainmenu.help.iina_help" = "Dokumentacja / Pomoc";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Najważniejsze zmiany";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Strona internetowa";
 
 "track.audio" = "Dźwięk";
 "track.none" = "<Brak>";

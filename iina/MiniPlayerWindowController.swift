@@ -434,10 +434,12 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
   // MARK: - Window delegate: Size
 
   func windowWillStartLiveResize(_ notification: Notification) {
+    player.suspendStatsOverlay()
     videoView.videoLayer.inLiveResize = true
   }
 
   func windowDidEndLiveResize(_ notification: Notification) {
+    player.resumeStatsOverlay()
     guard player.info.state.active, let window else { return }
     let windowHeight = normalWindowHeight()
     if isPlaylistVisible {

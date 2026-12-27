@@ -2846,6 +2846,36 @@ class PlayerCore: NSObject {
     guard info.state.active else { return }
     syncPosition()
   }
+  
+  private var wasStatsOverlayEnabled = false
+  private var isStatsOverlayDisabled = false
+  private var statsOverlayWorkItem: DispatchWorkItem?
+
+  /// Disables mpv's overlay.
+  func suspendStatsOverlay() {
+    statsOverlayWorkItem?.cancel()
+    statsOverlayWorkItem = nil
+    guard !isStatsOverlayDisabled, info.state.active else { return }
+    wasStatsOverlayEnabled = mpv.getFlag(MPVOption.ProgramBehavior.loadStatsOverlay)
+    guard wasStatsOverlayEnabled else { return }
+    isStatsOverlayDisabled = true
+    mpv.setFlag(MPVOption.ProgramBehavior.loadStatsOverlay, false, level: .verbose)
+  }
+
+  /// Enables mpv's overlay if needed
+  func resumeStatsOverlay() {
+    guard isStatsOverlayDisabled, wasStatsOverlayEnabled, statsOverlayWorkItem == nil else { return }
+    let work = DispatchWorkItem { [weak self] in
+      guard let self else { return }
+      statsOverlayWorkItem = nil
+      // Must not access mpv while it is processing stop and quit commands. The next live resize will load the script.
+      guard info.state.active else { return }
+      isStatsOverlayDisabled = false
+      mpv.setFlag(MPVOption.ProgramBehavior.loadStatsOverlay, true, level: .verbose)
+    }
+    statsOverlayWorkItem = work
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: work)
+  }
 
   // difficult to use option set
   enum SyncUIOption {

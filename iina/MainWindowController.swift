@@ -1813,12 +1813,14 @@ class MainWindowController: PlayerWindowController {
   }
 
   func windowWillStartLiveResize(_ notification: Notification) {
+    player.suspendStatsOverlay()
     videoView.videoLayer.inLiveResize = true
     liveText.clearAnalysis()
   }
 
   // resize framebuffer in videoView after resizing.
   func windowDidEndLiveResize(_ notification: Notification) {
+    player.resumeStatsOverlay()
     // Must not access mpv while it is asynchronously processing stop and quit commands.
     // See comments in windowWillExitFullScreen for details.
     guard player.info.state.active else { return }

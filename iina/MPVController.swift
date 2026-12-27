@@ -592,6 +592,11 @@ class MPVController: NSObject {
       }
     }
 
+    // The overlay introduces hitches when video resizes. Don't load it if not needed.
+    if !PlayerCore.keyBindings.values.contains(where: { $0.rawAction.contains("stats") }) {
+      chkErr(setOptionString(MPVOption.ProgramBehavior.loadStatsOverlay, "no", level: .verbose))
+    }
+
     // Set user defined options.
     if Preference.bool(for: .enableAdvancedSettings) {
       if let userOptions = Preference.value(for: .userOptions) as? [[String]] {

@@ -206,8 +206,9 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
     controlView.padding(.horizontal, .top(.controlTopPadding))
       .size(height: 48)
 
-    let prevBtn = NSButton(image: .nextl, target: self, action: #selector(prevBtnAction))
-    let nextBtn = NSButton(image: .nextr, target: self, action: #selector(nextBtnAction))
+    let config = NSImage.SymbolConfiguration.init(pointSize: .zero,weight: .ultraLight)
+    let prevBtn = NSButton(image: .sf("backward.end.alt.fill", withConfiguration: config)!, target: self, action: #selector(prevBtnAction))
+    let nextBtn = NSButton(image: .sf("forward.end.alt.fill", withConfiguration: config)!, target: self, action: #selector(nextBtnAction))
 
     self.togglePlaylistButton = NSButton(image: .sf("list.bullet.rectangle")!, target: self, action: #selector(togglePlaylist))
     self.toggleAlbumArtButton = NSButton(image: .sf("photo")!, target: self, action: #selector(toggleVideoView))

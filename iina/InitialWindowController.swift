@@ -402,8 +402,6 @@ fileprivate class PlaybackHistoryCellView: NSTableCellView {
     label.padding(.trailing(8))
     label.center(.y)
 
-    labelFadeMask.startPoint = CGPoint(x: 0, y: 0.5)
-    labelFadeMask.endPoint = CGPoint(x: 1, y: 0.5)
     labelFadeMask.colors = [NSColor.black.cgColor, NSColor.clear.cgColor]
 
     actionsView.isHidden = true
@@ -419,9 +417,12 @@ fileprivate class PlaybackHistoryCellView: NSTableCellView {
   override func layout() {
     super.layout()
     guard let label = textField, label.frame.width > 0 else { return }
-    let fadeEnd = actionsView.frame.minX - label.frame.minX
+    let isRTL = userInterfaceLayoutDirection == .rightToLeft
+    let fadeEnd = isRTL ? label.frame.maxX - actionsView.frame.maxX : actionsView.frame.minX - label.frame.minX
     CATransaction.begin()
     CATransaction.setDisableActions(true)
+    labelFadeMask.startPoint = CGPoint(x: isRTL ? 1 : 0, y: 0.5)
+    labelFadeMask.endPoint = CGPoint(x: isRTL ? 0 : 1, y: 0.5)
     labelFadeMask.frame = label.bounds
     labelFadeMask.locations = [fadeEnd - Self.fadeWidth, fadeEnd].map { ($0 / label.frame.width) as NSNumber }
     CATransaction.commit()

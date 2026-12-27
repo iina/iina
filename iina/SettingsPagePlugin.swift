@@ -322,7 +322,7 @@ extension PluginListView: NSTableViewDelegate, NSTableViewDataSource {
 
         updateBtn = NSButton()
         updateBtn.isBordered = false
-        updateBtn.image = .sf("arrow.up.circle")
+        updateBtn.image = .sf("arrowshape.up.circle", "arrow.up.circle")
         updateBtn.contentTintColor = .systemOrange
         updateBtn.isHidden = !PluginListView.pluginHasUpdate[plugin.identifier, default: false]
         updateBtn.target = self

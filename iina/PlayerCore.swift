@@ -1349,7 +1349,7 @@ class PlayerCore: NSObject {
       mpv.setString(MPVOption.Video.videoAspectOverride, aspect)
       info.unsureAspect = aspect
     } else {
-      mpv.setString(MPVOption.Video.videoAspectOverride, "-1")
+      mpv.setString(MPVOption.Video.videoAspectOverride, "no")
       // if not a aspect string, set aspect to default, and also the info string.
       info.unsureAspect = "Default"
     }

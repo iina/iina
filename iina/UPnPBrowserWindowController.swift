@@ -503,12 +503,15 @@ class UPnPBrowserWindowController: NSWindowController {
       tableView.doubleAction = #selector(deviceDoubleClicked)
     }
     
-    // Setup favorites table view (single-click to open)
+    // Setup favorites table view (single-click to open, right-click or Delete to remove)
     if let tableView = favoritesTableView {
       tableView.delegate = self
       tableView.dataSource = self
       tableView.target = self
       tableView.action = #selector(favoriteClicked)
+      let menu = NSMenu()
+      menu.delegate = self
+      tableView.menu = menu
     }
     
     // Setup outline view
@@ -1941,10 +1944,16 @@ extension UPnPBrowserWindowController: NSOutlineViewDataSource, NSOutlineViewDel
 extension UPnPBrowserWindowController: NSMenuDelegate {
   
   func menuNeedsUpdate(_ menu: NSMenu) {
+    if menu === favoritesTableView?.menu {
+      updateFavoritesMenu(menu)
+      return
+    }
+
     guard let outlineView = contentOutlineView else { return }
     let clickedRow = outlineView.clickedRow
     guard clickedRow >= 0 else {
       menu.removeAllItems()
+      appendRemoveCurrentFavoriteItem(to: menu)
       menu.addItem(withTitle: NSLocalizedString("upnp.browser.menu.select_all", comment: "Select All"), action: #selector(selectAllItems(_:)), keyEquivalent: "a")
       menu.addItem(NSMenuItem.separator())
       menu.addItem(withTitle: NSLocalizedString("upnp.browser.menu.expand_all", comment: "Expand All"), action: #selector(expandAll(_:)), keyEquivalent: "")
@@ -2129,11 +2138,63 @@ extension UPnPBrowserWindowController: NSMenuDelegate {
     guard let item = sender.representedObject as? UPnPItem,
           let device = selectedDevice else { return }
     
-    favorites.removeAll { fav in
-      fav.deviceID == device.id && fav.containerID == item.id
-    }
+    removeFavorites(deviceID: device.id, containerID: item.id, title: item.title)
+  }
+
+  /// Right-click or Delete on a row in the favorites list. The favorited folder is not a row
+  /// in the content outline when it is opened as the view root, so this is the direct way to remove it.
+  private func updateFavoritesMenu(_ menu: NSMenu) {
+    menu.removeAllItems()
+    guard let tableView = favoritesTableView else { return }
+    let row = tableView.clickedRow >= 0 ? tableView.clickedRow : tableView.selectedRow
+    guard row >= 0, row < favorites.count else { return }
+
+    let removeItem = NSMenuItem(
+      title: NSLocalizedString("upnp.browser.menu.remove_favorite", comment: "Remove from Favorites"),
+      action: #selector(removeFavoriteFromList(_:)),
+      keyEquivalent: "\u{8}"
+    )
+    removeItem.keyEquivalentModifierMask = []
+    removeItem.target = self
+    removeItem.tag = row
+    menu.addItem(removeItem)
+  }
+
+  @objc private func removeFavoriteFromList(_ sender: NSMenuItem) {
+    let row = sender.tag
+    guard row >= 0, row < favorites.count else { return }
+    let favorite = favorites.remove(at: row)
     saveFavorites()
-    Logger.log("Removed favorite: \(item.title)", subsystem: subsystem)
+    Logger.log("Removed favorite: \(favorite.containerTitle)", subsystem: subsystem)
+  }
+
+  @objc private func removeCurrentContainerFavorite(_ sender: NSMenuItem) {
+    guard let device = selectedDevice else { return }
+    removeFavorites(deviceID: device.id, containerID: currentContainerID, title: currentContainerTitle)
+  }
+
+  /// Offers removal when the open folder is a favorite but is not itself a content row.
+  private func appendRemoveCurrentFavoriteItem(to menu: NSMenu) {
+    guard let device = selectedDevice,
+          favorites.contains(where: { $0.deviceID == device.id && $0.containerID == currentContainerID }) else { return }
+    let item = NSMenuItem(
+      title: NSLocalizedString("upnp.browser.menu.remove_favorite", comment: "Remove from Favorites"),
+      action: #selector(removeCurrentContainerFavorite(_:)),
+      keyEquivalent: ""
+    )
+    item.target = self
+    menu.addItem(item)
+    menu.addItem(NSMenuItem.separator())
+  }
+
+  private func removeFavorites(deviceID: String, containerID: String, title: String) {
+    let previousCount = favorites.count
+    favorites.removeAll { fav in
+      fav.deviceID == deviceID && fav.containerID == containerID
+    }
+    guard favorites.count != previousCount else { return }
+    saveFavorites()
+    Logger.log("Removed favorite: \(title)", subsystem: subsystem)
   }
   
   private func buildPath(for item: UPnPItem) -> String {

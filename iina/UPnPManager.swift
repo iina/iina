@@ -684,6 +684,25 @@ class UPnPManager {
   }
 }
 
+/// MiniDLNA and other servers put their LAN address in `<res>` even when the client connected through another address, such as Tailscale.
+/// Keep the media path, and play it through the host that answered the browse request.
+private func mediaURL(from raw: String, reachedThrough baseURL: URL) -> URL? {
+  let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+  guard let resolved = URL(string: trimmed, relativeTo: baseURL)?.absoluteURL else { return nil }
+  guard URL(string: trimmed)?.host != nil else { return resolved }
+  guard var components = URLComponents(url: resolved, resolvingAgainstBaseURL: false),
+        let endpoint = URLComponents(url: baseURL, resolvingAgainstBaseURL: false),
+        let host = endpoint.host else {
+    return resolved
+  }
+  components.scheme = endpoint.scheme ?? components.scheme
+  components.host = host
+  if let port = endpoint.port {
+    components.port = port
+  }
+  return components.url ?? resolved
+}
+
 private extension String {
   var nonEmpty: String? {
     let trimmed = trimmingCharacters(in: .whitespacesAndNewlines)
@@ -884,12 +903,11 @@ private final class DIDLLiteXMLParserDelegate: NSObject, XMLParserDelegate {
       }
     case "upnp:albumArtURI", "albumArtURI":
       if let artString = value {
-        currentRecord?.albumArtURL = URL(string: artString, relativeTo: baseURL)?.absoluteURL
+        currentRecord?.albumArtURL = mediaURL(from: artString, reachedThrough: baseURL)
       }
     case "res":
-      if let resourceString = value,
-         let url = URL(string: resourceString, relativeTo: baseURL)?.absoluteURL {
-        currentRecord?.resourceURL = url
+      if let resourceString = value {
+        currentRecord?.resourceURL = mediaURL(from: resourceString, reachedThrough: baseURL)
       }
     default:
       break

@@ -269,14 +269,22 @@ extension NSRect {
                   height: newSize.height)
   }
 
-  // This function preserves the size of the new rect with the old rect
-  func areaPreservingResized(newWidth width: CGFloat, height: CGFloat) -> NSRect {
+  /// Return the rect size after resizing; extend/shrink the left edge if `fromLeft` is true.
+  func horizontallyResized(by delta: CGFloat, fromLeft: Bool) -> NSRect {
+    return NSRect(x: fromLeft ? origin.x - delta : origin.x,
+                  y: origin.y,
+                  width: size.width + delta,
+                  height: size.height)
+  }
+
+  /// Resize to a target rect's aspect ratio but preserve the current area.
+  func areaPreservingResized(newWidth width: CGFloat, height: CGFloat, minSize: NSSize) -> NSRect {
     let targetAspectRatio = width / height
     let currentArea = size.width * size.height
 
     let newWidth = sqrt(currentArea * targetAspectRatio)
     let size = NSSize(width: newWidth, height:  currentArea / newWidth)
-      .satisfyMinSizeWithSameAspectRatio(AppData.mainWindowMinSize)
+      .satisfyMinSizeWithSameAspectRatio(minSize)
 
     return NSRect(
       x: midX - size.width / 2,
@@ -470,6 +478,14 @@ extension NSColor {
     rgb.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
     
     return "\(red)/\(green)/\(blue)/\(alpha)"
+  }
+
+  var hexString: String {
+    guard let rgb = usingColorSpace(.sRGB) else { return "#000000" }
+    let r = Int((rgb.redComponent * 255).rounded())
+    let g = Int((rgb.greenComponent * 255).rounded())
+    let b = Int((rgb.blueComponent * 255).rounded())
+    return String(format: "#%02X%02X%02X", r, g, b)
   }
 
   convenience init?(mpvColorString str: String) {
@@ -833,16 +849,6 @@ extension NSAppearance {
 }
 
 extension NSScreen {
-
-  /// Height of the camera housing on this screen if this screen has an embedded camera.
-  var cameraHousingHeight: CGFloat? {
-    if #available(macOS 12.0, *) {
-      return safeAreaInsets.top == 0.0 ? nil : safeAreaInsets.top
-    } else {
-      return nil
-    }
-  }
-
   /// [CGDirectDisplayID](https://developer.apple.com/documentation/CoreGraphics/CGDirectDisplayID) of the
   /// display associated with the screen.
   var displayId: CGDirectDisplayID? {

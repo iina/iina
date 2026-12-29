@@ -151,7 +151,6 @@ class FilterWindowController: NSWindowController, NSWindowDelegate {
 
   private func syncSavedFilter() {
     Preference.set(savedFilters.map { $0.toDict() }, for: filterType == MPVProperty.af ? .savedAudioFilters : .savedVideoFilters)
-    AppDelegate.shared.menuController?.updateSavedFilters(forType: filterType, from: savedFilters)
     UserDefaults.standard.synchronize()
   }
 
@@ -555,7 +554,7 @@ class NewFilterSheetViewController: NSViewController, NSTableViewDelegate, NSTab
 
 }
 
-/* For preventing crash due to to adding filter with no name */
+/* For preventing crash due to adding filter with no name */
 extension NewFilterSheetViewController: NSTextFieldDelegate {
   func controlTextDidChange(_ obj: Notification) {
     if let textField = obj.object as? NSTextField {

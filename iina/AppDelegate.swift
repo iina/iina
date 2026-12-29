@@ -19,12 +19,26 @@ fileprivate let NormalMenuItemTag = 0
 /** Tags for "Open File/URL in New Window" when "Always open URL" when "Open file in new windows" is off. Vice versa. */
 fileprivate let AlternativeMenuItemTag = 1
 
+fileprivate let ui = UIHelper(scope: "menu")
 
-@NSApplicationMain
+@main
 class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
   /// The `AppDelegate` singleton object.
   static var shared: AppDelegate { NSApp.delegate as! AppDelegate }
+
+  /// App entry point.
+  static func main() {
+    let app = NSApplication.shared
+    let delegate = autoreleasepool {
+      let delegate = AppDelegate()
+      app.delegate = delegate
+      return delegate
+    }
+    withExtendedLifetime(delegate) {
+      app.run()
+    }
+  }
 
   /** Whether performed some basic initialization, like bind menu items. */
   var isReady = false
@@ -76,35 +90,19 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     return w
   }()
 
-  lazy var preferenceWindowController: PreferenceWindowController = {
-    var list: [NSViewController & PreferenceWindowEmbeddable] = [
-      PrefGeneralViewController(),
-      PrefUIViewController(),
-      PrefCodecViewController(),
-      PrefSubViewController(),
-      PrefNetworkViewController(),
-      PrefControlViewController(),
-      PrefKeyBindingViewController(),
-      PrefAdvancedViewController(),
-      // PrefPluginViewController(),
-      PrefUtilsViewController(),
-    ]
-
-    if IINA_ENABLE_PLUGIN_SYSTEM {
-      list.insert(PrefPluginViewController(), at: 8)
-    }
-    return PreferenceWindowController(viewControllers: list)
-  }()
-
   /// Whether the shutdown sequence timed out.
   private var timedOut = false
 
-  @IBOutlet var menuController: MenuController!
+  let menuController = MenuController()
 
-  @IBOutlet weak var dockMenu: NSMenu!
+  lazy var dockMenu: NSMenu = {
+    let menu = NSMenu()
+    menu.addItem(withTitle: ui.localized("dock_open"), action: #selector(openFile(_:)), keyEquivalent: "").target = self
+    menu.addItem(withTitle: ui.localized("dock_open_url"), action: #selector(openURL(_:)), keyEquivalent: "").target = self
+    return menu
+  }()
 
   private func getReady() {
-    menuController.bindMenuItems()
     PlayerCore.loadKeyBindings()
     isReady = true
   }
@@ -176,7 +174,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     if thermalState != .nominal {
       Logger.log("Thermal state: \(thermalState)")
     }
-    if #available(macOS 12, *), ProcessInfo.processInfo.isLowPowerModeEnabled {
+    if ProcessInfo.processInfo.isLowPowerModeEnabled {
       Logger.log("Low Power Mode is active")
     }
   }
@@ -191,17 +189,21 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   }
 
   // MARK: - SPUUpdaterDelegate
-  @IBOutlet var updaterController: SPUStandardUpdaterController!
+  @objc private(set) lazy var updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self,
+                                                                               userDriverDelegate: nil)
 
   func feedURLString(for updater: SPUUpdater) -> String? {
     return Preference.bool(for: .receiveBetaUpdate) ? AppData.appcastBetaLink : AppData.appcastLink
   }
 
   // MARK: - App Delegate
-
   func applicationWillFinishLaunching(_ notification: Notification) {
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
+
+    let mainMenu = MainMenuBuilder(appDelegate: self).makeMainMenu()
+    menuController.mainMenu = mainMenu
+    NSApp.mainMenu = mainMenu.menu
 
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)
@@ -437,7 +439,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
     NSApplication.shared.servicesProvider = self
 
-    AppDelegate.shared.menuController?.updatePluginMenu()
+    AppDelegate.shared.menuController.updatePluginMenu()
 
     MemoryUsage.shared.logUsage("after launching finished")
   }
@@ -458,7 +460,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
       let window = PlayerCore.first.initialWindow!
       window.showWindow(nil)
       if checkingForUpdatedData {
-        window.loadLastPlaybackInfo()
         window.reloadData()
       }
     case .openPanel:
@@ -651,7 +652,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
       }
       // If still logged in to subtitle providers then continue waiting.
       guard !OnlineSubtitle.loggedIn else { return }
-      // If still still saving playback history then continue waiting.
+      // If still saving playback history then continue waiting.
       guard HistoryController.shared.tasksOutstanding == 0 else { return }
       // All players have shutdown. No longer logged into an online subtitles provider and saving of
       // playback history has finished.
@@ -778,11 +779,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
     // if installing a plugin package
     if let pluginPackageURL = urls.first(where: { $0.pathExtension == "iinaplgz" }) {
-      if Preference.enableNewSettings {
-        SettingsWindow.default.installPlugin(localPackageURL: pluginPackageURL)
-      } else {
-        preferenceWindowController.performAction(.installPlugin(url: pluginPackageURL))
-      }
+      SettingsWindow.default.installPlugin(localPackageURL: pluginPackageURL)
       return
     }
 
@@ -803,7 +800,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   /// This is about conformance to [NSSecureCoding](https://developer.apple.com/documentation/foundation/nssecurecoding)
   /// which protects against object substitution attacks. If an application does not implement this method then a warning will be emitted
   /// reporting secure coding is not enabled for restorable state.
-  @available(macOS 12.0, *)
   @MainActor func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { true }
 
   // MARK: - Accept dropped string and URL
@@ -873,7 +869,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     
     if parsed.scheme != "iina" {
       // try to open the URL directly
-      PlayerCore.activeOrNewForMenuAction(isAlternative: false).openURLString(url)
+      PlayerCore.activeOrNew.openURLString(url)
       return
     }
     
@@ -896,7 +892,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
       if let newWindowValue = queryDict["new_window"], newWindowValue == "1" {
         player = PlayerCore.newPlayerCore
       } else {
-        player = PlayerCore.activeOrNewForMenuAction(isAlternative: false)
+        player = PlayerCore.activeOrNew
       }
 
       // enqueue
@@ -952,7 +948,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
           noteNewRecentDocumentURL(url)
         }
       }
-      if PlayerCore.openURLs(panel.urls) == 0 {
+      let isAlternative = (sender as? NSMenuItem)?.tag == AlternativeMenuItemTag
+      if PlayerCore.openURLs(panel.urls, invertOpenInNewWindow: isAlternative) == 0 {
         Utility.showAlert("nothing_to_open")
       }
     }
@@ -983,20 +980,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   }
 
   @IBAction func showPreferences(_ sender: AnyObject) {
-    if Preference.enableNewSettings {
-      SettingsWindow.default.show()
-    } else {
-      preferenceWindowController.showWindow(self)
-    }
+    SettingsWindow.default.show()
   }
 
   @objc func showPluginPreferences(_ sender: NSMenuItem) {
-    if Preference.enableNewSettings {
-      SettingsWindow.default.show()
-      SettingsWindow.default.navigateTo(page: "plugin")
-    } else {
-      preferenceWindowController.openPreferenceView(withNibName: "PrefPluginViewController")
-    }
+    SettingsWindow.default.show()
+    SettingsWindow.default.navigateTo(page: "plugin")
   }
 
   @IBAction func showVideoFilterWindow(_ sender: AnyObject) {
@@ -1078,10 +1067,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     }
   }
   
-  @objc func toggleNewSettings(_ sender: AnyObject) {
-    Preference.enableNewSettings = !Preference.enableNewSettings
-  }
-
   /// Dump contents of all player cores to a txt file. Strictly for debugging. No localization needed.
   @IBAction func dumpDebugInfo(_ sender: AnyObject) {
     struct FileStream: TextOutputStream {
@@ -1566,7 +1551,7 @@ class RemoteCommandController {
       // the FORWARD and REWIND media keys. The preferredIntervals values are set based on the mpv
       // commands assigned to those keys. The Now Playing module may display the interval in the
       // seek backward and seek forward buttons causing the value displayed in the Now Playing
-      // module buttons to to be out of date. Merely updating the preferredIntervals values is
+      // module buttons to be out of date. Merely updating the preferredIntervals values is
       // insufficient to get the Now Playing module to update its buttons. Support for media keys
       // and remote commands must be disabled and then re-enabled.
       log("Restarting support for remote commands due to changes to key bindings")

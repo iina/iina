@@ -31,6 +31,7 @@ class SidebarLayoutPane: SidebarScrollView {
   init(player: PlayerCore) {
     self.player = player
     super.init(frame: .zero)
+    verticalScroller?.controlSize = .mini
 
     let stack = ui.vStack(spacing: .sidebarStackViewSpacing)
 
@@ -144,7 +145,8 @@ class SidebarLayoutPane: SidebarScrollView {
     }
 
     documentView!.addSubview(stack)
-    stack.padding(.horizontal(.sidebarMargin), .vertical(4))
+    stack.padding(.horizontal(.sidebarMargin), from: self)
+    stack.padding(.vertical(4))
   }
   
   @MainActor required init?(coder: NSCoder) {
@@ -308,7 +310,7 @@ fileprivate class SideBarButton: NSView {
 }
 
 
-fileprivate class OSCLayoutSelector: NSBox {
+class OSCLayoutSelector: NSBox {
   class Item: NSBox {
     let position: Preference.OSCPosition
 
@@ -367,7 +369,7 @@ fileprivate class OSCLayoutSelector: NSBox {
   private func createView(_ position: Preference.OSCPosition) -> Item {
     let content = ui.vStack(
       align: .centerX,
-      ui.image("osc.\(position.description)", width: 40, height: 28, scaleUp: true),
+      ui.image("osc.\(position.description)", width: 32, scaleUp: true),
       ui.label(NSLocalizedString("osc_pos.\(position.description)", comment: ""), isSmall: true)
     )
     content.distribution = .fillEqually

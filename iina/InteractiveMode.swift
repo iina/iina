@@ -67,8 +67,10 @@ class InteractiveModeController: NSObject {
   }
 
   func enter(mode: Mode, selectWholeVideoByDefault: Bool = false) {
-    guard let window = mainWindow.window else { return }
     let player = mainWindow.player
+    // Sidebar dismissal can finish after another mode change or the window closing.
+    guard !isActive, !player.isInMiniPlayer, player.info.state.loaded,
+          let window = mainWindow.window else { return }
 
     let (ow, oh) = player.originalVideoSize
     guard ow != 0 && oh != 0 else {

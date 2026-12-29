@@ -9,11 +9,6 @@
 fileprivate let PrefixMinLength = 7
 fileprivate let FilenameMinLength = 12
 
-fileprivate let MenuItemTagCut = 601
-fileprivate let MenuItemTagCopy = 602
-fileprivate let MenuItemTagPaste = 603
-fileprivate let MenuItemTagDelete = 604
-
 
 fileprivate let ui = UIHelper.shared
 
@@ -303,8 +298,8 @@ class SidebarPlaylistPane: NSView, SidebarPane {
     if #available(macOS 14.0, *) {
       menu.addItem(.sectionHeader(title: NSLocalizedString("playlist.sorting.header", comment: "Sorting")))
     }
-    menu.addItem(withTitle: NSLocalizedString("playlist.sorting.filename_ascending", comment: "Filename Ascending"), action: #selector(sortPathAscending), keyEquivalent: "")
-    menu.addItem(withTitle: NSLocalizedString("playlist.sorting.filename_descending", comment: "Filename Descending"), action: #selector(sortPathDesecnding), keyEquivalent: "")
+    menu.addItem(withTitle: NSLocalizedString("playlist.sorting.filename_ascending", comment: "Filename Ascending"), action: #selector(sortNameAscending), keyEquivalent: "")
+    menu.addItem(withTitle: NSLocalizedString("playlist.sorting.filename_descending", comment: "Filename Descending"), action: #selector(sortNameDesecnding), keyEquivalent: "")
     menu.addItem(withTitle: NSLocalizedString("playlist.sorting.path_ascending", comment: "File Path Ascending"), action: #selector(sortPathAscending), keyEquivalent: "")
     menu.addItem(withTitle: NSLocalizedString("playlist.sorting.path_descending", comment: "File Path Descending"), action: #selector(sortPathDesecnding), keyEquivalent: "")
     NSMenu.popUpContextMenu(menu, with: NSApplication.shared.currentEvent!, for: sender)
@@ -318,8 +313,7 @@ class SidebarPlaylistPane: NSView, SidebarPane {
   private func sortName(ascending: Bool) {
     var playlist = player.info.playlist
     playlist.sort(by: {
-      let results = $0.filenameForDisplay < $1.filenameForDisplay
-      return ascending ? results : !results
+      ascending ? $0.filenameForDisplay < $1.filenameForDisplay : $0.filenameForDisplay > $1.filenameForDisplay
     })
     player.playlistReorder(newPlaylist: playlist)
   }
@@ -327,8 +321,7 @@ class SidebarPlaylistPane: NSView, SidebarPane {
   private func sortPath(ascending: Bool) {
     var playlist = player.info.playlist
     playlist.sort(by: {
-      let results = $0.filename < $1.filename
-      return ascending ? results : !results
+      ascending ? $0.filename < $1.filename : $0.filename > $1.filename
     })
     player.playlistReorder(newPlaylist: playlist)
   }
@@ -481,10 +474,10 @@ extension SidebarPlaylistPane: NSTableViewDelegate, NSTableViewDataSource {
 
 extension SidebarPlaylistPane: NSMenuDelegate, NSMenuItemValidation {
   func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-    switch menuItem.tag {
-    case MenuItemTagCut, MenuItemTagCopy, MenuItemTagDelete:
+    switch menuItem.action {
+    case #selector(cut(_:)), #selector(copy(_:)), #selector(delete(_:)):
       return tableView.selectedRow != -1
-    case MenuItemTagPaste:
+    case #selector(paste(_:)):
       return NSPasteboard.general.types?.contains(.nsFilenames) ?? false
     default:
       return menuItem.isEnabled
@@ -592,7 +585,7 @@ extension SidebarPlaylistPane: NSMenuDelegate, NSMenuItemValidation {
     let fileURL = URL(fileURLWithPath: filename).deletingLastPathComponent()
     Utility.quickMultipleOpenPanel(title: NSLocalizedString("alert.choose_media_file.title", comment: "Choose Media File"), dir: fileURL, canChooseDir: true) { subURLs in
       for subURL in subURLs {
-        guard Utility.supportedFileExt[.sub]!.contains(subURL.pathExtension.lowercased()) else { return }
+        guard Utility.supportedFileExt[.sub]!.contains(subURL.pathExtension.lowercased()) else { continue }
         self.player.info.$matchedSubs.withLock { $0[filename, default: []].append(subURL) }
       }
       self.tableView.reloadData(forRowIndexes: selectedRows, columnIndexes: IndexSet(integersIn: 0...1))

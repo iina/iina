@@ -9,8 +9,6 @@
 
 "general.on" = "Uključeno";
 "general.off" = "Isključeno";
-"general.login" = "Prijava";
-"general.logout" = "Odjava";
 "general.ok" = "U redu";
 "general.cancel" = "Odustani";
 "general.done" = "Gotovo";
@@ -24,20 +22,94 @@
 "input.value_is_empty" = "Vrijednost ne smije biti prazna.";
 "input.already_exists" = "Vrijednosti već postoji.";
 
+// About Window
+"about.title" = "O programu";
+"about.license" = "Licenca";
+"about.contributors" = "Suradnici";
+"about.credits" = "Zasluge";
+"about.crowdin" = "IINA se prevodi na platformi Crowdin.";
+
 // Guide Window
 "guide.highlights" = "Istaknuto";
 "guide.basic_settings" = "Osnovne postavke";
 "guide.faq" = "Često postavljena pitanja";
 
 // Initial Window
-"initial.announcement" = "Koristite %@ verziju IINA programa";
+"initial.announcement" = "Koristiš beta verziju programa IINA";
 "initial.beta.desc" = "Ako se želiš vratiti na stariju verziju izdanja, odznači opciju „Primaj aktualiziranja za beta verzije” u Postavke > Općenito i instaliraj stabilno izdanje s naše <a href=\"https://iina.io\">službene web stranice</a>.";
 "initial.nightly.desc" = "Ne preporučujemo noćna izdanja za svakodnevnu upotrebu. Noćne izgradnje trenutačno ne podržavaju automatsko aktualiziranje. Preuzmi novije izgradnje s naše <a href=\"https://nightly.iina.io\">web stranice noćnih izdanja</a>.";
 "initial.debug.desc" = "Izdanja za otklanjanje grešaka obično nisu optimizirane za performanse, stoga se ne preporučuje njihova svakodnevna upotreba. Izdanja za otklanjanje grešaka ne podržavaju automatsko aktualiziranje.";
 "initial.bug_report" = "Prijavi na stranici <a href=\"https://github.com/iina/iina/issues\">GitHub issues</a>.";
+"initial.rollback" = "Odznači opciju „primaj beta verzije” u Postavke > Opće i instaliraj stabilno izdanje s naše <a href=\"https://iina.io\">službene web-stranice</a>.";
+"initial.open_url" = "Otvori URL …";
+"initial.found_bug" = "Pronašao/la si grešku?";
+"initial.resume" = "Nastavi";
+"initial.open" = "Otvori …";
+"initial.want_to_rollback" = "Želiš se vratiti na raniju verziju?";
 
 // Inspector Window
 "inspector.error" = "Greška";
+"inspector.window_title" = "Inspektor";
+"inspector.tab_general" = "Općenito";
+"inspector.tab_tracks" = "Trake";
+"inspector.tab_file" = "Datoteka";
+"inspector.tab_status" = "Stanje";
+"inspector.segment_general" = "Općenito";
+"inspector.segment_tracks" = "Trake";
+"inspector.segment_file" = "Datoteka";
+"inspector.segment_status" = "Stanje";
+"inspector.video_section" = "VIDEO";
+"inspector.video_format" = "Format";
+"inspector.video_codec" = "Kodek";
+"inspector.video_hw_decoder" = "HW dekoder";
+"inspector.video_primaries" = "Primarne boje";
+"inspector.video_colorspace" = "Prostor boja";
+"inspector.video_pixel_format" = "Format piksela";
+"inspector.video_driver" = "Pogon";
+"inspector.video_size" = "Veličina";
+"inspector.video_bitrate" = "Bitova brzina";
+"inspector.video_fps" = "Broj kadrova u sekundi";
+"inspector.audio_section" = "ZVUK";
+"inspector.audio_format" = "Format";
+"inspector.audio_codec" = "Kodek";
+"inspector.audio_driver" = "Pogon";
+"inspector.audio_channels" = "Kanali";
+"inspector.audio_bitrate" = "Bitova brzina";
+"inspector.audio_sample_rate" = "Uzorkovna brzina";
+"inspector.track_label" = "Traka";
+"inspector.track_id" = "Identifikacija";
+"inspector.track_properties" = "Svojstva";
+"inspector.track_default" = "Standardno";
+"inspector.track_forced" = "Prisiljeno";
+"inspector.track_selected" = "Odabrano";
+"inspector.track_external" = "Externi";
+"inspector.track_source_id" = "Identifikacija izvora";
+"inspector.track_title" = "Naslov";
+"inspector.track_language" = "Jezik";
+"inspector.track_file_path" = "Putanja datoteke";
+"inspector.track_codec" = "Kodek";
+"inspector.track_decoder" = "Dekoder";
+"inspector.track_fps" = "Broj kadrova u sekundi";
+"inspector.track_channels" = "Kanali";
+"inspector.track_sample_rate" = "Uzorkovna brzina";
+"inspector.file_path" = "Putanja datoteke";
+"inspector.file_title" = "Naslov";
+"inspector.file_comment" = "Komentar";
+"inspector.file_size" = "Veličina";
+"inspector.file_format" = "Format";
+"inspector.file_duration" = "Trajanje";
+"inspector.file_chapters" = "Poglavlja";
+"inspector.file_editions" = "Izdanja";
+"inspector.status_avsync_diff" = "A/V razlika u sinkronizaciji";
+"inspector.status_total_avsync" = "Ukupna A/V syncronizacija";
+"inspector.status_dropped_frames" = "Broj ispuštenih okvira";
+"inspector.status_mistimed_frames" = "Neproporcionalni okviri";
+"inspector.status_display_fps" = "Prikaži broj kadrova u sekundi";
+"inspector.status_estimated_output_fps" = "Približni broj kadrova u sekundi rezultata";
+"inspector.status_estimated_display_fps" = "Približni broj prikazanih kadrova u sekundi";
+"inspector.status_watch" = "Gledaj";
+"inspector.watch_column_name" = "Ime";
+"inspector.watch_column_value" = "Vrijednost";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Učitavanje u međuspremnik … %d %%";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "Kašnjenje sekundarnih titlova: %@s ranije";
 "osd.sub_second_hidden" = "Sekundardni titlovi skriveni";
 "osd.sub_second_pos" = "Položaj sekundardnih titlova: %@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
 "osd.sub_second_visible" = "Sekundardni titlovi vidljivi";
 "osd.mute" = "Isključi zvuk";
 "osd.unmute" = "Uključi zvuk";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "Ponavljanje datoteke";
 "osd.playlist_loop" = "Ponavljanje playliste";
 "osd.no_loop" = "Isključi ponavljanje";
+"osd.screenshot.reveal" = "PRIKAŽI";
+"osd.screenshot.edit" = "UREDI";
+"osd.screenshot.delete" = "IZBRIŠI";
+"osd.sub_choose.prompt" = "Pritisni za biranje titlova za preuzimanje:";
+"osd.sub_choose.cancel" = "OTKAŽI";
+"osd.sub_choose.download" = "PREUZMI";
 
 "preference.title" = "Postavke";
 "preference.general" = "Opće";
 "preference.ui" = "Sučelje";
-"preference.video_audio" = "Video i audio";
-"preference.subtitle" = "Titl";
 "preference.network" = "Mreža";
 "preference.control" = "Upravljanje";
 "preference.keybindings" = "Tipkovni prečaci";
@@ -162,29 +239,6 @@
 "preference.plugins" = "Dodaci";
 "preference.utilities" = "Uslužni programi";
 "preference.scripts" = "Skripta";
-"preference.not_logged_in" = "Nisi prijavljen/prijavljena";
-"preference.logged_in_as" = "Prijavljen/Prijavljena si kao %@";
-"preference.system_media_control" = "Koristi sustavsko upravljanje medijima";
-
-"preference.key_binding_hint_1" = "Za uređivanje tipkovnih prečaca u trenutčnoj datoteci  konfiguracije, najprije klikni gumb „Dupliciraj …” za stvaranje kopije.";
-"preference.key_binding_hint_2" = "Za uređivanje odgovarajućeg tipkovnog prečaca klikni dvaput na desnoj strani retka.";
-
-"preference.enable_adv_settings" = "Aktiviraj napredne postavke";
-
-"preference.sub_override_level.no" = "no";
-"preference.sub_override_level.force" = "prisili";
-"preference.sub_override_level.scale" = "scale";
-"preference.sub_override_level.strip" = "strip";
-"preference.sub_override_level.yes" = "da";
-
-"preference.sub_override_level.descriptive_text.no" = "Prikaži titlove kako je određeno skriptama za titlove, bez nadjačavanja.";
-"preference.sub_override_level.descriptive_text.force" = "Primijeni sve stilove titlova.";
-"preference.sub_override_level.descriptive_text.scale" = "Uz postavke stila u ovom odjeljku primijeni i postavku skaliranja.";
-"preference.sub_override_level.descriptive_text.strip" = "Radikalno ukloni sve ASS oznake i stilove iz titlova.";
-"preference.sub_override_level.descriptive_text.yes" = "Primijeni sve postavke stila u ovom odjeljku.";
-
-"preference.ytdl_plugin_not_installed" = "Instaliraj dodatak Online Media u „Dodaci > Instaliraj s GitHuba” i uživaj u naprednim funkcijama kao što su preuzimanje videa i automatska aktualiziranja za yt-dlp.";
-"preference.ytdl_plugin_installed" = "Ugrađena podrška za youtube-dl je isključena budući da si instalirao/la Online Media dodatak.";
 
 "menu.volume" = "Glasnoća: %@";
 "menu.volume_muted" = "Glasnoća: %@ (Isključen zvuk)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "Prekini cjeloekranski prikaz";
 "menu.pip" = "Pokreni sliku u slici";
 "menu.exit_pip" = "Prekini sliku u slici";
+"pip.playing_in_pip" = "Video se reproducira u modusu slika-u-slici";
 "menu.mini_player" = "Pokreni glazbeni modus";
 "menu.exit_mini_player" = "Napusti glazbeni modus";
 "menu.pause" = "Zaustavi";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "Ponovo učitavaj sve dodatke";
 "menu.show_plugins_panel" = "Prikaži ploču dodataka";
 "menu.hide_plugins_panel" = "Sakrij ploču dodataka";
+"menu.dock_open" = "Otvori …";
+"menu.dock_open_url" = "Otvori URL …";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "O IINA";
+"mainmenu.iina.check_for_updates" = "Traži nove verzije …";
+"mainmenu.iina.preferences" = "Osobne postavke …";
+"mainmenu.iina.services" = "Usluge";
+"mainmenu.iina.hide_iina" = "Sakrij IINA";
+"mainmenu.iina.hide_others" = "Sakrij ostale";
+"mainmenu.iina.show_all" = "Prikaži sve";
+"mainmenu.iina.quit_iina" = "Zatvori IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Datoteka";
+"mainmenu.file.open" = "Otvori …";
+"mainmenu.file.open_in_new_window" = "Otvori u novom prozoru …";
+"mainmenu.file.open_url" = "Otvori URL …";
+"mainmenu.file.open_url_in_new_window" = "Otvori URL u novom prozoru …";
+"mainmenu.file.open_recent" = "Otvori nedavne";
+"mainmenu.file.open_recent.clear_menu" = "Izbriši izbornik";
+"mainmenu.file.new_window" = "Novi prozor";
+"mainmenu.file.playback_history" = "Povijest reprodukcija";
+"mainmenu.file.show_current_file_in_finder" = "Prikaži trenutačnu datoteku u Finderu";
+"mainmenu.file.delete_current_file" = "Izbriši trenutačnu datoteku";
+"mainmenu.file.save_current_playlist" = "Spremi trenutačnu playlistu …";
+"mainmenu.file.close" = "Zatvori";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Uredi";
+"mainmenu.edit.undo" = "Poništi";
+"mainmenu.edit.redo" = "Ponovi";
+"mainmenu.edit.cut" = "Izreži";
+"mainmenu.edit.copy" = "Kopiraj";
+"mainmenu.edit.paste" = "Zalijepi";
+"mainmenu.edit.delete" = "Izbriši";
+"mainmenu.edit.select_all" = "Odaberi sve";
+"mainmenu.edit.transformations" = "Transformacije";
+"mainmenu.edit.transformations.make_upper_case" = "Pretvori u velika slova";
+"mainmenu.edit.transformations.make_lower_case" = "Pretvori u mala slova";
+"mainmenu.edit.transformations.capitalize" = "Velika slova";
+"mainmenu.edit.speech" = "Govor";
+"mainmenu.edit.speech.start_speaking" = "Započni govor";
+"mainmenu.edit.speech.stop_speaking" = "Prekini govor";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Reprodukcija";
+"mainmenu.playback.pause" = "Zaustavi";
+"mainmenu.playback.stop_and_clear_playlists" = "Prekini i izbriši playlistu";
+"mainmenu.playback.step_forward_5s" = "Korak naprijed 5 s";
+"mainmenu.playback.next_frame" = "Sljedeći kadar";
+"mainmenu.playback.step_backward_5s" = "Korak natrag 5 s";
+"mainmenu.playback.previous_frame" = "Prethodni kadar";
+"mainmenu.playback.jump_to_beginning" = "Idi na početak";
+"mainmenu.playback.jump_to" = "Skoči na …";
+"mainmenu.playback.speed" = "Brzina:";
+"mainmenu.playback.speed_up_to_2x" = "Ubrzaj za 2 ×";
+"mainmenu.playback.speed_up_to_1_1x" = "Ubrzaj za 1,1 ×";
+"mainmenu.playback.speed_down_to_0_5x" = "Uspori za 0,5 ×";
+"mainmenu.playback.speed_down_to_0_9x" = "Uspori za 0,9 ×";
+"mainmenu.playback.reset_speed" = "Resetiraj brzinu";
+"mainmenu.playback.take_a_screenshot" = "Snimi snimku ekrana";
+"mainmenu.playback.go_to_screenshot_folder" = "Otvori mapu sa snimkama ekrana";
+"mainmenu.playback.advanced_screenshot" = "Napredna snimka ekrana …";
+"mainmenu.playback.a_b_loop" = "A-B ponavljanje";
+"mainmenu.playback.file_loop" = "Ponavljanje datoteke";
+"mainmenu.playback.show_playlist_panel" = "Prikaži ploču playliste";
+"mainmenu.playback.playlist_loop" = "Ponavljanje playliste";
+"mainmenu.playback.playlist" = "Playlista";
+"mainmenu.playback.next_media" = "Sljedeći medij";
+"mainmenu.playback.previous_media" = "Prethodni medij";
+"mainmenu.playback.show_chapters_panel" = "Prikaži ploču poglavlja";
+"mainmenu.playback.chapters" = "Poglavlja";
+"mainmenu.playback.next_chapter" = "Sljedeće poglavlje";
+"mainmenu.playback.previous_chapter" = "Prethodno poglavlje";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Prikaži ploču videa";
+"mainmenu.video.cycle_video_tracks" = "Prolistaj video trake";
+"mainmenu.video.video_track" = "Video traka";
+"mainmenu.video.half_size" = "Pola veličine";
+"mainmenu.video.normal_size" = "Normalna veličina";
+"mainmenu.video.normal_size_retina" = "Normalna veličina (Retina)";
+"mainmenu.video.double_size" = "Dvostruka veličina";
+"mainmenu.video.fit_to_screen" = "Prilagodi veličini ekrana";
+"mainmenu.video.bigger_size" = "Veća veličina";
+"mainmenu.video.smaller_size" = "Manja veličina";
+"mainmenu.video.enter_picture_in_picture" = "Pokreni sliku u slici";
+"mainmenu.video.enter_full_screen" = "Pokreni cjeloekranski prikaz";
+"mainmenu.video.float_on_top" = "Prikaži ispred svih prozora";
+"mainmenu.video.lock_window_aspect_ratio" = "Zaključaj omjer stranica prozora";
+"mainmenu.video.live_text" = "Tekst uživo";
+"mainmenu.video.enter_music_mode" = "Modus glazbe";
+"mainmenu.video.aspect_ratio" = "Omjer";
+"mainmenu.video.crop" = "Odreži";
+"mainmenu.video.rotation" = "Okretanje";
+"mainmenu.video.flip" = "Preokreni";
+"mainmenu.video.flip.horizontal_mirror" = "Vodoravno (zrcali)";
+"mainmenu.video.flip.vertical_flip" = "Okomito (preokreni)";
+"mainmenu.video.deinterlace" = "Naizmjenično iscrtavanje";
+"mainmenu.video.delogo" = "Ukloni logotip";
+"mainmenu.video.video_filters" = "Videofiltri …";
+"mainmenu.video.saved_video_filters" = "Spremljeni videofiltri";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Audio";
+"mainmenu.audio.show_audio_panel" = "Prikaži ploču audiosnimaka";
+"mainmenu.audio.cycle_audio_tracks" = "Prolistaj audiotrake";
+"mainmenu.audio.audio_track" = "Audiotraka";
+"mainmenu.audio.load_external_audio" = "Učitaj eksternu audio snimku …";
+"mainmenu.audio.volume" = "Glasnoća:";
+"mainmenu.audio.volume_plus_5_percent" = "Glasnoća + 5 %";
+"mainmenu.audio.volume_plus_1_percent" = "Glasnoća + 1 %";
+"mainmenu.audio.volume_minus_5_percent" = "Glasnoća − 5 %";
+"mainmenu.audio.volume_minus_1_percent" = "Glasnoća − 1 %";
+"mainmenu.audio.mute" = "Isključi zvuk";
+"mainmenu.audio.audio_delay" = "Kašnjenje zvuka:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Kašnjenje zvuka + 0,5 s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Kašnjenje zvuka + 0,1 s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Kašnjenje zvuka − 0,5 s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Kašnjenje zvuka − 0,5 s";
+"mainmenu.audio.reset_audio_delay" = "Resetiraj kašnjenje zvuka";
+"mainmenu.audio.audio_device" = "Audio uređaj";
+"mainmenu.audio.audio_filters" = "Audiofiltri …";
+"mainmenu.audio.saved_audio_filters" = "Spremljeni audiofiltri";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Titlovi";
+"mainmenu.subtitles.show_subtitles_panel" = "Prikaži ploču titlova";
+"mainmenu.subtitles.cycle_subtitles" = "Prolistaj titlove";
+"mainmenu.subtitles.subtitle" = "Titl";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Sekundarni titl";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Učitaj eksterni titl …";
+"mainmenu.subtitles.find_online_subtitles" = "Pronađi titlove na internetu …";
+"mainmenu.subtitles.find_online_subtitles_from" = "Pronađi titlove na internetu na";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Spremi preuzeti titl …";
+"mainmenu.subtitles.encoding" = "Kodiranje";
+"mainmenu.subtitles.scale_up" = "Povećaj";
+"mainmenu.subtitles.scale_down" = "Smanji";
+"mainmenu.subtitles.reset_subtitle_scale" = "Resetiraj veličinu titlova";
+"mainmenu.subtitles.subtitle_delay" = "Kašnjenje titlova: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Kašnjenje titlova + 0,5 s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Kašnjenje titlova + 0,1 s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Kašnjenje titlova − 0,5 s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Kašnjenje titlova − 0,1 s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Resetiraj kašnjenje titlova";
+"mainmenu.subtitles.font" = "Font …";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Prozor";
+"mainmenu.window.minimize" = "Sklopi";
+"mainmenu.window.zoom" = "Zumiranje";
+"mainmenu.window.custom_touch_bar" = "Prilagođena dodirna traka …";
+"mainmenu.window.inspector" = "Inspektor";
+"mainmenu.window.log_viewer" = "Prikaz zapisnika";
+"mainmenu.window.bring_all_to_front" = "Postavi sve naprijed";
+
+// Main Menu: Help
+"mainmenu.help" = "Pomoć";
+"mainmenu.help.iina_help" = "IINA pomoć";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Novosti o izdanju";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Web-stranica";
 
 "track.audio" = "Audio";
 "track.none" = "<Ništa>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "Najnovija verzija je %@. Ti imaš verziju %@. Želiš li preuzeti novu verziju?";
 "alert.plugin_permission" = "Ovaj dodatak zahtijeva sljedeće dozvole. Pregledaj ih prije nastavljanja.";
 "alert.plugin_permission_added" = "Ova nova verzija zahtijeva sljedeće dozvole. Pregledaj ih prije nastavljanja.";
-"alert.install_plugin_macos_11.title" = "Instaliraj dodatak s GitHub-a";
-"alert.install_plugin_macos_11.message" = "Koristi format user/repo ili upiši potpuni GitHub URL. Trgovina dodataka nije dostupna na macOS-u 11. Za najbolje iskustvo preporučuje se noviji sustav.";
 
 "playlist.total_length" = "Ukupno %@";
 "playlist.total_length_with_selected" = "Odabrano %@ od %@";
@@ -411,6 +636,8 @@
 
 "keymapping.title" = "Tipkovni prečaci";
 "keymapping.message" = "Pritisni bilo koju tipku za snimanje.";
+"keymapping.select_action" = "Odaberite radnju:";
+"keymapping.enter_command" = "Ili upiši mpv naredbu:";
 
 "filter.video_filters" = "Video filtri";
 "filter.audio_filters" = "Audio filtri";
@@ -483,8 +710,6 @@
 "permissions.file-system.desc" = "Ovaj dodatak omogućuje čitanje ili pisanje datoteke na tvoj disk, uključujući osjetljive podatke. Također može pozvati druge programe ili aplikacije koje mogu oštetiti tvoje računalo. Stoga svakako provjeri izvor.";
 
 "plugin.install" = "Instaliraj";
-"plugin.installed" = "Instalirano";
-"plugin.not_installed" = "Nije Instalirano";
 "plugin.local" = "Instalirano lokalno";
 "alert.plugin.install_error" = "Došlo je do greške tijekom instalacije: %@";
 "alert.invalid_url" = "URL je neispravan.";
@@ -493,7 +718,6 @@
 "plugin.install_error.cannot_download" = "Neuspjelo preuzimanje dodatka.\n\nRezultat:%@\n";
 "plugin.install_error.cannot_unpackage" = "Neuspjelo raspakiranje dodatka.\n\nRezultat:%@\n";
 "plugin.install_error.cannot_load" = "IINA ne može učitati ovaj dodatak. Možda je u pogrešnom formatu.";
-"plugin.check_for_updates" = "Traži nove verzije ";
 "plugin.updating" = "Preuzimanje nove verzije …";
 
 // Log window
@@ -538,6 +762,23 @@
 "history_window.search.no_recents" = "Nema nedavnih pretraga";
 "history_window.search.recents_title" = "Nedavne pretrage";
 "history_window.search.clear_recents" = "Očisti nedavne";
+
+// Guide window
+"guide_window.website" = "Web-stranica";
+"guide_window.fail" = "Greška prilikom učitavanja istaknutog sadržaja. Pogledaj https://iina.io za više informacija.";
+"guide_window.continue" = "Nastavi";
+
+// Font picker
+"font_picker.title" = "Odaberi font";
+"font_picker.choose" = "Odaberi font:";
+"font_picker.filter" = "Tipkaj za filtriranje …";
+"font_picker.family" = "Obitelj";
+"font_picker.typeface" = "Font";
+"font_picker.preview" = "Pregled";
+"font_picker.test" = "Test";
+"font_picker.other" = "Ili upiši ime fonta:";
+"font_picker.cancel" = "Odustani";
+"font_picker.ok" = "U redu";
 
 // Sidebar
 
@@ -666,10 +907,10 @@
 "settings.loadIccProfile.desc" = "Učitaj ICC profil za trenutačni prikaz i koristi ga za transformaciju RGB videa rezultata. (Samo za SDR modus)";
 "settings.loadIccProfile.label" = "Učitaj ICC profil";
 "settings.toneMappingAlgorithm.label" = "Algoritam";
-"settings.toneMappingAlgorithm.desc" = "Algorithm to use for tone-mapping images onto the target display.";
-"settings.toneMappingParamOverride.desc" = "Parameter for tuning the tone mapping algorithm. By default this is set to an algorithm-specific default value. Enable this setting to override that default.";
-"settings.toneMappingParamOverride.label" = "Tuning parameter";
-"settings.toneMappingTargetPeak.desc" = "Measured peak brightness of the display. By default IINA detects this value. If detection fails, target peak will be set to an appropriate value based on the transfer characteristics of the display. Enable this setting to manually specify the display's brightness.";
+"settings.toneMappingAlgorithm.desc" = "Algoritam za mapiranje tonova boja slika na ciljani ekran.";
+"settings.toneMappingParamOverride.desc" = "Parametar za podešavanje algoritma mapiranja tonova. Ovo je standardno postavljeno na standardnu vrijednost koja je specifična za algoritam. Aktiviraj ovu postavku za poništavanje te standardne vrijednosti.";
+"settings.toneMappingParamOverride.label" = "Parametar podešavanja";
+"settings.toneMappingTargetPeak.desc" = "Izmjerena najviša svjetlina ekrana. IINA standardno automatski prepoznaje ovu vrijednost. Ako prepoznavanje ne uspije, ciljna najviša svjetlina će se postaviti na odgovarajuću vrijednost na temelju prijenosnih karakteristika ekrana. Aktiviraj ovu postavku ako želiš ručno odrediti svjetlinu ekrana.";
 "settings.toneMappingTargetPeak.label" = "Ciljani najviši ton";
 "settings.videoThreads.desc" = "Standardno: 0 (Automatski)";
 "settings.videoThreads.label" = "Broj niza";
@@ -765,9 +1006,9 @@
 "settings.useMediaKeys.label" = "Koristi sustavsko upravljanje medijima";
 
 // Settings - Network
-"settings.cachePauseWait.desc" = "Number of seconds the cache should have buffered before starting playback again if buffering mode was entered. Increase this setting if playback quickly reenters buffering mode.\n\nDefault: 1";
+"settings.cachePauseWait.desc" = "Broj sekundi za spremanje predmemorije u međuspremnik prije ponovnog pokretanja reprodukcije ako je pokrenut modus međuspremnika. Povećaj ovu postavku ako reprodukcija brzo ponovo pokrene modus međuspremnika.\n\nStandardno: 1";
 "settings.cachePauseWait.label" = "Broj sekundi za spremanje u međuspremnik prije ponovnog pokretanja";
-"settings.cachePauseInitial.desc" = "Enter buffering mode before starting playback. This can be used to ensure playback starts smoothly, in exchange for waiting some time to prefetch and buffer network data.";
+"settings.cachePauseInitial.desc" = "Prije početka reprodukcije pokreni modus međuspremanja. To se može koristiti za glatki početak reprodukcije, kao zamjena za čekanje za unaprijed dohvaćanje i međuspremanje mrežnih podataka.";
 "settings.cachePauseInitial.label" = "Spremi u međuspremnik prije pokretanja reprodukcije";
 "settings.defaultCacheSize.desc" = "Standardno: 153.600";
 "settings.defaultCacheSize.label" = "Veličina predmemorije (KiB)";
@@ -932,7 +1173,7 @@
 "settings.$DefaultApplication" = "Standardna aplikacija";
 "settings.$DefaultEncoding" = "Standardno kodiranje";
 "settings.$DeleteAllPlaybackHistories" = "Izbriši svu povijest reprodukcija i unose u „Otvori nedavne”.";
-"settings.$DeleteAllWatchLater" = "Delete all files in the \"watch later\" folder. These files contain all saved playback progress and settings applied during playback.";
+"settings.$DeleteAllWatchLater" = "Izbriši sve datoteke u mapi „gledaj kasnije”. Ove datoteke sadrže sav spremljeni napredak reprodukcije i postavke koje se primijenjuju tijekom reprodukcije.";
 "settings.$DoNotResize" = "Ne mijenjaj veličinu";
 "settings.$DuplicateCurrentSet" = "Dupliciraj trenutačni skup …";
 "settings.$FailedToLoadThePage" = "Neuspjelo učitavanje stranice.";
@@ -990,7 +1231,7 @@
 "settings.$RestoreAllAlertsThat" = "Obnovi sva upozorenja koja su bila prikrivena pomoću potvrdnog okvira „Ovu poruku više nemoj prikazivati”.";
 "settings.$RestoreSuppressedAlerts" = "Obnovi prikrivena upozorenja";
 "settings.$SPDIFOutput" = "S/PDIF izlaz";
-"settings.$SPDIFOutputWarning" = "List of codecs for which compressed audio passthrough should be used.\n\nWarning: There is not much reason to use this setting. HDMI supports uncompressed multichannel PCM, and lossless DTS-HD decoding is supported via FFmpeg's DCA decoder. Playback may not start if the output device does not support S/PDIF and this setting is enabled.";
+"settings.$SPDIFOutputWarning" = "Popis kodeka za koje treba koristiti izravni prijenos komprimiranog zvuka.\n\nUpozorenje: Ne postoji mnogo razloga za korištenje ove postavke. HDMI podržava višekanalni nekomprimirani PCM zvuk, a dekodiranje zvuka bez gubitka DTS-HD je podržano putem FFmpegova DCA dekodera. Reprodukcija možda neće započeti ako izlazni uređaj ne podržava S/PDIF i ako je ova postavka aktivirana.";
 "settings.$Safari" = "Safari";
 "settings.$Screenshots" = "Snimke ekrana";
 "settings.$SetIINAAsTheDefault" = "Postavi IINA kao standardnu aplikaciju";

@@ -22,8 +22,21 @@ fileprivate extension LayoutValue {
 
 
 class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
-  override var windowNibName: NSNib.Name {
-    return NSNib.Name("MiniPlayerWindowController")
+
+  override func makeWindow() -> NSWindow {
+    let window = MiniPlayerWindow(
+      contentRect: NSRect(x: 196, y: 240, width: 300, height: 72),
+      styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+      backing: .buffered,
+      defer: true
+    )
+    window.minSize = NSSize(width: 300, height: 72)
+    window.collectionBehavior = [.fullScreenNone]
+    window.tabbingMode = .disallowed
+    window.allowsToolTipsWhenApplicationIsInactive = false
+    window.autorecalculatesKeyViewLoop = false
+    window.setFrameAutosaveName("IINAMiniPlayerWindow")
+    return window
   }
 
   override var videoView: VideoView {
@@ -74,12 +87,12 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
+  override func setUpWindow() {
     // need to create before since super calls updateVolume()
     self.volumeLabel = NSTextField(labelWithString: "50")
     volumeLabel.translatesAutoresizingMaskIntoConstraints = false
 
-    super.windowDidLoad()
+    super.setUpWindow()
 
     guard let window, let cv = window.contentView else { return }
 
@@ -214,8 +227,8 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
     playButton.size(width: 28, height: 28)
     nextBtn.size(width: 28, height: 28)
     prevBtn.size(width: 28, height: 28)
-    togglePlaylistButton.size(width: 18, height: 18)
-    toggleAlbumArtButton.size(width: 18, height: 18)
+    togglePlaylistButton.size(height: 28)
+    toggleAlbumArtButton.size(height: 28)
 
     // volume popover
 
@@ -560,10 +573,11 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
   }
 
   func syncButtonStatus() {
+    let configuration = NSImage.SymbolConfiguration(pointSize: 13, weight: .regular)
     let playlistImage = isPlaylistVisible ? "list.bullet.rectangle.fill" : "list.bullet.rectangle"
-    togglePlaylistButton.image = .sf(playlistImage)
+    togglePlaylistButton.image = .sf(playlistImage, withConfiguration: configuration)
     let albumArtImage = isVideoVisible ? "photo.fill" : "photo"
-    toggleAlbumArtButton.image = .sf(albumArtImage)
+    toggleAlbumArtButton.image = .sf(albumArtImage, withConfiguration: configuration)
   }
 
   // MARK: - NSPopoverDelegate

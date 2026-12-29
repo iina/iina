@@ -8,6 +8,16 @@
 
 import Cocoa
 
+fileprivate extension NSImage.SymbolConfiguration {
+  static let playIconConfig = {
+    if #available(macOS 26.0, *) {
+      NSImage.SymbolConfiguration(pointSize: 24, weight: .bold)
+    } else {
+      NSImage.SymbolConfiguration(pointSize: 24, weight: .regular)
+    }
+  }()
+}
+
 class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
   unowned var player: PlayerCore
@@ -31,12 +41,22 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     self.player = playerCore
     subsystem = Logger.makeSubsystem("window\(player.playerNumber)", ["macwindow"])
     super.init(window: nil)
+    window = makeWindow()
+  }
+
+  func makeWindow() -> NSWindow {
+    fatalError("Subclasses must override makeWindow()")
+  }
+
+  func setUpWindowIfNeeded() {
+    guard !loaded else { return }
+    setUpWindow()
   }
 
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
   }
-  
+
   // Cached user defaults values
   internal lazy var followGlobalSeekTypeWhenAdjustSlider: Bool = Preference.bool(for: .followGlobalSeekTypeWhenAdjustSlider)
   internal lazy var useExactSeek: Preference.SeekOption = Preference.enum(for: .useExactSeek)
@@ -182,8 +202,8 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
-    super.windowDidLoad()
+  /// Builds the window's contents. Subclasses must call `super.setUpWindow()`.
+  func setUpWindow() {
     loaded = true
     // Issue #5319 seemed to be triggered by the window not loading. Need to know when the window
     // has loaded to be able to debug such issues.
@@ -206,8 +226,8 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
         self.updateTitle()
     }
 
-    self.playButton = NSButton(image: .play, target: self, action: #selector(playButtonAction))
-    playButton.alternateImage = .pause
+    self.playButton = NSButton(image: .sf("play.fill", withConfiguration: .playIconConfig)!,
+                               target: self, action: #selector(playButtonAction))
 
     self.muteButton = VolumeButton(player: player, target: self, action: #selector(muteButtonAction))
     muteButton.size(width: 24, height: 24)
@@ -223,6 +243,8 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
     self.playSlider = PlaySlider()
     playSlider.translatesAutoresizingMaskIntoConstraints = false
+    // Keep the timeline left-to-right so RTL layouts don't seek to the mirrored position (#6504).
+    playSlider.userInterfaceLayoutDirection = .leftToRight
     playSlider.refusesFirstResponder = true
     playSlider.minValue = 0
     playSlider.maxValue = 100
@@ -297,9 +319,10 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       }
     } else {
       // - mpv command
+      guard let command = keyBinding.action.first else { return false }
       let returnValue: Int32
       // execute the command
-      switch keyBinding.action.first! {
+      switch command {
 
       case MPVCommand.abLoop.rawValue:
         abLoop()
@@ -581,7 +604,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   func windowDidBecomeMain(_ notification: Notification) {
     PlayerCore.lastActive = player
     NowPlayingInfoManager.shared.updateInfo(withTitle: true)
-    AppDelegate.shared.menuController?.updatePluginMenu()
+    AppDelegate.shared.menuController.updatePluginMenu()
 
     NotificationCenter.default.post(name: .iinaMainWindowChanged, object: true)
   }
@@ -654,7 +677,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   
   func updatePlayButtonState(paused: Bool) {
     guard loaded else { return }
-    playButton.image = NSImage(named: paused ? "play" : "pause")
+    playButton.image = .sf(paused ? "play.fill" : "pause.fill", withConfiguration: .playIconConfig)
   }
 
   /** This method will not set `isOntop`! */

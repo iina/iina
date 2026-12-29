@@ -4,12 +4,13 @@ PROJECT_NAME='iina'
 
 # universal | arm64 | x86_64
 ARCH="universal"
+DYLIB_VERSION="latest"
 # github | iina (use iina to get the binary included in the latest release)
 YT_DLP_SOURCE="github"
 PARALLEL_DOWNLOADS=5
 SKIP_PLUGINS=false
 
-DYLIBS_DOWNLOAD_PATH="https://iina.io/dylibs/${ARCH}"
+DYLIBS_DOWNLOAD_PATH="https://iina.io/dylibs/${DYLIB_VERSION}/${ARCH}"
 YT_DLP_DOWNLOAD_PATH="https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos"
 
 # Colors for output
@@ -24,6 +25,7 @@ printUsageHelp() {
   echo -e "${BLUE}Usage:${NC}"
   echo -e "    ${GREEN}$0 [-h|--help]:${NC}           Displays this help message"
   echo -e "    ${GREEN}$0 [--arch] <ARCH>:${NC}       Architecture to download dylibs for: universal | arm64 | x86_64"
+  echo -e "    ${GREEN}$0 [--version] <VERSION>:${NC} Dylib version to download (default: latest)"
   echo -e "    ${GREEN}$0 [--yt-dlp-src] <SRC>:${NC}  Source to download youtube-dl from: github | iina"
   echo -e "    ${GREEN}$0 [--parallel] <N>:${NC}      Number of parallel downloads (default: 5)"
   echo -e "    ${GREEN}$0 [--skip-plugins]:${NC}      Skip downloading official plugins"
@@ -62,6 +64,24 @@ while [[ $# -gt 0 ]]; do
     ARCH=${1#*=}
     if [[ -z "$ARCH" ]]; then
       echo -e "${RED}You need to specify an architecture when using --arch${NC}" >&2
+      printUsageHelp
+      exit 1
+    fi
+    shift
+    ;;
+  --version)
+    if [[ -z "$2" || "$2" == -* ]]; then
+      echo -e "${RED}You need to specify a dylib version when using --version${NC}" >&2
+      printUsageHelp
+      exit 1
+    fi
+    DYLIB_VERSION=$2
+    shift 2
+    ;;
+  --version=*)
+    DYLIB_VERSION=${1#*=}
+    if [[ -z "$DYLIB_VERSION" ]]; then
+      echo -e "${RED}You need to specify a dylib version when using --version${NC}" >&2
       printUsageHelp
       exit 1
     fi
@@ -145,7 +165,7 @@ esac
 
 case $ARCH in
 universal | arm64 | x86_64)
-  DYLIBS_DOWNLOAD_PATH="https://iina.io/dylibs/${ARCH}"
+  DYLIBS_DOWNLOAD_PATH="https://iina.io/dylibs/${DYLIB_VERSION}/${ARCH}"
   ;;
 *)
   echo -e "${RED}Invalid architecture: $ARCH${NC}"
@@ -175,7 +195,10 @@ YT_DLP_PATH="$EXEC_PATH/youtube-dl"
 
 IFS=$'\n' read -r -d '' -a files < <(curl -s "${DYLIBS_DOWNLOAD_PATH}/filelist.txt" && printf '\0')
 
-mkdir -p "$LIB_PATH"
+if [[ -e "$LIB_PATH" || -L "$LIB_PATH" ]]; then
+  trash "$LIB_PATH" || exit 1
+fi
+mkdir -p "$LIB_PATH" || exit 1
 
 echo -e "${BLUE}Starting downloads in parallel...${NC}"
 

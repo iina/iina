@@ -20,8 +20,8 @@ class SavedFilter: NSObject {
 
   @objc var name: String
   @objc var filterString: String
-  @objc var readableShortCutKey: String {
-    KeyStroke(keyEquivalent: shortcutKey, modifiers: shortcutKeyModifiers)?.displayName ?? shortcutKey
+  @objc var readableShortCutKey: NSAttributedString {
+    KeyStroke(keyEquivalent: shortcutKey, modifiers: shortcutKeyModifiers)?.displayName ?? NSAttributedString(string: shortcutKey)
   }
   @objc var isEnabled = false
   var shortcutKey: String

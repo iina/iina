@@ -150,9 +150,9 @@ struct KeyStroke: Hashable {
     }
   }
 
-  var displayName: String {
+  var displayName: NSAttributedString {
     var flags = modifiers
-    let label: String
+    let label: NSAttributedString
     let modifierSymbols: [(Flags, String)] = [
       (.control, "⌃"), (.option, "⌥"), (.shift, "⇧"), (.command, "⌘")
     ]
@@ -161,17 +161,21 @@ struct KeyStroke: Hashable {
     case .named(let key):
       label = key.displayName
     case .char(" "), .char("\u{3000}"):
-      label = "␣"
+      label = NSAttributedString(string: "␣")
     case .char(let scalar) where scalar.isInvisibleKey:
-      label = scalar.properties.name?.capitalized ?? String(format: "U+%04X", scalar.value)
+      let name = scalar.properties.name?.capitalized ?? String(format: "U+%04X", scalar.value)
+      label = NSAttributedString(string: name)
     case .char(let scalar) where scalar.isASCII:
       if scalar.properties.isUppercase { flags.insert(.shift) }
-      label = String(scalar).uppercased()
+      label = NSAttributedString(string: String(scalar).uppercased())
     case .char(let scalar):
-      label = String(scalar)
+      label = NSAttributedString(string: String(scalar))
     }
+    guard !flags.isEmpty else { return label }
     let prefix = modifierSymbols.compactMap { flags.contains($0.0) ? $0.1 : nil }.joined()
-    return prefix + label
+    let result = NSMutableAttributedString(string: prefix)
+    result.append(label)
+    return result
   }
 
   var isKeypad: Bool {
@@ -279,27 +283,36 @@ private extension KeyStroke.Name {
     return keys
   }()
 
-  var displayName: String {
+  var displayName: NSAttributedString {
+    func symbol(_ name: String, _ description: String) -> NSAttributedString {
+      guard let image = NSImage(systemSymbolName: name, accessibilityDescription: description) else {
+        return NSAttributedString(string: description)
+      }
+      let attachment = NSTextAttachment()
+      attachment.image = image
+      return NSAttributedString(attachment: attachment)
+    }
+
     let label: String
     switch self {
-    case .returnKey: return "↩︎"
-    case .tab: return "⇥"
-    case .backspace: return "⌫"
+    case .returnKey: label = "↩︎"
+    case .tab: label = "⇥"
+    case .backspace: label = "⌫"
     case .forwardDelete, .keypadDelete: label = "⌦"
     case .insert, .keypadInsert: label = ui.localized("insert")
     case .home, .keypadHome: label = "↖︎"
     case .end, .keypadEnd: label = "↘︎"
     case .pageUp, .keypadPageUp: label = "⇞"
     case .pageDown, .keypadPageDown: label = "⇟"
-    case .escape: return "⎋"
-    case .printScreen: return ui.localized("print_screen")
+    case .escape: label = "⎋"
+    case .printScreen: return symbol("camera.viewfinder", "Print Screen")
     case .rightArrow, .keypadRight: label = "→"
     case .leftArrow, .keypadLeft: label = "←"
     case .downArrow, .keypadDown: label = "↓"
     case .upArrow, .keypadUp: label = "↑"
     case .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f9, .f10, .f11, .f12,
          .f13, .f14, .f15, .f16, .f17, .f18, .f19, .f20, .f21, .f22, .f23, .f24:
-      return String(describing: self).uppercased()
+      label = String(describing: self).uppercased()
 
     // Numeric keypad
     case .keypad0: label = "0"
@@ -312,109 +325,108 @@ private extension KeyStroke.Name {
     case .keypad7: label = "7"
     case .keypad8: label = "8"
     case .keypad9: label = "9"
-    case .keypadDecimal: return ui.localized("keypad.decimal")
-    case .keypadEnter: return ui.localized("keypad.enter")
+    case .keypadDecimal: return NSAttributedString(string: ui.localized("keypad.decimal"))
+    case .keypadEnter: return NSAttributedString(string: ui.localized("keypad.enter"))
     case .keypadPlus: label = "+"
     case .keypadMinus: label = "-"
     case .keypadMultiply: label = "*"
     case .keypadDivide: label = "/"
-    case .keypadBegin: return ui.localized("keypad.begin")
+    case .keypadBegin: return NSAttributedString(string: ui.localized("keypad.begin"))
 
     // Media and system
-    case .power: return ui.localized("power")
-    case .menu: return "Menu"
-    case .mediaPlay: return ui.localized("media.play")
-    case .mediaPause: return ui.localized("media.pause")
-    case .playPause: return ui.localized("media.play_pause")
-    case .playOnly: return ui.localized("media.play_only")
-    case .pauseOnly: return ui.localized("media.pause_only")
-    case .stop: return ui.localized("media.stop")
-    case .fastForward: return ui.localized("media.fast_forward")
-    case .rewind: return ui.localized("media.rewind")
-    case .nextTrack: return ui.localized("media.next_track")
-    case .previousTrack: return ui.localized("media.previous_track")
-    case .volumeUp: return ui.localized("media.volume_up")
-    case .volumeDown: return ui.localized("media.volume_down")
-    case .mute: return ui.localized("media.mute")
-    case .browserHome: return "Browser Home"
-    case .browser: return "Browser"
-    case .mail: return "Mail"
-    case .favorites: return "Favorites"
-    case .search: return "Search"
-    case .sleep: return "Sleep"
-    case .cancel: return "Cancel"
-    case .record: return "Record"
-    case .channelUp: return "Channel Up"
-    case .channelDown: return "Channel Down"
-    case .goBack: return "Back"
-    case .goForward: return "Forward"
-    case .tools: return "Tools"
-    case .zoomIn: return "Zoom In"
-    case .zoomOut: return "Zoom Out"
-    case .closeWindow: return ui.localized("close_window")
+    case .power: return symbol("power", "Power")
+    case .menu: return symbol("line.3.horizontal", "Menu")
+    case .mediaPlay: return symbol("play.fill", "Play")
+    case .mediaPause: return symbol("pause.fill", "Pause")
+    case .playPause: return symbol("playpause.fill", "Play/Pause")
+    case .playOnly: return symbol("play.circle", "Play Only")
+    case .pauseOnly: return symbol("pause.circle", "Pause Only")
+    case .stop: return symbol("stop.fill", "Stop")
+    case .fastForward: return symbol("forward.fill", "Fast-Forward")
+    case .rewind: return symbol("backward.fill", "Rewind")
+    case .nextTrack: return symbol("forward.end.fill", "Next Track")
+    case .previousTrack: return symbol("backward.end.fill", "Previous Track")
+    case .volumeUp: return symbol("speaker.wave.3.fill", "Volume Up")
+    case .volumeDown: return symbol("speaker.wave.1.fill", "Volume Down")
+    case .mute: return symbol("speaker.slash.fill", "Mute")
+    case .browserHome: return symbol("house", "Browser Home")
+    case .browser: return symbol("globe", "Browser")
+    case .mail: return symbol("envelope", "Mail")
+    case .favorites: return symbol("star", "Favorites")
+    case .search: return symbol("magnifyingglass", "Search")
+    case .sleep: return symbol("powersleep", "Sleep")
+    case .cancel: return symbol("xmark.circle", "Cancel")
+    case .record: return symbol("record.circle", "Record")
+    case .channelUp: label = "Channel Up"
+    case .channelDown: label = "Channel Down"
+    case .goBack: return symbol("chevron.left", "Back")
+    case .goForward: return symbol("chevron.right", "Forward")
+    case .tools: return symbol("wrench.and.screwdriver", "Tools")
+    case .zoomIn: return symbol("plus.magnifyingglass", "Zoom In")
+    case .zoomOut: return symbol("minus.magnifyingglass", "Zoom Out")
+    case .closeWindow: label = "Close Window"
 
     // Mouse
-    case .leftMouseButton: return ui.localized("mouse.left")
-    case .middleMouseButton: return ui.localized("mouse.middle")
-    case .rightMouseButton: return ui.localized("mouse.right")
-    case .scrollUp: return ui.localized("mouse.scroll_up")
-    case .scrollDown: return ui.localized("mouse.scroll_down")
-    case .scrollLeft: return ui.localized("mouse.scroll_left")
-    case .scrollRight: return ui.localized("mouse.scroll_right")
-    case .mouseBack: return ui.localized("mouse.back")
-    case .mouseForward: return ui.localized("mouse.forward")
-    case .mouseButton9: return "Mouse Button 9"
-    case .mouseButton10: return "Mouse Button 10"
-    case .mouseButton11: return "Mouse Button 11"
-    case .mouseButton12: return "Mouse Button 12"
-    case .mouseButton13: return "Mouse Button 13"
-    case .mouseButton14: return "Mouse Button 14"
-    case .mouseButton15: return "Mouse Button 15"
-    case .mouseButton16: return "Mouse Button 16"
-    case .mouseButton17: return "Mouse Button 17"
-    case .mouseButton18: return "Mouse Button 18"
-    case .mouseButton19: return "Mouse Button 19"
-    case .leftDoubleClick: return ui.localized("mouse.left_double")
-    case .middleDoubleClick: return ui.localized("mouse.middle_double")
-    case .rightDoubleClick: return ui.localized("mouse.right_double")
-    case .mouseMove: return "Mouse Move"
-    case .mouseExit: return "Mouse Exit"
-    case .mouseEnter: return "Mouse Enter"
+    case .leftMouseButton: label = "Left Click"
+    case .middleMouseButton: label = "Middle Click"
+    case .rightMouseButton: label = "Right Click"
+    case .scrollUp: label = "Scroll Up"
+    case .scrollDown: label = "Scroll Down"
+    case .scrollLeft: label = "Scroll Left"
+    case .scrollRight: label = "Scroll Right"
+    case .mouseBack: label = ui.localized("mouse.back")
+    case .mouseForward: label = ui.localized("mouse.forward")
+    case .mouseButton9: label = "Mouse Button 9"
+    case .mouseButton10: label = "Mouse Button 10"
+    case .mouseButton11: label = "Mouse Button 11"
+    case .mouseButton12: label = "Mouse Button 12"
+    case .mouseButton13: label = "Mouse Button 13"
+    case .mouseButton14: label = "Mouse Button 14"
+    case .mouseButton15: label = "Mouse Button 15"
+    case .mouseButton16: label = "Mouse Button 16"
+    case .mouseButton17: label = "Mouse Button 17"
+    case .mouseButton18: label = "Mouse Button 18"
+    case .mouseButton19: label = "Mouse Button 19"
+    case .leftDoubleClick: label = "Left Double-Click"
+    case .middleDoubleClick: label = "Middle Double-Click"
+    case .rightDoubleClick: label = "Right Double-Click"
+    case .mouseMove: label = "Mouse Move"
+    case .mouseExit: label = "Mouse Exit"
+    case .mouseEnter: label = "Mouse Enter"
 
     // Tablet
-    case .stylusTip: return "Stylus Tip"
-    case .stylusButton1: return "Stylus Button 1"
-    case .stylusButton2: return "Stylus Button 2"
-    case .stylusButton3: return "Stylus Button 3"
+    case .stylusTip: return symbol("pencil.tip", "Stylus Tip")
+    case .stylusButton1: label = "Stylus Button 1"
+    case .stylusButton2: label = "Stylus Button 2"
+    case .stylusButton3: label = "Stylus Button 3"
 
     // Game controller
-    case .gamepadActionDown: return "Gamepad Action ↓"
-    case .gamepadActionRight: return "Gamepad Action →"
-    case .gamepadActionLeft: return "Gamepad Action ←"
-    case .gamepadActionUp: return "Gamepad Action ↑"
-    case .gamepadBack: return "Gamepad Back"
-    case .gamepadMenu: return "Gamepad Menu"
-    case .gamepadStart: return "Gamepad Start"
-    case .leftShoulder: return "Left Shoulder"
-    case .rightShoulder: return "Right Shoulder"
-    case .leftTrigger: return "Left Trigger"
-    case .rightTrigger: return "Right Trigger"
-    case .leftStick: return "Left Stick"
-    case .rightStick: return "Right Stick"
-    case .dPadUp: return "D-Pad ↑"
-    case .dPadDown: return "D-Pad ↓"
-    case .dPadLeft: return "D-Pad ←"
-    case .dPadRight: return "D-Pad →"
-    case .leftStickUp: return "Left Stick ↑"
-    case .leftStickDown: return "Left Stick ↓"
-    case .leftStickLeft: return "Left Stick ←"
-    case .leftStickRight: return "Left Stick →"
-    case .rightStickUp: return "Right Stick ↑"
-    case .rightStickDown: return "Right Stick ↓"
-    case .rightStickLeft: return "Right Stick ←"
-    case .rightStickRight: return "Right Stick →"
+    case .gamepadActionDown: return symbol("circle.grid.cross.down.filled", "Gamepad Action Down")
+    case .gamepadActionRight: return symbol("circle.grid.cross.right.filled", "Gamepad Action Right")
+    case .gamepadActionLeft: return symbol("circle.grid.cross.left.filled", "Gamepad Action Left")
+    case .gamepadActionUp: return symbol("circle.grid.cross.up.filled", "Gamepad Action Up")
+    case .gamepadBack: return symbol("rectangle.on.rectangle.circle", "Gamepad Back")
+    case .gamepadMenu: return symbol("house.circle", "Gamepad Menu")
+    case .gamepadStart: return symbol("line.3.horizontal.circle", "Gamepad Start")
+    case .leftShoulder: return symbol("l1.rectangle.roundedbottom", "Left Shoulder")
+    case .rightShoulder: return symbol("r1.rectangle.roundedbottom", "Right Shoulder")
+    case .leftTrigger: return symbol("l2.rectangle.roundedtop", "Left Trigger")
+    case .rightTrigger: return symbol("r2.rectangle.roundedtop", "Right Trigger")
+    case .leftStick: return symbol("l.joystick.press.down", "Left Stick Press")
+    case .rightStick: return symbol("r.joystick.press.down", "Right Stick Press")
+    case .dPadUp: return symbol("dpad.up.filled", "D-Pad Up")
+    case .dPadDown: return symbol("dpad.down.filled", "D-Pad Down")
+    case .dPadLeft: return symbol("dpad.left.filled", "D-Pad Left")
+    case .dPadRight: return symbol("dpad.right.filled", "D-Pad Right")
+    case .leftStickUp: return symbol("l.joystick.tilt.up", "Left Stick Up")
+    case .leftStickDown: return symbol("l.joystick.tilt.down", "Left Stick Down")
+    case .leftStickLeft: return symbol("l.joystick.tilt.left", "Left Stick Left")
+    case .leftStickRight: return symbol("l.joystick.tilt.right", "Left Stick Right")
+    case .rightStickUp: return symbol("r.joystick.tilt.up", "Right Stick Up")
+    case .rightStickDown: return symbol("r.joystick.tilt.down", "Right Stick Down")
+    case .rightStickLeft: return symbol("r.joystick.tilt.left", "Right Stick Left")
+    case .rightStickRight: return symbol("r.joystick.tilt.right", "Right Stick Right")
     }
-    guard isKeypad else { return label }
-    return ui.localized("keypad.key", label)
+    return NSAttributedString(string: isKeypad ? ui.localized("keypad.key", label) : label)
   }
 }

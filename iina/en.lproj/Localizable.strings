@@ -633,40 +633,13 @@
 "pl_menu.playlist" = "Playlist";
 
 "keybinding.insert" = "Insert";
-"keybinding.print_screen" = "Print Screen";
 "keybinding.keypad.key" = "Keypad %@";
 "keybinding.keypad.decimal" = "Keypad Decimal";
 "keybinding.keypad.enter" = "Keypad Enter";
 "keybinding.keypad.begin" = "Keypad Begin";
-"keybinding.power" = "Power";
-"keybinding.close_window" = "Close Window";
 
-"keybinding.media.play" = "Play";
-"keybinding.media.pause" = "Pause";
-"keybinding.media.play_pause" = "Play/Pause";
-"keybinding.media.play_only" = "Play";
-"keybinding.media.pause_only" = "Pause";
-"keybinding.media.stop" = "Stop";
-"keybinding.media.fast_forward" = "Fast-Forward";
-"keybinding.media.rewind" = "Rewind";
-"keybinding.media.next_track" = "Next Track";
-"keybinding.media.previous_track" = "Previous Track";
-"keybinding.media.volume_up" = "Volume Up";
-"keybinding.media.volume_down" = "Volume Down";
-"keybinding.media.mute" = "Mute";
-
-"keybinding.mouse.left" = "Left Click";
-"keybinding.mouse.middle" = "Middle Click";
-"keybinding.mouse.right" = "Right Click";
-"keybinding.mouse.scroll_up" = "Scroll Up";
-"keybinding.mouse.scroll_down" = "Scroll Down";
-"keybinding.mouse.scroll_left" = "Scroll Left";
-"keybinding.mouse.scroll_right" = "Scroll Right";
 "keybinding.mouse.back" = "Mouse Back";
 "keybinding.mouse.forward" = "Mouse Forward";
-"keybinding.mouse.left_double" = "Left Double-Click";
-"keybinding.mouse.middle_double" = "Middle Double-Click";
-"keybinding.mouse.right_double" = "Right Double-Click";
 
 "keymapping.title" = "Key Mapping";
 "keymapping.message" = "Press any key to record.";

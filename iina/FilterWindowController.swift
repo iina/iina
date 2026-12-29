@@ -278,7 +278,7 @@ class FilterWindowController: NSWindowController, NSWindowDelegate {
     editFilterStringTextField.stringValue = currentSavedFilter!.filterString
     editFilterKeyRecordView.currentKey = currentSavedFilter!.shortcutKey
     editFilterKeyRecordView.currentKeyModifiers = currentSavedFilter!.shortcutKeyModifiers
-    editFilterKeyRecordViewLabel.stringValue = currentSavedFilter!.readableShortCutKey
+    editFilterKeyRecordViewLabel.attributedStringValue = currentSavedFilter!.readableShortCutKey
     window!.beginSheet(editFilterSheet)
   }
 }
@@ -339,7 +339,7 @@ extension FilterWindowController: KeyRecordViewDelegate {
   func keyRecordView(_ view: KeyRecordView, recordedKeyDownWith event: NSEvent) {
     let label: NSTextField = view == keyRecordView ? keyRecordViewLabel : editFilterKeyRecordViewLabel
     let stroke = KeyStroke(keyEquivalent: view.currentKey, modifiers: view.currentKeyModifiers)
-    label.stringValue = stroke?.displayName ?? view.currentKey
+    label.attributedStringValue = stroke?.displayName ?? NSAttributedString(string: view.currentKey)
   }
 
 }

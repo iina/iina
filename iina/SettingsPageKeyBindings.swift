@@ -497,9 +497,9 @@ fileprivate class ConfigEditor: SettingsAccessory.Base {
     return KC.defaultConfigs[currentConfName] == nil
   }
 
-  fileprivate func displayKey(for mapping: KeyMapping) -> String {
+  fileprivate func displayKey(for mapping: KeyMapping) -> NSAttributedString {
     guard !Preference.bool(for: .displayKeyBindingRawValues), let stroke = mapping.stroke else {
-      return mapping.rawKey
+      return NSAttributedString(string: mapping.rawKey)
     }
     return stroke.displayName
   }
@@ -610,8 +610,9 @@ fileprivate class KeyMappingCell: NSTableCellView {
     }
 
     // Preserve the label color over the custom key box when the row is selected.
-    keyLabel.attributedStringValue = NSAttributedString(string: editor.displayKey(for: km),
-                                                        attributes: [.foregroundColor: NSColor.textColor])
+    let key = NSMutableAttributedString(attributedString: editor.displayKey(for: km))
+    key.addAttribute(.foregroundColor, value: NSColor.textColor, range: NSRange(location: 0, length: key.length))
+    keyLabel.attributedStringValue = key
     actionLabel.stringValue = km.actionForDisplay
     removeButton.object = km
     editButton.object = km

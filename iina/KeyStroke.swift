@@ -139,7 +139,7 @@ struct KeyStroke: Hashable {
     if let key = Name.fromKeyEquivalent[character] {
       self.init(key, modifiers: modifiers)
     } else {
-      self.init(character: character, modifiers: modifiers)
+      self.init(character: character, modifiers: modifiers.subtracting(.shift))
     }
   }
 

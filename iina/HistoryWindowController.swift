@@ -259,12 +259,11 @@ class HistoryWindowController: NSWindowController, NSOutlineViewDelegate, NSOutl
       default:
         break
       }
-    } else {
-      let key = KeyCodeHelper.mpvKeyCode(from: event)
-      switch key {
-      case "DEL", "BS":
+    } else if let stroke = KeyPress(event)?.stroke, stroke.modifiers.isEmpty {
+      switch stroke.key {
+      case .named(.forwardDelete), .named(.backspace):
         deleteAction(nil)
-      case "ENTER":
+      case .named(.returnKey):
         playAction(nil)
       default:
         break

@@ -632,6 +632,15 @@
 "pl_menu.plugin" = "Plugin";
 "pl_menu.playlist" = "Playlist";
 
+"keybinding.insert" = "Insert";
+"keybinding.keypad.key" = "Keypad %@";
+"keybinding.keypad.decimal" = "Keypad Decimal";
+"keybinding.keypad.enter" = "Keypad Enter";
+"keybinding.keypad.begin" = "Keypad Begin";
+
+"keybinding.mouse.back" = "Mouse Back";
+"keybinding.mouse.forward" = "Mouse Forward";
+
 "keymapping.title" = "Key Mapping";
 "keymapping.message" = "Press any key to record.";
 "keymapping.select_action" = "Select action:";

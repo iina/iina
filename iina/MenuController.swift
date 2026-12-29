@@ -214,7 +214,7 @@ class MenuController: NSObject {
     for (index, instance) in PlayerCore.active.plugins.enumerated() {
       var counter = 0
       var rootMenu: NSMenu! = pluginMenu
-      let menuItems = (instance.plugin.globalInstance?.menuItems ?? []) + instance.menuItems
+      let menuItems = instance.allMenuItems
 
       if !menuItems.isEmpty {
         if index != 0 {
@@ -289,21 +289,18 @@ class MenuController: NSObject {
 
     menuItem.isEnabled = item.enabled
     menuItem.state = item.selected ? .on : .off
-    if let key = item.keyBinding {
-      if PlayerCore.keyBindings[key] != nil {
-        errorList.append((plugin.plugin.name, key))
-      } else if let (kEqv, kMdf) = KeyCodeHelper.macOSKeyEquivalent(from: key) {
-        menuItem.keyEquivalent = kEqv
-        menuItem.keyEquivalentModifierMask = kMdf
-      }
+    item.nsMenuItem = menuItem
+    if let shortcut = item.mpvKey, let stroke = shortcut.stroke, PlayerCore.keyBindings[stroke] != nil {
+      errorList.append((plugin.plugin.name, shortcut.raw))
     }
+    item.updateKeyEquivalent()
     if !item.items.isEmpty {
       menuItem.submenu = NSMenu()
+      menuItem.submenu?.autoenablesItems = false
       for submenuItem in item.items {
         add(menuItemDef: submenuItem, to: menuItem.submenu!, for: plugin, errorList: &errorList)
       }
     }
-    item.nsMenuItem = menuItem
     return menuItem
   }
 
@@ -339,23 +336,24 @@ class MenuController: NSObject {
       for kb in keyBindings {
         guard kb.isIINACommand == binding.isIINACommand else { continue }
         let (sameAction, value, extraData) = sameKeyAction(kb.action, binding.action, binding.normalizeLastNum, binding.numRange)
-        if sameAction, let (kEqv, kMdf) = KeyCodeHelper.macOSKeyEquivalent(from: kb.normalizedMpvKey) {
-          /// If we got here, `KeyMapping`'s action qualifies for being bound to `menuItem`.
-          let kbMenuItem: NSMenuItem
+        guard sameAction, let equivalent = kb.stroke?.keyEquivalent else { continue }
+        /// If we got here, `KeyMapping`'s action qualifies for being bound to `menuItem`.
+        let kbMenuItem: NSMenuItem
 
-          if didBindMenuItem {
-            /// This `KeyMapping` matches a menu item whose key equivalent was set from a different `KeyMapping`.
-            /// There can only be one key equivalent per menu item, so we will create a duplicate menu item and put it in a hidden menu.
-            kbMenuItem = NSMenuItem(title: menuItem.title, action: menuItem.action, keyEquivalent: "")
-            kbMenuItem.tag = menuItem.tag
-            otherActionsMenuItems.append(kbMenuItem)
-          } else {
-            /// This `KeyMapping` was the first match found for this menu item.
-            kbMenuItem = menuItem
-            didBindMenuItem = true
-          }
-          updateMenuItem(kbMenuItem, kEqv: kEqv, kMdf: kMdf, l10nKey: binding.l10nKey, value: value, extraData: extraData)
+        if !didBindMenuItem {
+          /// This `KeyMapping` was the first match found for this menu item.
+          kbMenuItem = menuItem
+          didBindMenuItem = true
+        } else {
+          /// This `KeyMapping` matches a menu item whose key equivalent was set from a different `KeyMapping`.
+          /// There can only be one key equivalent per menu item, so we will create a duplicate menu item and put it in a hidden menu.
+          kbMenuItem = NSMenuItem(title: menuItem.title, action: menuItem.action, keyEquivalent: "")
+          kbMenuItem.target = menuItem.target
+          kbMenuItem.tag = menuItem.tag
+          otherActionsMenuItems.append(kbMenuItem)
         }
+        updateMenuItem(kbMenuItem, kEqv: equivalent.key, kMdf: equivalent.modifiers,
+                       l10nKey: binding.l10nKey, value: value, extraData: extraData)
       }
 
       if !didBindMenuItem {
@@ -371,6 +369,7 @@ class MenuController: NSObject {
     }
 
     updateOtherKeyBindings(replacingAllWith: otherActionsMenuItems)
+    if IINA_ENABLE_PLUGIN_SYSTEM && !pluginMenu.items.isEmpty { updatePluginMenu() }
   }
 
   /// Updates the key equivalent of the given menu item.

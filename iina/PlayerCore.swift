@@ -328,7 +328,7 @@ class PlayerCore: NSObject {
 
   let playerNumber: Int
 
-  static var keyBindings: [String: KeyMapping] = [:]
+  static private(set) var keyBindings: [KeyStroke: KeyMapping] = [:]
 
   override init() {
     playerNumber = PlayerCore.playerCoreCounter
@@ -609,31 +609,23 @@ class PlayerCore: NSObject {
 
   static func setKeyBindings(_ keyMappings: [KeyMapping]) {
     Logger.log("Set key bindings (\(keyMappings.count) mappings)")
-    // If multiple bindings map to the same key, choose the last one
-    var keyBindingsDict: [String: KeyMapping] = [:]
-    var orderedKeyList: [String] = []
-    keyMappings.forEach {
-      if $0.rawKey == "default-bindings" && $0.action.count == 1 && $0.action[0] == "start" {
-        Logger.log("Skipping line: \"default-bindings start\"", level: .verbose)
-      } else if let kb = filterSectionBindings($0) {
-        let key = kb.normalizedMpvKey
-        if keyBindingsDict[key] == nil {
-          orderedKeyList.append(key)
-        }
-        keyBindingsDict[key] = kb
+    // If multiple bindings map to the same key, choose the last one.
+    // For menu item bindings, filter duplicate keys as above, but preserve order.
+    var positions: [KeyStroke: Int] = [:]
+    var ordered: [KeyMapping] = []
+    for mapping in keyMappings {
+      guard let kb = filterSectionBindings(mapping), let stroke = kb.stroke else { continue }
+      if let index = positions[stroke] {
+        ordered[index] = kb
+      } else {
+        positions[stroke] = ordered.count
+        ordered.append(kb)
       }
     }
-    PlayerCore.keyBindings = keyBindingsDict
 
-    // For menu item bindings, filter duplicate keys as above, but preserve order
-    var kbUniqueOrderedList: [KeyMapping] = []
-    for key in orderedKeyList {
-      kbUniqueOrderedList.append(keyBindingsDict[key]!)
-    }
-
-    AppDelegate.shared.menuController.updateKeyEquivalentsFrom(kbUniqueOrderedList)
-
-    NotificationCenter.default.post(Notification(name: .iinaGlobalKeyBindingsChanged, object: kbUniqueOrderedList))
+    keyBindings = positions.mapValues { ordered[$0] }
+    AppDelegate.shared.menuController.updateKeyEquivalentsFrom(ordered)
+    NotificationCenter.default.post(Notification(name: .iinaGlobalKeyBindingsChanged, object: ordered))
   }
 
   static private func filterSectionBindings(_ kb: KeyMapping) -> KeyMapping? {

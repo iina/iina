@@ -104,7 +104,7 @@ class KeyRecordViewController: NSViewController, KeyRecordViewDelegate, NSRuleEd
   }
 
   func keyRecordView(_ view: KeyRecordView, recordedKeyDownWith event: NSEvent) {
-    keyLabel.stringValue = KeyCodeHelper.mpvKeyCode(from: event)
+    keyLabel.stringValue = KeyPress(event).map { MPVKey.string(for: $0.stroke) } ?? ""
     NotificationCenter.default.post(.init(name: NSControl.textDidChangeNotification, object: keyLabel))
   }
 

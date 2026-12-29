@@ -20,7 +20,7 @@ import JavaScriptCore
 }
 
 class JavascriptPluginMenuItem: NSObject, JavascriptPluginMenuItemExportable {
-  unowned var nsMenuItem: NSMenuItem?
+  weak var nsMenuItem: NSMenuItem?
 
   var items: [JavascriptPluginMenuItem] = []
   var title: String {
@@ -42,22 +42,31 @@ class JavascriptPluginMenuItem: NSObject, JavascriptPluginMenuItemExportable {
       item.isEnabled = enabled
     }
   }
+
+  private(set) var mpvKey: MPVKey?
+
   var keyBinding: String? {
-    didSet {
-      guard let item = nsMenuItem else { return }
-      if let key = keyBinding, let (kEqv, kMdf) = KeyCodeHelper.macOSKeyEquivalent(from: key) {
-        item.keyEquivalent = kEqv
-        item.keyEquivalentModifierMask = kMdf
-      }
+    get { mpvKey?.raw }
+    set {
+      mpvKey = newValue.map(MPVKey.init)
+      updateKeyEquivalent()
     }
   }
+
+  func updateKeyEquivalent() {
+    guard let item = nsMenuItem else { return }
+    let equivalent = mpvKey?.stroke.flatMap { PlayerCore.keyBindings[$0] == nil ? $0.keyEquivalent : nil }
+    item.keyEquivalent = equivalent?.key ?? ""
+    item.keyEquivalentModifierMask = equivalent?.modifiers ?? []
+  }
+
   var isSeparator: Bool
 
   init(title: String, selected: Bool, enabled: Bool, keyBinding: String? = nil) {
     self.title = title
     self.selected = selected
     self.enabled = enabled
-    self.keyBinding = keyBinding
+    mpvKey = keyBinding.map(MPVKey.init)
     self.isSeparator = false
   }
 

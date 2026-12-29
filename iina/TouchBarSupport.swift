@@ -234,7 +234,7 @@ class TouchBarSupport: NSObject, NSTouchBarDelegate {
   }
 
   func toggleTouchBarEsc(enteringFullScr: Bool) {
-    if enteringFullScr, PlayerCore.keyBindings["ESC"]?.readableAction == "set fullscreen no" {
+    if enteringFullScr, PlayerCore.keyBindings[KeyStroke(.escape)]?.readableAction == "set fullscreen no" {
       touchBar.escapeKeyReplacementItemIdentifier = .exitFullScr
     } else {
       touchBar.escapeKeyReplacementItemIdentifier = nil

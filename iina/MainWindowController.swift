@@ -889,14 +889,11 @@ class MainWindowController: PlayerWindowController {
   // MARK: - Mouse / Trackpad events
 
   override func keyDown(with event: NSEvent) {
-    if isShowingPersistentOSD {
-      let keyCode = KeyCodeHelper.mpvKeyCode(from: event)
-      let normalizedKeyCode = KeyCodeHelper.normalizeMpv(keyCode)
-
-      if normalizedKeyCode == "ESC", osdView.performKeyEquivalent(with: event) {
-        log("ESC key was handled by OSD", level: .verbose)
-        return
-      }
+    if isShowingPersistentOSD,
+       KeyPress(event)?.stroke == KeyStroke(.escape),
+       osdView.performKeyEquivalent(with: event) {
+      log("ESC key was handled by OSD", level: .verbose)
+      return
     }
 
     super.keyDown(with: event)
@@ -1045,7 +1042,7 @@ class MainWindowController: PlayerWindowController {
     case .hideOSC:
       hideUIAndCursor()
     case .togglePIP:
-      menuTogglePIP(.dummy)
+      togglePIP()
     case .abLoop:
       player.abLoop()
     case .resetSpeed:
@@ -2596,7 +2593,7 @@ class MainWindowController: PlayerWindowController {
   }
 
   @objc func menuToggleLiveText(_ item: NSMenuItem) {
-    Preference.set(!Preference.bool(for: .enableLiveText), for: .enableLiveText)
+    handleIINACommand(.liveText)
   }
 
   // MARK: - Sync UI with playback
@@ -2809,11 +2806,7 @@ class MainWindowController: PlayerWindowController {
     case .musicMode:
       player.switchToMiniPlayer()
     case .pip:
-      if pipStatus == .inPIP {
-        exitPIP()
-      } else if pipStatus == .notInPIP {
-        enterPIP()
-      }
+      togglePIP()
     case .playlist:
       sidebars.show(sidebar: .playlist)
     case .settings:
@@ -2830,14 +2823,29 @@ class MainWindowController: PlayerWindowController {
   }
 
   override func handleIINACommand(_ cmd: IINACommand) {
-    super.handleIINACommand(cmd)
     switch cmd {
+    case .togglePIP:
+      togglePIP()
+    case .audioPanel:
+      sidebars.show(tab: "audio")
+    case .videoPanel:
+      sidebars.show(tab: "video")
+    case .subPanel:
+      sidebars.show(tab: "sub")
+    case .playlistPanel:
+      sidebars.show(tab: "playlist")
+    case .chapterPanel:
+      sidebars.show(tab: "chapters")
+    case .fitToScreen:
+      fitWindowToScreen()
+    case .biggerWindow, .smallerWindow:
+      stepWindowSize(bigger: cmd == .biggerWindow)
     case .toggleMusicMode:
       player.switchToMiniPlayer()
     case .liveText:
-      menuToggleLiveText(.dummy)
+      Preference.set(!Preference.bool(for: .enableLiveText), for: .enableLiveText)
     default:
-      break
+      super.handleIINACommand(cmd)
     }
   }
 
@@ -2923,6 +2931,17 @@ class MainWindowController: PlayerWindowController {
 // MARK: - Picture in Picture
 
 extension MainWindowController: PIPViewControllerDelegate {
+
+  func togglePIP() {
+    switch pipStatus {
+    case .notInPIP:
+      enterPIP()
+    case .inPIP:
+      exitPIP()
+    default:
+      return
+    }
+  }
 
   func enterPIP() {
     guard pipStatus != .inPIP else { return }

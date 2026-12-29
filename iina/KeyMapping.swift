@@ -14,37 +14,6 @@ fileprivate let IINA_PREFIX_IN_FILE = "#" + IINA_PREFIX
 class KeyMapping: NSObject {
 
   // TODO: this is UI logic. Move it out of here.
-  @objc var keyForDisplay: String {
-    get {
-      if Preference.bool(for: .displayKeyBindingRawValues) {
-        return rawKey
-      } else {
-        if let (keyChar, modifiers) = KeyCodeHelper.macOSKeyEquivalent(from: normalizedMpvKey, usePrintableKeyName: true) {
-          return KeyCodeHelper.readableString(fromKey: keyChar, modifiers: modifiers)
-        } else {
-          return normalizedMpvKey
-        }
-      }
-    }
-    set {
-      rawKey = newValue
-      NotificationCenter.default.post(Notification(name: .iinaKeyBindingChanged))
-    }
-  }
-
-  // TODO: this is UI logic. Move it out of here.
-  /// When highlighting, the text will become color due to `NSColor.selectedTextColor`.
-  /// Since we have a custom NSBox underneath the text, we don't want the text field
-  /// to change color to selected text color. The only way to prevent the system from
-  /// changing color is use `NSAttributedString` in the text field.
-  var attributedKeyForDisplay: NSAttributedString {
-      NSAttributedString(
-          string: keyForDisplay,
-          attributes: [.foregroundColor: NSColor.textColor]
-      )
-  }
-
-  // TODO: this is UI logic. Move it out of here.
   @objc var actionForDisplay: String {
     get {
       return Preference.bool(for: .displayKeyBindingRawValues) ? readableAction : prettyCommand
@@ -57,13 +26,15 @@ class KeyMapping: NSObject {
 
   var isIINACommand: Bool
 
+  private var mpvKey: MPVKey
+
   var rawKey: String {
-    didSet {
-      self.normalizedMpvKey = KeyCodeHelper.normalizeMpv(rawKey)
-    }
+    get { mpvKey.raw }
+    set { mpvKey = MPVKey(newValue) }
   }
 
-  private(set) var normalizedMpvKey: String
+  var stroke: KeyStroke? { mpvKey.stroke }
+  var normalizedMpvKey: String { mpvKey.normalized }
 
   // This is a rare occurrence. The section, if it exists, will be the first element in `action` and will be surrounded by curly braces.
   // Leave it inside `rawAction` and `action` so that it will be easy to edit in the UI.
@@ -86,8 +57,8 @@ class KeyMapping: NSObject {
   var rawAction: String {
     set {
       if newValue.hasPrefix(IINA_PREFIX) {
-        privateRawAction = newValue[newValue.index(newValue.startIndex,
-                                                   offsetBy: IINA_PREFIX.count)...].trimmingCharacters(in: .whitespaces)
+        let startIndex = newValue.index(newValue.startIndex, offsetBy: IINA_PREFIX.count)
+        privateRawAction = newValue[startIndex...].trimmingCharacters(in: .whitespaces)
         isIINACommand = true
       } else {
         privateRawAction = newValue
@@ -122,8 +93,7 @@ class KeyMapping: NSObject {
   }
 
   init(rawKey: String, rawAction: String, isIINACommand: Bool = false, comment: String? = nil) {
-    self.rawKey = rawKey
-    self.normalizedMpvKey = KeyCodeHelper.normalizeMpv(rawKey)
+    self.mpvKey = MPVKey(rawKey)
     self.isIINACommand = isIINACommand
     self.comment = comment
     self.privateRawAction = rawAction
@@ -161,13 +131,13 @@ class KeyMapping: NSObject {
         comment = String(line[line.index(after: sharpIndex)...])
         line = String(line[...line.index(before: sharpIndex)])
       }
-      // split
-      let splitted = line.split(maxSplits: 1, whereSeparator: { $0 == " " || $0 == "\t"})
+      // Only ASCII space and tab delimit the key. Other spaces can be the key itself.
+      let splitted = line.unicodeScalars.split(maxSplits: 1, whereSeparator: { $0 == " " || $0 == "\t" })
       if splitted.count < 2 {
         Logger.log("Skipped corrupted line in input.conf: \(line)", level: .warning)
         continue  // no command, wrong format
       }
-      let key = String(splitted[0]).trimmingCharacters(in: .whitespaces)
+      let key = String(splitted[0])
       let action = String(splitted[1]).trimmingCharacters(in: .whitespaces)
 
       mapping.append(KeyMapping(rawKey: key, rawAction: action, isIINACommand: isIINACommand, comment: comment))

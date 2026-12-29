@@ -12,6 +12,21 @@ import Sparkle
 fileprivate let ui = UIHelper(scope: "mainmenu")
 fileprivate var activePlayer: PlayerCore { PlayerCore.active }
 
+private final class MainMenu: NSMenu {
+  override func performKeyEquivalent(with event: NSEvent) -> Bool {
+    // If a keypad shortcut (e.g. Meta+KP3) also has a corresponding non-keypad
+    // version (Meta+3) in the menu, AppKit will consume it.
+    // We skip handling the event in thia case and send it to the next object
+    // in the responder chain.
+    if let window = event.window, let controller = window.windowController as? PlayerWindowController,
+       window.attachedSheet == nil, NSApp.modalWindow == nil,
+       let press = KeyPress(event), controller.hasKeypadBinding(for: press.stroke) {
+      return false
+    }
+    return super.performKeyEquivalent(with: event)
+  }
+}
+
 @MainActor
 struct MainMenuBuilder {
   let appDelegate: AppDelegate
@@ -19,7 +34,7 @@ struct MainMenuBuilder {
 
   /// The result must be kept alive, since the wrappers are the menus' delegates.
   func makeMainMenu() -> MenuWrapper {
-    MenuWrapper(NSMenu(), controller: mc) {
+    MenuWrapper(MainMenu(), controller: mc) {
       appMenu()
       fileMenu()
       editMenu()

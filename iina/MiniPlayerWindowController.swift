@@ -715,12 +715,15 @@ class MiniPlayerWindowController: PlayerWindowController, NSPopoverDelegate {
   }
 
   override func handleIINACommand(_ cmd: IINACommand) {
-    super.handleIINACommand(cmd)
     switch cmd {
+    case .playlistPanel:
+      showPlaylistAction(.playlist)
+    case .chapterPanel:
+      showPlaylistAction(.chapters)
     case .toggleMusicMode:
       player.switchBackFromMiniPlayer()
     default:
-      break
+      super.handleIINACommand(cmd)
     }
   }
 

@@ -195,7 +195,7 @@ struct KeyStroke: Hashable {
 struct KeyPress {
   let stroke: KeyStroke
   /// When the event contains a keypad key (e.g. Meta+KP3),
-  /// this is the corresponding non-keypad `KeyStroke` (Mata+3).
+  /// this is the corresponding non-keypad `KeyStroke` (Meta+3).
   let keypadFallbackStroke: KeyStroke?
 
   init?(_ event: NSEvent) {

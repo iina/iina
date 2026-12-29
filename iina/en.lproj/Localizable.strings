@@ -771,6 +771,25 @@
 "upnp.browser.menu.remove_server" = "Remove Remote Server";
 "upnp.browser.status.connecting" = "Connecting to remote server…";
 "upnp.browser.status.invalid_server_url" = "Enter an HTTP description URL, for example http://100.95.80.81:8200/rootDesc.xml.";
+"upnp.download.error.http" = "The server returned HTTP %d.";
+"upnp.download.error.incomplete" = "The download ended before the whole file was received.";
+"upnp.download.show_in_finder" = "Show in Finder";
+"upnp.download.amount" = "%d%% · %@ of %@";
+"upnp.download.progress_batch" = "Downloading %d of %d: %@";
+"upnp.download.progress" = "Downloading %@";
+"upnp.download.failed" = "Couldn’t download %@: %@";
+"upnp.download.failed_batch" = "%d downloads failed. %@: %@";
+"upnp.download.cancelled" = "Download cancelled";
+"upnp.download.saved" = "Saved %@";
+"upnp.download.saved_batch" = "Saved %d files";
+"upnp.download.quit.title" = "A DLNA download is still in progress.";
+"upnp.download.quit.message" = "Quitting now will cancel the download.";
+"upnp.download.quit.keep" = "Keep Downloading";
+"upnp.download.quit.confirm" = "Quit";
+"upnp.download.button" = "Download";
+"upnp.download.choose_folder" = "Choose a folder for %d files";
+"upnp.download.menu_batch" = "Download %d Items…";
+"upnp.download.menu" = "Download…";
 // Log window
 "logwindow.all_subsystems" = "All subsystems";
 "logwindow.title" = "Log Viewer";

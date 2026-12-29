@@ -360,6 +360,7 @@
 		C0FBEB7CF68044BEBA6DC5A6 /* UPnPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA716205FEA49168104929B /* UPnPManager.swift */; };
 		9769AB6525DD442F9799AE44 /* UPnPBrowserWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9B5975F98F4EDAA3B996B5 /* UPnPBrowserWindowController.swift */; };
 		F32D1468D2FC40F5ABC6EFAF /* UPnPPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 696BC9180B4144AA8F6C3EC6 /* UPnPPreferences.swift */; };
+		D0A1B2C3D4E5F60718293A4B /* UPnPDownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1B2C3D4E5F60718293A4C /* UPnPDownloadManager.swift */; };
 		ABF6B82C334945FDBB97BFFE /* UPnPBrowserWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C57E94DB6A0B4195B83A5675 /* UPnPBrowserWindowController.xib */; };
 /* End PBXBuildFile section */
 
@@ -1103,6 +1104,7 @@
 		CEA716205FEA49168104929B /* UPnPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UPnPManager.swift; sourceTree = "<group>"; };
 		0E9B5975F98F4EDAA3B996B5 /* UPnPBrowserWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UPnPBrowserWindowController.swift; sourceTree = "<group>"; };
 		696BC9180B4144AA8F6C3EC6 /* UPnPPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UPnPPreferences.swift; sourceTree = "<group>"; };
+		D0A1B2C3D4E5F60718293A4C /* UPnPDownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UPnPDownloadManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1445,6 +1447,7 @@
 				CEA716205FEA49168104929B /* UPnPManager.swift */,
 				0E9B5975F98F4EDAA3B996B5 /* UPnPBrowserWindowController.swift */,
 				696BC9180B4144AA8F6C3EC6 /* UPnPPreferences.swift */,
+				D0A1B2C3D4E5F60718293A4C /* UPnPDownloadManager.swift */,
 				84A0BA961D2FA1CE00BC8DA1 /* PlayerCore.swift */,
 				84A0BA981D2FAAA700BC8DA1 /* MPVController.swift */,
 				348F71952DE2A814006C587D /* MPVCommandWrappers.swift */,
@@ -2247,6 +2250,7 @@
 				C0FBEB7CF68044BEBA6DC5A6 /* UPnPManager.swift in Sources */,
 				9769AB6525DD442F9799AE44 /* UPnPBrowserWindowController.swift in Sources */,
 				F32D1468D2FC40F5ABC6EFAF /* UPnPPreferences.swift in Sources */,
+				D0A1B2C3D4E5F60718293A4B /* UPnPDownloadManager.swift in Sources */,
 				84CFC92623F8DDE000381E5B /* PlayerWindowController.swift in Sources */,
 				840820111ECF6C1800361416 /* FileGroup.swift in Sources */,
 				511BF43C2E12FF8800E9721E /* VolumeSlider.swift in Sources */,

@@ -48,8 +48,24 @@ struct UPnPItem: Identifiable, Hashable {
   /// Format duration for display
   var formattedDuration: String? {
     guard let duration = metadata.duration else { return nil }
+    // DIDL-Lite uses H:MM:SS[.F], e.g. "1:02:03.500".
+    if let formatted = parseClockDuration(duration) {
+      return formatted
+    }
     // Parse ISO 8601 duration (PT1H23M45S) to readable format
     return parseISODuration(duration)
+  }
+
+  private func parseClockDuration(_ raw: String) -> String? {
+    let parts = raw.split(separator: ":")
+    guard parts.count == 3,
+          let hours = Int(parts[0]),
+          let minutes = Int(parts[1]),
+          let seconds = parts[2].split(separator: ".").first.flatMap({ Int($0) }) else { return nil }
+    if hours > 0 {
+      return String(format: "%d:%02d:%02d", hours, minutes, seconds)
+    }
+    return String(format: "%d:%02d", minutes, seconds)
   }
   
   /// Format file size for display

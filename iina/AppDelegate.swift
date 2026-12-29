@@ -487,6 +487,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
     // If the user has not enabled the setting then no need to check anything else.
     guard Preference.bool(for: .quitWhenNoOpenedWindow) else { return false }
+    guard !UPnPDownloadManager.shared.isActive else { return false }
     let player = PlayerCore.active
     guard !player.info.state.active else { return false }
     guard player.mainWindow.loaded || player.initialWindow.loaded else { return false }
@@ -494,6 +495,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   }
 
   func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    guard UPnPDownloadManager.shared.confirmTermination() else { return .terminateCancel }
     Logger.log("App should terminate")
     isTerminating = true
     MemoryUsage.shared.logUsage("before terminating")

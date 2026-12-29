@@ -19,6 +19,7 @@ class UPnPBrowserWindowController: NSWindowController {
   @IBOutlet weak var backButton: NSButton?
   @IBOutlet weak var searchField: NSSearchField?
   @IBOutlet weak var pathLabel: NSTextField?
+  private weak var downloadButton: NSButton?
   
   private var devices: [UPnPDevice] = []
   private var contentCache: [String: [UPnPItem]] = [:] // objectID -> items
@@ -410,9 +411,23 @@ class UPnPBrowserWindowController: NSWindowController {
     playButton.isEnabled = false
     playButton.translatesAutoresizingMaskIntoConstraints = false
     bottomPanel.addSubview(playButton)
+
+    let downloadButton = NSButton(title: upnpString("upnp.download.button", "Download"), target: self,
+                                  action: #selector(downloadSelectedItems))
+    downloadButton.bezelStyle = .rounded
+    downloadButton.isEnabled = false
+    downloadButton.translatesAutoresizingMaskIntoConstraints = false
+    downloadButton.setContentCompressionResistancePriority(.required, for: .horizontal)
+    bottomPanel.addSubview(downloadButton)
+    self.downloadButton = downloadButton
+
+    let downloadBar = UPnPDownloadBar()
+    let searchWidth = searchField.widthAnchor.constraint(equalToConstant: 220)
+    searchWidth.priority = .defaultLow
     
     // Add to container
     containerView.addSubview(splitView)
+    containerView.addSubview(downloadBar)
     containerView.addSubview(bottomPanel)
     
     // Set outlets
@@ -438,7 +453,12 @@ class UPnPBrowserWindowController: NSWindowController {
       splitView.topAnchor.constraint(equalTo: containerView.topAnchor),
       splitView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
       splitView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
-      splitView.bottomAnchor.constraint(equalTo: bottomPanel.topAnchor),
+      splitView.bottomAnchor.constraint(equalTo: downloadBar.topAnchor),
+
+      // Download progress bar
+      downloadBar.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+      downloadBar.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
+      downloadBar.bottomAnchor.constraint(equalTo: bottomPanel.topAnchor),
       
       // Left panel (devices + favorites)
       leftPanel.widthAnchor.constraint(equalToConstant: 280),
@@ -458,20 +478,25 @@ class UPnPBrowserWindowController: NSWindowController {
       pathLabel.centerYAnchor.constraint(equalTo: bottomPanel.centerYAnchor),
       
       // Refresh button
-      refreshButton.trailingAnchor.constraint(equalTo: playButton.leadingAnchor, constant: -8),
+      refreshButton.trailingAnchor.constraint(equalTo: downloadButton.leadingAnchor, constant: -8),
       refreshButton.centerYAnchor.constraint(equalTo: bottomPanel.centerYAnchor),
       refreshButton.widthAnchor.constraint(equalToConstant: 70),
       
       // Search field
       searchField.trailingAnchor.constraint(equalTo: refreshButton.leadingAnchor, constant: -8),
       searchField.centerYAnchor.constraint(equalTo: bottomPanel.centerYAnchor),
-      searchField.widthAnchor.constraint(equalToConstant: 220),
+      searchWidth,
+      searchField.widthAnchor.constraint(greaterThanOrEqualToConstant: 110),
       
       // Back button
       backButton.trailingAnchor.constraint(equalTo: searchField.leadingAnchor, constant: -8),
       backButton.centerYAnchor.constraint(equalTo: bottomPanel.centerYAnchor),
       backButton.widthAnchor.constraint(equalToConstant: 62),
       
+      // Download button
+      downloadButton.trailingAnchor.constraint(equalTo: playButton.leadingAnchor, constant: -8),
+      downloadButton.centerYAnchor.constraint(equalTo: bottomPanel.centerYAnchor),
+
       // Play button
       playButton.trailingAnchor.constraint(equalTo: bottomPanel.trailingAnchor, constant: -12),
       playButton.centerYAnchor.constraint(equalTo: bottomPanel.centerYAnchor),
@@ -520,6 +545,7 @@ class UPnPBrowserWindowController: NSWindowController {
       outlineView.dataSource = self
       outlineView.target = self
       outlineView.doubleAction = #selector(itemDoubleClicked)
+      outlineView.allowsMultipleSelection = true
       applySavedSortDescriptor(to: outlineView)
       // Enable context menu
       let menu = NSMenu()
@@ -587,6 +613,7 @@ class UPnPBrowserWindowController: NSWindowController {
     deviceTableView?.reloadData()
     contentOutlineView?.reloadData()
     playButton?.isEnabled = false
+    downloadButton?.isEnabled = false
     updatePathUI()
     
     UPnPManager.shared.clearDevices()
@@ -915,6 +942,117 @@ class UPnPBrowserWindowController: NSWindowController {
       selectedItem = nil
       playButton?.isEnabled = false
     }
+    downloadButton?.isEnabled = !selectedDownloadableItems().isEmpty
+  }
+
+  // MARK: - Downloading
+
+  private func selectedDownloadableItems() -> [UPnPItem] {
+    guard let outlineView = contentOutlineView else { return [] }
+    return outlineView.selectedRowIndexes
+      .compactMap { outlineView.item(atRow: $0) as? UPnPItem }
+      .filter(UPnPDownloadManager.canDownload)
+  }
+
+  /// The items a context-menu download applies to: the whole selection when the clicked row is part of it.
+  fileprivate func downloadTargets(for item: UPnPItem) -> [UPnPItem] {
+    guard UPnPDownloadManager.canDownload(item) else { return [] }
+    let selected = selectedDownloadableItems()
+    return selected.contains { $0.id == item.id } ? selected : [item]
+  }
+
+  @objc private func downloadSelectedItems() {
+    startDownload(of: selectedDownloadableItems())
+  }
+
+  @objc fileprivate func contextMenuDownload(_ sender: NSMenuItem) {
+    guard let item = sender.representedObject as? UPnPItem else { return }
+    startDownload(of: downloadTargets(for: item))
+  }
+
+  private var downloadDirectory: URL? {
+    if let path = UPnPPreferences.string(forKey: UPnPPreferences.Key.downloadDirectory) {
+      var isDirectory: ObjCBool = false
+      if FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory), isDirectory.boolValue {
+        return URL(fileURLWithPath: path, isDirectory: true)
+      }
+    }
+    return FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+  }
+
+  private func startDownload(of items: [UPnPItem]) {
+    guard let window, let first = items.first else { return }
+    if items.count == 1 {
+      chooseFile(for: first, in: window)
+    } else {
+      chooseFolder(for: items, in: window)
+    }
+  }
+
+  private func chooseFile(for item: UPnPItem, in window: NSWindow) {
+    guard let source = item.resourceURL else { return }
+    let panel = NSSavePanel()
+    panel.canCreateDirectories = true
+    panel.isExtensionHidden = false
+    panel.directoryURL = downloadDirectory
+    panel.nameFieldStringValue = UPnPDownloadNaming.suggestedFileName(for: item)
+    let unknownFormat = UPnPDownloadNaming.fileExtension(for: item) == nil
+    panel.beginSheetModal(for: window) { response in
+      guard response == .OK, let destination = panel.url else { return }
+      UPnPPreferences.set(destination.deletingLastPathComponent().path, forKey: UPnPPreferences.Key.downloadDirectory)
+      let manager = UPnPDownloadManager.shared
+      manager.enqueue([UPnPDownloadManager.Request(
+        source: source,
+        destination: destination,
+        expectedSize: item.metadata.size,
+        overwrite: FileManager.default.fileExists(atPath: destination.path) && !manager.isReserved(destination),
+        inferExtension: unknownFormat && UPnPDownloadNaming.knownExtension(of: destination.lastPathComponent) == nil
+      )])
+    }
+  }
+
+  private func chooseFolder(for items: [UPnPItem], in window: NSWindow) {
+    let panel = NSOpenPanel()
+    panel.canChooseFiles = false
+    panel.canChooseDirectories = true
+    panel.canCreateDirectories = true
+    panel.directoryURL = downloadDirectory
+    panel.message = String(format: upnpString("upnp.download.choose_folder", "Choose a folder for %d files"), items.count)
+    panel.prompt = upnpString("upnp.download.button", "Download")
+    panel.beginSheetModal(for: window) { response in
+      guard response == .OK, let folder = panel.url else { return }
+      UPnPPreferences.set(folder.path, forKey: UPnPPreferences.Key.downloadDirectory)
+      let manager = UPnPDownloadManager.shared
+      var taken = Set<String>()
+      let requests = items.compactMap { item -> UPnPDownloadManager.Request? in
+        guard let source = item.resourceURL else { return nil }
+        let proposed = folder.appendingPathComponent(UPnPDownloadNaming.suggestedFileName(for: item))
+        let destination = UPnPDownloadNaming.uniqueURL(for: proposed) {
+          taken.contains($0.path.lowercased()) || manager.isReserved($0) || FileManager.default.fileExists(atPath: $0.path)
+        }
+        taken.insert(destination.path.lowercased())
+        return UPnPDownloadManager.Request(
+          source: source,
+          destination: destination,
+          expectedSize: item.metadata.size,
+          overwrite: false,
+          inferExtension: UPnPDownloadNaming.fileExtension(for: item) == nil
+        )
+      }
+      manager.enqueue(requests)
+    }
+  }
+
+  /// Reload refreshed content without dropping the user's selection.
+  private func reloadContentPreservingSelection() {
+    guard let outlineView = contentOutlineView else { return }
+    let selectedIDs = Set(outlineView.selectedRowIndexes.compactMap { (outlineView.item(atRow: $0) as? UPnPItem)?.id })
+    outlineView.reloadData()
+    guard !selectedIDs.isEmpty else { return }
+    let rows = (0..<outlineView.numberOfRows).filter {
+      (outlineView.item(atRow: $0) as? UPnPItem).map { selectedIDs.contains($0.id) } ?? false
+    }
+    outlineView.selectRowIndexes(IndexSet(rows), byExtendingSelection: false)
   }
   
   @objc private func itemDoubleClicked() {
@@ -1500,7 +1638,7 @@ class UPnPBrowserWindowController: NSWindowController {
           await MainActor.run {
             let oldCount = self.contentCache["0"]?.count ?? 0
             self.contentCache["0"] = self.sortedItems(items)
-            self.contentOutlineView?.reloadData()
+            self.reloadContentPreservingSelection()
             if items.count != oldCount {
               Logger.log("Auto-refresh: Container count changed from \(oldCount) to \(items.count)", subsystem: self.subsystem)
               self.statusLabel?.stringValue = String(format: NSLocalizedString("upnp.browser.status.items", comment: "Found %d items"), items.count)
@@ -1522,7 +1660,7 @@ class UPnPBrowserWindowController: NSWindowController {
             let oldCount = self.contentCache[refreshingContainerID]?.count ?? 0
             self.contentCache[refreshingContainerID] = self.sortedItems(items)
             // Current non-root views (favorites and direct container browsing) are flattened roots.
-            self.contentOutlineView?.reloadData()
+            self.reloadContentPreservingSelection()
             if items.count != oldCount {
               Logger.log("Auto-refresh: Container '\(refreshingContainerTitle)' count changed from \(oldCount) to \(items.count)", subsystem: self.subsystem)
               self.statusLabel?.stringValue = String(format: NSLocalizedString("upnp.browser.status.items", comment: "Found %d items"), items.count)
@@ -1970,6 +2108,13 @@ extension UPnPBrowserWindowController: NSMenuDelegate {
     
     if item.isPlayable {
       menu.addItem(withTitle: NSLocalizedString("upnp.browser.menu.play", comment: "Play"), action: #selector(contextMenuPlay(_:)), keyEquivalent: "")
+      let downloadCount = downloadTargets(for: item).count
+      if downloadCount > 0 {
+        let title = downloadCount > 1
+          ? String(format: upnpString("upnp.download.menu_batch", "Download %d Items…"), downloadCount)
+          : upnpString("upnp.download.menu", "Download…")
+        menu.addItem(withTitle: title, action: #selector(contextMenuDownload(_:)), keyEquivalent: "").target = self
+      }
       menu.addItem(NSMenuItem.separator())
     }
     
@@ -2071,6 +2216,11 @@ extension UPnPBrowserWindowController: NSMenuDelegate {
   @objc private func contextMenuPlay(_ sender: NSMenuItem) {
     guard let item = sender.representedObject as? UPnPItem else { return }
     selectedItem = item
+    // Right-clicking does not select the row, but playback starts from the selection.
+    if let outlineView = contentOutlineView,
+       let row = (0..<outlineView.numberOfRows).first(where: { (outlineView.item(atRow: $0) as? UPnPItem)?.id == item.id }) {
+      outlineView.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
+    }
     playSelectedItem()
   }
   

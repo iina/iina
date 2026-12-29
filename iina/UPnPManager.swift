@@ -819,6 +819,30 @@ private final class DIDLLiteXMLParserDelegate: NSObject, XMLParserDelegate {
   private var currentElement = ""
   private var currentValue = ""
   private var currentRecord: DIDLRecord?
+  private var pendingResource: DIDLResource?
+
+  private struct DIDLResource {
+    var duration: String?
+    var size: Int64?
+    var mimeType: String?
+    var isConverted = false
+
+    /// Servers such as MiniDLNA append thumbnail and subtitle `<res>` entries after the media itself.
+    var rank: Int {
+      let mime = mimeType?.lowercased() ?? ""
+      let kind: Int
+      if mime.hasPrefix("video/") || mime.hasPrefix("audio/") || mime == "application/x-matroska" || mime == "application/ogg" {
+        kind = 3
+      } else if mime.hasPrefix("image/") {
+        kind = 1
+      } else if mime.hasPrefix("text/") || mime.contains("subrip") || mime.contains("srt") || mime.contains("smi") {
+        kind = 0
+      } else {
+        kind = 2
+      }
+      return kind * 2 + (isConverted ? 0 : 1)
+    }
+  }
   
   private struct DIDLRecord {
     let id: String
@@ -826,6 +850,7 @@ private final class DIDLLiteXMLParserDelegate: NSObject, XMLParserDelegate {
     let itemType: UPnPItem.ItemType
     var title = "Unknown"
     var resourceURL: URL?
+    var resourceRank = -1
     var artist: String?
     var album: String?
     var genre: String?
@@ -858,18 +883,17 @@ private final class DIDLLiteXMLParserDelegate: NSObject, XMLParserDelegate {
     }
     
     if elementName == "res" {
-      if let duration = attributeDict["duration"]?.nonEmpty {
-        currentRecord?.duration = duration
-      }
-      if let sizeString = attributeDict["size"], let size = Int64(sizeString) {
-        currentRecord?.size = size
-      }
+      var resource = DIDLResource()
+      resource.duration = attributeDict["duration"]?.nonEmpty
+      resource.size = attributeDict["size"].flatMap { Int64($0) }
       if let protocolInfo = attributeDict["protocolInfo"]?.nonEmpty {
         let parts = protocolInfo.components(separatedBy: ":")
         if parts.count >= 3 {
-          currentRecord?.mimeType = parts[2].nonEmpty
+          resource.mimeType = parts[2].nonEmpty
         }
+        resource.isConverted = protocolInfo.uppercased().contains("DLNA.ORG_CI=1")
       }
+      pendingResource = resource
     }
   }
   
@@ -906,8 +930,17 @@ private final class DIDLLiteXMLParserDelegate: NSObject, XMLParserDelegate {
         currentRecord?.albumArtURL = mediaURL(from: artString, reachedThrough: baseURL)
       }
     case "res":
-      if let resourceString = value {
-        currentRecord?.resourceURL = mediaURL(from: resourceString, reachedThrough: baseURL)
+      defer { pendingResource = nil }
+      // Among equally ranked entries keep the first, which is conventionally the original file.
+      if let resourceString = value, let resource = pendingResource,
+         resource.rank > (currentRecord?.resourceRank ?? -1),
+         let url = mediaURL(from: resourceString, reachedThrough: baseURL) {
+        let duration = resource.duration ?? currentRecord?.duration
+        currentRecord?.resourceURL = url
+        currentRecord?.resourceRank = resource.rank
+        currentRecord?.duration = duration
+        currentRecord?.size = resource.size
+        currentRecord?.mimeType = resource.mimeType
       }
     default:
       break

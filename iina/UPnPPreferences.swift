@@ -32,6 +32,8 @@ enum UPnPPreferences {
     static let sortAscending = "upnpSortAscending"
     /// Description URLs for DLNA servers that are not found by local SSDP, such as a library reached over Tailscale.
     static let remoteServers = "upnpRemoteServers"
+    /// Folder last chosen for downloaded media.
+    static let downloadDirectory = "upnpDownloadDirectory"
   }
 
   private static let ud = UserDefaults.standard

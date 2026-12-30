@@ -328,11 +328,12 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
         abLoop()
         returnValue = 0
 
-      case MPVCommand.playlistNext.rawValue:
+      // we only handle playlist-next and platlist-prev without arguments
+      case MPVCommand.playlistNext.rawValue where keyBinding.action.count == 1:
         player.navigateInPlaylist(nextMedia: true)
         returnValue = 0
 
-      case MPVCommand.playlistPrev.rawValue:
+      case MPVCommand.playlistPrev.rawValue where keyBinding.action.count == 1:
         player.navigateInPlaylist(nextMedia: false)
         returnValue = 0
 

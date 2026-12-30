@@ -65,6 +65,11 @@ class FilterWindowController: NSWindowController, NSWindowDelegate {
     let description = ui.label("save_description", wrapping: true, canCompress: false)
     description.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
+    for field in [filterNameTextField, filterStringTextField] {
+      field.usesSingleLineMode = true
+      field.cell?.isScrollable = true
+    }
+
     keyRecordView.translatesAutoresizingMaskIntoConstraints = false
     keyRecordViewLabel.translatesAutoresizingMaskIntoConstraints = false
     keyRecordView.addSubview(keyRecordViewLabel)
@@ -314,15 +319,12 @@ class FilterWindowController: NSWindowController, NSWindowDelegate {
 
     savedFilters = (Preference.array(for: filterType == MPVProperty.af ? .savedAudioFilters : .savedVideoFilters) ?? []).compactMap(SavedFilter.init(dict:))
     filters = PlayerCore.lastActive.mpv.getFilters(filterType)
-    currentFiltersTableView.reloadData()
-    savedFiltersTableView.reloadData()
+    refreshFilterTables()
 
     keyRecordView.delegate = self
 
     // Double-click saved filter to edit
     savedFiltersTableView.doubleAction = #selector(self.editSavedFilterAction(_:))
-
-    updateButtonStatus()
 
     // notifications
     let notiName: Notification.Name = filterType == MPVProperty.af ? .iinaAFChanged : .iinaVFChanged
@@ -346,6 +348,10 @@ class FilterWindowController: NSWindowController, NSWindowDelegate {
     // been told to shutdown mpv APIs must not be called as it can trigger a crash in mpv.
     guard pc.info.state.active else { return }
     filters = pc.mpv.getFilters(filterType)
+    refreshFilterTables()
+  }
+
+  private func refreshFilterTables() {
     filterIsSaved = [Bool](repeatElement(false, count: filters.count))
     savedFilters.forEach { savedFilter in
       if let asObject = MPVFilter(rawString: savedFilter.filterString),

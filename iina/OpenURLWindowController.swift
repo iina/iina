@@ -106,6 +106,11 @@ class OpenURLWindowController: NSWindowController, NSTextFieldDelegate, NSContro
     errorMessageLabel.isHidden = true
 
     // HTTP authentication
+    for field in [usernameField, passwordField] {
+      field.usesSingleLineMode = true
+      field.cell?.isScrollable = true
+    }
+
     let authLabel = ui.label("http_auth", font: .boldSystemFont(ofSize: NSFont.systemFontSize), canCompress: false)
 
     let usernameColumn = ui.vStack(

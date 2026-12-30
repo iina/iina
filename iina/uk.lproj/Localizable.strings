@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Відеофільтри";
 "filter.audio_filters" = "Аудіофільтри";
+"filter.save" = "Зберегти";
+"filter.add" = "Додати";
+"filter.saved_filters" = "Збережені фільтри";
+"filter.save_filter" = "Зберегти фільтр";
+"filter.save_description" = "Зберігаючи фільтр, ви можете увімкнути або вимкнути його в зручний спосіб і навіть призначити для цього клавіатурне скорочення.";
+"filter.edit_filter" = "Редагувати фільтр";
+"filter.name" = "Назва:";
+"filter.filter_string" = "Рядок фільтра:";
+"filter.shortcut_key" = "Клавіатурне скорочення:";
 
 "hwdec.no" = "Вимкнути апаратне декодування.";
 "hwdec.auto" = "Увімкнути апаратне декодування. Хоча більшість відеофільтрів правильно не працюватимуть.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Зробити зняток";
 "osc_toolbar.plugins" = "Показати панель плагінів";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Поточні елементи:";
+"osc_toolbar.current_items_hint" = "Щоб видалити елемент, витягніть його з поля.";
+"osc_toolbar.available_items" = "Наявні елементи:";
+"osc_toolbar.available_items_hint" = "Щоб додати елемент, перетягніть його та відпустіть у полі вище.";
+"osc_toolbar.restore_default" = "Налаштування за замовчуванням";
 
 "osc_pos.floating" = "Вільна";
 "osc_pos.top" = "Вгорі";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Або введіть назву шрифта:";
 "font_picker.cancel" = "Скасувати";
 "font_picker.ok" = "ОК";
+
+// Open URL window
+"open_url.open" = "Відкрити";
+"open_url.url_placeholder" = "Будь ласка, введіть URL-адресу тут……";
+"open_url.http_auth" = "HTTP-автентифікація";
+"open_url.remember_password" = "Збережіть у Ключарі ім'я та пароль для цього хосту";
+"open_url.loading" = "Завантаження медіа……";
+"open_url.stop_loading" = "Зупинити завантаження";
 
 // Sidebar
 

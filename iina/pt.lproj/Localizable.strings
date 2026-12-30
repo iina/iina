@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Filtros de Vídeo";
 "filter.audio_filters" = "Filtros de Áudio";
+"filter.save" = "Guardar";
+"filter.add" = "Adicionar";
+"filter.saved_filters" = "Filtros guardados";
+"filter.save_filter" = "Guardar Filtro";
+"filter.save_description" = "Ao salvar um filtro, pode ativá-lo ou desativá-lo convenientemente e até mesmo atribuir-lhe uma tecla de atalho.";
+"filter.edit_filter" = "Editar Filtro";
+"filter.name" = "Nome:";
+"filter.filter_string" = "String do filtro:";
+"filter.shortcut_key" = "Tecla de atalho:";
 
 "hwdec.no" = "Desativar decodificador de hardware.";
 "hwdec.auto" = "Activar descodificação por hardware. No entanto, a maioria dos filtros de vídeo não funcionarão corretamente.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Take a screenshot";
 "osc_toolbar.plugins" = "Show plugins panel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Itens atuais:";
+"osc_toolbar.current_items_hint" = "Arraste um item para fora da caixa para o eliminar.";
+"osc_toolbar.available_items" = "Itens Disponíveis:";
+"osc_toolbar.available_items_hint" = "Arraste um item e coloque-o na caixa em cima para adicioná-lo.";
+"osc_toolbar.restore_default" = "Restaurar Padrão";
 
 "osc_pos.floating" = "Flutuar";
 "osc_pos.top" = "Superior";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Ou introduza o nome do tipo de letra:";
 "font_picker.cancel" = "Cancelar";
 "font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Abrir";
+"open_url.url_placeholder" = "Por favor, introduza o URL aqui……";
+"open_url.http_auth" = "Autenticação HTTP";
+"open_url.remember_password" = "Lembrar nome de utilizador e palavra-passe para este host no keychain";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
 
 // Sidebar
 

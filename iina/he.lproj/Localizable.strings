@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "מסנני וידאו";
 "filter.audio_filters" = "מסנני שמע";
+"filter.save" = "שמירה";
+"filter.add" = "הוספה";
+"filter.saved_filters" = "מסננים שמורים";
+"filter.save_filter" = "שמור מסנן";
+"filter.save_description" = "באמצעות שמירת מסנן, תוכל להפעיל ולבטל אותו בנוחות ולהקצות לו קיצור מקשים.";
+"filter.edit_filter" = "ערוך מסנן";
+"filter.name" = "שם:";
+"filter.filter_string" = "מחרוזת מסנן:";
+"filter.shortcut_key" = "מקש קיצור:";
 
 "hwdec.no" = "השבת פענוח חומרה.";
 "hwdec.auto" = "אפשר פענוח חומרה, אך רוב מסנני הווידאו לא יפעלו כראוי.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "בצע צילום מסך";
 "osc_toolbar.plugins" = "הצג פאנל תוספים";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "פריטים נוכחיים:";
+"osc_toolbar.current_items_hint" = "גרור פריט אל מחוץ לתיבה כדי למחוק אותו.";
+"osc_toolbar.available_items" = "פריטים זמינים:";
+"osc_toolbar.available_items_hint" = "גרור פריט מכאן ושחרר אותו בתיבה למעלה כדי להוסיף אותו.";
+"osc_toolbar.restore_default" = "שחזר ברירת מחדל";
 
 "osc_pos.floating" = "צף";
 "osc_pos.top" = "ראש החלון";
@@ -779,6 +793,14 @@
 "font_picker.other" = "או הזן את שם הגופן:";
 "font_picker.cancel" = "ביטול";
 "font_picker.ok" = "אישור";
+
+// Open URL window
+"open_url.open" = "פתח";
+"open_url.url_placeholder" = "אנא הזן את הURL כאן…";
+"open_url.http_auth" = "אימות HTTP";
+"open_url.remember_password" = "שמור במחזיק המפתחות את שם המשתמש והסיסמה עבור הדומיין הזה";
+"open_url.loading" = "טוען מדיה……";
+"open_url.stop_loading" = "עצור טעינה";
 
 // Sidebar
 

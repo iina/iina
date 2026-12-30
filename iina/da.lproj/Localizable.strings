@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofiltre";
 "filter.audio_filters" = "Lydfiltre";
+"filter.save" = "Gem";
+"filter.add" = "Tilføj";
+"filter.saved_filters" = "Gemte filtre";
+"filter.save_filter" = "Gem filter";
+"filter.save_description" = "Ved at gemme et filter, kan du let aktivere og deaktivere det, endda tildele en genvejstast til filteret.";
+"filter.edit_filter" = "Rediger filter";
+"filter.name" = "Navn:";
+"filter.filter_string" = "Filterstreng:";
+"filter.shortcut_key" = "Genvejstast:";
 
 "hwdec.no" = "Deaktiver hardwareafkodning.";
 "hwdec.auto" = "Aktiver hardwareafkodning. De fleste videofiltre vil ikke virker korrekt.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Tag et skærmbillede";
 "osc_toolbar.plugins" = "Vis tilføjelsespanel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Nuværende emner:";
+"osc_toolbar.current_items_hint" = "Træk et element ud af boksen for at slette det.";
+"osc_toolbar.available_items" = "Tilgængelige emner:";
+"osc_toolbar.available_items_hint" = "Træk en genstand og slip den til ovenstående boks for at tilføje den.";
+"osc_toolbar.restore_default" = "Gendan standardindstillinger";
 
 "osc_pos.floating" = "Flydende";
 "osc_pos.top" = "Top";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Eller indtast navn på skrifttype:";
 "font_picker.cancel" = "Annuller";
 "font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Åbn";
+"open_url.url_placeholder" = "Indtast URL her……";
+"open_url.http_auth" = "HTTP Godkendelse";
+"open_url.remember_password" = "Husk brugernavn og kode for denne host i nøglering";
+"open_url.loading" = "Indlæser medie......";
+"open_url.stop_loading" = "Stop indlæsning";
 
 // Sidebar
 

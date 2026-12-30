@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofilters";
 "filter.audio_filters" = "Audiofilters";
+"filter.save" = "Bewaar";
+"filter.add" = "Voeg toe";
+"filter.saved_filters" = "Opgeslagen filters";
+"filter.save_filter" = "Sla filter op";
+"filter.save_description" = "Door een filter op te slaan kun je deze makkelijk in- en uitschakelen, en een toetscombinatie toewijzen.";
+"filter.edit_filter" = "Bewerk filter";
+"filter.name" = "Naam:";
+"filter.filter_string" = "Filtertekst:";
+"filter.shortcut_key" = "Toetscombinatie:";
 
 "hwdec.no" = "Zonder hardware-acceleratie heeft IINA meer energie nodig, en presteert het mogelijk minder optimaal.";
 "hwdec.auto" = "Met Automatisch maakt IINA automatisch gebruik van hardware-acceleratie. Dat levert een hoge prestatie op voor relatief weinig energie. Deze optie biedt geen ondersteuning voor software-gebaseerde videofilters.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Schermafdruk maken";
 "osc_toolbar.plugins" = "Plug-inspaneel weergeven";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Huidige werkbalk:";
+"osc_toolbar.current_items_hint" = "Sleep een onderdeel uit het vak om het te verwijderen.";
+"osc_toolbar.available_items" = "Beschikbare onderdelen:";
+"osc_toolbar.available_items_hint" = "Sleep een onderdeel naar de bovenstaande werkbalk om het toe te voegen.";
+"osc_toolbar.restore_default" = "Standaardset";
 
 "osc_pos.floating" = "Zwevend";
 "osc_pos.top" = "Boven";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Of voer de naam van het lettertype in:";
 "font_picker.cancel" = "Annuleer";
 "font_picker.ok" = "Oke";
+
+// Open URL window
+"open_url.open" = "Open";
+"open_url.url_placeholder" = "Voer hier de URL in……";
+"open_url.http_auth" = "HTTP-authenticatie";
+"open_url.remember_password" = "Bewaar gebruikersnaam en wachtwoord voor deze host in Sleutelhanger";
+"open_url.loading" = "Media aan het laden……";
+"open_url.stop_loading" = "Stoppen met laden";
 
 // Sidebar
 

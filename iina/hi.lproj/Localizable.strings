@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "वीडियो फिल्टर";
 "filter.audio_filters" = "ऑडियो फिल्टर";
+"filter.save" = "सहेजें";
+"filter.add" = "जोड़ना";
+"filter.saved_filters" = "सहेजे गए फ़िल्टर";
+"filter.save_filter" = "फ़िल्टर सहेजें";
+"filter.save_description" = "फ़िल्टर को सहेजकर, आप इसे आसानी से सक्षम या अक्षम कर सकते हैं और यहां तक कि इसे शॉर्टकट कुंजी भी प्रदान कर सकते हैं।";
+"filter.edit_filter" = "फ़िल्टर संपादित करें";
+"filter.name" = "नाम:";
+"filter.filter_string" = "फ़िल्टर स्ट्रिंग:";
+"filter.shortcut_key" = "शॉर्टकट की:";
 
 "hwdec.no" = "हार्डवेयर डिकोडिंग अक्षम करें।";
 "hwdec.auto" = "हार्डवेयर डिकोडिंग सक्षम करें। हालाँकि, अधिकांश वीडियो फ़िल्टर ठीक से काम नहीं करेंगे।";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Take a screenshot";
 "osc_toolbar.plugins" = "Show plugins panel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "वर्तमान आइटम:";
+"osc_toolbar.current_items_hint" = "इसे हटाने के लिए किसी आइटम को बॉक्स से बाहर खींचें।";
+"osc_toolbar.available_items" = "उपलब्ध आइटम:";
+"osc_toolbar.available_items_hint" = "किसी आइटम को खींचें और उसे जोड़ने के लिए उपरोक्त बॉक्स पर छोड़ दें।";
+"osc_toolbar.restore_default" = "पहले जैसा कर देना";
 
 "osc_pos.floating" = "तैरता";
 "osc_pos.top" = "टॉप";
@@ -779,6 +793,14 @@
 "font_picker.other" = "या फ़ॉन्ट नाम दर्ज करें:";
 "font_picker.cancel" = "रद्द करें";
 "font_picker.ok" = "ठीक";
+
+// Open URL window
+"open_url.open" = "खोलें";
+"open_url.url_placeholder" = "कृपया यहां यूआरएल दर्ज करें……";
+"open_url.http_auth" = "एचटीटीपी प्रमाणीकरण";
+"open_url.remember_password" = "किचेन में इस होस्ट के लिए उपयोगकर्ता नाम और पासवर्ड याद रखें";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
 
 // Sidebar
 

@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofilter";
 "filter.audio_filters" = "Ljudfilter";
+"filter.save" = "Spara";
+"filter.add" = "Lägg till";
+"filter.saved_filters" = "Sparade filter";
+"filter.save_filter" = "Spara filter";
+"filter.save_description" = "Genom att spara ett filter kan du enkelt aktivera och avaktivera det och till och med ge det ett kortkommando.";
+"filter.edit_filter" = "Redigera filter";
+"filter.name" = "Namn:";
+"filter.filter_string" = "Filtersträng:";
+"filter.shortcut_key" = "Snabbtangent:";
 
 "hwdec.no" = "Avaktivera hårdvaruavkodning.";
 "hwdec.auto" = "Aktivera hårdvaruavkodning. De flesta videofiltren kommer dock inte att fungera ordentligt.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Ta en skärmdump";
 "osc_toolbar.plugins" = "Visa plugins-panel";
 "osc_toolbar.live_text" = "Växla livetext";
+"osc_toolbar.current_items" = "Nuvarande uppsättning:";
+"osc_toolbar.current_items_hint" = "Dra ett objekt ut ur rutan för att radera det.";
+"osc_toolbar.available_items" = "Tillgängliga objekt:";
+"osc_toolbar.available_items_hint" = "Dra ett objekt och släpp det i den ovanstående boxen för att lägga till det.";
+"osc_toolbar.restore_default" = "Återställ till förval";
 
 "osc_pos.floating" = "Svävande";
 "osc_pos.top" = "Topp";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Eller ange typsnittets namn:";
 "font_picker.cancel" = "Avbryt";
 "font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Öppna";
+"open_url.url_placeholder" = "Vänligen ange URL:en här…";
+"open_url.http_auth" = "HTTP-autentisering";
+"open_url.remember_password" = "Kom ihåg användarnamn och lösenord för denna värd i nyckelringen";
+"open_url.loading" = "Laddar media……";
+"open_url.stop_loading" = "Sluta ladda";
 
 // Sidebar
 

@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "视频滤镜";
 "filter.audio_filters" = "音频滤镜";
+"filter.save" = "保存";
+"filter.add" = "添加";
+"filter.saved_filters" = "已存滤镜";
+"filter.save_filter" = "保存滤镜";
+"filter.save_description" = "保存滤镜后，您可以方便地启用或禁用它，甚至为其分配快捷键。";
+"filter.edit_filter" = "编辑滤镜";
+"filter.name" = "名称：";
+"filter.filter_string" = "滤镜字符串：";
+"filter.shortcut_key" = "快捷键：";
 
 "hwdec.no" = "禁用硬件解码。";
 "hwdec.auto" = "启用硬件解码。但大多数视频滤镜不会正常工作。";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "截图";
 "osc_toolbar.plugins" = "显示插件面板";
 "osc_toolbar.live_text" = "开启或关闭实况文本";
+"osc_toolbar.current_items" = "当前的按钮:";
+"osc_toolbar.current_items_hint" = "把按钮拖拽出方框来删除它。";
+"osc_toolbar.available_items" = "可用项目：";
+"osc_toolbar.available_items_hint" = "把按钮拖拽到上面来添加。";
+"osc_toolbar.restore_default" = "恢复初始设置";
 
 "osc_pos.floating" = "浮动";
 "osc_pos.top" = "顶端";
@@ -779,6 +793,14 @@
 "font_picker.other" = "或输入字体名称：";
 "font_picker.cancel" = "取消";
 "font_picker.ok" = "确认";
+
+// Open URL window
+"open_url.open" = "打开";
+"open_url.url_placeholder" = "在此输入 URL……";
+"open_url.http_auth" = "HTTP 认证";
+"open_url.remember_password" = "在钥匙串中保存该远程主机的用户名和密码";
+"open_url.loading" = "正在加载内容……";
+"open_url.stop_loading" = "停止加载";
 
 // Sidebar
 

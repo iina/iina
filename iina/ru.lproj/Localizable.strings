@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Видеофильтры";
 "filter.audio_filters" = "Аудиофильтры";
+"filter.save" = "Сохранить";
+"filter.add" = "Добавить";
+"filter.saved_filters" = "Сохраненные фильтры";
+"filter.save_filter" = "Сохранить фильтр";
+"filter.save_description" = "Сохранив фильтр, можно легко включать или отключать его и даже назначить сочетание клавиш.";
+"filter.edit_filter" = "Изменить фильтр";
+"filter.name" = "Название:";
+"filter.filter_string" = "Строка фильтра:";
+"filter.shortcut_key" = "Сочетание клавиш:";
 
 "hwdec.no" = "Выключить аппаратное декодирование. В данном варианте будет использоваться программное декодирование, что увеличивает нагрузку на ЦП.";
 "hwdec.auto" = "Аппаратное декодирование будет использоваться, если это возможно для текущего видеокодека. Если это невозможно, то будет использоваться программное декодирование.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Снимок экрана";
 "osc_toolbar.plugins" = "Показать панель плагинов";
 "osc_toolbar.live_text" = "Включить Сканер текста";
+"osc_toolbar.current_items" = "Текущие элементы:";
+"osc_toolbar.current_items_hint" = "Перетащите элемент из поля, чтобы удалить его.";
+"osc_toolbar.available_items" = "Доступные элементы:";
+"osc_toolbar.available_items_hint" = "Перетащите элемент в поле выше, чтобы добавить его.";
+"osc_toolbar.restore_default" = "Сброс настроек";
 
 "osc_pos.floating" = "Свободное";
 "osc_pos.top" = "Сверху";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Или введите название шрифта:";
 "font_picker.cancel" = "Отмена";
 "font_picker.ok" = "ОК";
+
+// Open URL window
+"open_url.open" = "Открыть";
+"open_url.url_placeholder" = "Пожалуйста, введите адрес файла или потока здесь…";
+"open_url.http_auth" = "HTTP-аутентификация";
+"open_url.remember_password" = "Запомнить данные пользователя для этого хоста в связке ключей";
+"open_url.loading" = "Загрузка медиа…";
+"open_url.stop_loading" = "Остановить загрузку";
 
 // Sidebar
 

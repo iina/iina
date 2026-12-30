@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videószűrők";
 "filter.audio_filters" = "Hangszűrők";
+"filter.save" = "Mentés";
+"filter.add" = "Hozzáad";
+"filter.saved_filters" = "Elmentett szűrők";
+"filter.save_filter" = "Szűrő mentése";
+"filter.save_description" = "A szűrőt mentés után, egyszerűen ki- és bekapcsolhatja és akár gyorsbillentyűt is rendelhet hozzá.";
+"filter.edit_filter" = "Szűrő szerkesztése";
+"filter.name" = "Név:";
+"filter.filter_string" = "Karakterláncok szűrése:";
+"filter.shortcut_key" = "Gyorsbillentyű:";
 
 "hwdec.no" = "Hardver dekódolás kikapcsolása.";
 "hwdec.auto" = "Hardver dekódolás bekapcsolása. A legtöbb videószűrő azonban nem fog megfelelően működni.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Képernyőmentés készítése";
 "osc_toolbar.plugins" = "Bővítmény panel megjelenítése";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Aktuális elemek:";
+"osc_toolbar.current_items_hint" = "A törléshez húzd ki az elemet a dobozból.";
+"osc_toolbar.available_items" = "Elérhető elemek:";
+"osc_toolbar.available_items_hint" = "A hozzáadáshoz húzd és dobd az elemet a fenti dobozra.";
+"osc_toolbar.restore_default" = "Visszaállítás alapértelmezettre";
 
 "osc_pos.floating" = "Lebegő";
 "osc_pos.top" = "Felül";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Vagy adjon meg egy betűtípus nevet:";
 "font_picker.cancel" = "Mégse";
 "font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Megnyitás";
+"open_url.url_placeholder" = "Add meg az URL-t itt……";
+"open_url.http_auth" = "HTTP-hitelesítés";
+"open_url.remember_password" = "Felhasználónév és jelszó megjegyzése a kulcskarikán";
+"open_url.loading" = "Média betöltése……";
+"open_url.stop_loading" = "Betöltés leállítása";
 
 // Sidebar
 

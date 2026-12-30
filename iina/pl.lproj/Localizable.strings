@@ -642,6 +642,15 @@
 
 "filter.video_filters" = "Filtry video";
 "filter.audio_filters" = "Filtry audio";
+"filter.save" = "Zapisz";
+"filter.add" = "Dodaj";
+"filter.saved_filters" = "Zapisane filtry";
+"filter.save_filter" = "Zapisz filtr";
+"filter.save_description" = "Zapisując filtr, w łatwy sposób możesz go włączyć lub wyłączyć, możesz również ustawić dla niego skrót klawiszowy.";
+"filter.edit_filter" = "Edytuj filter";
+"filter.name" = "Nazwa:";
+"filter.filter_string" = "Parametry filtru:";
+"filter.shortcut_key" = "Skrót klawiszowy:";
 
 "hwdec.no" = "Wyłącz dekodowanie sprzętowe.";
 "hwdec.auto" = "Włącz dekodowanie sprzętowe. Większość filtrów obrazu nie zadziała prawidłowo.";
@@ -662,6 +671,11 @@
 "osc_toolbar.screenshot" = "Wykonaj zrzut ekranu";
 "osc_toolbar.plugins" = "Pokaż panel ze wtyczkami";
 "osc_toolbar.live_text" = "Przełącz funkcję „Tekst na żywo”";
+"osc_toolbar.current_items" = "Aktywne opcje:";
+"osc_toolbar.current_items_hint" = "Przeciągnij ikonę poza pole, aby usunąć.";
+"osc_toolbar.available_items" = "Dostępne opcje:";
+"osc_toolbar.available_items_hint" = "Przeciągnij ikonę nad obszar powyżej, a następnie opuść, by dodać.";
+"osc_toolbar.restore_default" = "Przywróć domyślne";
 
 "osc_pos.floating" = "Ruchomy";
 "osc_pos.top" = "Góra";
@@ -780,6 +794,14 @@
 "font_picker.other" = "Lub wpisz nazwę czcionki:";
 "font_picker.cancel" = "Anuluj";
 "font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Otwórz";
+"open_url.url_placeholder" = "Podaj tutaj adres URL……";
+"open_url.http_auth" = "Uwierzytelnienie HTTP";
+"open_url.remember_password" = "Zapamiętaj nazwę użytkownika i hasło dla tego hosta w pęku kluczy";
+"open_url.loading" = "Ładowanie mediów……";
+"open_url.stop_loading" = "Zatrzymaj Ładowanie";
 
 // Sidebar
 

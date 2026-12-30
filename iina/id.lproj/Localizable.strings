@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Filter Video";
 "filter.audio_filters" = "Filter Audio";
+"filter.save" = "Simpan";
+"filter.add" = "Tambah";
+"filter.saved_filters" = "Filter tersimpan";
+"filter.save_filter" = "Simpan Filter";
+"filter.save_description" = "Dengan menyimpan filter, Anda dapat mengaktifkan dan menonaktifkannya dengan mudah, bahkan dapat membuat tombol pintasannya.";
+"filter.edit_filter" = "Edit Filter";
+"filter.name" = "Nama:";
+"filter.filter_string" = "String filter:";
+"filter.shortcut_key" = "Tombol pintasan:";
 
 "hwdec.no" = "Matikan hardware decoding.";
 "hwdec.auto" = "Aktifkan hardware decoding. Namun beberapa filter video tidak akan bekerja dengan baik.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Ambil tangkapan layar";
 "osc_toolbar.plugins" = "Tampilkan panel plugin";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Item saat ini:";
+"osc_toolbar.current_items_hint" = "Seret item keluar kotak untuk menghapus.";
+"osc_toolbar.available_items" = "Item tersedia:";
+"osc_toolbar.available_items_hint" = "Seret item dan letakkan pada box untuk menambahkan.";
+"osc_toolbar.restore_default" = "Kembali ke Pengaturan Awal";
 
 "osc_pos.floating" = "Mengapung";
 "osc_pos.top" = "Atas";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Atau ketikkan nama font:";
 "font_picker.cancel" = "Batalkan";
 "font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Buka";
+"open_url.url_placeholder" = "Masukkan URL di sini……";
+"open_url.http_auth" = "Otentikasi HTTP";
+"open_url.remember_password" = "Simpan nama pengguna dan kata sandi untuk host ini di Keychain";
+"open_url.loading" = "Memuat Media……";
+"open_url.stop_loading" = "Berhenti Memuat";
 
 // Sidebar
 

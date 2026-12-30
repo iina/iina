@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videofilters";
 "filter.audio_filters" = "Oudiofilters";
+"filter.save" = "Bewaar";
+"filter.add" = "Voeg toe";
+"filter.saved_filters" = "Bewaarde filters";
+"filter.save_filter" = "Bewaar filter";
+"filter.save_description" = "Deur ’n filter te bewaar kan u dit gerieflik aktiveer of deaktiveer en selfs ’n sneltoets daaraan toeken.";
+"filter.edit_filter" = "Wysig filter";
+"filter.name" = "Naam:";
+"filter.filter_string" = "Filterstring:";
+"filter.shortcut_key" = "Sneltoets:";
 
 "hwdec.no" = "Deaktiveer apparatuurdekodering.";
 "hwdec.auto" = "Aktiveer apparatuurdekodering. Die meeste videofilters sal egter nie na behore werk nie.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Neem ’n skermkiekie";
 "osc_toolbar.plugins" = "Toon inproppaneel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Huidige items:";
+"osc_toolbar.current_items_hint" = "Sleep ’n item buite die kas om dit te skrap.";
+"osc_toolbar.available_items" = "Beskikbare items:";
+"osc_toolbar.available_items_hint" = "Sleep ’n item en los dit in die bostaande kas om dit toe te voeg.";
+"osc_toolbar.restore_default" = "Herstel verstek";
 
 "osc_pos.floating" = "Swewend";
 "osc_pos.top" = "Bo";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Of voer die lettertipenaam in:";
 "font_picker.cancel" = "Kanselleer";
 "font_picker.ok" = "Goed";
+
+// Open URL window
+"open_url.open" = "Open";
+"open_url.url_placeholder" = "Voer die bronadres hier in……";
+"open_url.http_auth" = "HTTP-waarmerking";
+"open_url.remember_password" = "Onthou gebruikersnaam en wagwoord vir hierdie gasheer in sleutelhouer";
+"open_url.loading" = "Laai tans media……";
+"open_url.stop_loading" = "Hou op laai";
 
 // Sidebar
 

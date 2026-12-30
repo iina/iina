@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Video-filteri";
 "filter.audio_filters" = "Audio-filteri";
+"filter.save" = "Sačuvaj";
+"filter.add" = "Dodaj";
+"filter.saved_filters" = "Sačuvani filteri";
+"filter.save_filter" = "Sačuvaj filter";
+"filter.save_description" = "Kada sačuvate filter, možete ga lako omogućiti ili onemogućiti ili mu čak dodeliti tastersku prečicu.";
+"filter.edit_filter" = "Izmeni filter";
+"filter.name" = "Naziv:";
+"filter.filter_string" = "Niska filtera:";
+"filter.shortcut_key" = "Tasterska prečica:";
 
 "hwdec.no" = "Onemogući hardversko dekodiranje.";
 "hwdec.auto" = "Omogućite hardversko dekodiranje. Međutim, većina video-filtera neće ispravno funkcionisati.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Take a screenshot";
 "osc_toolbar.plugins" = "Show plugins panel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Trenutne stavke:";
+"osc_toolbar.current_items_hint" = "Prevucite stavku van okvira da biste je izbrisali.";
+"osc_toolbar.available_items" = "Dostupne stavke:";
+"osc_toolbar.available_items_hint" = "Prevucite stavku i otpustite je na gornji okvir da biste je dodali.";
+"osc_toolbar.restore_default" = "Vrati na podrazumеvano";
 
 "osc_pos.floating" = "Plutajući";
 "osc_pos.top" = "Vrh";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Ili unesi naziv fonta:";
 "font_picker.cancel" = "Otkaži";
 "font_picker.ok" = "U redu";
+
+// Open URL window
+"open_url.open" = "Otvori";
+"open_url.url_placeholder" = "Ovde unеsitе URL adresu……";
+"open_url.http_auth" = "HTTP potvrda identiteta";
+"open_url.remember_password" = "Sačuvaj korisničko ime i lozinku za ovaj host u privesku ključeva";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
 
 // Sidebar
 

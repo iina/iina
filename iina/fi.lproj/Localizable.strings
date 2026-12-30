@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Videosuodattimet";
 "filter.audio_filters" = "Äänisuodattimet";
+"filter.save" = "Tallenna";
+"filter.add" = "Lisää";
+"filter.saved_filters" = "Tallennetut suodattimet";
+"filter.save_filter" = "Tallenna suodatin";
+"filter.save_description" = "Tallentamalla suodattimen voit kätevästi ottaa sen käyttöön tai poistaa sen käytöstä ja antaa sille jopa pikanäppäimen.";
+"filter.edit_filter" = "Muokkaa suodatinta";
+"filter.name" = "Nimi:";
+"filter.filter_string" = "Suodatinmerkkijono:";
+"filter.shortcut_key" = "Pikanäppäin:";
 
 "hwdec.no" = "Poista laitteistopurku käytöstä.";
 "hwdec.auto" = "Ota käyttöön laitteistopurku. Useimmat videosuodattimet eivät kuitenkaan toimi kunnolla.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Take a screenshot";
 "osc_toolbar.plugins" = "Show plugins panel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Nykyiset kohteet:";
+"osc_toolbar.current_items_hint" = "Vedä kohde pois laatikosta poistaaksesi sen.";
+"osc_toolbar.available_items" = "Saatavilla olevat kohteet:";
+"osc_toolbar.available_items_hint" = "Vedä kohde ja pudota se yllä olevaan laatikkoon lisätäksesi sen.";
+"osc_toolbar.restore_default" = "Palauta oletusarvot";
 
 "osc_pos.floating" = "Kelluva";
 "osc_pos.top" = "Ylhäällä";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Tai syötä kirjasimen nimi:";
 "font_picker.cancel" = "Peruuta";
 "font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Avaa";
+"open_url.url_placeholder" = "Syötä URL-osoite tähän……";
+"open_url.http_auth" = "HTTP-todennus";
+"open_url.remember_password" = "Muista käyttäjätunnus ja salasana tälle osoitteelle avainnipussa";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
 
 // Sidebar
 

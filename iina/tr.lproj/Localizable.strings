@@ -641,6 +641,15 @@
 
 "filter.video_filters" = "Video Süzgeçleri";
 "filter.audio_filters" = "Ses Süzgeçleri";
+"filter.save" = "Kaydet";
+"filter.add" = "Ekle";
+"filter.saved_filters" = "Kayıtlı süzgeçler";
+"filter.save_filter" = "Süzgeci Kaydet";
+"filter.save_description" = "Süzgeci kaydederseniz ve (isteğe bağlı) bir klavye kestirmesi eklerseniz onu hızlıca etkinleştirebilir veya kapatabilirsiniz.";
+"filter.edit_filter" = "Süzgeci Düzenle";
+"filter.name" = "Ad:";
+"filter.filter_string" = "Süzgeç dizisi:";
+"filter.shortcut_key" = "Klavye kestirmesi:";
 
 "hwdec.no" = "Donanımsal çözücü devre dışı bırakıldı.";
 "hwdec.auto" = "Donanımsal çözücü etkin. Büyük olasılıkla çoğu video süzgeci düzgün çalışmayacaktır.";
@@ -661,6 +670,11 @@
 "osc_toolbar.screenshot" = "Ekran resmi al";
 "osc_toolbar.plugins" = "Eklentiler Panelini Göster";
 "osc_toolbar.live_text" = "Canlı Metni Aç/Kapat";
+"osc_toolbar.current_items" = "Geçerli öğeler:";
+"osc_toolbar.current_items_hint" = "Öğeyi silmek için kutunun dışına sürükleyin.";
+"osc_toolbar.available_items" = "Kullanılabilir öğeler:";
+"osc_toolbar.available_items_hint" = "Eklemek için istediğiniz öğeyi yukarıdaki kutuya sürükleyin.";
+"osc_toolbar.restore_default" = "Saptanmışlara Dön";
 
 "osc_pos.floating" = "Yüzer";
 "osc_pos.top" = "Üst";
@@ -779,6 +793,14 @@
 "font_picker.other" = "Veya font adını girin:";
 "font_picker.cancel" = "Vazgeç";
 "font_picker.ok" = "Tamam";
+
+// Open URL window
+"open_url.open" = "Aç";
+"open_url.url_placeholder" = "Lütfen URL’yi buraya girin…";
+"open_url.http_auth" = "HTTP Kimlik Doğrulaması";
+"open_url.remember_password" = "Bu sunucu için kullanıcı adını ve parolayı anımsa";
+"open_url.loading" = "Ortam Yükleniyor…";
+"open_url.stop_loading" = "Yüklemeyi Durdur";
 
 // Sidebar
 

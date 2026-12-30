@@ -642,6 +642,15 @@
 
 "filter.video_filters" = "Filtres de vídeo";
 "filter.audio_filters" = "Filtres d'àudio";
+"filter.save" = "Desa";
+"filter.add" = "Afegeix";
+"filter.saved_filters" = "Desa els filtres";
+"filter.save_filter" = "Desa el filtre";
+"filter.save_description" = "Quan deses un filtre, el pots habilitar o inhabilitar quan vulguis o fins i tot assignar-li una tecla de drecera.";
+"filter.edit_filter" = "Edita el filtre";
+"filter.name" = "Nom:";
+"filter.filter_string" = "Filtre de text:";
+"filter.shortcut_key" = "Tecla de drecera:";
 
 "hwdec.no" = "Desactiva decodificació per maquinari.";
 "hwdec.auto" = "Activa decodificació per maquinari. Malgrat això, molts dels filtres de vídeo no funcionaràn correctament.";
@@ -662,6 +671,11 @@
 "osc_toolbar.screenshot" = "Captura la pantalla";
 "osc_toolbar.plugins" = "Mostra el tauler de connectors";
 "osc_toolbar.live_text" = "Activa/Desactiva el text en directe";
+"osc_toolbar.current_items" = "Elements actuals:";
+"osc_toolbar.current_items_hint" = "Arrossega un element a fora de la caixa per suprimir-lo.";
+"osc_toolbar.available_items" = "Elements disponibles:";
+"osc_toolbar.available_items_hint" = "Arrossega un element i deixa'l anar a la caixa de sobre per afegir-lo.";
+"osc_toolbar.restore_default" = "Restaura els valors per defecte";
 
 "osc_pos.floating" = "Flotant";
 "osc_pos.top" = "Superior";
@@ -780,6 +794,14 @@
 "font_picker.other" = "O introdueix el nom d'un tipus de lletra:";
 "font_picker.cancel" = "Cancel·la";
 "font_picker.ok" = "D'acord";
+
+// Open URL window
+"open_url.open" = "Obre";
+"open_url.url_placeholder" = "Si us plau introdueix l'enllaç aquí…";
+"open_url.http_auth" = "Autentificació HTTP";
+"open_url.remember_password" = "Recorda el nom d'usuari i contrasenya per aquest dispositiu al Clauer";
+"open_url.loading" = "Loading Media……";
+"open_url.stop_loading" = "Stop Loading";
 
 // Sidebar
 

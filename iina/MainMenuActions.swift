@@ -285,10 +285,7 @@ extension MainMenuActionHandler {
         }
       }
     }
-    let vfWindow = AppDelegate.shared.vfWindow
-    if vfWindow.loaded {
-      vfWindow.reloadTable()
-    }
+    AppDelegate.shared.vfWindow.reloadTable()
   }
 }
 

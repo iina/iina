@@ -2082,6 +2082,7 @@ class PlayerCore: NSObject {
   ///         the player is no longer active.
   func fileStarted(path: String) {
     guard info.state.active else { return }
+    mainWindow.videoView.displayActive()
     log("File started")
 
     Task { @MainActor in

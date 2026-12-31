@@ -10,49 +10,53 @@ import JavaScriptCore
 
 class JavascriptPolyfill {
   weak var plugin: JavascriptPluginInstance!
-  var timers = [String: Timer]()
+  var timers = [String: (timer: Timer, repeats: Bool, callback: JSValue)]()
 
   init(pluginInstance: JavascriptPluginInstance) {
     self.plugin = pluginInstance
   }
 
   deinit {
-    for timer in timers.values {
-      timer.invalidate()
+    for val in timers.values {
+      val.timer.invalidate()
     }
   }
 
   func removeAllTimers() {
-    for timer in timers.values {
-      timer.invalidate()
+    for val in timers.values {
+      val.timer.invalidate()
     }
     timers.removeAll()
   }
 
   func removeTimer(identifier: String) {
-    let timer = self.timers.removeValue(forKey: identifier)
-    timer?.invalidate()
+    timers.removeValue(forKey: identifier)?.timer.invalidate()
   }
 
   func createTimer(callback: JSValue, ms: Double, repeats : Bool) -> String {
     let timeInterval  = ms/1000.0
     let uuid = NSUUID().uuidString
 
-    DispatchQueue.main.async(execute: {
+    DispatchQueue.main.async {
       let timer = Timer.scheduledTimer(timeInterval: timeInterval,
                                        target: self,
                                        selector: #selector(self.callJSCallback),
-                                       userInfo: callback,
+                                       userInfo: uuid,
                                        repeats: repeats)
-      self.timers[uuid] = timer
-    })
+      self.timers[uuid] = (timer, repeats, callback)
+    }
     return uuid
   }
 
   @objc func callJSCallback(_ timer: Timer) {
     guard timer.isValid else { return }
-    let callback = (timer.userInfo as! JSValue)
-    callback.call(withArguments: nil)
+    let uuid = (timer.userInfo as! String)
+    if let (_, repeats, callback) = timers[uuid] {
+      callback.call(withArguments: nil)
+      if !repeats {
+        timers.removeValue(forKey: uuid)
+      }
+    }
   }
 
   func register(inContext context: JSContext) {
@@ -65,11 +69,15 @@ class JavascriptPolyfill {
     }
 
     let clearInterval: @convention(block) (String) -> () = { [unowned self] identifier in
-      self.removeTimer(identifier: identifier)
+      DispatchQueue.main.async {
+        self.removeTimer(identifier: identifier)
+      }
     }
 
     let clearTimeout: @convention(block) (String) -> () = { [unowned self] identifier in
-      self.removeTimer(identifier: identifier)
+      DispatchQueue.main.async {
+        self.removeTimer(identifier: identifier)
+      }
     }
 
     let require: @convention(block) (String) -> Any? = { [unowned self] path in

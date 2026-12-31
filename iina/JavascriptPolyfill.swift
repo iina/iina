@@ -10,48 +10,68 @@ import JavaScriptCore
 
 class JavascriptPolyfill {
   weak var plugin: JavascriptPluginInstance!
-  var timers = [String: Timer]()
+  // Plugins can start and clear timers from background threads.
+  @Atomic var timers = [String: Timer]()
 
   init(pluginInstance: JavascriptPluginInstance) {
     self.plugin = pluginInstance
   }
 
   deinit {
-    for timer in timers.values {
-      timer.invalidate()
-    }
+    removeAllTimers()
   }
 
   func removeAllTimers() {
-    for timer in timers.values {
-      timer.invalidate()
+    let removed = $timers.withLock { timers -> [Timer] in
+      defer { timers.removeAll() }
+      return Array(timers.values)
     }
-    timers.removeAll()
+    invalidate(removed)
   }
 
   func removeTimer(identifier: String) {
-    let timer = self.timers.removeValue(forKey: identifier)
-    timer?.invalidate()
+    guard let timer = $timers.withLock({ $0.removeValue(forKey: identifier) }) else { return }
+    invalidate([timer])
+  }
+
+  // A timer must be invalidated on the thread of the run loop it was added to.
+  private func invalidate(_ timers: [Timer]) {
+    if Thread.isMainThread {
+      timers.forEach { $0.invalidate() }
+    } else {
+      DispatchQueue.main.async { timers.forEach { $0.invalidate() } }
+    }
   }
 
   func createTimer(callback: JSValue, ms: Double, repeats : Bool) -> String {
     let timeInterval  = ms/1000.0
     let uuid = NSUUID().uuidString
 
-    DispatchQueue.main.async(execute: {
-      let timer = Timer.scheduledTimer(timeInterval: timeInterval,
-                                       target: self,
-                                       selector: #selector(self.callJSCallback),
-                                       userInfo: callback,
-                                       repeats: repeats)
-      self.timers[uuid] = timer
-    })
+    // Store the timer before returning its ID, so that it can be cleared right away.
+    let timer = Timer(timeInterval: timeInterval,
+                      target: self,
+                      selector: #selector(self.callJSCallback),
+                      userInfo: (uuid, callback, repeats),
+                      repeats: repeats)
+    $timers.withLock { $0[uuid] = timer }
+    // Has no effect if the timer was invalidated in the meantime.
+    DispatchQueue.main.async {
+      RunLoop.main.add(timer, forMode: .default)
+    }
     return uuid
   }
 
   @objc func callJSCallback(_ timer: Timer) {
-    guard timer.isValid else { return }
-    let callback = (timer.userInfo as! JSValue)
+    let (uuid, callback, repeats) = timer.userInfo as! (String, JSValue, Bool)
+    // The timer may have been cleared from another thread and not invalidated yet.
+    let isActive = $timers.withLock { timers -> Bool in
+      guard timers[uuid] != nil else { return false }
+      if !repeats {
+        timers[uuid] = nil
+      }
+      return true
+    }
+    guard isActive else { return }
     callback.call(withArguments: nil)
   }
 

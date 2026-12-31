@@ -442,7 +442,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       }
       return true
     }
-    guard let fallback = press.keypadFallbackStroke, let binding = PlayerCore.keyBindings[fallback] else { return false }
+    guard let fallback = press.fallbackStroke, let binding = PlayerCore.keyBindings[fallback] else { return false }
     return handleKeyBinding(binding)
   }
 

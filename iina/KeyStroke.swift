@@ -194,9 +194,9 @@ struct KeyStroke: Hashable {
 /// Converts an NSEvent to a `KeyStroke`.
 struct KeyPress {
   let stroke: KeyStroke
-  /// When the event contains a keypad key (e.g. Meta+KP3),
-  /// this is the corresponding non-keypad `KeyStroke` (Meta+3).
-  let keypadFallbackStroke: KeyStroke?
+  /// Used only when the primary stroke has no binding: the corresponding non-keypad
+  /// key for keypad input, or the physical QWERTY letter for Hangul input.
+  let fallbackStroke: KeyStroke?
 
   init?(_ event: NSEvent) {
     guard event.type == .keyDown || event.type == .keyUp else { return nil }
@@ -208,13 +208,19 @@ struct KeyPress {
     if let name = keyCodeToName[Int(event.keyCode)] {
       stroke = KeyStroke(name, modifiers: flags)
       if name.isKeypad, name != .keypadEnter {
-        keypadFallbackStroke = KeyStroke(character: event.charactersIgnoringModifiers, modifiers: textFlags)
+        fallbackStroke = KeyStroke(character: event.charactersIgnoringModifiers, modifiers: textFlags)
       } else {
-        keypadFallbackStroke = nil
+        fallbackStroke = nil
       }
     } else if let ks = KeyStroke(character: event.charactersIgnoringModifiers, modifiers: textFlags) {
       stroke = ks
-      keypadFallbackStroke = nil
+      // Hangul does not encode letter case. Keep Shift for the QWERTY shortcut.
+      if case .char(let scalar) = ks.key, isHangul(scalar),
+         let letter = qwertyLetters[Int(event.keyCode)] {
+        fallbackStroke = KeyStroke(character: letter, modifiers: flags)
+      } else {
+        fallbackStroke = nil
+      }
     } else {
       return nil
     }
@@ -222,6 +228,24 @@ struct KeyPress {
 }
 
 // MARK: - Key names and code lookups
+
+fileprivate func isHangul(_ scalar: Unicode.Scalar) -> Bool {
+  switch scalar.value {
+  case 0x1100...0x11FF, 0x3131...0x318E, 0xAC00...0xD7A3: // Jamo, compatibility jamo, syllables
+    return true
+  default:
+    return false
+  }
+}
+
+fileprivate let qwertyLetters: [Int: String] = [
+  kVK_ANSI_Q: "q", kVK_ANSI_W: "w", kVK_ANSI_E: "e", kVK_ANSI_R: "r", kVK_ANSI_T: "t",
+  kVK_ANSI_Y: "y", kVK_ANSI_U: "u", kVK_ANSI_I: "i", kVK_ANSI_O: "o", kVK_ANSI_P: "p",
+  kVK_ANSI_A: "a", kVK_ANSI_S: "s", kVK_ANSI_D: "d", kVK_ANSI_F: "f", kVK_ANSI_G: "g",
+  kVK_ANSI_H: "h", kVK_ANSI_J: "j", kVK_ANSI_K: "k", kVK_ANSI_L: "l",
+  kVK_ANSI_Z: "z", kVK_ANSI_X: "x", kVK_ANSI_C: "c", kVK_ANSI_V: "v", kVK_ANSI_B: "b",
+  kVK_ANSI_N: "n", kVK_ANSI_M: "m"
+]
 
 fileprivate let keyCodeToName: [Int: KeyStroke.Name] = [
   // Editing and navigation

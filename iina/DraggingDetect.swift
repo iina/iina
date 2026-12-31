@@ -23,8 +23,8 @@ extension PlayerCore {
         // is directory, enumerate its content
         guard let dirEnumerator = FileManager.default.enumerator(atPath: path) else { return false }
         while let fileName = dirEnumerator.nextObject() as? String {
-          // ignore hidden files
-          guard !fileName.hasPrefix(".") else { continue }
+          // ignore hidden files and the content of hidden folders
+          guard !fileName.hasPrefix("."), !fileName.contains("/.") else { continue }
           if Utility.playableFileExt.contains(fileName.lowercasedPathExtension) {
             return true
           }
@@ -58,7 +58,7 @@ extension PlayerCore {
         // `enumerator(at:includingPropertiesForKeys:)` doesn't work :(
         guard let dirEnumerator = FileManager.default.enumerator(atPath: url.path) else { return [] }
         while let fileName = dirEnumerator.nextObject() as? String {
-          guard !fileName.hasPrefix(".") else { continue }
+          guard !fileName.hasPrefix("."), !fileName.contains("/.") else { continue }
           if Utility.playableFileExt.contains(fileName.lowercasedPathExtension) {
             playableFiles.append(url.appendingPathComponent(fileName))
           }

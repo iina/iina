@@ -49,7 +49,8 @@ class PluginOverlayView: WKWebView, WKNavigationDelegate {
   }
 
   func attachTo(windowController: MainWindowController) {
-    windowController.pluginOverlayViewContainer.addSubview(self)
+    guard let container = windowController.getOrCreatePluginOverlayViewContainer() else { return }
+    container.addSubview(self)
     Utility.quickConstraints(["H:|[v]|", "V:|[v]|"], ["v": self])
   }
 

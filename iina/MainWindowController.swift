@@ -429,14 +429,19 @@ class MainWindowController: PlayerWindowController {
     return view
   }()
 
-  lazy var pluginOverlayViewContainer: NSView! = {
+  private(set) var pluginOverlayViewContainer: NSView?
+
+  func getOrCreatePluginOverlayViewContainer() -> NSView? {
+    if let pluginOverlayViewContainer { return pluginOverlayViewContainer }
     guard let window, let cv = window.contentView else { return nil }
     let view = NSView(frame: .zero)
     view.translatesAutoresizingMaskIntoConstraints = false
+    view.isHidden = interactiveMode.isActive
     cv.addSubview(view, positioned: .below, relativeTo: pipOverlayView)
     Utility.quickConstraints(["H:|[v]|", "V:|[v]|"], ["v": view])
+    pluginOverlayViewContainer = view
     return view
-  }()
+  }
 
   private var videoViewConstraints: [NSLayoutConstraint.Attribute: NSLayoutConstraint] = [:]
   private var videoContainerConstraints: [NSLayoutConstraint.Attribute: NSLayoutConstraint] = [:]

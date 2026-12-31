@@ -288,6 +288,12 @@
     "id": "com.ledyce.iina.subtitle-ai"
   },
   {
+    "name": "Stash",
+    "url": "https://github.com/sabadia/iina-stash",
+    "desc": "Browse and play your Stash media server library, with resume, ratings and markers.",
+    "id": "com.github.sabadia.iina-stash"
+  },
+  {
     "name": "Stream Chat",
     "url": "https://github.com/Fogucoco/iina-stream-chat",
     "desc": "Live Twitch and Kick chat in the sidebar, with 7TV, BTTV and FFZ emotes.",

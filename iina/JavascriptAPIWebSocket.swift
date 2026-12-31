@@ -86,20 +86,22 @@ class JavascriptAPIWebSocketController: JavascriptAPI, JavascriptAPIWebSocketCon
   }
 
   private func setHandler(_ handler: JSValue, field: ReferenceWritableKeyPath<JavascriptAPIWebSocketController, JSManagedValue?>) {
-    func removePreviousHandler() {
-      self[keyPath: field] = nil
-      JSContext.current()!.virtualMachine.removeManagedReference(self[keyPath: field], withOwner: self)
-    }
-    if handler.isNull || handler.isUndefined || self[keyPath: field] != nil {
-      removePreviousHandler()
-      return
-    }
-    guard handler.isObject else {
+    let shouldClear = handler.isNull || handler.isUndefined
+    guard shouldClear || handler.isObject else {
       throwError(withMessage: "ws.on: the handler is not an object")
       return
     }
-    self[keyPath: field] = JSManagedValue(value: handler)
-    JSContext.current()!.virtualMachine.addManagedReference(self[keyPath: field], withOwner: self)
+
+    if let previous = self[keyPath: field] {
+      context.virtualMachine.removeManagedReference(previous, withOwner: self)
+    }
+    if shouldClear {
+      self[keyPath: field] = nil
+    } else {
+      let managed = JSManagedValue(value: handler)
+      context.virtualMachine.addManagedReference(managed, withOwner: self)
+      self[keyPath: field] = managed
+    }
   }
 
   func sendText(_ conn: String, _ string: String) -> JSValue {

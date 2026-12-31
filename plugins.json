@@ -120,6 +120,12 @@
     "id": "com.qkong.iina-plugin-file-viewer"
   },
   {
+    "name": "Gamepad",
+    "url": "https://github.com/saltymouse/iina-gamepad",
+    "desc": "Control playback with a game controller, with a choice of action for every button.",
+    "id": "io.github.saltymouse.iina-gamepad"
+  },
+  {
     "name": "Hanzi Lens",
     "url": "https://github.com/zollans/hanzi-lens-iina",
     "desc": "Interactive Chinese subtitles: Pinyin or Jyutping over each character, click-to-look-up dictionary cards, and an English line from the file's English track or on-device translation.",

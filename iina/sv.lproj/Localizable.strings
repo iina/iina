@@ -9,8 +9,6 @@
 
 "general.on" = "På";
 "general.off" = "Av";
-"general.login" = "Logga in";
-"general.logout" = "Logga ut";
 "general.ok" = "OK";
 "general.cancel" = "Avbryt";
 "general.done" = "Klar";
@@ -24,20 +22,94 @@
 "input.value_is_empty" = "Värde kan inte vara tomt.";
 "input.already_exists" = "Värdet finns redan.";
 
+// About Window
+"about.title" = "Om";
+"about.license" = "Licens";
+"about.contributors" = "Bidragsgivare";
+"about.credits" = "Erkännanden";
+"about.crowdin" = "IINA:s lokalisering drivs av Crowdin.";
+
 // Guide Window
 "guide.highlights" = "Höjdpunkter";
 "guide.basic_settings" = "Grundläggande inställningar";
 "guide.faq" = "Vanliga frågor (FAQ)";
 
 // Initial Window
-"initial.announcement" = "Du använder en %@-version av IINA";
+"initial.announcement" = "Du använder en beta-version av IINA";
 "initial.beta.desc" = "Om du vill återgå till en utgiven version, avbocka \"Ta emot beta-uppdateringar\" under Inställningar > Allmänt och installera en stabil version från vår <a href=\"https://iina.io\">officiella webbsida</a>.";
 "initial.nightly.desc" = "Nightly is not recommended to be used as your daily driver. Currently nightly builds do not support auto update. Please manually download newer builds from our <a href=\"https://nightly.iina.io\">nightly website</a>.";
 "initial.debug.desc" = "Debug builds are usually not optimized for performance, so it is not recommended to be used as daily drive. Debug builds do not support auto update.";
 "initial.bug_report" = "Rapportera fel via <a href=\"https://github.com/iina/iina/issues\">GitHub issues</a>.";
+"initial.rollback" = "Avmarkera \"ta emot beta-uppdateringar\" i Inställningar - Allmänt, och installera en stabil utgivning från vår <a href=\"https://iina.io\">officiella webbplats</a>.";
+"initial.open_url" = "Öppna URL…";
+"initial.found_bug" = "Hittat ett fel?";
+"initial.resume" = "Återuppta";
+"initial.open" = "Öppna…";
+"initial.want_to_rollback" = "Vill du gå tillbaka?";
 
 // Inspector Window
 "inspector.error" = "Fel";
+"inspector.window_title" = "Granskare";
+"inspector.tab_general" = "Allmänt";
+"inspector.tab_tracks" = "Spår";
+"inspector.tab_file" = "Fil";
+"inspector.tab_status" = "Status";
+"inspector.segment_general" = "Allmänt";
+"inspector.segment_tracks" = "Spår";
+"inspector.segment_file" = "Fil";
+"inspector.segment_status" = "Status";
+"inspector.video_section" = "VIDEO";
+"inspector.video_format" = "Format";
+"inspector.video_codec" = "Kodek";
+"inspector.video_hw_decoder" = "Hårdvaruavkodare";
+"inspector.video_primaries" = "Primärkulörer";
+"inspector.video_colorspace" = "Färgrymd";
+"inspector.video_pixel_format" = "Pixelformat";
+"inspector.video_driver" = "Drivrutin";
+"inspector.video_size" = "Storlek";
+"inspector.video_bitrate" = "Datahastighet";
+"inspector.video_fps" = "Bilder/s";
+"inspector.audio_section" = "LJUD";
+"inspector.audio_format" = "Format";
+"inspector.audio_codec" = "Kodek";
+"inspector.audio_driver" = "Drivrutin";
+"inspector.audio_channels" = "Kanaler";
+"inspector.audio_bitrate" = "Datahastighet";
+"inspector.audio_sample_rate" = "Samplingshastighet";
+"inspector.track_label" = "Spår";
+"inspector.track_id" = "ID";
+"inspector.track_properties" = "Egenskaper";
+"inspector.track_default" = "Förval";
+"inspector.track_forced" = "Tvingad";
+"inspector.track_selected" = "Vald";
+"inspector.track_external" = "Extern";
+"inspector.track_source_id" = "Käll-ID";
+"inspector.track_title" = "Titel";
+"inspector.track_language" = "Språk";
+"inspector.track_file_path" = "Filsökväg";
+"inspector.track_codec" = "Kodek";
+"inspector.track_decoder" = "Avkodare";
+"inspector.track_fps" = "Bilder/s";
+"inspector.track_channels" = "Kanaler";
+"inspector.track_sample_rate" = "Samplingshastighet";
+"inspector.file_path" = "Filsökväg";
+"inspector.file_title" = "Titel";
+"inspector.file_comment" = "Kommentar";
+"inspector.file_size" = "Storlek";
+"inspector.file_format" = "Format";
+"inspector.file_duration" = "Varaktighet";
+"inspector.file_chapters" = "Kapitel";
+"inspector.file_editions" = "Utgåvor";
+"inspector.status_avsync_diff" = "A/V synk-diff";
+"inspector.status_total_avsync" = "Total A/V-synk";
+"inspector.status_dropped_frames" = "Kastade bildrutor";
+"inspector.status_mistimed_frames" = "Feltimade bildrutor";
+"inspector.status_display_fps" = "Bilder/s (bildskärm)";
+"inspector.status_estimated_output_fps" = "Uppskattat antal bilder/s";
+"inspector.status_estimated_display_fps" = "Uppskattad display-FPS";
+"inspector.status_watch" = "Övervaka";
+"inspector.watch_column_name" = "Namn";
+"inspector.watch_column_value" = "Värde";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Buffrar… %d%%";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "Sekundär undertextsfördröjning: %@s tidigare";
 "osd.sub_second_hidden" = "Sekundära undertexter dolda";
 "osd.sub_second_pos" = "Sekundär undertextsposition: %@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
 "osd.sub_second_visible" = "Sekundära undertexter synliga";
 "osd.mute" = "Tysta";
 "osd.unmute" = "Tysta av";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "Repetera enstaka fil";
 "osd.playlist_loop" = "Repetera spellista";
 "osd.no_loop" = "Inaktivera repetering";
+"osd.screenshot.reveal" = "VISA";
+"osd.screenshot.edit" = "REDIGERA";
+"osd.screenshot.delete" = "RADERA";
+"osd.sub_choose.prompt" = "Vänligen klicka för att välja undertext för nedladdning:";
+"osd.sub_choose.cancel" = "AVBRYT";
+"osd.sub_choose.download" = "LADDA NER";
 
 "preference.title" = "Inställningar";
 "preference.general" = "Allmänt";
 "preference.ui" = "Gränssnitt";
-"preference.video_audio" = "Video & ljud";
-"preference.subtitle" = "Undertext";
 "preference.network" = "Nätverk";
 "preference.control" = "Kontroll";
 "preference.keybindings" = "Kortkommandon";
@@ -162,29 +239,6 @@
 "preference.plugins" = "Tillägg";
 "preference.utilities" = "Verktyg";
 "preference.scripts" = "Skript";
-"preference.not_logged_in" = "Ej inloggad";
-"preference.logged_in_as" = "Inloggad som %@";
-"preference.system_media_control" = "Använd systemets mediakontroll";
-
-"preference.key_binding_hint_1" = "För att redigera snabbtangenter i nuvarande konfigurationsfil, klicka på \"Duplicera…\" först för att skapa en kopia.";
-"preference.key_binding_hint_2" = "Dubbelklicka på en rad på höger sida för att redigera motsvarande kortkommando.";
-
-"preference.enable_adv_settings" = "Aktivera avancerade inställningar";
-
-"preference.sub_override_level.no" = "nej";
-"preference.sub_override_level.force" = "tvinga";
-"preference.sub_override_level.scale" = "skala";
-"preference.sub_override_level.strip" = "avlägsna";
-"preference.sub_override_level.yes" = "ja";
-
-"preference.sub_override_level.descriptive_text.no" = "Render subtitles as specified by the subtitle scripts, without overrides.";
-"preference.sub_override_level.descriptive_text.force" = "Tillämpa alla undertextstilar.";
-"preference.sub_override_level.descriptive_text.scale" = "Apply the scale setting in addition to the style settings in this section.";
-"preference.sub_override_level.descriptive_text.strip" = "Radically strip all ASS tags and styles from the subtitle.";
-"preference.sub_override_level.descriptive_text.yes" = "Tillämpa alla stilinställningar i det här avsnittet.";
-
-"preference.ytdl_plugin_not_installed" = "Installera Online Media-tillägget från \"Tillägg > Installera från GitHub\" för att få tillgång till avancerade funktioner som videonedladdning och automatiska yt-dlp-uppdateringar.";
-"preference.ytdl_plugin_installed" = "Det inbyggda youtube-dl-stödet är inaktiverat då du har installerat Online Media-tillägget.";
 
 "menu.volume" = "Volym: %@";
 "menu.volume_muted" = "Volym: %@ (Tystat)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "Lämna helskärmsläge";
 "menu.pip" = "Använd bild-i-bild";
 "menu.exit_pip" = "Lämna bild-i-bild";
+"pip.playing_in_pip" = "Denna video spelar i bild-i-bild";
 "menu.mini_player" = "Gå till musikläget";
 "menu.exit_mini_player" = "Stäng musikläget";
 "menu.pause" = "Pausa";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "Ladda om alla plugins";
 "menu.show_plugins_panel" = "Visa plugins-panel";
 "menu.hide_plugins_panel" = "Dölj plugin-panel";
+"menu.dock_open" = "Öppna…";
+"menu.dock_open_url" = "Öppna URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Om IINA";
+"mainmenu.iina.check_for_updates" = "Sök efter uppdatering…";
+"mainmenu.iina.preferences" = "Inställningar…";
+"mainmenu.iina.services" = "Tjänster";
+"mainmenu.iina.hide_iina" = "Göm IINA";
+"mainmenu.iina.hide_others" = "Göm övriga";
+"mainmenu.iina.show_all" = "Visa alla";
+"mainmenu.iina.quit_iina" = "Avsluta IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Arkiv";
+"mainmenu.file.open" = "Öppna…";
+"mainmenu.file.open_in_new_window" = "Öppna i nytt fönster…";
+"mainmenu.file.open_url" = "Öppna URL…";
+"mainmenu.file.open_url_in_new_window" = "Öppna URL i nytt fönster…";
+"mainmenu.file.open_recent" = "Öppna senaste";
+"mainmenu.file.open_recent.clear_menu" = "Rensa menyn";
+"mainmenu.file.new_window" = "Nytt fönster";
+"mainmenu.file.playback_history" = "Uppspelningshistorik";
+"mainmenu.file.show_current_file_in_finder" = "Visa aktuell fil i Finder";
+"mainmenu.file.delete_current_file" = "Radera nuvarande fil";
+"mainmenu.file.save_current_playlist" = "Spara nuvarande spellista…";
+"mainmenu.file.close" = "Stäng";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Redigera";
+"mainmenu.edit.undo" = "Ångra";
+"mainmenu.edit.redo" = "Gör om";
+"mainmenu.edit.cut" = "Klipp ut";
+"mainmenu.edit.copy" = "Kopiera";
+"mainmenu.edit.paste" = "Klistra in";
+"mainmenu.edit.delete" = "Radera";
+"mainmenu.edit.select_all" = "Markera allt";
+"mainmenu.edit.transformations" = "Skiftläge";
+"mainmenu.edit.transformations.make_upper_case" = "Stora bokstäver";
+"mainmenu.edit.transformations.make_lower_case" = "Små bokstäver";
+"mainmenu.edit.transformations.capitalize" = "Börja med stor bokstav";
+"mainmenu.edit.speech" = "Tal";
+"mainmenu.edit.speech.start_speaking" = "Börja tala";
+"mainmenu.edit.speech.stop_speaking" = "Sluta tala";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Uppspelning";
+"mainmenu.playback.pause" = "Pausa";
+"mainmenu.playback.stop_and_clear_playlists" = "Stoppa och rensa spellista";
+"mainmenu.playback.step_forward_5s" = "Gå framåt 5 s";
+"mainmenu.playback.next_frame" = "Nästa bildruta";
+"mainmenu.playback.step_backward_5s" = "Gå bakåt 5 s";
+"mainmenu.playback.previous_frame" = "Föregående bildruta";
+"mainmenu.playback.jump_to_beginning" = "Hoppa till början";
+"mainmenu.playback.jump_to" = "Hoppa till…";
+"mainmenu.playback.speed" = "Hastighet:";
+"mainmenu.playback.speed_up_to_2x" = "Snabba upp till 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Snabba upp till 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Sakta ner till 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Sakta ner till 0,9x";
+"mainmenu.playback.reset_speed" = "Återställ hastighet";
+"mainmenu.playback.take_a_screenshot" = "Ta en skärmdump";
+"mainmenu.playback.go_to_screenshot_folder" = "Öppna mapp för skärmdumpar";
+"mainmenu.playback.advanced_screenshot" = "Avancerad skärmdump…";
+"mainmenu.playback.a_b_loop" = "A–B-loop";
+"mainmenu.playback.file_loop" = "Upprepa fil";
+"mainmenu.playback.show_playlist_panel" = "Visa spellistepanel";
+"mainmenu.playback.playlist_loop" = "Upprepa spellista";
+"mainmenu.playback.playlist" = "Spellista";
+"mainmenu.playback.next_media" = "Nästa media";
+"mainmenu.playback.previous_media" = "Föregående media";
+"mainmenu.playback.show_chapters_panel" = "Visa kapitelpanel";
+"mainmenu.playback.chapters" = "Kapitel";
+"mainmenu.playback.next_chapter" = "Nästa kapitel";
+"mainmenu.playback.previous_chapter" = "Föregående kapitel";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Visa videopanelen";
+"mainmenu.video.cycle_video_tracks" = "Nästa videospår";
+"mainmenu.video.video_track" = "Videospår";
+"mainmenu.video.half_size" = "Halv storlek";
+"mainmenu.video.normal_size" = "Normal storlek";
+"mainmenu.video.normal_size_retina" = "Normal storlek (retina)";
+"mainmenu.video.double_size" = "Dubbel storlek";
+"mainmenu.video.fit_to_screen" = "Passa till skärm";
+"mainmenu.video.bigger_size" = "Öka storlek";
+"mainmenu.video.smaller_size" = "Minska storlek";
+"mainmenu.video.enter_picture_in_picture" = "Starta bild-i-bild";
+"mainmenu.video.enter_full_screen" = "Växla till Helskärm";
+"mainmenu.video.float_on_top" = "Flytande överst";
+"mainmenu.video.lock_window_aspect_ratio" = "Lås fönstrets bildförhållande";
+"mainmenu.video.live_text" = "Livetext";
+"mainmenu.video.enter_music_mode" = "Musikläge";
+"mainmenu.video.aspect_ratio" = "Bildförhållande";
+"mainmenu.video.crop" = "Beskär";
+"mainmenu.video.rotation" = "Rotation";
+"mainmenu.video.flip" = "Vänd";
+"mainmenu.video.flip.horizontal_mirror" = "Horisontellt (spegla)";
+"mainmenu.video.flip.vertical_flip" = "Vertikalt (vänd)";
+"mainmenu.video.deinterlace" = "Avfläta";
+"mainmenu.video.delogo" = "Göm logga";
+"mainmenu.video.video_filters" = "Videofilter…";
+"mainmenu.video.saved_video_filters" = "Sparade videofilter";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Ljud";
+"mainmenu.audio.show_audio_panel" = "Visa ljudpanelen";
+"mainmenu.audio.cycle_audio_tracks" = "Nästa ljudspår";
+"mainmenu.audio.audio_track" = "Ljudspår";
+"mainmenu.audio.load_external_audio" = "Läs in externt ljud…";
+"mainmenu.audio.volume" = "Volym:";
+"mainmenu.audio.volume_plus_5_percent" = "Volym +5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volym +1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volym -5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volym -1%";
+"mainmenu.audio.mute" = "Tysta";
+"mainmenu.audio.audio_delay" = "Ljudfördröjning:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Ljudfördröjning +0,5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Ljudfördröjning +0,1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Ljudfördröjning -0,5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Ljudfördröjning -0,1s";
+"mainmenu.audio.reset_audio_delay" = "Nollställ ljudfördröjning";
+"mainmenu.audio.audio_device" = "Ljudenhet";
+"mainmenu.audio.audio_filters" = "Ljudfilter…";
+"mainmenu.audio.saved_audio_filters" = "Sparade ljudfilter";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Undertexter";
+"mainmenu.subtitles.show_subtitles_panel" = "Visa undertextspanelen";
+"mainmenu.subtitles.cycle_subtitles" = "Nästa undertext";
+"mainmenu.subtitles.subtitle" = "Undertext";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Sekundär undertext";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Läs in extern undertext…";
+"mainmenu.subtitles.find_online_subtitles" = "Hitta undertexter online…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Hitta undertexter online från";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Spara nedladdad undertext…";
+"mainmenu.subtitles.encoding" = "Textkodning";
+"mainmenu.subtitles.scale_up" = "Skala upp";
+"mainmenu.subtitles.scale_down" = "Skala ner";
+"mainmenu.subtitles.reset_subtitle_scale" = "Nollställ undertextskalning";
+"mainmenu.subtitles.subtitle_delay" = "Undertextfördröjning:";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Undertextsfördröjning +0,5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Undertextsfördröjning +0,1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Undertextsfördröjning -0,5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Undertextsfördröjning -0,1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Nollställ undertextfördröjning";
+"mainmenu.subtitles.font" = "Typsnitt…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Fönster";
+"mainmenu.window.minimize" = "Minimera";
+"mainmenu.window.zoom" = "Zooma";
+"mainmenu.window.custom_touch_bar" = "Anpassa Touch Bar…";
+"mainmenu.window.inspector" = "Granskare";
+"mainmenu.window.log_viewer" = "Loggvisare";
+"mainmenu.window.bring_all_to_front" = "Lägg alla överst";
+
+// Main Menu: Help
+"mainmenu.help" = "Hjälp";
+"mainmenu.help.iina_help" = "IINA-hjälp";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Webbplats";
 
 "track.audio" = "Ljud";
 "track.none" = "<Inget>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "Den senaste versionen är %@. Du har %@. Vill du uppdatera?";
 "alert.plugin_permission" = "Detta tillägget kräver följande behörigheter. Vänligen granska dem innan du fortsätter.";
 "alert.plugin_permission_added" = "Denna uppdateringen kräver ytterligare behörigheter. Vänligen granska dem innan du fortsätter.";
-"alert.install_plugin_macos_11.title" = "Installera plugin från GitHub";
-"alert.install_plugin_macos_11.message" = "Use the format user/repo or enter the full GitHub URL. The plugin store is not available on macOS 11. A newer system is recommended for the best experience.";
 
 "playlist.total_length" = "Totalt %@";
 "playlist.total_length_with_selected" = "%@ av %@ markerade";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "Kortkommando";
 "keymapping.message" = "Tryck på valfri tangent för att fånga.";
+"keymapping.select_action" = "Välj åtgärd:";
+"keymapping.enter_command" = "Eller ange mpv-kommando:";
 
 "filter.video_filters" = "Videofilter";
 "filter.audio_filters" = "Ljudfilter";
+"filter.save" = "Spara";
+"filter.add" = "Lägg till";
+"filter.saved_filters" = "Sparade filter";
+"filter.save_filter" = "Spara filter";
+"filter.save_description" = "Genom att spara ett filter kan du enkelt aktivera och avaktivera det och till och med ge det ett kortkommando.";
+"filter.edit_filter" = "Redigera filter";
+"filter.name" = "Namn:";
+"filter.filter_string" = "Filtersträng:";
+"filter.shortcut_key" = "Snabbtangent:";
 
 "hwdec.no" = "Avaktivera hårdvaruavkodning.";
 "hwdec.auto" = "Aktivera hårdvaruavkodning. De flesta videofiltren kommer dock inte att fungera ordentligt.";
@@ -434,6 +670,11 @@
 "osc_toolbar.screenshot" = "Ta en skärmdump";
 "osc_toolbar.plugins" = "Visa plugins-panel";
 "osc_toolbar.live_text" = "Växla livetext";
+"osc_toolbar.current_items" = "Nuvarande uppsättning:";
+"osc_toolbar.current_items_hint" = "Dra ett objekt ut ur rutan för att radera det.";
+"osc_toolbar.available_items" = "Tillgängliga objekt:";
+"osc_toolbar.available_items_hint" = "Dra ett objekt och släpp det i den ovanstående boxen för att lägga till det.";
+"osc_toolbar.restore_default" = "Återställ till förval";
 
 "osc_pos.floating" = "Svävande";
 "osc_pos.top" = "Topp";
@@ -483,8 +724,6 @@
 "permissions.file-system.desc" = "Detta tillägget kan läsa och skriva till filer på din hårddisk, inklusive känslig information. Det kan även anropa andra program eller applikationer som kan skada din dator. Se till att verifiera källan noggrant.";
 
 "plugin.install" = "Installera";
-"plugin.installed" = "Installerat";
-"plugin.not_installed" = "Inte installerat";
 "plugin.local" = "Installerat lokalt";
 "alert.plugin.install_error" = "Ett fel uppstod under installationen: %@";
 "alert.invalid_url" = "URL:en är ogiltig.";
@@ -493,7 +732,6 @@
 "plugin.install_error.cannot_download" = "Det gick inte att ladda ner tillägget.\n\nUtdata: %@\n";
 "plugin.install_error.cannot_unpackage" = "Det gick inte att packa upp tillägget.\n\nUtdata: %@\n";
 "plugin.install_error.cannot_load" = "IINA kan inte ladda detta tillägget. Det kanske är i fel format.";
-"plugin.check_for_updates" = "Sök efter uppdateringar";
 "plugin.updating" = "Laddar ner uppdateringen…";
 
 // Log window
@@ -538,6 +776,31 @@
 "history_window.search.no_recents" = "Inga tidigare sökningar";
 "history_window.search.recents_title" = "Senaste sökningar";
 "history_window.search.clear_recents" = "Rensa senaste";
+
+// Guide window
+"guide_window.website" = "Webbplats";
+"guide_window.fail" = "Det gick inte att läsa in höjdpunkter. Vänligen besök vår hemsida https://iina.io för mer information.";
+"guide_window.continue" = "Fortsätt";
+
+// Font picker
+"font_picker.title" = "Välj typsnitt";
+"font_picker.choose" = "Välj typsnitt:";
+"font_picker.filter" = "Skriv för att filtrera…";
+"font_picker.family" = "Familj";
+"font_picker.typeface" = "Variant";
+"font_picker.preview" = "Förhandsvisning";
+"font_picker.test" = "Test";
+"font_picker.other" = "Eller ange typsnittets namn:";
+"font_picker.cancel" = "Avbryt";
+"font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Öppna";
+"open_url.url_placeholder" = "Vänligen ange URL:en här…";
+"open_url.http_auth" = "HTTP-autentisering";
+"open_url.remember_password" = "Kom ihåg användarnamn och lösenord för denna värd i nyckelringen";
+"open_url.loading" = "Laddar media……";
+"open_url.stop_loading" = "Sluta ladda";
 
 // Sidebar
 

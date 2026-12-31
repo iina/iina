@@ -58,7 +58,7 @@ AI tools are permitted, but low-quality or pure AI-generated code will likely be
 
 ## Design Guidelines and Code Conventions
 
-- In general, follow the [macOS Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/macos/)
+- In general, follow the [macOS Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos)
   and match built-in macOS app behavior.
 - Use system controls with proper font weight, size, and color.
 - Leave margins everywhere. Use animations where appropriate.

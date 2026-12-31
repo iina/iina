@@ -9,8 +9,6 @@
 
 "general.on" = "Til";
 "general.off" = "Fra";
-"general.login" = "Log ind";
-"general.logout" = "Log ud";
 "general.ok" = "OK";
 "general.cancel" = "Annuller";
 "general.done" = "Udført";
@@ -19,10 +17,17 @@
 "general.na" = "Ikke tilgængelig";
 "general.no_result" = "Ingen resultater";
 "general.no_title" = "No Title";
-"general.auto" = "Auto";
+"general.auto" = "Automatisk";
 
 "input.value_is_empty" = "Værdien kan ikke være tom.";
 "input.already_exists" = "Værdien findes allerede.";
+
+// About Window
+"about.title" = "Om";
+"about.license" = "Licens";
+"about.contributors" = "Bidragsydere";
+"about.credits" = "Tak til";
+"about.crowdin" = "IINA oversættelse er drevet af Crowdin.";
 
 // Guide Window
 "guide.highlights" = "Højdepunkter";
@@ -30,14 +35,81 @@
 "guide.faq" = "Ofte stillede spørgsmål";
 
 // Initial Window
-"initial.announcement" = "Du bruger en %@ version af IINA";
+"initial.announcement" = "Du benytter en beta version af IINA";
 "initial.beta.desc" = "Hvis du ønsker at vende tilbage til en udgivelsesversion, skal du fjerne markeringen af \"modtag betaopdateringer\" fra Indstillinger > Generelt, og installere en stabil udgivelse fra vores <a href=\"https://iina.io\">officielle hjemmeside</a>.";
 "initial.nightly.desc" = "Nightly er ikke anbefalet til daglig brug. I øjeblikket understøtter Nightly-versioner ikke automatisk opdatering. Du skal manuelt downloade nyere builds fra vores <a href=\"https://nightly.iina.io\">nightly-hjemmeside</a>.";
 "initial.debug.desc" = "Debug builds er normalt ikke optimeret til ydeevne, så det anbefales ikke at blive brugt til daglig brug. Debug builds understøtter ikke automatisk opdatering.";
 "initial.bug_report" = "Meld fejl via <a href=\"https://github.com/iina/iina/issues\">Github Issues</a>.";
+"initial.rollback" = "Fjern markeringen \"modtag beta-opdateringer\" i Præferencer - Generelt, og installer en stabil udgivelse fra vores <a href=\"https://iina.io\"> officielle hjemmeside </a>.";
+"initial.open_url" = "Åbn URL…";
+"initial.found_bug" = "Fundet en fejl?";
+"initial.resume" = "Genoptag";
+"initial.open" = "Åbn…";
+"initial.want_to_rollback" = "Vil du rulle tilbage?";
 
 // Inspector Window
 "inspector.error" = "Fejl";
+"inspector.window_title" = "Inspektør";
+"inspector.tab_general" = "Generelt";
+"inspector.tab_tracks" = "Spor";
+"inspector.tab_file" = "Arkiv";
+"inspector.tab_status" = "Status";
+"inspector.segment_general" = "Generelt";
+"inspector.segment_tracks" = "Spor";
+"inspector.segment_file" = "Arkiv";
+"inspector.segment_status" = "Status";
+"inspector.video_section" = "Video";
+"inspector.video_format" = "Format";
+"inspector.video_codec" = "Codec";
+"inspector.video_hw_decoder" = "Hw dekoder";
+"inspector.video_primaries" = "Primære";
+"inspector.video_colorspace" = "Farvespektrum";
+"inspector.video_pixel_format" = "Pixelformat";
+"inspector.video_driver" = "Driver";
+"inspector.video_size" = "Størrelse";
+"inspector.video_bitrate" = "Bit rate";
+"inspector.video_fps" = "FPS";
+"inspector.audio_section" = "Lyd";
+"inspector.audio_format" = "Format";
+"inspector.audio_codec" = "Codec";
+"inspector.audio_driver" = "Driver";
+"inspector.audio_channels" = "Kanaler";
+"inspector.audio_bitrate" = "Bitrate";
+"inspector.audio_sample_rate" = "Sample hastighed";
+"inspector.track_label" = "Spor";
+"inspector.track_id" = "ID";
+"inspector.track_properties" = "Egenskaber";
+"inspector.track_default" = "Standard";
+"inspector.track_forced" = "Tvunget";
+"inspector.track_selected" = "Valgt";
+"inspector.track_external" = "Ekstern";
+"inspector.track_source_id" = "Kilde ID";
+"inspector.track_title" = "Titel";
+"inspector.track_language" = "Sprog";
+"inspector.track_file_path" = "Arkiv sti";
+"inspector.track_codec" = "Codec";
+"inspector.track_decoder" = "Dekoder";
+"inspector.track_fps" = "FPS";
+"inspector.track_channels" = "Kanaler";
+"inspector.track_sample_rate" = "Sample hastighed";
+"inspector.file_path" = "Arkiv sti";
+"inspector.file_title" = "Titel";
+"inspector.file_comment" = "Comment";
+"inspector.file_size" = "Størrelse";
+"inspector.file_format" = "Format";
+"inspector.file_duration" = "Varighed";
+"inspector.file_chapters" = "Kapitler";
+"inspector.file_editions" = "Udgaver";
+"inspector.status_avsync_diff" = "A/V Synk. forskel";
+"inspector.status_total_avsync" = "Samlet A/V synk.";
+"inspector.status_dropped_frames" = "Tabte billeder";
+"inspector.status_mistimed_frames" = "Mistimede billeder";
+"inspector.status_display_fps" = "Vis FPS";
+"inspector.status_estimated_output_fps" = "Estimeret FPS";
+"inspector.status_estimated_display_fps" = "Estimeret Disp FPS";
+"inspector.status_watch" = "Se";
+"inspector.watch_column_name" = "Navn";
+"inspector.watch_column_value" = "Værdi";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Indlæser… %d%%";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "Forsinkelse af sekundære undertekster: %@s tidligere";
 "osd.sub_second_hidden" = "Sekundære undertekster er skjulte";
 "osd.sub_second_pos" = "Sekundære underteksters position: %@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
 "osd.sub_second_visible" = "Sekundære undertekster er synlige";
 "osd.mute" = "Lydløs";
 "osd.unmute" = "Lydløs fra";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "Gentag medie";
 "osd.playlist_loop" = "Gentag spilleliste";
 "osd.no_loop" = "Deaktiver gentagelse";
+"osd.screenshot.reveal" = "VIS";
+"osd.screenshot.edit" = "REDIGER";
+"osd.screenshot.delete" = "SLET";
+"osd.sub_choose.prompt" = "Vælg en undertekst til overførsel:";
+"osd.sub_choose.cancel" = "Annuller";
+"osd.sub_choose.download" = "Overførsel";
 
 "preference.title" = "Indstillinger";
 "preference.general" = "Generelt";
 "preference.ui" = "Interface";
-"preference.video_audio" = "Video & Audio";
-"preference.subtitle" = "Undertekster";
 "preference.network" = "Netværk";
 "preference.control" = "Kontrol";
 "preference.keybindings" = "Tastaturgenveje";
@@ -162,29 +239,6 @@
 "preference.plugins" = "Udvidelser";
 "preference.utilities" = "Værktøjer";
 "preference.scripts" = "Scripts";
-"preference.not_logged_in" = "Ikke logget ind";
-"preference.logged_in_as" = "Logget ind som %@";
-"preference.system_media_control" = "Brug system medie kontrol";
-
-"preference.key_binding_hint_1" = "For at redigere tastaturgenveje i det aktuelle konfigurationsarkiv, klik først på knappen \"Dupliker…\" for at oprette en kopi.";
-"preference.key_binding_hint_2" = "Dobbeltklik på en række i højre side for at redigere den tilsvarende tastaturgenvej.";
-
-"preference.enable_adv_settings" = "Aktiver avancerede indstillinger";
-
-"preference.sub_override_level.no" = "nej";
-"preference.sub_override_level.force" = "gennemtving";
-"preference.sub_override_level.scale" = "skaler";
-"preference.sub_override_level.strip" = "strip";
-"preference.sub_override_level.yes" = "ja";
-
-"preference.sub_override_level.descriptive_text.no" = "Gengiv undertekster som angivet af undertekst-scripts, uden tilsidesættelser.";
-"preference.sub_override_level.descriptive_text.force" = "Anvendes alle undertekst-stile.";
-"preference.sub_override_level.descriptive_text.scale" = "Anvend størrelsesindstillingen sammen med stilindstillingerne i denne sektion.";
-"preference.sub_override_level.descriptive_text.strip" = "Fjern radikalt alle ASS-mærker og -stile fra underteksten.";
-"preference.sub_override_level.descriptive_text.yes" = "Anvend alle stilindstillingerne i denne sektion.";
-
-"preference.ytdl_plugin_not_installed" = "Installer Online Media-tilføjelsen fra \"Tilføjelser > Installer fra GitHub\" for at få fornøjelsen af nye avancerede funktioner såsom at hente videoer og automatiske youtube-dl-opdateringer.";
-"preference.ytdl_plugin_installed" = "Den indbyggede youtube-dl-understøttelse er slået fra, siden du har Online Media-tilføjelsen installeret.";
 
 "menu.volume" = "Lydstyrke: %@";
 "menu.volume_muted" = "Lydstyrke: %@ (lydløs)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "Afslut fuld skærm";
 "menu.pip" = "Start billede-i-billede";
 "menu.exit_pip" = "Afslut billede-i-billede";
+"pip.playing_in_pip" = "Denne video afspilles i picture in picture";
 "menu.mini_player" = "Start musiktilstand";
 "menu.exit_mini_player" = "Afslut musiktilstand";
 "menu.pause" = "Pause";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "Genindlæs alle tilføjelser";
 "menu.show_plugins_panel" = "Vis tilføjelsespanel";
 "menu.hide_plugins_panel" = "Skjul tilføjelsespanel";
+"menu.dock_open" = "Åbn…";
+"menu.dock_open_url" = "Åbn URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Om IINA";
+"mainmenu.iina.check_for_updates" = "Tjek for opdateringer...";
+"mainmenu.iina.preferences" = "Indstillinger…";
+"mainmenu.iina.services" = "Tjenester";
+"mainmenu.iina.hide_iina" = "Skjul IINA";
+"mainmenu.iina.hide_others" = "Skjul andre";
+"mainmenu.iina.show_all" = "Vis alle";
+"mainmenu.iina.quit_iina" = "Slut IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Arkiv";
+"mainmenu.file.open" = "Åbn…";
+"mainmenu.file.open_in_new_window" = "Åbn i nyt vindue…";
+"mainmenu.file.open_url" = "Åbn URL…";
+"mainmenu.file.open_url_in_new_window" = "Åbn URL i nyt vindue…";
+"mainmenu.file.open_recent" = "Åbn seneste";
+"mainmenu.file.open_recent.clear_menu" = "Ryd menu";
+"mainmenu.file.new_window" = "Nyt vindue";
+"mainmenu.file.playback_history" = "Afspilningshistorik";
+"mainmenu.file.show_current_file_in_finder" = "Vis nuværende arkiv i Finder";
+"mainmenu.file.delete_current_file" = "Slet aktuelle arkiv";
+"mainmenu.file.save_current_playlist" = "Gem nuværende afspilningsliste…";
+"mainmenu.file.close" = "Luk";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Rediger";
+"mainmenu.edit.undo" = "Fortryd";
+"mainmenu.edit.redo" = "Gentag";
+"mainmenu.edit.cut" = "Klip";
+"mainmenu.edit.copy" = "Kopier";
+"mainmenu.edit.paste" = "Indsæt";
+"mainmenu.edit.delete" = "Slet";
+"mainmenu.edit.select_all" = "Vælg alt";
+"mainmenu.edit.transformations" = "Transformationer";
+"mainmenu.edit.transformations.make_upper_case" = "Lav om til store bogstaver";
+"mainmenu.edit.transformations.make_lower_case" = "Lav om til små bogstaver";
+"mainmenu.edit.transformations.capitalize" = "Stort begyndelsesbogstav";
+"mainmenu.edit.speech" = "Tale";
+"mainmenu.edit.speech.start_speaking" = "Start tale";
+"mainmenu.edit.speech.stop_speaking" = "Stop tale";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Afspilning";
+"mainmenu.playback.pause" = "Pause";
+"mainmenu.playback.stop_and_clear_playlists" = "Stop og ryd spilleliste";
+"mainmenu.playback.step_forward_5s" = "Spol 5s frem";
+"mainmenu.playback.next_frame" = "Næste billede";
+"mainmenu.playback.step_backward_5s" = "Spol 5s tilbage";
+"mainmenu.playback.previous_frame" = "Forrige billede";
+"mainmenu.playback.jump_to_beginning" = "Gå til begyndelsen";
+"mainmenu.playback.jump_to" = "Gå til…";
+"mainmenu.playback.speed" = "Hastighed:";
+"mainmenu.playback.speed_up_to_2x" = "Sæt hastighed op til 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Sæt hastighed op til 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Sæt hastighed ned til 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Sæt hastighed ned til 0,9x";
+"mainmenu.playback.reset_speed" = "Nulstil hastighed";
+"mainmenu.playback.take_a_screenshot" = "Tag et skærmbillede";
+"mainmenu.playback.go_to_screenshot_folder" = "Gå til mappe med skærmbilleder";
+"mainmenu.playback.advanced_screenshot" = "Avanceret skærmbillede…";
+"mainmenu.playback.a_b_loop" = "A-B løkke";
+"mainmenu.playback.file_loop" = "Sløjfe";
+"mainmenu.playback.show_playlist_panel" = "Vis spilleliste-panel";
+"mainmenu.playback.playlist_loop" = "Gentag spilleliste";
+"mainmenu.playback.playlist" = "Spilleliste";
+"mainmenu.playback.next_media" = "Næste medie";
+"mainmenu.playback.previous_media" = "Forrige medie";
+"mainmenu.playback.show_chapters_panel" = "Vis kapitel panel";
+"mainmenu.playback.chapters" = "Kapitel";
+"mainmenu.playback.next_chapter" = "Næste kapitel";
+"mainmenu.playback.previous_chapter" = "Forrige kapitel";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Vis videopanel";
+"mainmenu.video.cycle_video_tracks" = "Skift mellem videospor";
+"mainmenu.video.video_track" = "Videospor";
+"mainmenu.video.half_size" = "Halv størrelse";
+"mainmenu.video.normal_size" = "Faktisk størrelse";
+"mainmenu.video.normal_size_retina" = "Normal størrelse (Retina)";
+"mainmenu.video.double_size" = "Dobbelt størrelse";
+"mainmenu.video.fit_to_screen" = "Tilpas til skærm";
+"mainmenu.video.bigger_size" = "Større størrelse";
+"mainmenu.video.smaller_size" = "Mindre størrelse";
+"mainmenu.video.enter_picture_in_picture" = "Start billede-i-billede";
+"mainmenu.video.enter_full_screen" = "Start fuld skærm";
+"mainmenu.video.float_on_top" = "Flydende øverst";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Musik Tilstand";
+"mainmenu.video.aspect_ratio" = "Billedformat";
+"mainmenu.video.crop" = "Beskær";
+"mainmenu.video.rotation" = "Rotation";
+"mainmenu.video.flip" = "Vend";
+"mainmenu.video.flip.horizontal_mirror" = "Horisontalt (Spejling)";
+"mainmenu.video.flip.vertical_flip" = "Lodret (vend)";
+"mainmenu.video.deinterlace" = "Deinterlace";
+"mainmenu.video.delogo" = "Fjern vandmærke";
+"mainmenu.video.video_filters" = "Videofiltre…";
+"mainmenu.video.saved_video_filters" = "Gemte videofiltre";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Lyd";
+"mainmenu.audio.show_audio_panel" = "Vis lydpanel";
+"mainmenu.audio.cycle_audio_tracks" = "Skift mellem lydspor";
+"mainmenu.audio.audio_track" = "Lydspor";
+"mainmenu.audio.load_external_audio" = "Indlæs ekstern lyd…";
+"mainmenu.audio.volume" = "Lydstyrke:";
+"mainmenu.audio.volume_plus_5_percent" = "Volumen + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Lydstyrke + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Lydstyrke - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Lydstyrke - 1%";
+"mainmenu.audio.mute" = "Lydløs";
+"mainmenu.audio.audio_delay" = "Lydforsinkelse:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Lydforsinkelse + 0,5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Lydforsinkelse + 0,1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Lydforsinkelse - 0,5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Lydforsinkelse - 0,1s";
+"mainmenu.audio.reset_audio_delay" = "Nulstil lydforsinkelse";
+"mainmenu.audio.audio_device" = "Lydenheder";
+"mainmenu.audio.audio_filters" = "Lydfiltre…";
+"mainmenu.audio.saved_audio_filters" = "Gemte lydfiltre";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Undertekster";
+"mainmenu.subtitles.show_subtitles_panel" = "Vis undertekst-panel";
+"mainmenu.subtitles.cycle_subtitles" = "Skift mellem undertekster";
+"mainmenu.subtitles.subtitle" = "Undertekster";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Sekundær undertekst";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Åbn eksterne undertekster…";
+"mainmenu.subtitles.find_online_subtitles" = "Find undertekster på nettet…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Find undertekster på nettet fra";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Gem downloadede undertekster…";
+"mainmenu.subtitles.encoding" = "Kodning";
+"mainmenu.subtitles.scale_up" = "Skaler op";
+"mainmenu.subtitles.scale_down" = "Skaler ned";
+"mainmenu.subtitles.reset_subtitle_scale" = "Nulstil undertekst skala";
+"mainmenu.subtitles.subtitle_delay" = "Undertekst forsinkelse: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Undertekstforsinkelse + 0,5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Undertekstforsinkelse + 0,1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Undertekst forsinkelse - 0,5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Undertekstforsinkelse - 0,1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Nulstil undertekst forsinkelse";
+"mainmenu.subtitles.font" = "Skrifttype…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Vindue";
+"mainmenu.window.minimize" = "Minimer";
+"mainmenu.window.zoom" = "Zoom";
+"mainmenu.window.custom_touch_bar" = "Brugerdefineret Touch Bar…";
+"mainmenu.window.inspector" = "Inspektør";
+"mainmenu.window.log_viewer" = "Logvisning";
+"mainmenu.window.bring_all_to_front" = "Anbringelsens alle forrest";
+
+// Main Menu: Help
+"mainmenu.help" = "Hjælp";
+"mainmenu.help.iina_help" = "Hjælp til IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Hovedpunkter i udgivelsen";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Hjemmeside";
 
 "track.audio" = "Lyd";
 "track.none" = "<Intet>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "Den seneste version er %@. Du har %@. Vil du opdatere?";
 "alert.plugin_permission" = "Denne tilføjelse kræver følgende tilladelser. Tjek dem venligst før du fortsætter.";
 "alert.plugin_permission_added" = "Denne opdatering kræver flere tilladelser. Tjek dem venligst inden du fortsætter.";
-"alert.install_plugin_macos_11.title" = "Install plugin from GitHub";
-"alert.install_plugin_macos_11.message" = "Use the format user/repo or enter the full GitHub URL. The plugin store is not available on macOS 11. A newer system is recommended for the best experience.";
 
 "playlist.total_length" = "%@ i alt";
 "playlist.total_length_with_selected" = "%@ af %@ valgte";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "Taste kortlægning";
 "keymapping.message" = "Tryk på en vilkårlig tast for at optage.";
+"keymapping.select_action" = "Vælg handling:";
+"keymapping.enter_command" = "Eller vælg mpv-kommando:";
 
 "filter.video_filters" = "Videofiltre";
 "filter.audio_filters" = "Lydfiltre";
+"filter.save" = "Gem";
+"filter.add" = "Tilføj";
+"filter.saved_filters" = "Gemte filtre";
+"filter.save_filter" = "Gem filter";
+"filter.save_description" = "Ved at gemme et filter, kan du let aktivere og deaktivere det, endda tildele en genvejstast til filteret.";
+"filter.edit_filter" = "Rediger filter";
+"filter.name" = "Navn:";
+"filter.filter_string" = "Filterstreng:";
+"filter.shortcut_key" = "Genvejstast:";
 
 "hwdec.no" = "Deaktiver hardwareafkodning.";
 "hwdec.auto" = "Aktiver hardwareafkodning. De fleste videofiltre vil ikke virker korrekt.";
@@ -434,6 +670,11 @@
 "osc_toolbar.screenshot" = "Tag et skærmbillede";
 "osc_toolbar.plugins" = "Vis tilføjelsespanel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Nuværende emner:";
+"osc_toolbar.current_items_hint" = "Træk et element ud af boksen for at slette det.";
+"osc_toolbar.available_items" = "Tilgængelige emner:";
+"osc_toolbar.available_items_hint" = "Træk en genstand og slip den til ovenstående boks for at tilføje den.";
+"osc_toolbar.restore_default" = "Gendan standardindstillinger";
 
 "osc_pos.floating" = "Flydende";
 "osc_pos.top" = "Top";
@@ -483,8 +724,6 @@
 "permissions.file-system.desc" = "Denne tilføjelse må læse og skrive filer på dit drev, hvilket kan inkludere følsom information. Den kan også køre andre programmer eller applikationer der kan skade din computer. Sørg for at verificere kilden.";
 
 "plugin.install" = "Installer";
-"plugin.installed" = "Installeret";
-"plugin.not_installed" = "Ikke Installeret";
 "plugin.local" = "Installeret lokalt";
 "alert.plugin.install_error" = "Der skete en fejl under installationen: %@";
 "alert.invalid_url" = "URL'en er ugyldig.";
@@ -493,7 +732,6 @@
 "plugin.install_error.cannot_download" = "Det lykkedes ikke at hente tilføjelsen.\n\nOutput:%@\n";
 "plugin.install_error.cannot_unpackage" = "Det lykkedes ikke at pakke tilføjelsen ud.\n\nOutput:%@\n";
 "plugin.install_error.cannot_load" = "IINA kan ikke indlæse denne tilføjelse. Den er måske i det forkerte format.";
-"plugin.check_for_updates" = "Tjek for opdateringer";
 "plugin.updating" = "Downloader opdatering…";
 
 // Log window
@@ -538,6 +776,31 @@
 "history_window.search.no_recents" = "Ingen tidligere søgninger";
 "history_window.search.recents_title" = "Seneste søgninger";
 "history_window.search.clear_recents" = "Tøm seneste";
+
+// Guide window
+"guide_window.website" = "Hjemmeside";
+"guide_window.fail" = "Kunne ikke indlæse højdepunkter. Besøg venligst vores hjemmeside https://iina.io for mere information.";
+"guide_window.continue" = "Fortsæt";
+
+// Font picker
+"font_picker.title" = "Vælg en skrifttype";
+"font_picker.choose" = "Vælg en skrifttype:";
+"font_picker.filter" = "Tast for at filtrere…";
+"font_picker.family" = "Familie";
+"font_picker.typeface" = "Skrifttype";
+"font_picker.preview" = "Forhåndsvisning";
+"font_picker.test" = "Test";
+"font_picker.other" = "Eller indtast navn på skrifttype:";
+"font_picker.cancel" = "Annuller";
+"font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Åbn";
+"open_url.url_placeholder" = "Indtast URL her……";
+"open_url.http_auth" = "HTTP Godkendelse";
+"open_url.remember_password" = "Husk brugernavn og kode for denne host i nøglering";
+"open_url.loading" = "Indlæser medie......";
+"open_url.stop_loading" = "Stop indlæsning";
 
 // Sidebar
 
@@ -658,7 +921,7 @@
 "settings.forceDedicatedGPU.label" = "Gennemtving dedikeret GPU";
 "settings.hardwareDecoder.items.0" = "Deaktiveret";
 "settings.hardwareDecoder.items.0.desc" = "Deaktiver hardwareafkodning.";
-"settings.hardwareDecoder.items.1" = "Auto";
+"settings.hardwareDecoder.items.1" = "Automatisk";
 "settings.hardwareDecoder.items.1.desc" = "Aktiver hardwareafkodning. De fleste videofiltre vil ikke virker korrekt.";
 "settings.hardwareDecoder.items.2" = "Auto (Kopi)";
 "settings.hardwareDecoder.items.2.desc" = "Aktiver hardware afkodning. Kræver dobbelt så meget hukommelse, men virker med videofiltre.";

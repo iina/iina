@@ -9,8 +9,6 @@
 
 "general.on" = "Вкл";
 "general.off" = "Выкл";
-"general.login" = "Войти";
-"general.logout" = "Выйти";
 "general.ok" = "ОК";
 "general.cancel" = "Отмена";
 "general.done" = "Готово";
@@ -24,20 +22,94 @@
 "input.value_is_empty" = "Значение не может быть пустым.";
 "input.already_exists" = "Значение уже существует.";
 
+// About Window
+"about.title" = "О приложении";
+"about.license" = "Лицензия";
+"about.contributors" = "Участники";
+"about.credits" = "Благодарности";
+"about.crowdin" = "Перевод IINA выполняется сообществом Crowdin.";
+
 // Guide Window
 "guide.highlights" = "Что нового в IINA";
 "guide.basic_settings" = "Основные параметры";
 "guide.faq" = "Часто задаваемые вопросы (FAQ)";
 
 // Initial Window
-"initial.announcement" = "Вы используете %@ версию IINA";
+"initial.announcement" = "Вы используете бета-версию IINA";
 "initial.beta.desc" = "Снимите флажок «Получать бета-обновления» в Настройках (вкладка «Основные») и установите стабильную версию с нашего <a href=\"https://iina.io\">официального сайта</a>.";
 "initial.nightly.desc" = "Ночные сборки не рекомендуются для ежедневного использования. На данный момент ночные сборки не поддерживают автоматическое обновление. Пожалуйста, загрузите новейшую сборку вручную с нашего <a href=\"https://nightly.iina.io\">веб-сайта ночных сборок</a>.";
 "initial.debug.desc" = "Отладочные сборки обычно не окончательно оптимизированы, поэтому не рекомендуются для ежедневного использования. Отладочные сборки не поддерживают автоматическое обновление.";
 "initial.bug_report" = "Сообщить через <a href=\"https://github.com/iina/iina/issues\">GitHub проблемы</a>.";
+"initial.rollback" = "Снимите флажок «Получать бета-обновления» в Настройках (вкладка «Основные») и установите стабильную версию с нашего <a href=\"https://iina.io\">официального сайта</a>.";
+"initial.open_url" = "Открыть адрес…";
+"initial.found_bug" = "Нашли ошибку?";
+"initial.resume" = "Возобновить";
+"initial.open" = "Открыть…";
+"initial.want_to_rollback" = "Хотите вернуться на стабильную версию?";
 
 // Inspector Window
 "inspector.error" = "Ошибка";
+"inspector.window_title" = "Инспектор";
+"inspector.tab_general" = "Общее";
+"inspector.tab_tracks" = "Дорожки";
+"inspector.tab_file" = "Файл";
+"inspector.tab_status" = "Состояние";
+"inspector.segment_general" = "Основное";
+"inspector.segment_tracks" = "Дорожки";
+"inspector.segment_file" = "Файл";
+"inspector.segment_status" = "Состояние";
+"inspector.video_section" = "ВИДЕО";
+"inspector.video_format" = "Формат";
+"inspector.video_codec" = "Кодек";
+"inspector.video_hw_decoder" = "Декодер";
+"inspector.video_primaries" = "Основные цвета";
+"inspector.video_colorspace" = "Цветовое пространство";
+"inspector.video_pixel_format" = "Формат пикселей";
+"inspector.video_driver" = "Драйвер";
+"inspector.video_size" = "Размер";
+"inspector.video_bitrate" = "Битрейт";
+"inspector.video_fps" = "Кадры/с";
+"inspector.audio_section" = "АУДИО";
+"inspector.audio_format" = "Формат";
+"inspector.audio_codec" = "Кодек";
+"inspector.audio_driver" = "Драйвер";
+"inspector.audio_channels" = "Каналы";
+"inspector.audio_bitrate" = "Битрейт";
+"inspector.audio_sample_rate" = "Частота";
+"inspector.track_label" = "Дорожка";
+"inspector.track_id" = "ID";
+"inspector.track_properties" = "Свойства";
+"inspector.track_default" = "По умолчанию";
+"inspector.track_forced" = "Форсированная";
+"inspector.track_selected" = "Выбранная";
+"inspector.track_external" = "Внешняя";
+"inspector.track_source_id" = "ID источника";
+"inspector.track_title" = "Название";
+"inspector.track_language" = "Язык";
+"inspector.track_file_path" = "Путь к файлу";
+"inspector.track_codec" = "Кодек";
+"inspector.track_decoder" = "Декодер";
+"inspector.track_fps" = "Кадры/с";
+"inspector.track_channels" = "Каналы";
+"inspector.track_sample_rate" = "Частота";
+"inspector.file_path" = "Путь к файлу";
+"inspector.file_title" = "Название";
+"inspector.file_comment" = "Комментарий";
+"inspector.file_size" = "Размер";
+"inspector.file_format" = "Формат";
+"inspector.file_duration" = "Длительность";
+"inspector.file_chapters" = "Главы";
+"inspector.file_editions" = "Версии";
+"inspector.status_avsync_diff" = "Рассинхронизация аудио/видео, тек.";
+"inspector.status_total_avsync" = "Рассинхронизация аудио/видео, общ.";
+"inspector.status_dropped_frames" = "Пропущенных кадров";
+"inspector.status_mistimed_frames" = "Рассинхронизация кадров";
+"inspector.status_display_fps" = "Кадры/с (дисплей)";
+"inspector.status_estimated_output_fps" = "Кадры/с, расчетное значение";
+"inspector.status_estimated_display_fps" = "Кадры/с (дисплей), расчетное значение:";
+"inspector.status_watch" = "Просмотр";
+"inspector.watch_column_name" = "Название";
+"inspector.watch_column_value" = "Значение";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Буферизация… %d% %";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "Задержка вторых субтитров: на %@ с раньше";
 "osd.sub_second_hidden" = "Вторые субтитры скрыты";
 "osd.sub_second_pos" = "Позиция вторых субтитров: %@";
+"osd.sub_second_scale" = "Масштаб вторых субтитров: %@×";
 "osd.sub_second_visible" = "Вторые субтитры видны";
 "osd.mute" = "Звук выключен";
 "osd.unmute" = "Звук включен";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "Повтор одного файла";
 "osd.playlist_loop" = "Повтор плейлиста";
 "osd.no_loop" = "Отключить повтор";
+"osd.screenshot.reveal" = "Показать в Finder";
+"osd.screenshot.edit" = "Правка";
+"osd.screenshot.delete" = "Удалить";
+"osd.sub_choose.prompt" = "Выберите субтитры для скачивания:";
+"osd.sub_choose.cancel" = "Отменить";
+"osd.sub_choose.download" = "Скачать";
 
 "preference.title" = "Настройки";
 "preference.general" = "Основные";
 "preference.ui" = "Интерфейс";
-"preference.video_audio" = "Видео и аудио";
-"preference.subtitle" = "Субтитры";
 "preference.network" = "Сеть";
 "preference.control" = "Управление";
 "preference.keybindings" = "Клавиши";
@@ -162,29 +239,6 @@
 "preference.plugins" = "Плагины";
 "preference.utilities" = "Утилиты";
 "preference.scripts" = "Скрипты";
-"preference.not_logged_in" = "Вход не выполнен";
-"preference.logged_in_as" = "Выполнен вход как %@";
-"preference.system_media_control" = "Использовать системное управление медиа";
-
-"preference.key_binding_hint_1" = "Чтобы изменить привязки клавиш в текущем файле конфигурации, сначала нажмите кнопку «Дублировать…», чтобы создать копию.";
-"preference.key_binding_hint_2" = "Дважды щелкните строку справа, чтобы отредактировать соответствующую привязку клавиш.";
-
-"preference.enable_adv_settings" = "Включить расширенные настройки";
-
-"preference.sub_override_level.no" = "no";
-"preference.sub_override_level.force" = "force";
-"preference.sub_override_level.scale" = "scale";
-"preference.sub_override_level.strip" = "strip";
-"preference.sub_override_level.yes" = "yes";
-
-"preference.sub_override_level.descriptive_text.no" = "Показывать субтитры ASS без переопределения пользователем.";
-"preference.sub_override_level.descriptive_text.force" = "Переопределять оформление стилями, заданными ниже, и принудительно применять другие настройки для субтитров.";
-"preference.sub_override_level.descriptive_text.scale" = "Переопределять оформление стилями, заданными ниже, и применять масштабирование шрифта.";
-"preference.sub_override_level.descriptive_text.strip" = "Игнорировать все стили и теги в субтитрах ASS.";
-"preference.sub_override_level.descriptive_text.yes" = "Переопределять оформление стилями, заданными ниже.";
-
-"preference.ytdl_plugin_not_installed" = "Установите плагин Online Media из меню «Плагины > Установить с GitHub», чтобы получить дополнительные возможности, такие как загрузка видео и автоматическое обновление yt-dlp.";
-"preference.ytdl_plugin_installed" = "Встроенная поддержка youtube-dl отключена, так как у вас установлен плагин Online Media.";
 
 "menu.volume" = "Громкость: %@";
 "menu.volume_muted" = "Громкость: %@ (без звука)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "Выйти из полноэкранного режима";
 "menu.pip" = "Перейти в режим «Картинка в картинке»";
 "menu.exit_pip" = "Выйти из режима «Картинка в картинке»";
+"pip.playing_in_pip" = "Это видео воспроизводится в режиме «Картинка в картинке»";
 "menu.mini_player" = "Перейти в музыкальный режим";
 "menu.exit_mini_player" = "Выйти из музыкального режима";
 "menu.pause" = "Пауза";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "Перезагрузить все плагины";
 "menu.show_plugins_panel" = "Показать панель плагинов";
 "menu.hide_plugins_panel" = "Скрыть панель плагинов";
+"menu.dock_open" = "Открыть…";
+"menu.dock_open_url" = "Открыть адрес…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "О приложении IINA";
+"mainmenu.iina.check_for_updates" = "Проверить обновления…";
+"mainmenu.iina.preferences" = "Настройки…";
+"mainmenu.iina.services" = "Службы";
+"mainmenu.iina.hide_iina" = "Скрыть IINA";
+"mainmenu.iina.hide_others" = "Скрыть остальные";
+"mainmenu.iina.show_all" = "Показать все";
+"mainmenu.iina.quit_iina" = "Завершить IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Файл";
+"mainmenu.file.open" = "Открыть…";
+"mainmenu.file.open_in_new_window" = "Открыть в новом окне…";
+"mainmenu.file.open_url" = "Открыть адрес…";
+"mainmenu.file.open_url_in_new_window" = "Открыть адрес в новом окне…";
+"mainmenu.file.open_recent" = "Открыть недавние";
+"mainmenu.file.open_recent.clear_menu" = "Очистить меню";
+"mainmenu.file.new_window" = "Новое окно";
+"mainmenu.file.playback_history" = "История воспроизведения";
+"mainmenu.file.show_current_file_in_finder" = "Показать текущий файл в Finder";
+"mainmenu.file.delete_current_file" = "Удалить текущий файл";
+"mainmenu.file.save_current_playlist" = "Сохранить текущий плейлист…";
+"mainmenu.file.close" = "Закрыть";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Правка";
+"mainmenu.edit.undo" = "Отменить";
+"mainmenu.edit.redo" = "Повторить";
+"mainmenu.edit.cut" = "Вырезать";
+"mainmenu.edit.copy" = "Скопировать";
+"mainmenu.edit.paste" = "Вставить";
+"mainmenu.edit.delete" = "Удалить";
+"mainmenu.edit.select_all" = "Выбрать все";
+"mainmenu.edit.transformations" = "Преобразования";
+"mainmenu.edit.transformations.make_upper_case" = "Прописные";
+"mainmenu.edit.transformations.make_lower_case" = "Строчные";
+"mainmenu.edit.transformations.capitalize" = "С заглавной буквы";
+"mainmenu.edit.speech" = "Проговаривание текста";
+"mainmenu.edit.speech.start_speaking" = "Начать";
+"mainmenu.edit.speech.stop_speaking" = "Остановить";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Воспроизведение";
+"mainmenu.playback.pause" = "Пауза";
+"mainmenu.playback.stop_and_clear_playlists" = "Остановить и очистить плейлисты";
+"mainmenu.playback.step_forward_5s" = "Вперед на 5 с";
+"mainmenu.playback.next_frame" = "Следующий кадр";
+"mainmenu.playback.step_backward_5s" = "Назад на 5 с";
+"mainmenu.playback.previous_frame" = "Предыдущий кадр";
+"mainmenu.playback.jump_to_beginning" = "Перейти в начало";
+"mainmenu.playback.jump_to" = "Перейти к…";
+"mainmenu.playback.speed" = "Скорость:";
+"mainmenu.playback.speed_up_to_2x" = "Ускорить до 2×";
+"mainmenu.playback.speed_up_to_1_1x" = "Ускорить до 1,1×";
+"mainmenu.playback.speed_down_to_0_5x" = "Снизить скорость до 0,5×";
+"mainmenu.playback.speed_down_to_0_9x" = "Снизить скорость до 0,9×";
+"mainmenu.playback.reset_speed" = "Сбросить скорость";
+"mainmenu.playback.take_a_screenshot" = "Сделать снимок экрана";
+"mainmenu.playback.go_to_screenshot_folder" = "Перейти к папке снимков экрана";
+"mainmenu.playback.advanced_screenshot" = "Расширенный снимок экрана…";
+"mainmenu.playback.a_b_loop" = "Повтор A–B";
+"mainmenu.playback.file_loop" = "Повтор одного файла";
+"mainmenu.playback.show_playlist_panel" = "Показать панель плейлиста";
+"mainmenu.playback.playlist_loop" = "Повтор плейлиста";
+"mainmenu.playback.playlist" = "Плейлист";
+"mainmenu.playback.next_media" = "Следующий файл";
+"mainmenu.playback.previous_media" = "Предыдущий файл";
+"mainmenu.playback.show_chapters_panel" = "Показать панель глав";
+"mainmenu.playback.chapters" = "Глава";
+"mainmenu.playback.next_chapter" = "Следующая глава\n";
+"mainmenu.playback.previous_chapter" = "Предыдущая глава";
+
+// Main Menu: Video
+"mainmenu.video" = "Видео";
+"mainmenu.video.show_video_panel" = "Показать панель видео";
+"mainmenu.video.cycle_video_tracks" = "Переключение видеодорожек";
+"mainmenu.video.video_track" = "Видеодорожка";
+"mainmenu.video.half_size" = "Половинный размер";
+"mainmenu.video.normal_size" = "Реальный размер";
+"mainmenu.video.normal_size_retina" = "Реальный размер Retina";
+"mainmenu.video.double_size" = "Двойной размер";
+"mainmenu.video.fit_to_screen" = "По размеру экрана";
+"mainmenu.video.bigger_size" = "Увеличить размер";
+"mainmenu.video.smaller_size" = "Уменьшить размер";
+"mainmenu.video.enter_picture_in_picture" = "Перейти в режим «Картинка в картинке»";
+"mainmenu.video.enter_full_screen" = "Перейти в полноэкранный режим";
+"mainmenu.video.float_on_top" = "Поверх всех окон";
+"mainmenu.video.lock_window_aspect_ratio" = "Заблокировать соотношение сторон окна";
+"mainmenu.video.live_text" = "Живой текст";
+"mainmenu.video.enter_music_mode" = "Mузыкальный режим";
+"mainmenu.video.aspect_ratio" = "Соотношение сторон";
+"mainmenu.video.crop" = "Кадрирование";
+"mainmenu.video.rotation" = "Повернуть";
+"mainmenu.video.flip" = "Перевернуть";
+"mainmenu.video.flip.horizontal_mirror" = "Горизонтально";
+"mainmenu.video.flip.vertical_flip" = "Вертикально";
+"mainmenu.video.deinterlace" = "Деинтерлейсинг";
+"mainmenu.video.delogo" = "Убрать логотип";
+"mainmenu.video.video_filters" = "Фильтры видео…";
+"mainmenu.video.saved_video_filters" = "Сохраненные видео фильтры";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Аудио";
+"mainmenu.audio.show_audio_panel" = "Показать панель аудио";
+"mainmenu.audio.cycle_audio_tracks" = "Переключение аудиодорожек";
+"mainmenu.audio.audio_track" = "Аудиодорожка";
+"mainmenu.audio.load_external_audio" = "Подключить аудиодорожку…";
+"mainmenu.audio.volume" = "Громкость:";
+"mainmenu.audio.volume_plus_5_percent" = "Громкость +5 %";
+"mainmenu.audio.volume_plus_1_percent" = "Громкость +1 %";
+"mainmenu.audio.volume_minus_5_percent" = "Громкость −5 %";
+"mainmenu.audio.volume_minus_1_percent" = "Громкость −1 %";
+"mainmenu.audio.mute" = "Без звука";
+"mainmenu.audio.audio_delay" = "Задержка аудио:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Задержка аудио +0,5 с";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Задержка аудио +0,1 с";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Задержка аудио −0,5 с";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Задержка аудио −0,1 с";
+"mainmenu.audio.reset_audio_delay" = "Сбросить задержку аудио";
+"mainmenu.audio.audio_device" = "Аудиоустройство";
+"mainmenu.audio.audio_filters" = "Аудиофильтры…";
+"mainmenu.audio.saved_audio_filters" = "Сохраненные звуковые фильтры";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Субтитры";
+"mainmenu.subtitles.show_subtitles_panel" = "Показать панель субтитров";
+"mainmenu.subtitles.cycle_subtitles" = "Переключение субтитров";
+"mainmenu.subtitles.subtitle" = "Субтитры";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Вторые субтитры";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Подключить субтитры…";
+"mainmenu.subtitles.find_online_subtitles" = "Найти субтитры онлайн…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Найти субтитры онлайн на";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Сохранить загруженные субтитры…";
+"mainmenu.subtitles.encoding" = "Кодировка";
+"mainmenu.subtitles.scale_up" = "Увеличить размер";
+"mainmenu.subtitles.scale_down" = "Уменьшить размер";
+"mainmenu.subtitles.reset_subtitle_scale" = "Сбросить размер субтитров";
+"mainmenu.subtitles.subtitle_delay" = "Задержка субтитров: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Задержка субтитров +0,5 с";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Задержка субтитров +0,1 с";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Задержка субтитров −0,5 с";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Задержка субтитров −0,1 с";
+"mainmenu.subtitles.reset_subtitle_delay" = "Сбросить задержу субтитров";
+"mainmenu.subtitles.font" = "Шрифт…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Окно";
+"mainmenu.window.minimize" = "Убрать в Dock";
+"mainmenu.window.zoom" = "Изменить масштаб";
+"mainmenu.window.custom_touch_bar" = "Настроить Touch Bar…";
+"mainmenu.window.inspector" = "Показать Инспектор";
+"mainmenu.window.log_viewer" = "Журнал сообщений";
+"mainmenu.window.bring_all_to_front" = "Все окна — на передний план";
+
+// Main Menu: Help
+"mainmenu.help" = "Справка";
+"mainmenu.help.iina_help" = "Справка IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Что нового в IINA";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Веб-сайт";
 
 "track.audio" = "Аудио";
 "track.none" = "<Нет>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "Последняя версия %@. У вас %@. Хотите обновить?";
 "alert.plugin_permission" = "Этот плагин запрашивает следующие разрешения. Проверьте их, перед тем как продолжить.";
 "alert.plugin_permission_added" = "Это обновление требует дополнительные разрешения. Проверьте их, перед тем как продолжить.";
-"alert.install_plugin_macos_11.title" = "Установить плагин с GitHub";
-"alert.install_plugin_macos_11.message" = "Используйте формат «пользователь/репозиторий» или введите полный адрес GitHub-репозитория. Магазин плагинов недоступен для macOS 11 (Big Sur). Для наилучшего результата рекомендуется использование свежей версии ОС.";
 
 "playlist.total_length" = "%@ в общей сложности";
 "playlist.total_length_with_selected" = "%@ из %@ выбрано";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "Назначить клавиши";
 "keymapping.message" = "Нажмите любую клавишу для записи.";
+"keymapping.select_action" = "Выберите действие:";
+"keymapping.enter_command" = "Или введите команду mpv:";
 
 "filter.video_filters" = "Видеофильтры";
 "filter.audio_filters" = "Аудиофильтры";
+"filter.save" = "Сохранить";
+"filter.add" = "Добавить";
+"filter.saved_filters" = "Сохраненные фильтры";
+"filter.save_filter" = "Сохранить фильтр";
+"filter.save_description" = "Сохранив фильтр, можно легко включать или отключать его и даже назначить сочетание клавиш.";
+"filter.edit_filter" = "Изменить фильтр";
+"filter.name" = "Название:";
+"filter.filter_string" = "Строка фильтра:";
+"filter.shortcut_key" = "Сочетание клавиш:";
 
 "hwdec.no" = "Выключить аппаратное декодирование. В данном варианте будет использоваться программное декодирование, что увеличивает нагрузку на ЦП.";
 "hwdec.auto" = "Аппаратное декодирование будет использоваться, если это возможно для текущего видеокодека. Если это невозможно, то будет использоваться программное декодирование.";
@@ -434,6 +670,11 @@
 "osc_toolbar.screenshot" = "Снимок экрана";
 "osc_toolbar.plugins" = "Показать панель плагинов";
 "osc_toolbar.live_text" = "Включить Сканер текста";
+"osc_toolbar.current_items" = "Текущие элементы:";
+"osc_toolbar.current_items_hint" = "Перетащите элемент из поля, чтобы удалить его.";
+"osc_toolbar.available_items" = "Доступные элементы:";
+"osc_toolbar.available_items_hint" = "Перетащите элемент в поле выше, чтобы добавить его.";
+"osc_toolbar.restore_default" = "Сброс настроек";
 
 "osc_pos.floating" = "Свободное";
 "osc_pos.top" = "Сверху";
@@ -483,8 +724,6 @@
 "permissions.file-system.desc" = "Этот плагин может получать доступ ко всем файлам на диске, включая конфиденциальную информацию. Он также может запускать другие программы, которые в теории могут навредить компьютеру. Пожалуйста, проверьте исходный код плагина.";
 
 "plugin.install" = "Установить";
-"plugin.installed" = "Установлено";
-"plugin.not_installed" = "Не установлено";
 "plugin.local" = "Установлено локально";
 "alert.plugin.install_error" = "Произошла ошибка при установке: %@";
 "alert.invalid_url" = "Недопустимый адрес.";
@@ -493,7 +732,6 @@
 "plugin.install_error.cannot_download" = "Не удалось загрузить плагин.\n\nВывод установщика:%@\n";
 "plugin.install_error.cannot_unpackage" = "Не удалось распаковать плагин.\n\nВывод установщика:%@\n";
 "plugin.install_error.cannot_load" = "IINA не может загрузить этот плагин. Возможно, у него неверный формат.";
-"plugin.check_for_updates" = "Проверить обновления";
 "plugin.updating" = "Загружаю обновление…";
 
 // Log window
@@ -538,6 +776,31 @@
 "history_window.search.no_recents" = "Нет недавних поисковых запросов";
 "history_window.search.recents_title" = "Недавние поисковые запросы";
 "history_window.search.clear_recents" = "Очистить недавние";
+
+// Guide window
+"guide_window.website" = "Сайт";
+"guide_window.fail" = "Не удалось загрузить «Что нового». Пожалуйста, посетите наш веб-сайт https://iina.io для получения дополнительной информации.";
+"guide_window.continue" = "Продолжить";
+
+// Font picker
+"font_picker.title" = "Выберите шрифт";
+"font_picker.choose" = "Выберите шрифт:";
+"font_picker.filter" = "Введите текст…";
+"font_picker.family" = "Гарнитура";
+"font_picker.typeface" = "Стиль";
+"font_picker.preview" = "Предварительный просмотр";
+"font_picker.test" = "Проба пера";
+"font_picker.other" = "Или введите название шрифта:";
+"font_picker.cancel" = "Отмена";
+"font_picker.ok" = "ОК";
+
+// Open URL window
+"open_url.open" = "Открыть";
+"open_url.url_placeholder" = "Пожалуйста, введите адрес файла или потока здесь…";
+"open_url.http_auth" = "HTTP-аутентификация";
+"open_url.remember_password" = "Запомнить данные пользователя для этого хоста в связке ключей";
+"open_url.loading" = "Загрузка медиа…";
+"open_url.stop_loading" = "Остановить загрузку";
 
 // Sidebar
 

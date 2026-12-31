@@ -9,8 +9,6 @@
 
 "general.on" = "Aan";
 "general.off" = "Af";
-"general.login" = "Teken aan";
-"general.logout" = "Teken af";
 "general.ok" = "Goed";
 "general.cancel" = "Kanselleer";
 "general.done" = "Gereed";
@@ -24,20 +22,94 @@
 "input.value_is_empty" = "Waarde kan nie leeg wees nie.";
 "input.already_exists" = "Waarde bestaan reeds.";
 
+// About Window
+"about.title" = "Oor";
+"about.license" = "Lisensie";
+"about.contributors" = "Bydraers";
+"about.credits" = "Erkenning";
+"about.crowdin" = "IINA-lokalisering word deur Crowdin aangedryf.";
+
 // Guide Window
 "guide.highlights" = "Hoogtepunte";
 "guide.basic_settings" = "Basiese instellings";
 "guide.faq" = "Gereelde vrae";
 
 // Initial Window
-"initial.announcement" = "U gebruik ’n %@-weergawe van IINA";
+"initial.announcement" = "U gebruik ’n betaweergawe van IINA";
 "initial.beta.desc" = "Indien u na ’n vroeëre weergawe wil terugkeer, verwyder die merkie “ontvang betabywerkings” in Voorkeure - Algemeen en installeer ’n stabiele weergawe d.m.v. ons <a href=\"https://iina.io\">amptelike webwerf</a>.";
 "initial.nightly.desc" = "Elke nag word nie aanbeveel as u daaglikse aandrywer nie. Huidige nagelike maaksels ondersteun nie outobywerking nie. Laai asb. nuwe maaksels van ons <a href=\"https://nightly.iina.io\">nagtelike webwerf</a> af.";
 "initial.debug.desc" = "Maaksels vir ontfouting is nie geoptimeer vir verrigting nie daarom word dit nie aanbeveel om as daaglikse drywer gebruik te word nie. Ontfoutmaaksels ondersteun ook nie outobywerking nie.";
 "initial.bug_report" = "Rapporteer via <a href=\"https://github.com/iina/iina/issues\">GitHub-kwessies</a>.";
+"initial.rollback" = "Verwyder die merkie “ontvang betabywerkings” in Voorkeure - Algemeen en installeer ’n stabiele weergawe d.m.v. ons <a href=\"https://iina.io\">amptelike webwerf</a>.";
+"initial.open_url" = "Open bronadres…";
+"initial.found_bug" = "’n Fout opgespoor?";
+"initial.resume" = "Hervat";
+"initial.open" = "Open…";
+"initial.want_to_rollback" = "Wil u terugdraai?";
 
 // Inspector Window
 "inspector.error" = "Fout";
+"inspector.window_title" = "Inspekteur";
+"inspector.tab_general" = "Algemeen";
+"inspector.tab_tracks" = "Snitte";
+"inspector.tab_file" = "Lêer";
+"inspector.tab_status" = "Status";
+"inspector.segment_general" = "Algemeen";
+"inspector.segment_tracks" = "Snitte";
+"inspector.segment_file" = "Lêer";
+"inspector.segment_status" = "Status";
+"inspector.video_section" = "VIDEO";
+"inspector.video_format" = "Formaat";
+"inspector.video_codec" = "Kodek";
+"inspector.video_hw_decoder" = "Apparatuurdekodeerder";
+"inspector.video_primaries" = "Primêre";
+"inspector.video_colorspace" = "Kleurruimte";
+"inspector.video_pixel_format" = "Pixel Format";
+"inspector.video_driver" = "Drywer";
+"inspector.video_size" = "Grootte";
+"inspector.video_bitrate" = "Bistempo";
+"inspector.video_fps" = "BPS";
+"inspector.audio_section" = "OUDIO";
+"inspector.audio_format" = "Formaat";
+"inspector.audio_codec" = "Kodek";
+"inspector.audio_driver" = "Drywer";
+"inspector.audio_channels" = "Kanale";
+"inspector.audio_bitrate" = "Bistempo";
+"inspector.audio_sample_rate" = "Aftastempo";
+"inspector.track_label" = "Snit";
+"inspector.track_id" = "ID";
+"inspector.track_properties" = "Eienskappe";
+"inspector.track_default" = "Verstek";
+"inspector.track_forced" = "Gedwonge";
+"inspector.track_selected" = "Gekose";
+"inspector.track_external" = "Ekstern";
+"inspector.track_source_id" = "Bron-ID";
+"inspector.track_title" = "Titel";
+"inspector.track_language" = "Taal";
+"inspector.track_file_path" = "Lêerpad";
+"inspector.track_codec" = "Kodek";
+"inspector.track_decoder" = "Dekodeerder";
+"inspector.track_fps" = "BPS";
+"inspector.track_channels" = "Kanale";
+"inspector.track_sample_rate" = "Aftastempo";
+"inspector.file_path" = "Lêerpad";
+"inspector.file_title" = "Titel";
+"inspector.file_comment" = "Comment";
+"inspector.file_size" = "Grootte";
+"inspector.file_format" = "Formaat";
+"inspector.file_duration" = "Duur";
+"inspector.file_chapters" = "Hoofstukke";
+"inspector.file_editions" = "Uitgawes";
+"inspector.status_avsync_diff" = "A/V sinchronisasieverskil";
+"inspector.status_total_avsync" = "Totale A/V-sinchronisasie";
+"inspector.status_dropped_frames" = "Verlore beelde";
+"inspector.status_mistimed_frames" = "Misrekende beelde";
+"inspector.status_display_fps" = "Skerm-BPS";
+"inspector.status_estimated_output_fps" = "Geraamde afvoer-BPS";
+"inspector.status_estimated_display_fps" = "Geraamde skerm-BPS";
+"inspector.status_watch" = "Gevolgde waardes";
+"inspector.watch_column_name" = "Naam";
+"inspector.watch_column_value" = "Waarde";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Bufferwerking… %d%%";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "Sekondêreonderskrifvertraging: %@s vroeër";
 "osd.sub_second_hidden" = "Sekondêre onderskrifte is versteek";
 "osd.sub_second_pos" = "Sekondêreonderskfitposisie: %@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
 "osd.sub_second_visible" = "Sekondêre onderskrifte is sigbaar";
 "osd.mute" = "Demp";
 "osd.unmute" = "Ontdemp";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "Herhaal enkele lêer";
 "osd.playlist_loop" = "Herhaal afspeellys";
 "osd.no_loop" = "Deaktiveer herhaling";
+"osd.screenshot.reveal" = "TOON";
+"osd.screenshot.edit" = "WYSIG";
+"osd.screenshot.delete" = "SKRAP";
+"osd.sub_choose.prompt" = "Klik om onderskrifte te kies om af te laai:";
+"osd.sub_choose.cancel" = "KANSELLEER";
+"osd.sub_choose.download" = "LAAI AF";
 
 "preference.title" = "Voorkeure";
 "preference.general" = "Algemeen";
 "preference.ui" = "Interface";
-"preference.video_audio" = "Video & Audio";
-"preference.subtitle" = "Onderskrif";
 "preference.network" = "Netwerk";
 "preference.control" = "Beheer";
 "preference.keybindings" = "Sneltoetse";
@@ -162,29 +239,6 @@
 "preference.plugins" = "Inproppe";
 "preference.utilities" = "Nutsmiddels";
 "preference.scripts" = "Skripte";
-"preference.not_logged_in" = "Nie aangeteken nie";
-"preference.logged_in_as" = "Aangeteken as %@";
-"preference.system_media_control" = "Gebruik stelsel se mediabeheer";
-
-"preference.key_binding_hint_1" = "Kies “Dupliceer…” om ’n bewerkbare kopie te maak van die gekose sneltoetskonfigurasie.";
-"preference.key_binding_hint_2" = "Dubbelklik op ’n ry om die bybehorende sneltoets te bewerk.";
-
-"preference.enable_adv_settings" = "Aktiveer gevorderde instellings";
-
-"preference.sub_override_level.no" = "no";
-"preference.sub_override_level.force" = "force";
-"preference.sub_override_level.scale" = "scale";
-"preference.sub_override_level.strip" = "volledig";
-"preference.sub_override_level.yes" = "yes";
-
-"preference.sub_override_level.descriptive_text.no" = "Verbeeld onderskrifte soos gespesifiseer deur die onderskrifskrip, sonder oorskrywing.";
-"preference.sub_override_level.descriptive_text.force" = "Pas alle onderskrifstyle toe.";
-"preference.sub_override_level.descriptive_text.scale" = "Pas die skaalinstellings toe saam met die stelinstellings in hierdie instellings.";
-"preference.sub_override_level.descriptive_text.strip" = "Radically strip all ASS tags and styles from the subtitle.";
-"preference.sub_override_level.descriptive_text.yes" = "Pas al die stylinstellins in hierdie afdeling toe.";
-
-"preference.ytdl_plugin_not_installed" = "Installeer die Aanlyn Media-inprop vanuit “Inproppe > Installeer vanuit Github” vir gevorderde funksies soos video-aflaai en outomatiese yt-dlp-bywerkings.";
-"preference.ytdl_plugin_installed" = "Die ingeboude youtube-dl-ondersteuning is gedeaktiveer aangesien die Aanlen media-inprop geïnstalleer is.";
 
 "menu.volume" = "Volume: %@";
 "menu.volume_muted" = "Volume: %@ (gedemp)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "Verlaat volskerm";
 "menu.pip" = "Aktiveer Beeld-in-beeld";
 "menu.exit_pip" = "Verlaat Beeld-in-beeld";
+"pip.playing_in_pip" = "Die video speel in beeld-in-beeld af";
 "menu.mini_player" = "Gaan in musiekmodus";
 "menu.exit_mini_player" = "Verlaat musiekmodus";
 "menu.pause" = "Wag";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "Herlaai alle inproppe";
 "menu.show_plugins_panel" = "Toon inproppaneel";
 "menu.hide_plugins_panel" = "Versteek inproppaneel";
+"menu.dock_open" = "Open…";
+"menu.dock_open_url" = "Open bronadres…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Oor IINA";
+"mainmenu.iina.check_for_updates" = "Soek na bywerkings…";
+"mainmenu.iina.preferences" = "Voorkeure…";
+"mainmenu.iina.services" = "Dienste";
+"mainmenu.iina.hide_iina" = "Versteek IINA";
+"mainmenu.iina.hide_others" = "Versteek ander";
+"mainmenu.iina.show_all" = "Toon alles";
+"mainmenu.iina.quit_iina" = "Stop IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Lêer";
+"mainmenu.file.open" = "Open…";
+"mainmenu.file.open_in_new_window" = "Open in nuwe venster…";
+"mainmenu.file.open_url" = "Open bronadres…";
+"mainmenu.file.open_url_in_new_window" = "Open bronadres in nuwe venster…";
+"mainmenu.file.open_recent" = "Open onlangse";
+"mainmenu.file.open_recent.clear_menu" = "Wis kieslys";
+"mainmenu.file.new_window" = "Nuwe venster";
+"mainmenu.file.playback_history" = "Afspeelgeskiedenis";
+"mainmenu.file.show_current_file_in_finder" = "Toon huidige lêer in Finder";
+"mainmenu.file.delete_current_file" = "Skrap huidige lêer";
+"mainmenu.file.save_current_playlist" = "Bewaar huidige afspeellys…";
+"mainmenu.file.close" = "Sluit";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Wysig";
+"mainmenu.edit.undo" = "Ontdoen";
+"mainmenu.edit.redo" = "Herdoen";
+"mainmenu.edit.cut" = "Knip";
+"mainmenu.edit.copy" = "Kopieer";
+"mainmenu.edit.paste" = "Plak";
+"mainmenu.edit.delete" = "Skrap";
+"mainmenu.edit.select_all" = "Kies alles";
+"mainmenu.edit.transformations" = "Omvormings";
+"mainmenu.edit.transformations.make_upper_case" = "Maak hoofletters";
+"mainmenu.edit.transformations.make_lower_case" = "Maak kleinletters";
+"mainmenu.edit.transformations.capitalize" = "Maak beginhoofletters";
+"mainmenu.edit.speech" = "Spraak";
+"mainmenu.edit.speech.start_speaking" = "Begin spraakfunksie";
+"mainmenu.edit.speech.stop_speaking" = "Stop spraakfunksie";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Afspeel";
+"mainmenu.playback.pause" = "Wag";
+"mainmenu.playback.stop_and_clear_playlists" = "Stop en wis afspeellyste";
+"mainmenu.playback.step_forward_5s" = "Spoel 5s vorentoe";
+"mainmenu.playback.next_frame" = "Volgende beeld";
+"mainmenu.playback.step_backward_5s" = "Spoel 5s terug";
+"mainmenu.playback.previous_frame" = "Vorige beeld";
+"mainmenu.playback.jump_to_beginning" = "Spring na begin";
+"mainmenu.playback.jump_to" = "Spring na…";
+"mainmenu.playback.speed" = "Snelheid:";
+"mainmenu.playback.speed_up_to_2x" = "Versnel met 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Versnel met 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Vertraag met 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Vertraag met 0,9x";
+"mainmenu.playback.reset_speed" = "Herstel snelheid";
+"mainmenu.playback.take_a_screenshot" = "Neem ’n skermkiekie";
+"mainmenu.playback.go_to_screenshot_folder" = "Gaan na skermkiekievouer";
+"mainmenu.playback.advanced_screenshot" = "Gevorderde skermkiekie…";
+"mainmenu.playback.a_b_loop" = "A-B-lus";
+"mainmenu.playback.file_loop" = "Herhaal lêer";
+"mainmenu.playback.show_playlist_panel" = "Toon afspeellyspaneel";
+"mainmenu.playback.playlist_loop" = "Herhaal afspeellys";
+"mainmenu.playback.playlist" = "Afspeellys";
+"mainmenu.playback.next_media" = "Volgende media";
+"mainmenu.playback.previous_media" = "Vorige media";
+"mainmenu.playback.show_chapters_panel" = "Toon hoofstukpaneel";
+"mainmenu.playback.chapters" = "Hoofstukke";
+"mainmenu.playback.next_chapter" = "Volgende hoofstuk";
+"mainmenu.playback.previous_chapter" = "Vorige hoofstuk";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Toon videopaneel";
+"mainmenu.video.cycle_video_tracks" = "Herhaal videosnitte";
+"mainmenu.video.video_track" = "Videosnit";
+"mainmenu.video.half_size" = "Halwe grootte";
+"mainmenu.video.normal_size" = "Normale grootte";
+"mainmenu.video.normal_size_retina" = "Normale grootte (Retina)";
+"mainmenu.video.double_size" = "Dubbele grootte";
+"mainmenu.video.fit_to_screen" = "Pas in die skerm";
+"mainmenu.video.bigger_size" = "Vergroot";
+"mainmenu.video.smaller_size" = "Verklein";
+"mainmenu.video.enter_picture_in_picture" = "Aktiveer Beeld-in-beeld";
+"mainmenu.video.enter_full_screen" = "Gaan in volskerm";
+"mainmenu.video.float_on_top" = "Sweef bo-aan";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Musiekmodus";
+"mainmenu.video.aspect_ratio" = "Aspekverhouding";
+"mainmenu.video.crop" = "Snoei";
+"mainmenu.video.rotation" = "Rotasie";
+"mainmenu.video.flip" = "Kantel";
+"mainmenu.video.flip.horizontal_mirror" = "Horisontaal (Spieël)";
+"mainmenu.video.flip.vertical_flip" = "Vertikaal (kantel)";
+"mainmenu.video.deinterlace" = "Deïnterlinieer";
+"mainmenu.video.delogo" = "Verwyder logo";
+"mainmenu.video.video_filters" = "Videofilters…";
+"mainmenu.video.saved_video_filters" = "Bewaarde videofilters";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Oudio";
+"mainmenu.audio.show_audio_panel" = "Toon oudiopaneel";
+"mainmenu.audio.cycle_audio_tracks" = "Herhaal oudiosnitte";
+"mainmenu.audio.audio_track" = "Oudiosnit";
+"mainmenu.audio.load_external_audio" = "Laai eksterne oudio…";
+"mainmenu.audio.volume" = "Volume:";
+"mainmenu.audio.volume_plus_5_percent" = "Volume + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volume + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volume - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volume - 1%";
+"mainmenu.audio.mute" = "Demp";
+"mainmenu.audio.audio_delay" = "Oudiovertraging:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Oudiovertraging + 0,5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Oudiovertraging + 0,1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Oudiovertraging - 0,1s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Oudiovertraging - 0,1s";
+"mainmenu.audio.reset_audio_delay" = "Herstel oudiovertraging";
+"mainmenu.audio.audio_device" = "Oudiotoestel";
+"mainmenu.audio.audio_filters" = "Oudiofilters…";
+"mainmenu.audio.saved_audio_filters" = "Bewaarde oudiofilters";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Onderskrifte";
+"mainmenu.subtitles.show_subtitles_panel" = "Toon onderskritfepaneel";
+"mainmenu.subtitles.cycle_subtitles" = "Herhaal onderskrifte";
+"mainmenu.subtitles.subtitle" = "Onderskrif";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Sekondêre onderskrif";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Laai eksterne onderskrif…";
+"mainmenu.subtitles.find_online_subtitles" = "Soek aanlyn na onderskrifte…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Soek aanlyn na onderskrifte van";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Bewaar afgelaaide onderskrif…";
+"mainmenu.subtitles.encoding" = "Enkodering";
+"mainmenu.subtitles.scale_up" = "Vergroot";
+"mainmenu.subtitles.scale_down" = "Verklein";
+"mainmenu.subtitles.reset_subtitle_scale" = "Herstel onderskrifskaal";
+"mainmenu.subtitles.subtitle_delay" = "Onderskrifvertraging: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Onderskrifvertraging - 0,5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Onderskrifvertraging + 0,1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Onderskrifvertraging - 0,5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Onderskrifvertraging - 0,1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Herstel onderskrifvertraging";
+"mainmenu.subtitles.font" = "Lettertipe…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Venster";
+"mainmenu.window.minimize" = "Minimaliseer";
+"mainmenu.window.zoom" = "Zoem";
+"mainmenu.window.custom_touch_bar" = "Pasgemaakte Raakbalk…";
+"mainmenu.window.inspector" = "Inspekteur";
+"mainmenu.window.log_viewer" = "Log Viewer";
+"mainmenu.window.bring_all_to_front" = "Bring alles na vore";
+
+// Main Menu: Help
+"mainmenu.help" = "Help";
+"mainmenu.help.iina_help" = "IINA Help";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Webwerf";
 
 "track.audio" = "Oudio";
 "track.none" = "<Geen>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "Die nuutste weergawe is %@. U het %@. Wil u bywerk?";
 "alert.plugin_permission" = "Die volgende toestemmings is nodig vir hierdie inprop. Hersien dit voordat u voortgaan.";
 "alert.plugin_permission_added" = "Bykomende toestemmings is nodig vir hierdie bywerking. Hersien dit voordat u voortgaan.";
-"alert.install_plugin_macos_11.title" = "Install plugin from GitHub";
-"alert.install_plugin_macos_11.message" = "Use the format user/repo or enter the full GitHub URL. The plugin store is not available on macOS 11. A newer system is recommended for the best experience.";
 
 "playlist.total_length" = "%@ in totaal";
 "playlist.total_length_with_selected" = "%@ van %@ geselekteer";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "Sneltoetse";
 "keymapping.message" = "Druk enige toets om op te neem.";
+"keymapping.select_action" = "Kies aksie:";
+"keymapping.enter_command" = "Of voer mpv-bevel in:";
 
 "filter.video_filters" = "Videofilters";
 "filter.audio_filters" = "Oudiofilters";
+"filter.save" = "Bewaar";
+"filter.add" = "Voeg toe";
+"filter.saved_filters" = "Bewaarde filters";
+"filter.save_filter" = "Bewaar filter";
+"filter.save_description" = "Deur ’n filter te bewaar kan u dit gerieflik aktiveer of deaktiveer en selfs ’n sneltoets daaraan toeken.";
+"filter.edit_filter" = "Wysig filter";
+"filter.name" = "Naam:";
+"filter.filter_string" = "Filterstring:";
+"filter.shortcut_key" = "Sneltoets:";
 
 "hwdec.no" = "Deaktiveer apparatuurdekodering.";
 "hwdec.auto" = "Aktiveer apparatuurdekodering. Die meeste videofilters sal egter nie na behore werk nie.";
@@ -434,6 +670,11 @@
 "osc_toolbar.screenshot" = "Neem ’n skermkiekie";
 "osc_toolbar.plugins" = "Toon inproppaneel";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Huidige items:";
+"osc_toolbar.current_items_hint" = "Sleep ’n item buite die kas om dit te skrap.";
+"osc_toolbar.available_items" = "Beskikbare items:";
+"osc_toolbar.available_items_hint" = "Sleep ’n item en los dit in die bostaande kas om dit toe te voeg.";
+"osc_toolbar.restore_default" = "Herstel verstek";
 
 "osc_pos.floating" = "Swewend";
 "osc_pos.top" = "Bo";
@@ -483,8 +724,6 @@
 "permissions.file-system.desc" = "Hierdie inprop kan lêers insluitend sensitiewe inligting op u skyf lees of skryf. Dit kan ook ander programmatuur of toepassings oproep wat u rekenaar kan skaad. Maak seker dat u die bron verifieer.";
 
 "plugin.install" = "Installeer";
-"plugin.installed" = "Geïnstalleer";
-"plugin.not_installed" = "Nie geïnstalleer";
 "plugin.local" = "Lokaal geïnstalleer";
 "alert.plugin.install_error" = "Fout het voorgekom tydens die installasie: %@";
 "alert.invalid_url" = "Die URL is ongeldig.";
@@ -493,7 +732,6 @@
 "plugin.install_error.cannot_download" = "Kon nie die inprop aflaai nie.\n\nAfvoer:%@\n";
 "plugin.install_error.cannot_unpackage" = "Kon nie die inprop uitpak nie.\n\nAfvoer:%@\n";
 "plugin.install_error.cannot_load" = "IINA kan nie hierdie inprop laai nie. Dit is dalk in die verkeerde formaat.";
-"plugin.check_for_updates" = "Soek na bywerkings";
 "plugin.updating" = "Bywerking word afgelaai…";
 
 // Log window
@@ -538,6 +776,31 @@
 "history_window.search.no_recents" = "Geen onlangse soektogte";
 "history_window.search.recents_title" = "Onlangse soektogte";
 "history_window.search.clear_recents" = "Wis onlangse";
+
+// Guide window
+"guide_window.website" = "Webwerf";
+"guide_window.fail" = "Kon nie hoogtepunte laai nie. Besoek ons webwerf https://iina.io vir meer inligting.";
+"guide_window.continue" = "Gaan voort";
+
+// Font picker
+"font_picker.title" = "Kies ’n lettertipe";
+"font_picker.choose" = "Kies ’n lettertipe:";
+"font_picker.filter" = "Tik om te filter…";
+"font_picker.family" = "Gesin";
+"font_picker.typeface" = "Karakterstyl";
+"font_picker.preview" = "Voorskou";
+"font_picker.test" = "Toets";
+"font_picker.other" = "Of voer die lettertipenaam in:";
+"font_picker.cancel" = "Kanselleer";
+"font_picker.ok" = "Goed";
+
+// Open URL window
+"open_url.open" = "Open";
+"open_url.url_placeholder" = "Voer die bronadres hier in……";
+"open_url.http_auth" = "HTTP-waarmerking";
+"open_url.remember_password" = "Onthou gebruikersnaam en wagwoord vir hierdie gasheer in sleutelhouer";
+"open_url.loading" = "Laai tans media……";
+"open_url.stop_loading" = "Hou op laai";
 
 // Sidebar
 

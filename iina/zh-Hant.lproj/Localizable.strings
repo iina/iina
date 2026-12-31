@@ -9,8 +9,6 @@
 
 "general.on" = "開啟";
 "general.off" = "關閉";
-"general.login" = "登入";
-"general.logout" = "登出";
 "general.ok" = "確定";
 "general.cancel" = "取消";
 "general.done" = "完成";
@@ -24,20 +22,94 @@
 "input.value_is_empty" = "此項為必填項目。";
 "input.already_exists" = "此內容已經被其他項目使用。";
 
+// About Window
+"about.title" = "關於";
+"about.license" = "授權協議";
+"about.contributors" = "貢獻者";
+"about.credits" = "開發人員";
+"about.crowdin" = "IINA 的繁體中文翻譯由 Crowdin 平台上的全球協作翻譯者提供。";
+
 // Guide Window
 "guide.highlights" = "更新亮點";
 "guide.basic_settings" = "基本設定";
 "guide.faq" = "常見問題";
 
 // Initial Window
-"initial.announcement" = "您正在使用IINA的%@版本";
+"initial.announcement" = "您正在使用 IINA 的 beta 版本";
 "initial.beta.desc" = "如果您希望回到正式版，請進入「設定 > 一般」，將「接收 Beta 更新」取消勾選，然後從 <a href=\"https://iina.io\">官方網站</a>下載正式版進行安裝。";
 "initial.nightly.desc" = "不推薦您使用「每日構建版 Nightly Build」做為日常使用首選。每日構建版不支援自動更新，請至 <a href=\"https://nightly.iina.io\">每日構建版網站頁面</a> 自行下載更新。";
 "initial.debug.desc" = "「除錯版本 Debug Build」通常沒有針對性能進行最佳化。因此不推薦作為日常使用首選，且此版本不支援自動更新。";
 "initial.bug_report" = "通過<a href=\"https://github.com/iina/iina/issues\">GitHub issues</a>發送報告.";
+"initial.rollback" = "偏好設定 > 一般 中取消勾選「接收 beta 版本更新」，然後從<a href=\"https://iina.io\">官網</a>下載並安裝穩定版本。";
+"initial.open_url" = "打開 URL⋯";
+"initial.found_bug" = "發現了 bug？";
+"initial.resume" = "繼續播放";
+"initial.open" = "打開⋯";
+"initial.want_to_rollback" = "想要復原到穩定版本？";
 
 // Inspector Window
 "inspector.error" = "錯誤";
+"inspector.window_title" = "檢閱器";
+"inspector.tab_general" = "一般";
+"inspector.tab_tracks" = "軌";
+"inspector.tab_file" = "檔案";
+"inspector.tab_status" = "狀態";
+"inspector.segment_general" = "一般";
+"inspector.segment_tracks" = "軌";
+"inspector.segment_file" = "檔案";
+"inspector.segment_status" = "狀態";
+"inspector.video_section" = "視訊";
+"inspector.video_format" = "格式";
+"inspector.video_codec" = "編解碼器";
+"inspector.video_hw_decoder" = "硬體解碼器";
+"inspector.video_primaries" = "初選";
+"inspector.video_colorspace" = "色彩空間";
+"inspector.video_pixel_format" = "像素格式";
+"inspector.video_driver" = "驅動程式";
+"inspector.video_size" = "大小";
+"inspector.video_bitrate" = "位元率";
+"inspector.video_fps" = "FPS";
+"inspector.audio_section" = "音訊";
+"inspector.audio_format" = "格式";
+"inspector.audio_codec" = "編解碼器";
+"inspector.audio_driver" = "驅動程式";
+"inspector.audio_channels" = "聲道";
+"inspector.audio_bitrate" = "位元率";
+"inspector.audio_sample_rate" = "取樣頻率";
+"inspector.track_label" = "軌";
+"inspector.track_id" = "ID";
+"inspector.track_properties" = "屬性";
+"inspector.track_default" = "預設";
+"inspector.track_forced" = "強制";
+"inspector.track_selected" = "已選取";
+"inspector.track_external" = "外部";
+"inspector.track_source_id" = "來源 ID";
+"inspector.track_title" = "標題";
+"inspector.track_language" = "語言";
+"inspector.track_file_path" = "檔案路徑";
+"inspector.track_codec" = "編解碼器";
+"inspector.track_decoder" = "解碼器";
+"inspector.track_fps" = "FPS";
+"inspector.track_channels" = "聲道";
+"inspector.track_sample_rate" = "取樣頻率";
+"inspector.file_path" = "檔案路徑";
+"inspector.file_title" = "標題";
+"inspector.file_comment" = "注釋";
+"inspector.file_size" = "大小";
+"inspector.file_format" = "格式";
+"inspector.file_duration" = "持續時間";
+"inspector.file_chapters" = "章節數";
+"inspector.file_editions" = "集數";
+"inspector.status_avsync_diff" = "影音同步校正";
+"inspector.status_total_avsync" = "總影音同步";
+"inspector.status_dropped_frames" = "減格數";
+"inspector.status_mistimed_frames" = "錯位影格";
+"inspector.status_display_fps" = "螢幕 FPS";
+"inspector.status_estimated_output_fps" = "預估輸出 FPS";
+"inspector.status_estimated_display_fps" = "預估螢幕 FPS：";
+"inspector.status_watch" = "監視";
+"inspector.watch_column_name" = "选项";
+"inspector.watch_column_value" = "值";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "緩衝處理中⋯ %d%%";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "小字幕間隔：提前 %@ 秒";
 "osd.sub_second_hidden" = "已隱藏小字幕";
 "osd.sub_second_pos" = "小字幕位置：%@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
 "osd.sub_second_visible" = "已顯示小字幕";
 "osd.mute" = "靜音";
 "osd.unmute" = "取消靜音";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "循環播放單一檔案";
 "osd.playlist_loop" = "循環播放全部檔案";
 "osd.no_loop" = "取消循環播放檔案";
+"osd.screenshot.reveal" = "揭露";
+"osd.screenshot.edit" = "編輯";
+"osd.screenshot.delete" = "刪除";
+"osd.sub_choose.prompt" = "請選擇要下載的字幕：";
+"osd.sub_choose.cancel" = "取消";
+"osd.sub_choose.download" = "下載";
 
 "preference.title" = "偏好設定";
 "preference.general" = "一般";
 "preference.ui" = "介面";
-"preference.video_audio" = "視訊與音訊";
-"preference.subtitle" = "字幕";
 "preference.network" = "網路";
 "preference.control" = "控制";
 "preference.keybindings" = "快速鍵";
@@ -162,29 +239,6 @@
 "preference.plugins" = "外掛程式";
 "preference.utilities" = "實用工具";
 "preference.scripts" = "工序指令";
-"preference.not_logged_in" = "尚未登入";
-"preference.logged_in_as" = "以 %@ 登入";
-"preference.system_media_control" = "使用系統媒體控制";
-
-"preference.key_binding_hint_1" = "若要編輯此設定檔，請點選「複製⋯」功能鈕以建立新的複本。";
-"preference.key_binding_hint_2" = "在右邊的任意一行按兩下來編輯相應的快速鍵。";
-
-"preference.enable_adv_settings" = "啟用進階設定";
-
-"preference.sub_override_level.no" = "否";
-"preference.sub_override_level.force" = "強制執行";
-"preference.sub_override_level.scale" = "縮放";
-"preference.sub_override_level.strip" = "過濾";
-"preference.sub_override_level.yes" = "是";
-
-"preference.sub_override_level.descriptive_text.no" = "使用字幕檔的指定樣式，不做任何調整或修改。";
-"preference.sub_override_level.descriptive_text.force" = "強制覆蓋所有樣式設定，讓外觀以使用者設定的字幕樣式顯示。";
-"preference.sub_override_level.descriptive_text.scale" = "啟用樣式覆蓋之外，讓字幕依據播放視窗大小做自動縮放。";
-"preference.sub_override_level.descriptive_text.strip" = "忽略字幕檔的指定樣式，讓外觀以使用者設定的字幕樣式顯示。";
-"preference.sub_override_level.descriptive_text.yes" = "啟用樣式覆蓋，讓外觀以使用者設定的字幕樣式顯示。";
-
-"preference.ytdl_plugin_not_installed" = "從「設定」中切換至外掛程式分頁，點擊「Install from GitHub」安裝線上媒體插件；即可啟用影片下載及 yt-dlp 自動更新等進階功能。";
-"preference.ytdl_plugin_installed" = "由於已經安裝了「線上媒體外掛」，因此將內建的 youtube-dl 做禁用。";
 
 "menu.volume" = "音量：%@";
 "menu.volume_muted" = "音量：%@ (靜音)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "離開全螢幕";
 "menu.pip" = "進入子母畫面";
 "menu.exit_pip" = "結束子母畫面";
+"pip.playing_in_pip" = "影片正在子母畫面模式下播放";
 "menu.mini_player" = "進入音樂模式";
 "menu.exit_mini_player" = "離開音樂模式";
 "menu.pause" = "暫停";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "重新載入全部外掛";
 "menu.show_plugins_panel" = "顯示外掛面板";
 "menu.hide_plugins_panel" = "隱藏外掛面板";
+"menu.dock_open" = "打開⋯";
+"menu.dock_open_url" = "打開 URL⋯";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "關於 IINA";
+"mainmenu.iina.check_for_updates" = "檢查更新項目⋯";
+"mainmenu.iina.preferences" = "偏好設定⋯";
+"mainmenu.iina.services" = "服務";
+"mainmenu.iina.hide_iina" = "隱藏 IINA";
+"mainmenu.iina.hide_others" = "隱藏其他";
+"mainmenu.iina.show_all" = "顯示全部";
+"mainmenu.iina.quit_iina" = "結束 IINA";
+
+// Main Menu: File
+"mainmenu.file" = "檔案";
+"mainmenu.file.open" = "打開⋯";
+"mainmenu.file.open_in_new_window" = "以新視窗打開⋯";
+"mainmenu.file.open_url" = "打開 URL⋯";
+"mainmenu.file.open_url_in_new_window" = "以新視窗打開 URL⋯";
+"mainmenu.file.open_recent" = "打開最近使用過的檔案";
+"mainmenu.file.open_recent.clear_menu" = "清除選單";
+"mainmenu.file.new_window" = "新增視窗";
+"mainmenu.file.playback_history" = "播放記錄";
+"mainmenu.file.show_current_file_in_finder" = "在訪達中顯示當前檔";
+"mainmenu.file.delete_current_file" = "將目前檔案丟到垃圾桶";
+"mainmenu.file.save_current_playlist" = "儲存目前播放列表⋯";
+"mainmenu.file.close" = "關閉";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "編輯";
+"mainmenu.edit.undo" = "還原";
+"mainmenu.edit.redo" = "重做";
+"mainmenu.edit.cut" = "剪下";
+"mainmenu.edit.copy" = "拷貝";
+"mainmenu.edit.paste" = "貼上";
+"mainmenu.edit.delete" = "刪除";
+"mainmenu.edit.select_all" = "全選";
+"mainmenu.edit.transformations" = "轉換";
+"mainmenu.edit.transformations.make_upper_case" = "大寫";
+"mainmenu.edit.transformations.make_lower_case" = "小寫";
+"mainmenu.edit.transformations.capitalize" = "首字大寫";
+"mainmenu.edit.speech" = "語音";
+"mainmenu.edit.speech.start_speaking" = "開始朗讀";
+"mainmenu.edit.speech.stop_speaking" = "停止朗讀";
+
+// Main Menu: Playback
+"mainmenu.playback" = "播放";
+"mainmenu.playback.pause" = "暫停";
+"mainmenu.playback.stop_and_clear_playlists" = "停止並清除播放列表";
+"mainmenu.playback.step_forward_5s" = "快轉 5 秒";
+"mainmenu.playback.next_frame" = "下一關鍵影格";
+"mainmenu.playback.step_backward_5s" = "倒轉 5 秒";
+"mainmenu.playback.previous_frame" = "上一關鍵影格";
+"mainmenu.playback.jump_to_beginning" = "跳至起始處";
+"mainmenu.playback.jump_to" = "跳至⋯";
+"mainmenu.playback.speed" = "速度：";
+"mainmenu.playback.speed_up_to_2x" = "加速至 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "加速至 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "減速至 0.5x";
+"mainmenu.playback.speed_down_to_0_9x" = "減速至 0.9x";
+"mainmenu.playback.reset_speed" = "重置速度";
+"mainmenu.playback.take_a_screenshot" = "擷取螢幕快照";
+"mainmenu.playback.go_to_screenshot_folder" = "前往螢幕快照檔案夾";
+"mainmenu.playback.advanced_screenshot" = "進階螢幕快照⋯";
+"mainmenu.playback.a_b_loop" = "A-B 循環";
+"mainmenu.playback.file_loop" = "循環播放";
+"mainmenu.playback.show_playlist_panel" = "顯示播放列表面板";
+"mainmenu.playback.playlist_loop" = "播放列表循環";
+"mainmenu.playback.playlist" = "播放列表";
+"mainmenu.playback.next_media" = "下一個媒體";
+"mainmenu.playback.previous_media" = "上一個媒體";
+"mainmenu.playback.show_chapters_panel" = "顯示章節面板";
+"mainmenu.playback.chapters" = "章節";
+"mainmenu.playback.next_chapter" = "下一章節";
+"mainmenu.playback.previous_chapter" = "上一章節";
+
+// Main Menu: Video
+"mainmenu.video" = "視訊";
+"mainmenu.video.show_video_panel" = "顯示視訊面板";
+"mainmenu.video.cycle_video_tracks" = "循環切換影片軌";
+"mainmenu.video.video_track" = "影片軌";
+"mainmenu.video.half_size" = "一半大小";
+"mainmenu.video.normal_size" = "正常大小";
+"mainmenu.video.normal_size_retina" = "原來大小（Retina）";
+"mainmenu.video.double_size" = "雙倍大小";
+"mainmenu.video.fit_to_screen" = "符合螢幕大小";
+"mainmenu.video.bigger_size" = "放大";
+"mainmenu.video.smaller_size" = "縮小";
+"mainmenu.video.enter_picture_in_picture" = "進入子母畫面";
+"mainmenu.video.enter_full_screen" = "進入全螢幕";
+"mainmenu.video.float_on_top" = "浮動於最上方";
+"mainmenu.video.lock_window_aspect_ratio" = "鎖定視窗長寬比";
+"mainmenu.video.live_text" = "原況文字";
+"mainmenu.video.enter_music_mode" = "音樂模式";
+"mainmenu.video.aspect_ratio" = "顯示比例";
+"mainmenu.video.crop" = "裁切";
+"mainmenu.video.rotation" = "旋轉";
+"mainmenu.video.flip" = "翻轉";
+"mainmenu.video.flip.horizontal_mirror" = "水平（鏡像）";
+"mainmenu.video.flip.vertical_flip" = "垂直";
+"mainmenu.video.deinterlace" = "去交錯";
+"mainmenu.video.delogo" = "去 logo";
+"mainmenu.video.video_filters" = "視訊濾鏡⋯";
+"mainmenu.video.saved_video_filters" = "儲存的視訊濾鏡";
+
+// Main Menu: Audio
+"mainmenu.audio" = "音訊";
+"mainmenu.audio.show_audio_panel" = "顯示音訊面板";
+"mainmenu.audio.cycle_audio_tracks" = "循環切換音軌";
+"mainmenu.audio.audio_track" = "音軌";
+"mainmenu.audio.load_external_audio" = "載入外置音訊…";
+"mainmenu.audio.volume" = "音量：";
+"mainmenu.audio.volume_plus_5_percent" = "音量 + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "音量 + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "音量 - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "音量 - 1%";
+"mainmenu.audio.mute" = "靜音";
+"mainmenu.audio.audio_delay" = "音訊延遲：";
+"mainmenu.audio.audio_delay_plus_0_5s" = "音訊延遲 + 0.5 秒";
+"mainmenu.audio.audio_delay_plus_0_1s" = "音訊延遲 + 0.1 秒";
+"mainmenu.audio.audio_delay_minus_0_5s" = "音訊延遲 - 0.5 秒";
+"mainmenu.audio.audio_delay_minus_0_1s" = "音訊延遲 - 0.1 秒";
+"mainmenu.audio.reset_audio_delay" = "重置音訊延遲";
+"mainmenu.audio.audio_device" = "音訊裝置";
+"mainmenu.audio.audio_filters" = "音訊濾鏡⋯";
+"mainmenu.audio.saved_audio_filters" = "儲存的音訊濾鏡";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "字幕";
+"mainmenu.subtitles.show_subtitles_panel" = "顯示字幕面板";
+"mainmenu.subtitles.cycle_subtitles" = "循環切換字幕軌道";
+"mainmenu.subtitles.subtitle" = "字幕";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "二級字幕";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "載入外部字幕⋯";
+"mainmenu.subtitles.find_online_subtitles" = "尋找線上字幕⋯";
+"mainmenu.subtitles.find_online_subtitles_from" = "尋找線上字幕⋯";
+"mainmenu.subtitles.save_downloaded_subtitle" = "儲存已下載的字幕…";
+"mainmenu.subtitles.encoding" = "編碼";
+"mainmenu.subtitles.scale_up" = "放大";
+"mainmenu.subtitles.scale_down" = "縮小";
+"mainmenu.subtitles.reset_subtitle_scale" = "重置字幕縮放";
+"mainmenu.subtitles.subtitle_delay" = "字幕延遲：";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "字幕延遲 + 0.5 秒";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "字幕延遲 + 0.1 秒";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "字幕延遲 - 0.5 秒";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "字幕延遲 - 0.1 秒";
+"mainmenu.subtitles.reset_subtitle_delay" = "重置字幕延遲";
+"mainmenu.subtitles.font" = "字體⋯";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "視窗";
+"mainmenu.window.minimize" = "縮到最小";
+"mainmenu.window.zoom" = "縮放";
+"mainmenu.window.custom_touch_bar" = "自定 Touch Bar⋯";
+"mainmenu.window.inspector" = "檢閱器";
+"mainmenu.window.log_viewer" = "日誌檢視器";
+"mainmenu.window.bring_all_to_front" = "將此程式所有視窗移至最前";
+
+// Main Menu: Help
+"mainmenu.help" = "輔助說明";
+"mainmenu.help.iina_help" = "IINA 輔助說明";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "版本特色";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "網站";
 
 "track.audio" = "音訊";
 "track.none" = "<無>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "最新版本是 %@，你的版本是 %@，要更新嗎？";
 "alert.plugin_permission" = "本外掛程式需要以下權限，請在繼續之前先審核這些權限。";
 "alert.plugin_permission_added" = "此更新需要額外的權限，請在繼續之前先審核這些權限。";
-"alert.install_plugin_macos_11.title" = "安裝 GitHub 上的外掛程式";
-"alert.install_plugin_macos_11.message" = "請使用標準的 user/repo 格式，或輸入完整的 GitHub 連結網址。 macOS 11 作業系統不支援外掛程式商店功能，建議搭配版本較新的作業系統，以獲得最佳體驗。";
 
 "playlist.total_length" = "總計 %@";
 "playlist.total_length_with_selected" = "%@ / %@ 已選取";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "快速鍵";
 "keymapping.message" = "按下按鍵即可設定";
+"keymapping.select_action" = "選擇動作：";
+"keymapping.enter_command" = "或輸入 mpv 指令：";
 
 "filter.video_filters" = "視訊濾鏡";
 "filter.audio_filters" = "音訊濾鏡";
+"filter.save" = "儲存";
+"filter.add" = "新增";
+"filter.saved_filters" = "已儲存濾鏡";
+"filter.save_filter" = "儲存濾鏡";
+"filter.save_description" = "儲存濾鏡後，您可以快速啟用/停用它，或為其新增快速鍵。";
+"filter.edit_filter" = "編輯濾鏡";
+"filter.name" = "名稱：";
+"filter.filter_string" = "濾鏡字串：";
+"filter.shortcut_key" = "快速鍵：";
 
 "hwdec.no" = "停用硬體解碼。";
 "hwdec.auto" = "啟用硬體解碼。但是，大多數視訊濾鏡無法正常運作。";
@@ -435,6 +671,11 @@
 "osc_toolbar.screenshot" = "螢幕擷取";
 "osc_toolbar.plugins" = "顯示外掛程式面板";
 "osc_toolbar.live_text" = "啟用即時字幕";
+"osc_toolbar.current_items" = "目前的項目：";
+"osc_toolbar.current_items_hint" = "將項目拖移出方框來刪除它。";
+"osc_toolbar.available_items" = "可用的項目：";
+"osc_toolbar.available_items_hint" = "將項目拖移到上面來新增。";
+"osc_toolbar.restore_default" = "回復預設值";
 
 "osc_pos.floating" = "浮動";
 "osc_pos.top" = "頂端";
@@ -484,8 +725,6 @@
 "permissions.file-system.desc" = "此外掛可以讀取或寫入你的磁碟上的檔案，包含敏感資訊。它也可以呼叫其他可能破壞電腦的程式或軟體。請確定你有驗證此外掛的來源。";
 
 "plugin.install" = "安裝";
-"plugin.installed" = "已安裝";
-"plugin.not_installed" = "尚未安裝";
 "plugin.local" = "已安裝於本機";
 "alert.plugin.install_error" = "安裝時發生錯誤：%@";
 "alert.invalid_url" = "無效的 URL。";
@@ -494,7 +733,6 @@
 "plugin.install_error.cannot_download" = "無法下載外掛程式。\n\n詳細內容:%@\n";
 "plugin.install_error.cannot_unpackage" = "無法打開外掛程式。\n\n詳細內容：%@\n";
 "plugin.install_error.cannot_load" = "IINA 無法載入此外掛程式，可能使用了錯誤的格式。";
-"plugin.check_for_updates" = "檢查更新";
 "plugin.updating" = "正在下載更新…";
 
 // Log window
@@ -539,6 +777,31 @@
 "history_window.search.no_recents" = "沒有最近的搜尋項目";
 "history_window.search.recents_title" = "最近的搜尋項目";
 "history_window.search.clear_recents" = "清除記錄";
+
+// Guide window
+"guide_window.website" = "網站";
+"guide_window.fail" = "讀取 Highlights 時失敗。請參訪我們的網站 https://iina.io 來取得更多資訊。";
+"guide_window.continue" = "繼續";
+
+// Font picker
+"font_picker.title" = "選擇字體";
+"font_picker.choose" = "選擇字體：";
+"font_picker.filter" = "輸入以篩選…";
+"font_picker.family" = "字體集";
+"font_picker.typeface" = "樣式";
+"font_picker.preview" = "預覽";
+"font_picker.test" = "測試";
+"font_picker.other" = "或輸入字體名稱：";
+"font_picker.cancel" = "取消";
+"font_picker.ok" = "好";
+
+// Open URL window
+"open_url.open" = "打開";
+"open_url.url_placeholder" = "請在此輸入 URL⋯⋯";
+"open_url.http_auth" = "HTTP 認證";
+"open_url.remember_password" = "在我的鑰匙圈中記錄這組連到遠端主機的使用者名稱和密碼";
+"open_url.loading" = "媒體項目讀取中……";
+"open_url.stop_loading" = "停止讀取";
 
 // Sidebar
 

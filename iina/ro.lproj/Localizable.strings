@@ -9,8 +9,6 @@
 
 "general.on" = "Pornit";
 "general.off" = "Oprit";
-"general.login" = "Logare";
-"general.logout" = "Ieșire";
 "general.ok" = "OK";
 "general.cancel" = "Anulează";
 "general.done" = "Gata";
@@ -24,20 +22,94 @@
 "input.value_is_empty" = "Valoarea nu poate fi goală.";
 "input.already_exists" = "Valoarea deja există.";
 
+// About Window
+"about.title" = "Despre";
+"about.license" = "Licență";
+"about.contributors" = "Contribuitori";
+"about.credits" = "Mulțumiri";
+"about.crowdin" = "Localizarea IINA este făcută posibilă de Crowdin.";
+
 // Guide Window
 "guide.highlights" = "Evidențiator";
 "guide.basic_settings" = "Setări de bază";
 "guide.faq" = "Întrebări adresate frecvent";
 
 // Initial Window
-"initial.announcement" = "Folosești o versiune %@ de IINA";
+"initial.announcement" = "Folosești o versiune beta de IINA";
 "initial.beta.desc" = "Dacă vreți să reveniți la o versiune non-beta, debifați \"primește actualizări beta\" din Setări > General, și instalați o actualizare stabilă de pe <a href=\"https://iina.io\">site-ul nostru oficial</a>.";
 "initial.nightly.desc" = "Versiunea Nightly nu este recomandată pentru utilizare zilnică. In momentul de față, versiunile Nightly nu suportă actualizare automată. Vă rugăm să descărcați manual versiunile mai noi de pe <a href=\"https://nightly.iina.io\">site-ul nostru Nightly</a>.";
 "initial.debug.desc" = "Versiunile de debug de obicei nu sunt optimizate pentru performanță, ca urmare nu sunt recomandate în utilizarea de zi cu zi. Versiunile de debug nu suportă actualizări automate.";
 "initial.bug_report" = "Raportați pe <a href=\"https://github.com/iina/iina/issues\">pagina de probleme de pe GitHub</a>.";
+"initial.rollback" = "Debifează „Primește versiuni beta” din Preferințe - General și instalează o versiune stabilă de pe <a href=\"https://iina.io\">site-ul oficial</a>.";
+"initial.open_url" = "Deschide URL…";
+"initial.found_bug" = "Ai găsit un bug?";
+"initial.resume" = "Reia";
+"initial.open" = "Deschide…";
+"initial.want_to_rollback" = "Vrei să revii?";
 
 // Inspector Window
 "inspector.error" = "Eroare";
+"inspector.window_title" = "Inspector";
+"inspector.tab_general" = "General";
+"inspector.tab_tracks" = "Piste";
+"inspector.tab_file" = "Fișier";
+"inspector.tab_status" = "Stare";
+"inspector.segment_general" = "General";
+"inspector.segment_tracks" = "Piste";
+"inspector.segment_file" = "Fișier";
+"inspector.segment_status" = "Stare";
+"inspector.video_section" = "VIDEO";
+"inspector.video_format" = "Format";
+"inspector.video_codec" = "Codec";
+"inspector.video_hw_decoder" = "Decodor HW";
+"inspector.video_primaries" = "Primare";
+"inspector.video_colorspace" = "Spațiu de culori";
+"inspector.video_pixel_format" = "Pixel Format";
+"inspector.video_driver" = "Driver";
+"inspector.video_size" = "Dimensiune";
+"inspector.video_bitrate" = "Rată de biți";
+"inspector.video_fps" = "Cadre Pe Secunda";
+"inspector.audio_section" = "SUNET";
+"inspector.audio_format" = "Format";
+"inspector.audio_codec" = "Codec";
+"inspector.audio_driver" = "Driver";
+"inspector.audio_channels" = "Canale";
+"inspector.audio_bitrate" = "Rată de biți";
+"inspector.audio_sample_rate" = "Frecvenţă de eșantionare";
+"inspector.track_label" = "Pistă";
+"inspector.track_id" = "ID";
+"inspector.track_properties" = "Proprietăți";
+"inspector.track_default" = "Implicit";
+"inspector.track_forced" = "Forțat";
+"inspector.track_selected" = "Selectat";
+"inspector.track_external" = "Extern";
+"inspector.track_source_id" = "ID Sursă";
+"inspector.track_title" = "Titlu";
+"inspector.track_language" = "Limbă";
+"inspector.track_file_path" = "Cale Fișier";
+"inspector.track_codec" = "Codec";
+"inspector.track_decoder" = "Decodor";
+"inspector.track_fps" = "Cadre Pe Secunda";
+"inspector.track_channels" = "Canale";
+"inspector.track_sample_rate" = "Frecvență de eșantionare";
+"inspector.file_path" = "Cale fișier";
+"inspector.file_title" = "Titlu";
+"inspector.file_comment" = "Comment";
+"inspector.file_size" = "Dimensiune";
+"inspector.file_format" = "Format";
+"inspector.file_duration" = "Durată";
+"inspector.file_chapters" = "Capitole";
+"inspector.file_editions" = "Ediții";
+"inspector.status_avsync_diff" = "Diferență Sincronizare A/V";
+"inspector.status_total_avsync" = "Sincronizare A/V totală";
+"inspector.status_dropped_frames" = "Cadre Pierdute";
+"inspector.status_mistimed_frames" = "Cadre Nepotrivite";
+"inspector.status_display_fps" = "Arată FPS";
+"inspector.status_estimated_output_fps" = "FPS Ieșire Estimat";
+"inspector.status_estimated_display_fps" = "FPS Afișat Estimat";
+"inspector.status_watch" = "Urmărește";
+"inspector.watch_column_name" = "Nume";
+"inspector.watch_column_value" = "Valoare";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Buffering...%d%%";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "Decalaj subtitrări secundare: %@s înainte";
 "osd.sub_second_hidden" = "Subtitrări secundare ascunse";
 "osd.sub_second_pos" = "Poziție subtitrări secundare: %@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
 "osd.sub_second_visible" = "Subtitrări secundare vizibile";
 "osd.mute" = "Mut";
 "osd.unmute" = "Activează sunetul";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "Repetă un singur fișier";
 "osd.playlist_loop" = "Repetă playlist-ul";
 "osd.no_loop" = "Dezactivează repetiția";
+"osd.screenshot.reveal" = "ARATĂ";
+"osd.screenshot.edit" = "MODIFICĂ";
+"osd.screenshot.delete" = "ȘTERGE";
+"osd.sub_choose.prompt" = "Te rog selectează subtitrările pentru descărcare:";
+"osd.sub_choose.cancel" = "ANULEAZĂ";
+"osd.sub_choose.download" = "DESCARCĂ";
 
 "preference.title" = "Preferințe";
 "preference.general" = "General";
 "preference.ui" = "Interface";
-"preference.video_audio" = "Video & Audio";
-"preference.subtitle" = "Subtitrare";
 "preference.network" = "Rețea";
 "preference.control" = "Control";
 "preference.keybindings" = "Atribuiri de taste";
@@ -162,29 +239,6 @@
 "preference.plugins" = "Extensii";
 "preference.utilities" = "Utilități";
 "preference.scripts" = "Scripturi";
-"preference.not_logged_in" = "Nu te-ai logat";
-"preference.logged_in_as" = "Logat ca %@";
-"preference.system_media_control" = "Utilizează controlul media al sistemului";
-
-"preference.key_binding_hint_1" = "Pentru a edita o atribuire de taste in configurația curentă, click pe butonul „Duplicare…” pentru a crea o copie.";
-"preference.key_binding_hint_2" = "Dublu click pe un rând din dreapta pentru a edita tasta atribuită.";
-
-"preference.enable_adv_settings" = "Activează setările avansate";
-
-"preference.sub_override_level.no" = "nu";
-"preference.sub_override_level.force" = "putere";
-"preference.sub_override_level.scale" = "mărime";
-"preference.sub_override_level.strip" = "de tot";
-"preference.sub_override_level.yes" = "da";
-
-"preference.sub_override_level.descriptive_text.no" = "Redă subtitrările precum sunt specificate de script-ul pentru subtitrări, fără a lua în seamă alte preferințe.";
-"preference.sub_override_level.descriptive_text.force" = "Aplică toate stilurile pentru subtitrări.";
-"preference.sub_override_level.descriptive_text.scale" = "Aplică setarea de mărime împreună cu setarea de stil din această secțiune.";
-"preference.sub_override_level.descriptive_text.strip" = "Elimină complet toate tag-urile și stilurile ASS din subtitrare.";
-"preference.sub_override_level.descriptive_text.yes" = "Aplică toate setările de stil din această secțiune.";
-
-"preference.ytdl_plugin_not_installed" = "Instalați extensia Online Media din \"Extensii > Instalați de pe GitHub\" pentru a vă bucura de caracteristici avansate precum descărcare video și actualizări automate yt-dlp.";
-"preference.ytdl_plugin_installed" = "Suportul youtube-dl încorporat este dezactivat deoarece aveți extensia Online Media instalată.";
 
 "menu.volume" = "Volum: %@";
 "menu.volume_muted" = "Volum: %@ (Mut)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "Ieși din ecran complet";
 "menu.pip" = "Afișează în Picture-in-Picture";
 "menu.exit_pip" = "Ieși din Picture-in-Picture";
+"pip.playing_in_pip" = "Acest video rulează în modul Picture-in-Picture.";
 "menu.mini_player" = "Intră în modul Muzică";
 "menu.exit_mini_player" = "Ieșiți din modul Muzică";
 "menu.pause" = "Pauză";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "Reîncarcă toate extensiile";
 "menu.show_plugins_panel" = "Afișează panoul de extensii";
 "menu.hide_plugins_panel" = "Ascunde panoul de extensii";
+"menu.dock_open" = "Deschide…";
+"menu.dock_open_url" = "Deschide URL…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Despre IINA";
+"mainmenu.iina.check_for_updates" = "Caută versiuni noi…";
+"mainmenu.iina.preferences" = "Preferințe…";
+"mainmenu.iina.services" = "Servicii";
+"mainmenu.iina.hide_iina" = "Ascunde IINA";
+"mainmenu.iina.hide_others" = "Ascunde restul";
+"mainmenu.iina.show_all" = "Afișează tot";
+"mainmenu.iina.quit_iina" = "Termină IINA";
+
+// Main Menu: File
+"mainmenu.file" = "Fișier";
+"mainmenu.file.open" = "Deschide…";
+"mainmenu.file.open_in_new_window" = "Deschide în fereastră nouă…";
+"mainmenu.file.open_url" = "Deschide URL…";
+"mainmenu.file.open_url_in_new_window" = "Deschide URL în fereastră nouă…";
+"mainmenu.file.open_recent" = "Deschise recent";
+"mainmenu.file.open_recent.clear_menu" = "Șterge meniu";
+"mainmenu.file.new_window" = "Fereastră nouă…";
+"mainmenu.file.playback_history" = "Istoric de redare";
+"mainmenu.file.show_current_file_in_finder" = "Arată fișierul curent în Finder";
+"mainmenu.file.delete_current_file" = "Șterge fișierul curent";
+"mainmenu.file.save_current_playlist" = "Salvează lista de redare curentă";
+"mainmenu.file.close" = "Închide fereastra";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Editare";
+"mainmenu.edit.undo" = "Anulează";
+"mainmenu.edit.redo" = "Refă";
+"mainmenu.edit.cut" = "Taie";
+"mainmenu.edit.copy" = "Copiază";
+"mainmenu.edit.paste" = "Lipește";
+"mainmenu.edit.delete" = "Șterge";
+"mainmenu.edit.select_all" = "Selectează tot";
+"mainmenu.edit.transformations" = "Transformări";
+"mainmenu.edit.transformations.make_upper_case" = "Litere majuscule";
+"mainmenu.edit.transformations.make_lower_case" = "Litere minuscule";
+"mainmenu.edit.transformations.capitalize" = "Inițială cu majusculă";
+"mainmenu.edit.speech" = "Enunțare";
+"mainmenu.edit.speech.start_speaking" = "Pornește enunțarea";
+"mainmenu.edit.speech.stop_speaking" = "Oprește enunțarea";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Redare";
+"mainmenu.playback.pause" = "Pauză";
+"mainmenu.playback.stop_and_clear_playlists" = "Oprește și sterge lista de redare";
+"mainmenu.playback.step_forward_5s" = "Sari înainte 5s";
+"mainmenu.playback.next_frame" = "Cadrul următor";
+"mainmenu.playback.step_backward_5s" = "Sari înapoi 5s";
+"mainmenu.playback.previous_frame" = "Cadrul precedent";
+"mainmenu.playback.jump_to_beginning" = "Sari la început";
+"mainmenu.playback.jump_to" = "Sari la…";
+"mainmenu.playback.speed" = "Viteză:";
+"mainmenu.playback.speed_up_to_2x" = "Accelerează la 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Accelerează la 1,1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Încetinește la 0,5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Încetinește la 0,9x";
+"mainmenu.playback.reset_speed" = "Resetează viteza";
+"mainmenu.playback.take_a_screenshot" = "Fă o captură de ecran";
+"mainmenu.playback.go_to_screenshot_folder" = "Mergi la dosarul cu capturi de ecran";
+"mainmenu.playback.advanced_screenshot" = "Captură de ecran avansată";
+"mainmenu.playback.a_b_loop" = "Buclă A-B";
+"mainmenu.playback.file_loop" = "Buclă de fișiere";
+"mainmenu.playback.show_playlist_panel" = "Arată panoul Listă de redare";
+"mainmenu.playback.playlist_loop" = "Redă ciclic lista de redare";
+"mainmenu.playback.playlist" = "Listă de redare";
+"mainmenu.playback.next_media" = "Elementul media următor";
+"mainmenu.playback.previous_media" = "Elementul media precedent";
+"mainmenu.playback.show_chapters_panel" = "Afilșează panoul Capitole";
+"mainmenu.playback.chapters" = "Capitole";
+"mainmenu.playback.next_chapter" = "Capitolul următor";
+"mainmenu.playback.previous_chapter" = "Capitolul precedent";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Arată panoul Video";
+"mainmenu.video.cycle_video_tracks" = "Redă ciclic pistele video";
+"mainmenu.video.video_track" = "Pistă video";
+"mainmenu.video.half_size" = "Dimensiune pe jumătate";
+"mainmenu.video.normal_size" = "Dimensiune normală";
+"mainmenu.video.normal_size_retina" = "Dimensiune normală (Retina)";
+"mainmenu.video.double_size" = "Dimensiune dublată";
+"mainmenu.video.fit_to_screen" = "Potrivește la ecran";
+"mainmenu.video.bigger_size" = "Dimensiune mai mare";
+"mainmenu.video.smaller_size" = "Dimensiune mai mică";
+"mainmenu.video.enter_picture_in_picture" = "Intră în Picture-in-Picture";
+"mainmenu.video.enter_full_screen" = "Intră în mod Ecran complet";
+"mainmenu.video.float_on_top" = "Rămâne deasupra";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Mod Muzică";
+"mainmenu.video.aspect_ratio" = "Raport de aspect";
+"mainmenu.video.crop" = "Decupează";
+"mainmenu.video.rotation" = "Rotație";
+"mainmenu.video.flip" = "Răstoarnă";
+"mainmenu.video.flip.horizontal_mirror" = "Orizontal (oglindește)";
+"mainmenu.video.flip.vertical_flip" = "Vertical (răsturnat)";
+"mainmenu.video.deinterlace" = "Deîntrețesere";
+"mainmenu.video.delogo" = "Delogo";
+"mainmenu.video.video_filters" = "Filtre video…";
+"mainmenu.video.saved_video_filters" = "Filtre video salvate";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Audio";
+"mainmenu.audio.show_audio_panel" = "Arată panoul Audio";
+"mainmenu.audio.cycle_audio_tracks" = "Redă ciclic pistele audio";
+"mainmenu.audio.audio_track" = "Pistă audio";
+"mainmenu.audio.load_external_audio" = "Încărcați audio extern…";
+"mainmenu.audio.volume" = "Volum:";
+"mainmenu.audio.volume_plus_5_percent" = "Volum +5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volum +1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volum -5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volum -1%";
+"mainmenu.audio.mute" = "Mut";
+"mainmenu.audio.audio_delay" = "Întârziere audio:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Întârziere audio +0,5s";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Întârziere audio +0,1s";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Întârziere audio -0,5s";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Întârziere audio -0,1s";
+"mainmenu.audio.reset_audio_delay" = "Resetează întârzierea audio";
+"mainmenu.audio.audio_device" = "Dispozitiv audio";
+"mainmenu.audio.audio_filters" = "Filtre audio…";
+"mainmenu.audio.saved_audio_filters" = "Filtre audio salvate";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Subtitrări";
+"mainmenu.subtitles.show_subtitles_panel" = "Arată panoul Subtitrări";
+"mainmenu.subtitles.cycle_subtitles" = "Parcurge ciclic subtitrările";
+"mainmenu.subtitles.subtitle" = "Subtitrare";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Subtitrări secundare";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Încarcă subtitrare externă…";
+"mainmenu.subtitles.find_online_subtitles" = "Găsește subtitrări online…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Găsește subtitrări online din";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Salvează subtitrările descărcate…";
+"mainmenu.subtitles.encoding" = "Codare";
+"mainmenu.subtitles.scale_up" = "Mărește subtitrarea";
+"mainmenu.subtitles.scale_down" = "Micșorează subtitrarea";
+"mainmenu.subtitles.reset_subtitle_scale" = "Resetează dimensiunea subtitrării";
+"mainmenu.subtitles.subtitle_delay" = "Întârziere subtitrare:";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Întârziere subtitrare +0,5s";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Întârziere subtitrare +0,1s";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Întârziere subtitrare -0,5s";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Întârziere subtitrare -0,1s";
+"mainmenu.subtitles.reset_subtitle_delay" = "Resetează întârzierea subtitrării";
+"mainmenu.subtitles.font" = "Font…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Fereastră";
+"mainmenu.window.minimize" = "Minimizează";
+"mainmenu.window.zoom" = "Mărește";
+"mainmenu.window.custom_touch_bar" = "Personalizează Touch Bar…";
+"mainmenu.window.inspector" = "Inspector";
+"mainmenu.window.log_viewer" = "Vizualizare jurnal";
+"mainmenu.window.bring_all_to_front" = "Adu tot în față";
+
+// Main Menu: Help
+"mainmenu.help" = "Ajutor";
+"mainmenu.help.iina_help" = "Ajutor IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Site";
 
 "track.audio" = "Audio";
 "track.none" = "<None>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "Ultima versiune este %@. Aveți %@. Doriți să actualizați?";
 "alert.plugin_permission" = "Această extensie necesită următoarele permisiuni. Vă rugăm să le revizuiți înainte de a continua.";
 "alert.plugin_permission_added" = "Această actualizare necesită permisiuni suplimentare. Vă rugăm să le revizuiți înainte de a continua.";
-"alert.install_plugin_macos_11.title" = "Install plugin from GitHub";
-"alert.install_plugin_macos_11.message" = "Use the format user/repo or enter the full GitHub URL. The plugin store is not available on macOS 11. A newer system is recommended for the best experience.";
 
 "playlist.total_length" = "%@ în total";
 "playlist.total_length_with_selected" = "%@ din %@ selectat";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "Atribuire de taste";
 "keymapping.message" = "Apasă o tasta pentru a înregistra.";
+"keymapping.select_action" = "Selectează acțiune:";
+"keymapping.enter_command" = "Sau introdu comandă mpv:";
 
 "filter.video_filters" = "Filtre video";
 "filter.audio_filters" = "Filtre audio";
+"filter.save" = "Salvează";
+"filter.add" = "Adaugă";
+"filter.saved_filters" = "Filtre Salvate";
+"filter.save_filter" = "Salvează Filtru";
+"filter.save_description" = "Salvând un filtru, îl poți activa sau dezactiva convenabil sau chiar să îi atribui o tastă drept comandă rapidă.";
+"filter.edit_filter" = "Editează Filtru";
+"filter.name" = "Nume:";
+"filter.filter_string" = "Șir Filtru:";
+"filter.shortcut_key" = "Tastă Comandă rapidă:";
 
 "hwdec.no" = "Dezactivează decodarea hardware.";
 "hwdec.auto" = "Activează decodarea hardware. Cu toate acestea, multe filtre video nu vor funcționa corect.";
@@ -434,6 +670,11 @@
 "osc_toolbar.screenshot" = "Faceți o captură de ecran";
 "osc_toolbar.plugins" = "Afișează panoul de extensii";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Elemente Curente:";
+"osc_toolbar.current_items_hint" = "Trage un element din casetă pentru a-l șterge.";
+"osc_toolbar.available_items" = "Elemente Disponibile:";
+"osc_toolbar.available_items_hint" = "Trage un element peste casetă pentru a-l adăuga.";
+"osc_toolbar.restore_default" = "Restaurează Implicite";
 
 "osc_pos.floating" = "Deasupra";
 "osc_pos.top" = "Sus";
@@ -483,8 +724,6 @@
 "permissions.file-system.desc" = "Această extensie poate citi sau scrie fișiere pe discul dvs., inclusiv informații sensibile. De asemenea, poate apela alte programe sau aplicații care vă pot afecta calculatorul. Deci asigurați-vă că ați verificat sursa.";
 
 "plugin.install" = "Instalare";
-"plugin.installed" = "Instalat";
-"plugin.not_installed" = "Nu este instalat";
 "plugin.local" = "Instalat local";
 "alert.plugin.install_error" = "A apărut o eroare în timpul instalării: %@";
 "alert.invalid_url" = "URL-ul nu este valid.";
@@ -493,7 +732,6 @@
 "plugin.install_error.cannot_download" = "Descărcarea extensiei a eșuat.\n\nMotiv:%@\n";
 "plugin.install_error.cannot_unpackage" = "Dezarhivarea extensiei a eșuat.\n\nMotiv:%@\n";
 "plugin.install_error.cannot_load" = "IINA nu poate încărca aceasta extensie. Ar putea fi într-un format greşit.";
-"plugin.check_for_updates" = "Verifică dacă există actualizări";
 "plugin.updating" = "Se descarcă actualizarea…";
 
 // Log window
@@ -538,6 +776,31 @@
 "history_window.search.no_recents" = "Fără Căutări Recente";
 "history_window.search.recents_title" = "Căutări Recente";
 "history_window.search.clear_recents" = "Șterge Recente";
+
+// Guide window
+"guide_window.website" = "Site web";
+"guide_window.fail" = "Eșuare încărcare evidențieri. Te rugam sa vizitezi site-ul nostru https://iina.io pentru mai multe informații.";
+"guide_window.continue" = "Continuă";
+
+// Font picker
+"font_picker.title" = "Alege un Font";
+"font_picker.choose" = "Alege un font:";
+"font_picker.filter" = "Scrie pentru a filtra…";
+"font_picker.family" = "Familie";
+"font_picker.typeface" = "Font";
+"font_picker.preview" = "Previzualizare";
+"font_picker.test" = "Test";
+"font_picker.other" = "Sau introdu numele fontului:";
+"font_picker.cancel" = "Anulează";
+"font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Deschide";
+"open_url.url_placeholder" = "Te rog introdu URL aici…";
+"open_url.http_auth" = "Autentificare HTTP";
+"open_url.remember_password" = "Reține numele de utilizator și parola pentru acest host în Portchei.";
+"open_url.loading" = "Se încarcă media……";
+"open_url.stop_loading" = "Oprește încărcarea";
 
 // Sidebar
 

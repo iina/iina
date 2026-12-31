@@ -21,6 +21,7 @@ extend-ignore-re = [
 
 [default.extend-words]
 "abitrate" = "abitrate"
+"audioboost" = "audioboost"
 "splitted" = "splitted"
 "writeable" = "writeable"
 
@@ -30,7 +31,6 @@ extend-ignore-re = [
 "customObjectInstantitationMethod" = "customObjectInstantitationMethod"
 "iy" = "iy"
 "reloadSavedIINAfilters" = "reloadSavedIINAfilters"
-"ScreenshootOSDView" = "ScreenshootOSDView"
 "tak" = "tak"
 "videoParamsMaxCll" = "videoParamsMaxCll"
 "CPSProcessSerNum" = "CPSProcessSerNum"

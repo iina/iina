@@ -9,8 +9,6 @@
 
 "general.on" = "Nyala";
 "general.off" = "Mati";
-"general.login" = "Masuk";
-"general.logout" = "Keluar";
 "general.ok" = "OK";
 "general.cancel" = "Batal";
 "general.done" = "Selesai";
@@ -24,20 +22,94 @@
 "input.value_is_empty" = "Nilai tidak boleh kosong.";
 "input.already_exists" = "Nilai sudah ada.";
 
+// About Window
+"about.title" = "Tentang";
+"about.license" = "Lisensi";
+"about.contributors" = "Kontributor";
+"about.credits" = "Kredit";
+"about.crowdin" = "Pelokalan IINA memakai Crowdin.";
+
 // Guide Window
 "guide.highlights" = "Sorotan";
 "guide.basic_settings" = "Pengaturan Dasar";
 "guide.faq" = "Pertanyaan Umum";
 
 // Initial Window
-"initial.announcement" = "Kamu memakai IINA versi %@";
+"initial.announcement" = "Anda menggunakan versi beta dari IINA";
 "initial.beta.desc" = "Jika anda ingin mengembalikan ke versi rilis, hilangkan \"terima pembaruan beta\" dari Pengaturan > Umum, dan instal versi stabil dari <a href=\"https://iina.io\">situs resmi</a>.";
 "initial.nightly.desc" = "Versi nightly tidak disarankan untuk digunakan sehari-hari. Versi nightly saat ini tidak mendukung pembaruan otomatis. Unduh versi baru secara manual dari <a href=\"https://nightly.iina.io\">situs nightly</a> kami.";
 "initial.debug.desc" = "Bangunan debug biasanya tidak dioptimalkan performanya, sehingga tidak disarankan untuk digunakan sebagai drive harian. Bangunan debug tidak mendukung pembaruan otomatis.";
 "initial.bug_report" = "Laporkan melalui <a href=\"https://github.com/iina/iina/issues\">Masalah GitHub</a>.";
+"initial.rollback" = "Hilangkan centang \"Terima Pembaruan Beta\" dari Preferensi - Umum, dan instal versi stabil dari <a href=\"https://iina.io\">laman situs resmi</a> kami.";
+"initial.open_url" = "Buka Link…";
+"initial.found_bug" = "Menemukan sebuah masalah atau galat?";
+"initial.resume" = "Lanjutkan";
+"initial.open" = "Buka…";
+"initial.want_to_rollback" = "Ingin kembali ke versi sebelumnya?";
 
 // Inspector Window
 "inspector.error" = "Eror";
+"inspector.window_title" = "Inspektor";
+"inspector.tab_general" = "Umum";
+"inspector.tab_tracks" = "Trek";
+"inspector.tab_file" = "File";
+"inspector.tab_status" = "Status";
+"inspector.segment_general" = "Umum";
+"inspector.segment_tracks" = "Trek";
+"inspector.segment_file" = "File";
+"inspector.segment_status" = "Status";
+"inspector.video_section" = "VIDEO";
+"inspector.video_format" = "Format";
+"inspector.video_codec" = "Kodek";
+"inspector.video_hw_decoder" = "Dekoder Hardware";
+"inspector.video_primaries" = "Utama";
+"inspector.video_colorspace" = "Ruang Warna";
+"inspector.video_pixel_format" = "Pixel Format";
+"inspector.video_driver" = "Driver";
+"inspector.video_size" = "Ukuran";
+"inspector.video_bitrate" = "Kecepatan Bit";
+"inspector.video_fps" = "FPS";
+"inspector.audio_section" = "AUDIO";
+"inspector.audio_format" = "Format";
+"inspector.audio_codec" = "Kodek";
+"inspector.audio_driver" = "Driver";
+"inspector.audio_channels" = "Kanal";
+"inspector.audio_bitrate" = "Kecepatan Bit";
+"inspector.audio_sample_rate" = "Rate Sampel";
+"inspector.track_label" = "Trek";
+"inspector.track_id" = "ID";
+"inspector.track_properties" = "Properties";
+"inspector.track_default" = "Bawaan";
+"inspector.track_forced" = "Paksakan";
+"inspector.track_selected" = "Terpilih";
+"inspector.track_external" = "Eksternal";
+"inspector.track_source_id" = "ID Sumber";
+"inspector.track_title" = "Judul";
+"inspector.track_language" = "Bahasa";
+"inspector.track_file_path" = "Lokasi File";
+"inspector.track_codec" = "Kodek";
+"inspector.track_decoder" = "Dekoder";
+"inspector.track_fps" = "FPS";
+"inspector.track_channels" = "Kanal";
+"inspector.track_sample_rate" = "Rate Sampel";
+"inspector.file_path" = "Lokasi file";
+"inspector.file_title" = "Judul";
+"inspector.file_comment" = "Comment";
+"inspector.file_size" = "Ukuran";
+"inspector.file_format" = "Format";
+"inspector.file_duration" = "Durasi";
+"inspector.file_chapters" = "Chapter";
+"inspector.file_editions" = "Edisi";
+"inspector.status_avsync_diff" = "Perbedaan Sinkronisasi A/V";
+"inspector.status_total_avsync" = "Total Sinkronisasi A/V";
+"inspector.status_dropped_frames" = "Frame Hilang";
+"inspector.status_mistimed_frames" = "Frame salah waktu";
+"inspector.status_display_fps" = "Tampilkan FPS";
+"inspector.status_estimated_output_fps" = "Prakiraan FPS";
+"inspector.status_estimated_display_fps" = "Prakiraan FPS";
+"inspector.status_watch" = "Tonton";
+"inspector.watch_column_name" = "Nama";
+"inspector.watch_column_value" = "Nilai";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Menyangga… %d%%";
@@ -111,6 +183,7 @@
 "osd.sub_second_delay.earlier" = "Penundaan Takarir Sekunder: %@ Dtk Lebih Lambat";
 "osd.sub_second_hidden" = "Takarir Sekunder Tersembunyi";
 "osd.sub_second_pos" = "Posisi Takarir Sekunder: %@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
 "osd.sub_second_visible" = "Takarir Sekunder Terlihat";
 "osd.mute" = "Bisukan Suara";
 "osd.unmute" = "Nyalakan Suara";
@@ -149,12 +222,16 @@
 "osd.file_loop" = "Pengulangan Pada Satu File";
 "osd.playlist_loop" = "Pengulangan Pada Playlist";
 "osd.no_loop" = "Nonaktifkan Mode Pengulangan";
+"osd.screenshot.reveal" = "TAMPILKAN";
+"osd.screenshot.edit" = "SUNTING";
+"osd.screenshot.delete" = "HAPUS";
+"osd.sub_choose.prompt" = "Mohon klik untuk memilih terjemahan yang akan diunduh:";
+"osd.sub_choose.cancel" = "BATAL";
+"osd.sub_choose.download" = "UNDUH";
 
 "preference.title" = "Preferensi";
 "preference.general" = "Umum";
 "preference.ui" = "Interface";
-"preference.video_audio" = "Video & Audio";
-"preference.subtitle" = "Terjemahan";
 "preference.network" = "Jaringan";
 "preference.control" = "Kontrol";
 "preference.keybindings" = "Pemetaan Tombol";
@@ -162,29 +239,6 @@
 "preference.plugins" = "Plugin";
 "preference.utilities" = "Alat";
 "preference.scripts" = "Skrip";
-"preference.not_logged_in" = "Belum masuk";
-"preference.logged_in_as" = "Masuk sebagai %@";
-"preference.system_media_control" = "Gunakan sistem kontrol media";
-
-"preference.key_binding_hint_1" = "Untuk mengubah pemetaan tombol dari konfigurasi saat ini, klik tombol \"Duplikat…\" terlebih dahulu untuk membuat salinan.";
-"preference.key_binding_hint_2" = "Klik dua kali baris di sisi kanan untuk mengedit pemetaan tombol yang sesuai.";
-
-"preference.enable_adv_settings" = "Aktifkan pengaturan lanjutan";
-
-"preference.sub_override_level.no" = "tidak";
-"preference.sub_override_level.force" = "paksa";
-"preference.sub_override_level.scale" = "skala";
-"preference.sub_override_level.strip" = "strip";
-"preference.sub_override_level.yes" = "ya";
-
-"preference.sub_override_level.descriptive_text.no" = "Tampilkan takarir sesuai skrip takarir, tanpa penimpaan.";
-"preference.sub_override_level.descriptive_text.force" = "Terapkan semua gaya tampilan takarir.";
-"preference.sub_override_level.descriptive_text.scale" = "Terapkan pengaturan skala serta pengaturan gaya di bagian ini.";
-"preference.sub_override_level.descriptive_text.strip" = "Hapus paksa tag dan gaya tampilan ASS dari takarir.";
-"preference.sub_override_level.descriptive_text.yes" = "Terapkan semua pengaturan gaya di bagian ini.";
-
-"preference.ytdl_plugin_not_installed" = "Pasang plugin Media Online dari \"Plugin > Instal dari GitHub\" untuk menikmati fitur-fitur canggih seperti mengunduh video dan pembaruan yt-dlp otomatis.";
-"preference.ytdl_plugin_installed" = "Dukungan youtube-dl bawaan dinonaktifkan karena plugin media Online terpasang.";
 
 "menu.volume" = "Volume: %@";
 "menu.volume_muted" = "Volume: %@ (Dimatikan)";
@@ -198,6 +252,7 @@
 "menu.exit_fullscreen" = "Keluar dari Layar Penuh";
 "menu.pip" = "Masuk Picture-in-Picture";
 "menu.exit_pip" = "Keluar dari Picture-in-Picture";
+"pip.playing_in_pip" = "Video ini diputar dalam mode picture in picture";
 "menu.mini_player" = "Aktifkan Mode Musik";
 "menu.exit_mini_player" = "Keluar dari Mode Musik";
 "menu.pause" = "Jeda";
@@ -235,6 +290,178 @@
 "menu.reload_plugins" = "Muat Ulang Semua Plugin";
 "menu.show_plugins_panel" = "Tampilkan Panel Plugin";
 "menu.hide_plugins_panel" = "Sembunyikan Panel Plugin";
+"menu.dock_open" = "Buka…";
+"menu.dock_open_url" = "Buka Link…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "Tentang IINA";
+"mainmenu.iina.check_for_updates" = "Periksa Pembaruan…";
+"mainmenu.iina.preferences" = "Preferensi…";
+"mainmenu.iina.services" = "Layanan";
+"mainmenu.iina.hide_iina" = "Sembunyikan IINA";
+"mainmenu.iina.hide_others" = "Sembunyikan Lainnya";
+"mainmenu.iina.show_all" = "Tampilkan Semua";
+"mainmenu.iina.quit_iina" = "Keluar dari IINA";
+
+// Main Menu: File
+"mainmenu.file" = "File";
+"mainmenu.file.open" = "Buka…";
+"mainmenu.file.open_in_new_window" = "Buka di Window Baru…";
+"mainmenu.file.open_url" = "Buka URL…";
+"mainmenu.file.open_url_in_new_window" = "Buka URL di Jendela Baru…";
+"mainmenu.file.open_recent" = "Buka Item Terkini";
+"mainmenu.file.open_recent.clear_menu" = "Kosongkan Menu";
+"mainmenu.file.new_window" = "Window Baru";
+"mainmenu.file.playback_history" = "Riwayat Pemutaran";
+"mainmenu.file.show_current_file_in_finder" = "Tampilkan File Ini di Finder";
+"mainmenu.file.delete_current_file" = "Hapus File Ini";
+"mainmenu.file.save_current_playlist" = "Simpan Playlist Ini…";
+"mainmenu.file.close" = "Tutup";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Edit";
+"mainmenu.edit.undo" = "Batal";
+"mainmenu.edit.redo" = "Ulang";
+"mainmenu.edit.cut" = "Potong";
+"mainmenu.edit.copy" = "Salin";
+"mainmenu.edit.paste" = "Tempel";
+"mainmenu.edit.delete" = "Hapus";
+"mainmenu.edit.select_all" = "Pilih Semua";
+"mainmenu.edit.transformations" = "Transformasi";
+"mainmenu.edit.transformations.make_upper_case" = "Buat Huruf Besar";
+"mainmenu.edit.transformations.make_lower_case" = "Buat Huruf Kecil";
+"mainmenu.edit.transformations.capitalize" = "Kapitalkan";
+"mainmenu.edit.speech" = "Wicara";
+"mainmenu.edit.speech.start_speaking" = "Mulai Bicara";
+"mainmenu.edit.speech.stop_speaking" = "Berhenti Wicara";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Pemutaran";
+"mainmenu.playback.pause" = "Jeda";
+"mainmenu.playback.stop_and_clear_playlists" = "Berhenti dan Bersihkan Playlist";
+"mainmenu.playback.step_forward_5s" = "Majukan 5dtk";
+"mainmenu.playback.next_frame" = "Frame Selanjutnya";
+"mainmenu.playback.step_backward_5s" = "Mundurkan 5dtk";
+"mainmenu.playback.previous_frame" = "Frame Sebelumnya";
+"mainmenu.playback.jump_to_beginning" = "Lompat ke Awal";
+"mainmenu.playback.jump_to" = "Lompat ke…";
+"mainmenu.playback.speed" = "Kecepatan:";
+"mainmenu.playback.speed_up_to_2x" = "Percepat 2x";
+"mainmenu.playback.speed_up_to_1_1x" = "Percepat 1.1x";
+"mainmenu.playback.speed_down_to_0_5x" = "Perlambat 0.5x";
+"mainmenu.playback.speed_down_to_0_9x" = "Perlambat 0.9x";
+"mainmenu.playback.reset_speed" = "Setel Ulang Kecepatan";
+"mainmenu.playback.take_a_screenshot" = "Ambil Tangkapan Layar";
+"mainmenu.playback.go_to_screenshot_folder" = "Buka Folder Tangkapan Layar";
+"mainmenu.playback.advanced_screenshot" = "Tangkapan Layar Lanjutan…";
+"mainmenu.playback.a_b_loop" = "Perulangan A-B";
+"mainmenu.playback.file_loop" = "Pengulangan File";
+"mainmenu.playback.show_playlist_panel" = "Tampilkan Panel Playlist";
+"mainmenu.playback.playlist_loop" = "Pengulangan Playlist";
+"mainmenu.playback.playlist" = "Playlist";
+"mainmenu.playback.next_media" = "Media Berikutnya";
+"mainmenu.playback.previous_media" = "Media Sebelumnya";
+"mainmenu.playback.show_chapters_panel" = "Lihat Panel Chapter";
+"mainmenu.playback.chapters" = "Chapter";
+"mainmenu.playback.next_chapter" = "Chapter Selanjutnya";
+"mainmenu.playback.previous_chapter" = "Chapter Sebelumnya";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Tampilkan Panel Video";
+"mainmenu.video.cycle_video_tracks" = "Ganti Trek Video";
+"mainmenu.video.video_track" = "Trek Video";
+"mainmenu.video.half_size" = "Ukuran Separuh";
+"mainmenu.video.normal_size" = "Ukuran Normal";
+"mainmenu.video.normal_size_retina" = "Ukuran Normal (Retina)";
+"mainmenu.video.double_size" = "Ukuran Ganda";
+"mainmenu.video.fit_to_screen" = "Paskan dengan layar";
+"mainmenu.video.bigger_size" = "Ukuran Lebih Besar";
+"mainmenu.video.smaller_size" = "Ukuran Lebih Kecil";
+"mainmenu.video.enter_picture_in_picture" = "Masuk Picture-in-Picture";
+"mainmenu.video.enter_full_screen" = "Masuk Layar Penuh";
+"mainmenu.video.float_on_top" = "Apungkan di atas";
+"mainmenu.video.lock_window_aspect_ratio" = "Lock Window Aspect Ratio";
+"mainmenu.video.live_text" = "Live Text";
+"mainmenu.video.enter_music_mode" = "Mode Musik";
+"mainmenu.video.aspect_ratio" = "Rasio Aspek";
+"mainmenu.video.crop" = "Crop";
+"mainmenu.video.rotation" = "Rotasi";
+"mainmenu.video.flip" = "Balikkan";
+"mainmenu.video.flip.horizontal_mirror" = "Horizontal (Cerminkan)";
+"mainmenu.video.flip.vertical_flip" = "Vertikal (Balikkan)";
+"mainmenu.video.deinterlace" = "Deinterlace";
+"mainmenu.video.delogo" = "Hapus Watermark";
+"mainmenu.video.video_filters" = "Filter Video…";
+"mainmenu.video.saved_video_filters" = "Filter Video Tersimpan";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Audio";
+"mainmenu.audio.show_audio_panel" = "Tampilkan Panel Audio";
+"mainmenu.audio.cycle_audio_tracks" = "Ganti Trek Audio";
+"mainmenu.audio.audio_track" = "Trek Audio";
+"mainmenu.audio.load_external_audio" = "Muat Audio Eksternal…";
+"mainmenu.audio.volume" = "Volume:";
+"mainmenu.audio.volume_plus_5_percent" = "Volume + 5%";
+"mainmenu.audio.volume_plus_1_percent" = "Volume + 1%";
+"mainmenu.audio.volume_minus_5_percent" = "Volume - 5%";
+"mainmenu.audio.volume_minus_1_percent" = "Volume - 1%";
+"mainmenu.audio.mute" = "Bisukan";
+"mainmenu.audio.audio_delay" = "Penundaan Audio:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Penundaan Audio + 0.5dtk";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Penundaan Audio + 0.1dtk";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Penundaan Audio - 0.5dtk";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Penundaan Audio - 0.1dtk";
+"mainmenu.audio.reset_audio_delay" = "Setel Ulang Penundaan Audio";
+"mainmenu.audio.audio_device" = "Perangkat Audio";
+"mainmenu.audio.audio_filters" = "Filter Audio…";
+"mainmenu.audio.saved_audio_filters" = "Filter Audio Tersimpan";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Terjemahan";
+"mainmenu.subtitles.show_subtitles_panel" = "Tampilkan Panel Terjemahan";
+"mainmenu.subtitles.cycle_subtitles" = "Ganti Terjemahan";
+"mainmenu.subtitles.subtitle" = "Terjemahan";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "Terjemahan Sekunder";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Muat Terjemahan Eksternal…";
+"mainmenu.subtitles.find_online_subtitles" = "Cari Terjemahan Online…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Cari Terjemahan Online dari";
+"mainmenu.subtitles.save_downloaded_subtitle" = "Menyimpan Subtitel yang Terunduh…";
+"mainmenu.subtitles.encoding" = "Enkode";
+"mainmenu.subtitles.scale_up" = "Perbesar";
+"mainmenu.subtitles.scale_down" = "Perkecil";
+"mainmenu.subtitles.reset_subtitle_scale" = "Setel Ulang Ukuran Terjemahan";
+"mainmenu.subtitles.subtitle_delay" = "Penundaan Terjemahan: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Penundaan Terjemahan + 0.5dtk";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Penundaan Terjemahan + 0.1dtk";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Penundaan Terjemahan - 0.5dtk";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Penundaan Terjemahan - 0.1dtk";
+"mainmenu.subtitles.reset_subtitle_delay" = "Setel Ulang Penundaan Terjemahan";
+"mainmenu.subtitles.font" = "Font…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Jendela";
+"mainmenu.window.minimize" = "Perkecil";
+"mainmenu.window.zoom" = "Perbesar";
+"mainmenu.window.custom_touch_bar" = "Touch Bar Kustom…";
+"mainmenu.window.inspector" = "Inspektur";
+"mainmenu.window.log_viewer" = "Penampil Catatan";
+"mainmenu.window.bring_all_to_front" = "Bawa Semua ke Depan";
+
+// Main Menu: Help
+"mainmenu.help" = "Bantuan";
+"mainmenu.help.iina_help" = "Bantuan IINA";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Release Highlights";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Situs";
 
 "track.audio" = "Audio";
 "track.none" = "<Tidak Ada>";
@@ -373,8 +600,6 @@
 "alert.plugin_update_found.message" = "Versi terbaru adalah %@. Anda memiliki versi %@. Apakah Anda ingin memperbarui?";
 "alert.plugin_permission" = "Plugin ini memerlukan izin berikut. Mohon dicermati sebelum melanjutkan.";
 "alert.plugin_permission_added" = "Plugin ini memerlukan izin tambahan. Mohon dicermati sebelum melanjutkan.";
-"alert.install_plugin_macos_11.title" = "Install plugin from GitHub";
-"alert.install_plugin_macos_11.message" = "Use the format user/repo or enter the full GitHub URL. The plugin store is not available on macOS 11. A newer system is recommended for the best experience.";
 
 "playlist.total_length" = "Total %@";
 "playlist.total_length_with_selected" = "%@ dari %@ terpilih";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "Pemetaan Tombol";
 "keymapping.message" = "Tekan tombol apapun untuk merekam.";
+"keymapping.select_action" = "Pilih tindakan:";
+"keymapping.enter_command" = "Atau masukkan perintah mpv:";
 
 "filter.video_filters" = "Filter Video";
 "filter.audio_filters" = "Filter Audio";
+"filter.save" = "Simpan";
+"filter.add" = "Tambah";
+"filter.saved_filters" = "Filter tersimpan";
+"filter.save_filter" = "Simpan Filter";
+"filter.save_description" = "Dengan menyimpan filter, Anda dapat mengaktifkan dan menonaktifkannya dengan mudah, bahkan dapat membuat tombol pintasannya.";
+"filter.edit_filter" = "Edit Filter";
+"filter.name" = "Nama:";
+"filter.filter_string" = "String filter:";
+"filter.shortcut_key" = "Tombol pintasan:";
 
 "hwdec.no" = "Matikan hardware decoding.";
 "hwdec.auto" = "Aktifkan hardware decoding. Namun beberapa filter video tidak akan bekerja dengan baik.";
@@ -434,6 +670,11 @@
 "osc_toolbar.screenshot" = "Ambil tangkapan layar";
 "osc_toolbar.plugins" = "Tampilkan panel plugin";
 "osc_toolbar.live_text" = "Toggle Live Text";
+"osc_toolbar.current_items" = "Item saat ini:";
+"osc_toolbar.current_items_hint" = "Seret item keluar kotak untuk menghapus.";
+"osc_toolbar.available_items" = "Item tersedia:";
+"osc_toolbar.available_items_hint" = "Seret item dan letakkan pada box untuk menambahkan.";
+"osc_toolbar.restore_default" = "Kembali ke Pengaturan Awal";
 
 "osc_pos.floating" = "Mengapung";
 "osc_pos.top" = "Atas";
@@ -483,8 +724,6 @@
 "permissions.file-system.desc" = "Plugin ini dapat melakukan baca-tulis file pada disk Anda, termasuk informasi sensitif. Plugin ini juga dapat mengaktifkan program atau aplikasi lain yang dapat membahayakan komputer Anda. Mohon pastikan kembali keamanan sumbernya.";
 
 "plugin.install" = "Pasang";
-"plugin.installed" = "Terpasang";
-"plugin.not_installed" = "Tidak Terpasang";
 "plugin.local" = "Terpasang secara lokal";
 "alert.plugin.install_error" = "Terjadi kesalahan saat proses instalasi: %@";
 "alert.invalid_url" = "URL tidak valid.";
@@ -493,7 +732,6 @@
 "plugin.install_error.cannot_download" = "Gagal mengunduh plugin.\n\nHasil:%@\n";
 "plugin.install_error.cannot_unpackage" = "Gagal membongkar plugin.\n\nHasil:%@\n";
 "plugin.install_error.cannot_load" = "IINA tidak dapat memproses plugin ini. Kemungkinan terdapat kesalahan format.";
-"plugin.check_for_updates" = "Periksa Pembaruan";
 "plugin.updating" = "Mengunduh pembaruan…";
 
 // Log window
@@ -538,6 +776,31 @@
 "history_window.search.no_recents" = "Tidak Ada Pencarian Baru";
 "history_window.search.recents_title" = "Pencarian Terkini";
 "history_window.search.clear_recents" = "Bersihkan Riwayat Pencarian Terkini";
+
+// Guide window
+"guide_window.website" = "Situs";
+"guide_window.fail" = "Gagal memuat highlights. Mohon kunjungi website kami https://iina.io untuk info lebih lanjut.";
+"guide_window.continue" = "Lanjut";
+
+// Font picker
+"font_picker.title" = "Pilih font";
+"font_picker.choose" = "Pilih font:";
+"font_picker.filter" = "Ketik untuk menyaring…";
+"font_picker.family" = "Font";
+"font_picker.typeface" = "Tipe Huruf";
+"font_picker.preview" = "Pratinjau";
+"font_picker.test" = "Coba";
+"font_picker.other" = "Atau ketikkan nama font:";
+"font_picker.cancel" = "Batalkan";
+"font_picker.ok" = "OK";
+
+// Open URL window
+"open_url.open" = "Buka";
+"open_url.url_placeholder" = "Masukkan URL di sini……";
+"open_url.http_auth" = "Otentikasi HTTP";
+"open_url.remember_password" = "Simpan nama pengguna dan kata sandi untuk host ini di Keychain";
+"open_url.loading" = "Memuat Media……";
+"open_url.stop_loading" = "Berhenti Memuat";
 
 // Sidebar
 

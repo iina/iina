@@ -48,7 +48,9 @@ class JavascriptAPISidebarView: JavascriptAPI, JavascriptAPISidebarViewExportabl
       return
     }
     let id = pluginInstance.plugin.identifier
-    player!.mainWindow.sidebars.show(sidebar: .plugins, tab: id, force: true, hideIfAlreadyShown: false)
+    DispatchQueue.main.async { [weak player] in
+      player?.mainWindow.sidebars.show(sidebar: .plugins, tab: id, hideIfAlreadyShown: false)
+    }
   }
 
   func hide() {
@@ -56,7 +58,9 @@ class JavascriptAPISidebarView: JavascriptAPI, JavascriptAPISidebarViewExportabl
       throwError(withMessage: "sidebar.hide called when window is not available. Please call it after receiving the \"iina.window-loaded\" event.")
       return
     }
-    player!.mainWindow.sidebars.hide(.plugins)
+    DispatchQueue.main.async { [weak player] in
+      player?.mainWindow.sidebars.hide(.plugins)
+    }
   }
 
   func postMessage(_ name: String, _ data: JSValue) {

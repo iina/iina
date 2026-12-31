@@ -27,7 +27,7 @@ class MainMenuActionHandler: NSResponder, NSMenuItemValidation {
     inspector.showWindow(self)
   }
 
-  @objc func menuSavePlaylist(_ sender: NSMenuItem) {
+  @objc func menuSavePlaylist(_ sender: NSMenuItem? = nil) {
     Utility.quickSavePanel(title: "Save to playlist", types: ["m3u8"], sheetWindow: player.currentWindow) { (url) in
       if url.isFileURL {
         var playlist = ""
@@ -39,19 +39,19 @@ class MainMenuActionHandler: NSResponder, NSMenuItemValidation {
         do {
           try playlist.write(to: url, atomically: true, encoding: String.Encoding.utf8)
         } catch let error as NSError {
-          Utility.showAlert("error_saving_file", arguments: ["subtitle",
+          Utility.showAlert("error_saving_file", arguments: ["playlist",
                                                             error.localizedDescription])
         }
       }
     }
   }
 
-  @objc func menuShowCurrentFileInFinder(_ sender: NSMenuItem) {
+  @objc func menuShowCurrentFileInFinder(_ sender: NSMenuItem? = nil) {
     guard let url = player.info.currentURL, !player.info.isNetworkResource else { return }
     NSWorkspace.shared.activateFileViewerSelecting([url])
   }
 
-  @objc func menuDeleteCurrentFile(_ sender: NSMenuItem) {
+  @objc func menuDeleteCurrentFile(_ sender: NSMenuItem? = nil) {
     guard let url = player.info.currentURL, !player.info.isNetworkResource else { return }
     do {
       let index = player.mpv.getInt(MPVProperty.playlistPos)
@@ -63,7 +63,7 @@ class MainMenuActionHandler: NSResponder, NSMenuItemValidation {
   }
 
   // currently only being used for key command
-  @objc func menuDeleteCurrentFileHard(_ sender: NSMenuItem) {
+  @objc func menuDeleteCurrentFileHard(_ sender: NSMenuItem? = nil) {
     guard let url = player.info.currentURL, !player.info.isNetworkResource else { return }
     do {
       let index = player.mpv.getInt(MPVProperty.playlistPos)
@@ -232,7 +232,7 @@ extension MainMenuActionHandler {
     }
   }
 
-  @objc func menuToggleFlip(_ sender: NSMenuItem) {
+  @objc func menuToggleFlip(_ sender: NSMenuItem? = nil) {
     if player.info.flipFilter == nil {
       player.setFlip(true)
     } else {
@@ -240,7 +240,7 @@ extension MainMenuActionHandler {
     }
   }
 
-  @objc func menuToggleMirror(_ sender: NSMenuItem) {
+  @objc func menuToggleMirror(_ sender: NSMenuItem? = nil) {
     if player.info.mirrorFilter == nil {
       player.setMirror(true)
     } else {
@@ -285,10 +285,7 @@ extension MainMenuActionHandler {
         }
       }
     }
-    let vfWindow = AppDelegate.shared.vfWindow
-    if vfWindow.loaded {
-      vfWindow.reloadTable()
-    }
+    AppDelegate.shared.vfWindow.reloadTable()
   }
 }
 
@@ -400,12 +397,12 @@ extension MainMenuActionHandler {
     player.chooseSubFont()
   }
 
-  @objc func menuFindOnlineSub(_ sender: NSMenuItem) {
+  @objc func menuFindOnlineSub(_ sender: NSMenuItem? = nil) {
     // return if last search is not finished
     guard let url = player.info.currentURL, !player.isSearchingOnlineSubtitle else { return }
 
     player.isSearchingOnlineSubtitle = true
-    OnlineSubtitle.search(forFile: url, player: player, providerID: sender.representedObject as? String) { urls in
+    OnlineSubtitle.search(forFile: url, player: player, providerID: sender?.representedObject as? String) { urls in
       if urls.isEmpty {
         self.player.sendOSD(.foundSub(0))
       } else {
@@ -421,7 +418,7 @@ extension MainMenuActionHandler {
     }
   }
 
-  @objc func saveDownloadedSub(_ sender: NSMenuItem) {
+  @objc func saveDownloadedSub(_ sender: NSMenuItem? = nil) {
     let selectedIDs = [player.info.sid, player.info.secondSid].compactMap { $0 }
     let selected = player.info.$subTracks.withLock { tracks in
       selectedIDs.compactMap { id in

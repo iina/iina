@@ -86,6 +86,7 @@ enum OSDMessage {
   case subHidden
   case subVisible
   case secondSubDelay(Double)
+  case secondSubScale(Double)
   case secondSubHidden
   case secondSubPos(Double)
   case secondSubVisible
@@ -100,6 +101,7 @@ enum OSDMessage {
   case track(MPVTrack)
   case addToPlaylist(Int)
   case clearPlaylist
+  case cannotFitTwoSidebars
 
   case contrast(Int)
   case hue(Int)
@@ -272,6 +274,10 @@ enum OSDMessage {
       let text = String(format: NSLocalizedString("osd.sub_second_pos", comment: "Secondary Subtitle Position: %@"), value.groupedStringUpTo6Decimals)
       return (text, .withProgress(value / 100))
 
+    case .secondSubScale(let value):
+      let text = String(format: NSLocalizedString("osd.sub_second_scale", comment: "Secondary Subtitle Scale: %@x"), value.groupedStringUpTo6Decimals)
+      return (text, .normal)
+
     case .subDelay(let value):
       if value == 0 {
         return (
@@ -377,6 +383,9 @@ enum OSDMessage {
 
     case .clearPlaylist:
       return (NSLocalizedString("osd.clear_playlist", comment: "Cleared Playlist"), .normal)
+
+    case .cannotFitTwoSidebars:
+      return (NSLocalizedString("osd.cannot_fit_two_sidebars", comment: "Current window size can only fit one sidebar"), .normal)
 
     case .contrast(let value):
       return (

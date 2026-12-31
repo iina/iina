@@ -9,8 +9,6 @@
 
 "general.on" = "Açık";
 "general.off" = "Kapalı";
-"general.login" = "Oturum Aç";
-"general.logout" = "Oturumu Kapat";
 "general.ok" = "Tamam";
 "general.cancel" = "Vazgeç";
 "general.done" = "Bitti";
@@ -22,7 +20,14 @@
 "general.auto" = "Otomatik";
 
 "input.value_is_empty" = "Değer boş olamaz.";
-"input.already_exists" = "Değer halihazırda var.";
+"input.already_exists" = "Değer hâlihazırda var.";
+
+// About Window
+"about.title" = "Hakkında";
+"about.license" = "Lisans";
+"about.contributors" = "Katkıcılar";
+"about.credits" = "Emeği Geçenler";
+"about.crowdin" = "IINA yerelleştirmesi Crowdin tarafından sağlanmaktadır.";
 
 // Guide Window
 "guide.highlights" = "Öne Çıkanlar";
@@ -30,14 +35,81 @@
 "guide.faq" = "Sık Sorulan Sorular";
 
 // Initial Window
-"initial.announcement" = "Şu an IINA'nın %@ BETA sürümünü kullanıyorsunuz";
-"initial.beta.desc" = "Lütfen “Ayarlar” → “Genel” sekmesinden “Beta güncellemeleri al” seçeneğini kapatın ve <a href=\"https://iina.io\">resmi sitemizden</a> kararlı son sürümü indirin.";
+"initial.announcement" = "Şu anda IINA’nın bir beta sürümünü kullanıyorsunuz";
+"initial.beta.desc" = "Lütfen “Ayarlar” → “Genel” sekmesinden “Beta güncellemeleri al” seçeneğini kapatın ve <a href=\"https://iina.io\">resmî sitemizden</a> kararlı son sürümü indirin.";
 "initial.nightly.desc" = "Gecelik sürüm, günlük kullanım için tavsiye edilmez. Şu anda gecelik yapılar kendiliğinden güncellenmeyi desteklememektedir. Daha yeni yapıları elle <a href=\"https://nightly.iina.io\">gecelik sürüm web sitemizden</a> indirebilirsiniz.";
 "initial.debug.desc" = "Hata ayıklama amaçlı derlenmiş sürümler genellikle performans açısından optimize edilmediğinden günlük olarak kullanılması önerilmez. Hata ayıklama amaçlı sürümler otomatik güncellemeyi desteklemez.";
 "initial.bug_report" = "<a href=\"https://github.com/iina/iina/issues\">GitHub issues</a>. web sitesine raporlayabilirsiniz.";
+"initial.rollback" = "Lütfen “Tercihler” → “Genel” sekmesinden “Beta güncellemeleri al”ı kapatın ve <a href=\"https://iina.io\">resmî sitemizden</a> kararlı son yayımı indirin.";
+"initial.open_url" = "URL Aç…";
+"initial.found_bug" = "Bir hata mı buldunuz?";
+"initial.resume" = "Sürdür:";
+"initial.open" = "Aç…";
+"initial.want_to_rollback" = "Eski sürüme dönmek mi istiyorsunuz?";
 
 // Inspector Window
 "inspector.error" = "Hata";
+"inspector.window_title" = "Denetçi";
+"inspector.tab_general" = "Genel";
+"inspector.tab_tracks" = "Parçalar";
+"inspector.tab_file" = "Dosya";
+"inspector.tab_status" = "Durum";
+"inspector.segment_general" = "Genel";
+"inspector.segment_tracks" = "Parçalar";
+"inspector.segment_file" = "Dosya";
+"inspector.segment_status" = "Durum";
+"inspector.video_section" = "VİDEO";
+"inspector.video_format" = "Biçim";
+"inspector.video_codec" = "Kodlayıcı";
+"inspector.video_hw_decoder" = "Donanım Çözücüsü";
+"inspector.video_primaries" = "Ana Renkler";
+"inspector.video_colorspace" = "Renk Uzayı";
+"inspector.video_pixel_format" = "Piksel Biçimi";
+"inspector.video_driver" = "Sürücü";
+"inspector.video_size" = "Boyut";
+"inspector.video_bitrate" = "Bit Hızı";
+"inspector.video_fps" = "FPS";
+"inspector.audio_section" = "SES";
+"inspector.audio_format" = "Biçim";
+"inspector.audio_codec" = "Kodlayıcı";
+"inspector.audio_driver" = "Sürücü";
+"inspector.audio_channels" = "Kanallar";
+"inspector.audio_bitrate" = "Bit Hızı";
+"inspector.audio_sample_rate" = "Örnekleme Hızı";
+"inspector.track_label" = "Parça";
+"inspector.track_id" = "Kimlik";
+"inspector.track_properties" = "Özellikler";
+"inspector.track_default" = "Saptanmış";
+"inspector.track_forced" = "Zorlanmış";
+"inspector.track_selected" = "Seçili";
+"inspector.track_external" = "Dış";
+"inspector.track_source_id" = "Kaynak Kimliği";
+"inspector.track_title" = "Başlık";
+"inspector.track_language" = "Dil";
+"inspector.track_file_path" = "Dosya Yolu";
+"inspector.track_codec" = "Kodlayıcı";
+"inspector.track_decoder" = "Çözücü";
+"inspector.track_fps" = "FPS";
+"inspector.track_channels" = "Kanallar";
+"inspector.track_sample_rate" = "Örnekleme Hızı";
+"inspector.file_path" = "Dosya yolu";
+"inspector.file_title" = "Başlık";
+"inspector.file_comment" = "Yorum";
+"inspector.file_size" = "Boyut";
+"inspector.file_format" = "Biçim";
+"inspector.file_duration" = "Süre";
+"inspector.file_chapters" = "Fasıllar";
+"inspector.file_editions" = "Sürümler";
+"inspector.status_avsync_diff" = "A/V Eşzamanlama Farkı";
+"inspector.status_total_avsync" = "Toplam A/V Eşzamanlaması";
+"inspector.status_dropped_frames" = "Atlanan Kareler";
+"inspector.status_mistimed_frames" = "Zamanlama Hatası Olan Kareler";
+"inspector.status_display_fps" = "Görüntü FPS’si";
+"inspector.status_estimated_output_fps" = "Tahmini Çıktı FPS’si";
+"inspector.status_estimated_display_fps" = "Tahmini Görüntü FPS’si";
+"inspector.status_watch" = "İzle";
+"inspector.watch_column_name" = "Ad";
+"inspector.watch_column_value" = "Değer";
 
 // MainWindowController.swift
 "main.buffering_indicator" = "Arabelleğe alınıyor... %%%d";
@@ -100,18 +172,19 @@
 "osd.audio_delay.nodelay" = "Ses Gecikmesi: Gecikme yok";
 "osd.audio_delay.later" = "Ses Gecikmesi: %@ sn Geç";
 "osd.audio_delay.earlier" = "Ses Gecikmesi: %@ sn Erken";
-"osd.sub_delay.nodelay" = "Altyazı Gecikmesi: Gecikme yok";
-"osd.sub_delay.later" = "Altyazı Gecikmesi: %@ sn Geç";
-"osd.sub_delay.earlier" = "Altyazı Gecikmesi: %@ sn Erken";
-"osd.subtitle_pos" = "Altyazı konumu: %@";
-"osd.sub_hidden" = "Altyazılar Gizli";
-"osd.sub_visible" = "Altyazılar Görünür";
-"osd.sub_second_delay.nodelay" = "İkincil Altyazı Gecikmesi: Gecikme yok";
-"osd.sub_second_delay.later" = "İkincil Altyazı Gecikmesi: %@ sn Geç";
-"osd.sub_second_delay.earlier" = "İkincil Altyazı Gecikmesi: %@ sn Erken";
-"osd.sub_second_hidden" = "İkincil Altyazılar Gizli";
-"osd.sub_second_pos" = "İkincil altyazı konumu: %@";
-"osd.sub_second_visible" = "İkincil Altyazılar Görünür";
+"osd.sub_delay.nodelay" = "Alt Yazı Gecikmesi: Gecikme yok";
+"osd.sub_delay.later" = "Alt Yazı Gecikmesi: %@ sn Geç";
+"osd.sub_delay.earlier" = "Alt Yazı Gecikmesi: %@ sn Erken";
+"osd.subtitle_pos" = "Alt yazı konumu: %@";
+"osd.sub_hidden" = "Alt Yazılar Gizli";
+"osd.sub_visible" = "Alt Yazılar Görünür";
+"osd.sub_second_delay.nodelay" = "İkincil Alt Yazı Gecikmesi: Gecikme yok";
+"osd.sub_second_delay.later" = "İkincil Alt Yazı Gecikmesi: %@ sn Geç";
+"osd.sub_second_delay.earlier" = "İkincil Alt Yazı Gecikmesi: %@ sn Erken";
+"osd.sub_second_hidden" = "İkincil Alt Yazılar Gizli";
+"osd.sub_second_pos" = "İkincil alt yazı konumu: %@";
+"osd.sub_second_scale" = "Secondary Subtitle Scale: %@x";
+"osd.sub_second_visible" = "İkincil Alt Yazılar Görünür";
 "osd.mute" = "Sesi Kapat";
 "osd.unmute" = "Sesi Aç";
 "osd.screenshot" = "Ekran Resmi Yakalandı";
@@ -120,7 +193,7 @@
 "osd.abloop.clear" = "A–B döngüsü: Temizlendi";
 "osd.stop" = "Durdur";
 "osd.chapter" = "Fasıl: %@";
-"osd.subtitle_scale" = "Altyazı ölçeği: %@×";
+"osd.subtitle_scale" = "Alt yazı ölçeği: %@×";
 "osd.add_to_playlist" = "%i Dosya Oynatma Listesine Eklendi";
 "osd.clear_playlist" = "Oynatma Listesi Temizlendi";
 "osd.video_eq.contrast" = "Karşıtlık: %i";
@@ -128,13 +201,13 @@
 "osd.video_eq.hue" = "Ton: %i";
 "osd.video_eq.saturation" = "Doygunluk: %i";
 "osd.video_eq.brightness" = "Parlaklık: %i";
-"osd.find_online_sub" = "Çevrimiçi altyazılar bulunuyor...";
+"osd.find_online_sub" = "Çevrim içi alt yazılar bulunuyor...";
 "osd.find_online_sub.source" = "şuradan:";
-"osd.sub_not_found" = "Altyazı bulunamadı";
-"osd.sub_found" = "%d altyazı bulundu.";
-"osd.sub_downloading" = "%d altyazı indiriliyor";
-"osd.sub_downloaded" = "Altyazı indirildi";
-"osd.sub_saved" = "Altyazı kaydedildi";
+"osd.sub_not_found" = "Alt yazı bulunamadı";
+"osd.sub_found" = "%d alt yazı bulundu.";
+"osd.sub_downloading" = "%d alt yazı indiriliyor";
+"osd.sub_downloaded" = "Alt yazı indirildi";
+"osd.sub_saved" = "Alt yazı kaydedildi";
 "osd.network_error" = "Ağ hatası";
 "osd.file_error" = "Dosya okunurken hata oluştu";
 "osd.cannot_login" = "Oturum açılamıyor";
@@ -142,19 +215,23 @@
 "osd.cannot_connect" = "Bağlanılamıyor";
 "osd.timed_out" = "Zaman aşımına uğradı";
 "osd.sub_quota_exceeded" = "Alt yazı indirme sınırına ulaşıldı";
-"osd.sub_quota_exceeded.detail" = "%@ işaretinden sonra tekrar dene";
-"osd.sub_quota_exceeded.detail_unknown" = "Daha sonra tekrar dene";
+"osd.sub_quota_exceeded.detail" = "%@ sonra yeniden dene";
+"osd.sub_quota_exceeded.detail_unknown" = "Daha sonra yeniden dene";
 "osd.filter_added" = "Süzgeç eklendi: %@";
 "osd.filter_removed" = "Süzgeç kaldırıldı";
 "osd.file_loop" = "Bir Dosyayı Döngüye Al";
 "osd.playlist_loop" = "Oynatma Listesini Döngüye Al";
 "osd.no_loop" = "Döngüye Almayı Kapat";
+"osd.screenshot.reveal" = "GÖSTER";
+"osd.screenshot.edit" = "DÜZENLE";
+"osd.screenshot.delete" = "SİL";
+"osd.sub_choose.prompt" = "İndirmek istediğiniz alt yazıları seçin:";
+"osd.sub_choose.cancel" = "VAZGEÇ";
+"osd.sub_choose.download" = "İNDİR";
 
 "preference.title" = "Tercihler";
 "preference.general" = "Genel";
 "preference.ui" = "Arayüz";
-"preference.video_audio" = "Görüntü ve Ses";
-"preference.subtitle" = "Altyazı";
 "preference.network" = "Ağ";
 "preference.control" = "Denetimler";
 "preference.keybindings" = "Tuş Bağıntıları";
@@ -162,42 +239,20 @@
 "preference.plugins" = "Eklentiler";
 "preference.utilities" = "İzlenceler";
 "preference.scripts" = "Betikler";
-"preference.not_logged_in" = "Oturum açılmadı";
-"preference.logged_in_as" = "%@ olarak oturum açıldı";
-"preference.system_media_control" = "Sistem ortam denetim tuşlarını kullan";
-
-"preference.key_binding_hint_1" = "Geçerli yapılandırma dosyasındaki kestirmeleri düzenlemek için önce “Çoğalt…” düğmesine tıklayarak bir kopya oluşturun.";
-"preference.key_binding_hint_2" = "İlgili kestirmeyi düzenlemek için sağ taraftaki bir satıra çift tıklayın.";
-
-"preference.enable_adv_settings" = "Gelişmiş ayarları etkinleştir";
-
-"preference.sub_override_level.no" = "hayır";
-"preference.sub_override_level.force" = "zorla";
-"preference.sub_override_level.scale" = "ölçekle";
-"preference.sub_override_level.strip" = "sıyır";
-"preference.sub_override_level.yes" = "evet";
-
-"preference.sub_override_level.descriptive_text.no" = "Altyazıları, altyazı betiğinde belirtildiği gibi gösterin, zorlama olmadan.";
-"preference.sub_override_level.descriptive_text.force" = "Tüm altyazı stillerini uygulayın.";
-"preference.sub_override_level.descriptive_text.scale" = "Bu bölümdeki stil ayarlarına ek olarak ölçek ayarını uygulayın.";
-"preference.sub_override_level.descriptive_text.strip" = "Altyazıdan tüm ASS etiketlerini tümüyle çıkarın.";
-"preference.sub_override_level.descriptive_text.yes" = "Bu bölümdeki tüm stil ayarlarını uygulayın.";
-
-"preference.ytdl_plugin_not_installed" = "“Eklentiler” → “GitHub’dan Yükle” yolunu izleyerek Online Media eklentisini kurun ve video indirme ve kendiliğinden yt-dlp güncellemelerini indirme gibi gelişmiş özelliklerin keyfini çıkarın.";
-"preference.ytdl_plugin_installed" = "Online Media eklentisi yüklü olduğundan yerleşik youtube-dl desteği devre dışı bırakıldı.";
 
 "menu.volume" = "Ses Düzeyi: %@";
 "menu.volume_muted" = "Ses Düzeyi: %@ (Sessiz)";
 "menu.audio_delay" = "Ses Gecikmesi: %@ sn";
-"menu.sub_delay" = "Altyazı Gecikmesi: %@ sn";
-"menu.sub_hide" = "Altyazıları Gizle";
-"menu.sub_show" = "Altyazıları Göster";
-"menu.sub_second_hide" = "İkincil Altyazıları Gizle";
-"menu.sub_second_show" = "İkincil Altyazıları Göster";
+"menu.sub_delay" = "Alt Yazı Gecikmesi: %@ sn";
+"menu.sub_hide" = "Alt Yazıları Gizle";
+"menu.sub_show" = "Alt Yazıları Göster";
+"menu.sub_second_hide" = "İkincil Alt Yazıları Gizle";
+"menu.sub_second_show" = "İkincil Alt Yazıları Göster";
 "menu.fullscreen" = "Tam Ekrana Gir";
 "menu.exit_fullscreen" = "Tam Ekrandan Çık";
 "menu.pip" = "Resim İçinde Resim’e Gir";
 "menu.exit_pip" = "Resim İçinde Resim’den Çık";
+"pip.playing_in_pip" = "Bu video, Resim İçinde Resim kipinde oynatılıyor";
 "menu.mini_player" = "Müzik Kipine Gir";
 "menu.exit_mini_player" = "Müzik Kipinden Çık";
 "menu.pause" = "Duraklat";
@@ -211,8 +266,8 @@
 "menu.hide_video" = "Video Panelini Gizle";
 "menu.audio" = "Ses Panelini Göster";
 "menu.hide_audio" = "Ses Panelini Gizle";
-"menu.subtitles" = "Altyazı Panelini Göster";
-"menu.hide_subtitles" = "Altyazı Panelini Gizle";
+"menu.subtitles" = "Alt Yazı Panelini Göster";
+"menu.hide_subtitles" = "Alt Yazı Panelini Gizle";
 
 "menu.seek_forward" = "%@ sn İleri Sar";
 "menu.seek_backward" = "%@ sn Geri Sar";
@@ -222,11 +277,11 @@
 "menu.volume_down" = "Sesi −%%%@ Azalt";
 "menu.audio_delay_up" = "Sesi +%@ sn Geciktir";
 "menu.audio_delay_down" = "Sesi −%@ sn Geciktir";
-"menu.sub_delay_up" = "Altyazıyı +%@ sn Geciktir";
-"menu.sub_delay_down" = "Altyazıyı −%@ sn Geciktir";
+"menu.sub_delay_up" = "Alt Yazıyı +%@ sn Geciktir";
+"menu.sub_delay_down" = "Alt Yazıyı −%@ sn Geciktir";
 
 "menu.crop_custom" = "Özel...";
-"menu.find_online_sub" = "%@ Konumundan Çevrimiçi Altyazı Bul";
+"menu.find_online_sub" = "%@ Konumundan Çevrim İçi Alt Yazı Bul";
 
 "menu.manage_plugins" = "Eklentileri Yönet…";
 "menu.developer_tool" = "Geliştirici Aracı";
@@ -235,14 +290,186 @@
 "menu.reload_plugins" = "Tüm Eklentileri Yeniden Yükle";
 "menu.show_plugins_panel" = "Eklentiler Panelini Göster";
 "menu.hide_plugins_panel" = "Eklentiler Panelini Gizle";
+"menu.dock_open" = "Aç…";
+"menu.dock_open_url" = "URL Aç…";
+
+// Main Menu: IINA
+"mainmenu.iina" = "IINA";
+"mainmenu.iina.about_iina" = "IINA Hakkında";
+"mainmenu.iina.check_for_updates" = "Güncellemeleri Denetle...";
+"mainmenu.iina.preferences" = "Tercihler…";
+"mainmenu.iina.services" = "Servisler";
+"mainmenu.iina.hide_iina" = "IINA’yı Gizle";
+"mainmenu.iina.hide_others" = "Diğerlerini Gizle";
+"mainmenu.iina.show_all" = "Tümünü Göster";
+"mainmenu.iina.quit_iina" = "IINA’dan Çık";
+
+// Main Menu: File
+"mainmenu.file" = "Dosya";
+"mainmenu.file.open" = "Aç…";
+"mainmenu.file.open_in_new_window" = "Yeni Pencerede Aç…";
+"mainmenu.file.open_url" = "URL Aç…";
+"mainmenu.file.open_url_in_new_window" = "URL’yi Yeni Pencerede Aç…";
+"mainmenu.file.open_recent" = "Son Kullanılanları Aç";
+"mainmenu.file.open_recent.clear_menu" = "Menüyü Temizle";
+"mainmenu.file.new_window" = "Yeni Pencere";
+"mainmenu.file.playback_history" = "Oynatma Geçmişi";
+"mainmenu.file.show_current_file_in_finder" = "Geçerli Dosyayı Finder’da Göster";
+"mainmenu.file.delete_current_file" = "Geçerli Dosyayı Sil";
+"mainmenu.file.save_current_playlist" = "Oynatma Listesini Kaydet...";
+"mainmenu.file.close" = "Kapat";
+"mainmenu.file.other_actions_from_key_bindings" = "Other Actions From Key Bindings";
+
+// Main Menu: Edit
+"mainmenu.edit" = "Düzen";
+"mainmenu.edit.undo" = "Geri Al";
+"mainmenu.edit.redo" = "Yinele";
+"mainmenu.edit.cut" = "Kes";
+"mainmenu.edit.copy" = "Kopyala";
+"mainmenu.edit.paste" = "Yapıştır";
+"mainmenu.edit.delete" = "Sil";
+"mainmenu.edit.select_all" = "Tümünü Seç";
+"mainmenu.edit.transformations" = "Dönüşümler";
+"mainmenu.edit.transformations.make_upper_case" = "Büyük Harf Yap";
+"mainmenu.edit.transformations.make_lower_case" = "Küçük Harf Yap";
+"mainmenu.edit.transformations.capitalize" = "Büyük Harf Yap";
+"mainmenu.edit.speech" = "Konuş";
+"mainmenu.edit.speech.start_speaking" = "Konuşmayı Başlat";
+"mainmenu.edit.speech.stop_speaking" = "Konuşmayı Durdur";
+
+// Main Menu: Playback
+"mainmenu.playback" = "Oynatım";
+"mainmenu.playback.pause" = "Duraklat";
+"mainmenu.playback.stop_and_clear_playlists" = "Durdur ve Oynatma Listesini Temizle";
+"mainmenu.playback.step_forward_5s" = "5 sn İleri Sar";
+"mainmenu.playback.next_frame" = "Sonraki Kare";
+"mainmenu.playback.step_backward_5s" = "5 sn Geri Sar";
+"mainmenu.playback.previous_frame" = "Önceki Kare";
+"mainmenu.playback.jump_to_beginning" = "Başlangıca Atla";
+"mainmenu.playback.jump_to" = "Şu Zamana Atla…";
+"mainmenu.playback.speed" = "Hız:";
+"mainmenu.playback.speed_up_to_2x" = "2× Hızlandır";
+"mainmenu.playback.speed_up_to_1_1x" = "1,1× Hızlandır";
+"mainmenu.playback.speed_down_to_0_5x" = "0,5× Yavaşlat";
+"mainmenu.playback.speed_down_to_0_9x" = "0,9× Yavaşlat";
+"mainmenu.playback.reset_speed" = "Hızı Sıfırla";
+"mainmenu.playback.take_a_screenshot" = "Ekran Resmi Al";
+"mainmenu.playback.go_to_screenshot_folder" = "Ekran Resmi Klasörüne Git";
+"mainmenu.playback.advanced_screenshot" = "Gelişmiş Ekran Resmi…";
+"mainmenu.playback.a_b_loop" = "A–B Döngüsü";
+"mainmenu.playback.file_loop" = "Dosyayı Döngüye Al";
+"mainmenu.playback.show_playlist_panel" = "Oynatma Listesi Panelini Göster";
+"mainmenu.playback.playlist_loop" = "Oynatma Listesini Döngüye Al";
+"mainmenu.playback.playlist" = "Oynatma Listesi";
+"mainmenu.playback.next_media" = "Sonraki Ortam";
+"mainmenu.playback.previous_media" = "Önceki Ortam";
+"mainmenu.playback.show_chapters_panel" = "Fasıllar Panelini Göster";
+"mainmenu.playback.chapters" = "Fasıllar";
+"mainmenu.playback.next_chapter" = "Sonraki Fasıl";
+"mainmenu.playback.previous_chapter" = "Önceki Fasıl";
+
+// Main Menu: Video
+"mainmenu.video" = "Video";
+"mainmenu.video.show_video_panel" = "Video Panelini Göster";
+"mainmenu.video.cycle_video_tracks" = "Video Parçaları Arasında Geçiş Yap";
+"mainmenu.video.video_track" = "Video Parçası";
+"mainmenu.video.half_size" = "Yarım Boyut";
+"mainmenu.video.normal_size" = "Tam Boyut";
+"mainmenu.video.normal_size_retina" = "Normal Boyut (Retina)";
+"mainmenu.video.double_size" = "İki Kat Boyut";
+"mainmenu.video.fit_to_screen" = "Ekrana Sığdır";
+"mainmenu.video.bigger_size" = "Daha Büyük Boyut";
+"mainmenu.video.smaller_size" = "Daha Küçük Boyut";
+"mainmenu.video.enter_picture_in_picture" = "Resim İçinde Resim’e Gir";
+"mainmenu.video.enter_full_screen" = "Tam Ekrana Geç";
+"mainmenu.video.float_on_top" = "En Üstte Kal";
+"mainmenu.video.lock_window_aspect_ratio" = "Pencere En–Boy Oranını Kilitle";
+"mainmenu.video.live_text" = "Canlı Metin";
+"mainmenu.video.enter_music_mode" = "Müzik Kipi";
+"mainmenu.video.aspect_ratio" = "En–Boy Oranı";
+"mainmenu.video.crop" = "Kırp";
+"mainmenu.video.rotation" = "Döndür";
+"mainmenu.video.flip" = "Çevir";
+"mainmenu.video.flip.horizontal_mirror" = "Yatay (Yansıla)";
+"mainmenu.video.flip.vertical_flip" = "Dikey (Çevir)";
+"mainmenu.video.deinterlace" = "Taramasızlık";
+"mainmenu.video.delogo" = "Logo Kaldır";
+"mainmenu.video.video_filters" = "Video Süzgeçleri…";
+"mainmenu.video.saved_video_filters" = "Kaydedilen Video Süzgeçleri";
+
+// Main Menu: Audio
+"mainmenu.audio" = "Ses";
+"mainmenu.audio.show_audio_panel" = "Ses Panelini Göster";
+"mainmenu.audio.cycle_audio_tracks" = "Ses Parçaları Arasında Geçiş Yap";
+"mainmenu.audio.audio_track" = "Ses Parçası";
+"mainmenu.audio.load_external_audio" = "Dış Ses Yükle…";
+"mainmenu.audio.volume" = "Ses Düzeyi:";
+"mainmenu.audio.volume_plus_5_percent" = "Sesi +%5 Artır";
+"mainmenu.audio.volume_plus_1_percent" = "Sesi +%1 Artır";
+"mainmenu.audio.volume_minus_5_percent" = "Sesi −%5 Azalt";
+"mainmenu.audio.volume_minus_1_percent" = "Sesi −%1Azalt";
+"mainmenu.audio.mute" = "Sesi Kapat";
+"mainmenu.audio.audio_delay" = "Ses Gecikmesi:";
+"mainmenu.audio.audio_delay_plus_0_5s" = "Sesi +0,5 sn Geciktir";
+"mainmenu.audio.audio_delay_plus_0_1s" = "Sesi +0,1 sn Geciktir";
+"mainmenu.audio.audio_delay_minus_0_5s" = "Sesi −0,5 sn Geciktir";
+"mainmenu.audio.audio_delay_minus_0_1s" = "Sesi −0,1 sn Geciktir";
+"mainmenu.audio.reset_audio_delay" = "Ses Gecikmesini Sıfırla";
+"mainmenu.audio.audio_device" = "Ses Aygıtı";
+"mainmenu.audio.audio_filters" = "Ses Süzgeçleri…";
+"mainmenu.audio.saved_audio_filters" = "Kaydedilen Ses Süzgeçleri";
+
+// Main Menu: Subtitles
+"mainmenu.subtitles" = "Alt Yazılar";
+"mainmenu.subtitles.show_subtitles_panel" = "Alt Yazı Panelini Göster";
+"mainmenu.subtitles.cycle_subtitles" = "Alt Yazılar Arasında Geçiş Yap";
+"mainmenu.subtitles.subtitle" = "Alt Yazı";
+"mainmenu.subtitles.hide_subtitles" = "Hide Subtitles";
+"mainmenu.subtitles.secondary_subtitle" = "İkincil Alt Yazı";
+"mainmenu.subtitles.hide_secondary_subtitles" = "Hide Secondary Subtitles";
+"mainmenu.subtitles.load_external_subtitle" = "Dış Alt Yazı Dosyası Ekle…";
+"mainmenu.subtitles.find_online_subtitles" = "Çevrim İçi Alt Yazı Bul…";
+"mainmenu.subtitles.find_online_subtitles_from" = "Çevrim İçi Alt Yazı Bul";
+"mainmenu.subtitles.save_downloaded_subtitle" = "İndirilen Alt Yazıyı Kaydet…";
+"mainmenu.subtitles.encoding" = "Karakter Kodlaması";
+"mainmenu.subtitles.scale_up" = "Boyutu Artır";
+"mainmenu.subtitles.scale_down" = "Boyutu Azalt";
+"mainmenu.subtitles.reset_subtitle_scale" = "Alt Yazı Ölçeğini Sıfırla";
+"mainmenu.subtitles.subtitle_delay" = "Alt Yazı Gecikmesi: ";
+"mainmenu.subtitles.subtitle_delay_plus_0_5s" = "Alt Yazıyı +0,5 sn Geciktir";
+"mainmenu.subtitles.subtitle_delay_plus_0_1s" = "Alt Yazıyı +0,1 sn Geciktir";
+"mainmenu.subtitles.subtitle_delay_minus_0_5s" = "Alt Yazıyı −0,5 sn Geciktir";
+"mainmenu.subtitles.subtitle_delay_minus_0_1s" = "Alt Yazıyı −0,1 sn Geciktir";
+"mainmenu.subtitles.reset_subtitle_delay" = "Alt Yazı Gecikmesini Sıfırla";
+"mainmenu.subtitles.font" = "Font…";
+
+// Main Menu: Plugin
+"mainmenu.plugin" = "Plugin";
+
+// Main Menu: Window
+"mainmenu.window" = "Pencere";
+"mainmenu.window.minimize" = "Simge Durumuna Küçült";
+"mainmenu.window.zoom" = "Yakınlaştır";
+"mainmenu.window.custom_touch_bar" = "Touch Bar’ı Düzenle…";
+"mainmenu.window.inspector" = "Denetçi";
+"mainmenu.window.log_viewer" = "Günlük Görüntüleyicisi";
+"mainmenu.window.bring_all_to_front" = "Tümünü Öne Getir";
+
+// Main Menu: Help
+"mainmenu.help" = "Yardım";
+"mainmenu.help.iina_help" = "IINA Yardımı";
+"mainmenu.help.dump_debug_info" = "Dump Debug Info";
+"mainmenu.help.release_highlights" = "Sürümde Öne Çıkanlar";
+"mainmenu.help.github" = "GitHub";
+"mainmenu.help.website" = "Web Sitesi";
 
 "track.audio" = "Ses";
 "track.none" = "<Yok>";
-"track.sub" = "Altyazı";
+"track.sub" = "Alt Yazı";
 "track.video" = "Video";
 
-"subtrack.no_loaded" = "Yüklenmiş Altyazı Yok";
-"subtrack.no_external" = "Dış Altyazı Bulunamadı";
+"subtrack.no_loaded" = "Yüklenmiş Alt Yazı Yok";
+"subtrack.no_external" = "Bulunan Dış Alt Yazı Yok";
 
 // Alerts
 "alert.beta_channel.title" = "Beta Sürümler için Güncellemeleri Al";
@@ -256,7 +483,7 @@
 
 "alert.unsupported_audio" = "Desteklenmeyen dış ses dosyası.";
 "alert.unsupported_video" = "Desteklenmeyen dış video dosyası.";
-"alert.unsupported_sub" = "Desteklenmeyen dış altyazı.";
+"alert.unsupported_sub" = "Desteklenmeyen dış alt yazı.";
 "alert.unsupported_url" = "Desteklenmeyen URL.";
 "alert.wrong_url_format" = "Yanlış URL biçimi.";
 
@@ -272,8 +499,8 @@
 "alert.config.new.message" = "Lütfen yeni yapılandırma için bir ad girin.";
 "alert.config.duplicate.title" = "Yapılandırmayı Çoğalt";
 "alert.config.duplicate.message" = "Lütfen çoğaltılan yapılandırma dosyası için bir ad girin.";
-"alert.config.file_existing.title" = "Dosya Halihazırda Var";
-"alert.config.file_existing.message" = "Aynı dosya adına sahip bir yapılandırma dosyası halihazırda var. Dosyayı Finder’da göstermek için Tamam düğmesine tıklayın.";
+"alert.config.file_existing.title" = "Dosya Hâlihazırda Var";
+"alert.config.file_existing.message" = "Aynı dosya adına sahip bir yapılandırma dosyası hâlihazırda var. Dosyayı Finder’da göstermek için “Tamam” düğmesine tıklayın.";
 "alert.config.cannot_create" = "Yapılandırma dosyası oluşturulamıyor!\n%@";
 "alert.config.cannot_write" = "Yapılandırma dosyasına yazılamıyor!";
 "alert.config.rename.title" = "Giriş Yapılandırmasını Yeniden Adlandır";
@@ -284,23 +511,23 @@
 "alert.add_filter.message" = "Lütfen mpv’nin vf veya af komutu biçiminde bir süzgeç dizisi girin.";
 
 "alert.keybinding_config.error" = "“%@” tuş bağıntısı yapılandırma dosyası ayrıştırılırken hata! Saptanmış IINA ayarlarına dönülüyor. Lütfen yapılandırmanızı gözden geçirin.";
-"alert.delete_keybindingset.title" = "Tuş ataması setini sil";
-"alert.delete_keybindingset.message" = "Tuş atama setini silmek istediğinizden emin misiniz?";
+"alert.delete_keybindingset.title" = "Tuş Bağıntısı Kümesini Sil";
+"alert.delete_keybindingset.message" = "Tuş bağıntısı kümesini silmek istediğinizden emin misiniz?";
 
 "alert.extra_option.cannot_read" = "Kullanıcı tanımlı ek mpv seçenekleri okunamıyor.";
 "alert.extra_option.empty" = "Anahtar veya değer boş olamaz!";
-"alert.extra_option.error" = "%d dönüş değeriyle %@=%@ seçeneği ayarlanırken hata. Lütfen Ayarlar > Gelişmiş konumundan ek seçenek ayarınızı denetleyin.";
+"alert.extra_option.error" = "%d dönüş değeriyle %@=%@ seçeneği ayarlanırken hata. Lütfen “Ayarlar → Gelişmiş” konumundan ek seçenek ayarınızı denetleyin.";
 "alert.extra_option.config_folder" = "“%@” yapılandırma dizini ayarlanırken hata oluştu.";
 
 "alert.playlist.error_deleting" = "Silme hatası: %@";
 
 "alert.screenshot.error_taking" = "Ekran resmi alınamıyor!";
 
-"alert.sub.no_selected" = "Lütfen önce indirdiğiniz altyazıyı seçin.";
-"alert.sub_lang_not_set" = "Lütfen OpenSubtitles’ı kullanmadan önce tercih ettiğiniz altyazı dilini tercihlerinize ekleyin. Bu kez İngilizce (eng) kullanılacaktır.";
+"alert.sub.no_selected" = "Lütfen önce indirdiğiniz alt yazıyı seçin.";
+"alert.sub_lang_not_set" = "Lütfen OpenSubtitles’ı kullanmadan önce tercih ettiğiniz alt yazı dilini tercihlerinize ekleyin. Bu kez İngilizce (eng) kullanılacaktır.";
 "alert.sub.cannot_save_passwd" = "Anahtar zincirinize parolanızı kaydedemiyoruz: %@";
 "alert.sub.cannot_login" = "Giriş yapılamıyor. Lütfen kullanıcı adınızı, şifrenizi ve ağ durumunuzu denetleyin.\n\n%@";
-"alert.sub.save_downloaded.title" = "İndirilen Altyazıyı Kaydet";
+"alert.sub.save_downloaded.title" = "İndirilen Alt Yazıyı Kaydet";
 
 "alert.set_default.title" = "IINA’yı Saptanmış Uygulama Olarak Ayarla";
 "alert.set_default.message" = "Desteklenen tüm dosya türleri için IINA saptanmış uygulama olarak ayarlanacaktır.";
@@ -365,16 +592,14 @@
 
 "alert.plugin_uninstall.title" = "%@ öğesini kaldırmak istediğinizden emin misiniz?";
 "alert.plugin_uninstall.message" = "Bu eklenti sabit diskinizden silinecek.";
-"alert.plugin_reinstall.title" = "%@ eklentisi halihazırda var";
-"alert.plugin_reinstall.message" = "Bu eklentiyi yeniden kurmak istiyor musunuz?";
-"alert.duplicated_plugin_id" = "Yinelenen eklenti tanımlayıcıları algılandı. İki veya daha fazla eklenti aynı “%@” tanımlayıcısına sahip. Bu anormal davranışlara neden olabilir. Lütfen bunları “Tercihler” → “Eklentiler” bölümünde bulun ve yazarlarına bildirin. Bir eklenti yerel olarak kurulmuşsa eklentinin Info.json dosyasındaki tanımlayıcısını elle de değiştirebilirsiniz.";
+"alert.plugin_reinstall.title" = "%@ eklentisi hâlihazırda var";
+"alert.plugin_reinstall.message" = "Bu eklentiyi yeniden yüklemek istiyor musunuz?";
+"alert.duplicated_plugin_id" = "Yinelenen eklenti tanımlayıcıları algılandı. İki veya daha fazla eklenti aynı “%@” tanımlayıcısına sahip. Bu anormal davranışlara neden olabilir. Lütfen bunları “Tercihler → Eklentiler” bölümünde bulun ve yazarlarına bildirin. Bir eklenti yerel olarak yüklenmişse eklentinin Info.json dosyasındaki tanımlayıcısını elle de değiştirebilirsiniz.";
 "alert.plugin_no_update" = "Güncelleme bulunamadı.";
 "alert.plugin_update_found.title" = "%@ için güncelleme bulundu";
 "alert.plugin_update_found.message" = "Uygulamanın son sürümü %@. Sizde %@ var. Güncellemek ister misiniz?";
 "alert.plugin_permission" = "Bu eklentinin aşağıdaki izinlere gereksinimi var. Sürdürmeden önce izinleri gözden geçirin.";
 "alert.plugin_permission_added" = "Bu güncellemenin ek izinlere gereksinimi var. Sürdürmeden önce ek izinleri gözden geçirin.";
-"alert.install_plugin_macos_11.title" = "Github’dan Eklenti Kur";
-"alert.install_plugin_macos_11.message" = "Kullanıcı/depo biçimini kullanın veya tam Github URL’sini girin. Eklenti mağazası macOS üzerinde kullanılabilir değildir. En iyi deneyim için daha yeni bir sistem kullanmanız tavsiye edilir.";
 
 "playlist.total_length" = "toplamda %@";
 "playlist.total_length_with_selected" = "%@/%@ seçili";
@@ -396,9 +621,9 @@
 "pl_menu.add_file" = "Dosya Ekle…";
 "pl_menu.add_url" = "URL Ekle…";
 "pl_menu.clear_playlist" = "Oynatma Listesini Temizle";
-"pl_menu.matched_sub" = "%d Altyazı Eşleşti";
-"pl_menu.add_sub" = "Altyazı Ekle…";
-"pl_menu.wrong_sub" = "Yanlış altyazı!";
+"pl_menu.matched_sub" = "%d Alt Yazı Eşleşti";
+"pl_menu.add_sub" = "Alt Yazı Ekle…";
+"pl_menu.wrong_sub" = "Yanlış alt yazı!";
 "pl_menu.browser" = "Tarayıcıda Aç";
 "pl_menu.copy_url" = "URL’yi Kopyala";
 "pl_menu.copy_url_multi" = "URL’leri Kopyala";
@@ -411,9 +636,20 @@
 
 "keymapping.title" = "Tuş Eşlemlemeleri";
 "keymapping.message" = "Kaydetmek için herhangi bir tuşa basın.";
+"keymapping.select_action" = "Eylem seçin:";
+"keymapping.enter_command" = "Veya mpv komutu girin:";
 
 "filter.video_filters" = "Video Süzgeçleri";
 "filter.audio_filters" = "Ses Süzgeçleri";
+"filter.save" = "Kaydet";
+"filter.add" = "Ekle";
+"filter.saved_filters" = "Kayıtlı süzgeçler";
+"filter.save_filter" = "Süzgeci Kaydet";
+"filter.save_description" = "Süzgeci kaydederseniz ve (isteğe bağlı) bir klavye kestirmesi eklerseniz onu hızlıca etkinleştirebilir veya kapatabilirsiniz.";
+"filter.edit_filter" = "Süzgeci Düzenle";
+"filter.name" = "Ad:";
+"filter.filter_string" = "Süzgeç dizisi:";
+"filter.shortcut_key" = "Klavye kestirmesi:";
 
 "hwdec.no" = "Donanımsal çözücü devre dışı bırakıldı.";
 "hwdec.auto" = "Donanımsal çözücü etkin. Büyük olasılıkla çoğu video süzgeci düzgün çalışmayacaktır.";
@@ -430,10 +666,15 @@
 "osc_toolbar.pip" = "Resim İçinde Resim’i aç/kapat";
 "osc_toolbar.full_screen" = "Tam Ekran’ı aç/kapat";
 "osc_toolbar.music_mode" = "Müzik kipine gir";
-"osc_toolbar.sub_track" = "Altyazı parçası seç";
+"osc_toolbar.sub_track" = "Alt yazı parçası seç";
 "osc_toolbar.screenshot" = "Ekran resmi al";
 "osc_toolbar.plugins" = "Eklentiler Panelini Göster";
 "osc_toolbar.live_text" = "Canlı Metni Aç/Kapat";
+"osc_toolbar.current_items" = "Geçerli öğeler:";
+"osc_toolbar.current_items_hint" = "Öğeyi silmek için kutunun dışına sürükleyin.";
+"osc_toolbar.available_items" = "Kullanılabilir öğeler:";
+"osc_toolbar.available_items_hint" = "Eklemek için istediğiniz öğeyi yukarıdaki kutuya sürükleyin.";
+"osc_toolbar.restore_default" = "Saptanmışlara Dön";
 
 "osc_pos.floating" = "Yüzer";
 "osc_pos.top" = "Üst";
@@ -483,8 +724,6 @@
 "permissions.file-system.desc" = "Bu eklenti, hassas bilgilere sahip dosyalar da içerilmek üzere sabit diskteki dosyaları okuyabilir ve yazabilir. Ayrıca bu eklenti bilgisayarınıza zarar verebilecek diğer uygulamalar tarafından çağrılabilir. Lütfen eklentinin kaynağından emin olun.";
 
 "plugin.install" = "Yükle";
-"plugin.installed" = "Yüklendi";
-"plugin.not_installed" = "Yüklenmedi";
 "plugin.local" = "Yerel olarak yüklendi";
 "alert.plugin.install_error" = "Yükleme sırasında hata oluştu: %@";
 "alert.invalid_url" = "URL geçerli değil.";
@@ -493,7 +732,6 @@
 "plugin.install_error.cannot_download" = "Eklenti indirilemedi.\n\nHata çıktısı:%@\n";
 "plugin.install_error.cannot_unpackage" = "Eklenti paketi açılamadı.\n\nHata çıktısı:%@\n";
 "plugin.install_error.cannot_load" = "IINA eklentiyi yükleyemedi. Eklenti yanlış biçimde olabilir.";
-"plugin.check_for_updates" = "Güncellemeleri Denetle";
 "plugin.updating" = "Güncelleme indiriliyor…";
 
 // Log window
@@ -539,12 +777,37 @@
 "history_window.search.recents_title" = "Son Aramalar";
 "history_window.search.clear_recents" = "Son Kullanılanları Sil";
 
+// Guide window
+"guide_window.website" = "Web Sitesi";
+"guide_window.fail" = "Vurgular yüklenemedi. Daha fazla bilgi için https://iina.io web sitemizi ziyaret edin.";
+"guide_window.continue" = "Sürdür";
+
+// Font picker
+"font_picker.title" = "Font Seç";
+"font_picker.choose" = "Bir font seçin:";
+"font_picker.filter" = "Süzmek için yaz…";
+"font_picker.family" = "Aile";
+"font_picker.typeface" = "Yazıyüzü";
+"font_picker.preview" = "Önizleme";
+"font_picker.test" = "Bu bir deneme metnidir / iİşŞüÜğĞçÇ.";
+"font_picker.other" = "Veya font adını girin:";
+"font_picker.cancel" = "Vazgeç";
+"font_picker.ok" = "Tamam";
+
+// Open URL window
+"open_url.open" = "Aç";
+"open_url.url_placeholder" = "Lütfen URL’yi buraya girin…";
+"open_url.http_auth" = "HTTP Kimlik Doğrulaması";
+"open_url.remember_password" = "Bu sunucu için kullanıcı adını ve parolayı anımsa";
+"open_url.loading" = "Ortam Yükleniyor…";
+"open_url.stop_loading" = "Yüklemeyi Durdur";
+
 // Sidebar
 
 "sidebar.layout" = "Yerleşim";
 "sidebar.video" = "Video";
 "sidebar.audio" = "Ses";
-"sidebar.sub" = "Altyazılar";
+"sidebar.sub" = "Alt Yazılar";
 "sidebar.plugins" = "Eklentiler";
 "sidebar.playlist" = "Oynatma Listesi";
 "sidebar.chapters" = "Fasıllar";
@@ -583,7 +846,7 @@
 "sidebar.primary" = "Birincil";
 "sidebar.secondary" = "İkincil";
 "sidebar.external_subtitles" = "Dış Alt Yazılar";
-"sidebar.load_subtitle" = "Altyazı Yükle…";
+"sidebar.load_subtitle" = "Alt Yazı Yükle…";
 "sidebar.search_online" = "İnternette Ara…";
 "sidebar.position" = "Konum";
 "sidebar.scale" = "Ölçek";
@@ -598,7 +861,7 @@
 "sidebar.add_file" = "Dosya Ekle…";
 "sidebar.add_url" = "URL Ekle…";
 
-"sidebar.plugins_placeholder" = "Eklentiler, özel kenar çubuğu içerikleri gösterebilirler. Kenar çubuğunu göstermek için bir eklenti seçin veya Ayarlar içinden yeni bir eklenti kurun.";
+"sidebar.plugins_placeholder" = "Eklentiler, özel kenar çubuğu içerikleri gösterebilirler. Kenar çubuğunu göstermek için bir eklenti seçin veya Ayarlar içinden yeni bir eklenti yükleyin.";
 
 // Settings
 
@@ -638,7 +901,7 @@
 "settings.recordRecentFiles.label" = "“Son Kullanılanları Aç” menüsünü etkinleştir";
 "settings.resumeLastPosition.label" = "Son oynatma konumundan sürdür";
 "settings.screenShotFormat.label" = "Biçim";
-"settings.screenShotIncludeSubtitle.label" = "Altyazıları içer";
+"settings.screenShotIncludeSubtitle.label" = "Alt yazıları içer";
 "settings.screenshotCopyToClipboard.desc" = "Hedef";
 "settings.screenshotCopyToClipboard.label" = "Panoya kopyala";
 "settings.screenshotSaveToFile.desc" = "/ekran-resmi/klasörünün/yolu/";
@@ -659,9 +922,9 @@
 "settings.hardwareDecoder.items.0" = "Devre dışı";
 "settings.hardwareDecoder.items.0.desc" = "Donanımsal çözücü devre dışı bırakıldı.";
 "settings.hardwareDecoder.items.1" = "Otomatik";
-"settings.hardwareDecoder.items.1.desc" = "Donanımsal çözücü etkin. Büyük olasılıkla çoğu video süzgeci düzgün çalışmayacaktır.";
+"settings.hardwareDecoder.items.1.desc" = "Donanımsal çözücüyü etkinleştirin. Büyük olasılıkla çoğu video süzgeci düzgün çalışmayacaktır.";
 "settings.hardwareDecoder.items.2" = "Otomatik (Kopya)";
-"settings.hardwareDecoder.items.2.desc" = "Donanımsal çözücü etkin. İki kat daha fazla bellek tüketecektir; ancak video süzgeçleri çalışacaktır.";
+"settings.hardwareDecoder.items.2.desc" = "Donanımsal çözücüyü etkinleştirin. İki kat daha fazla bellek tüketecektir; ancak video süzgeçleri çalışacaktır.";
 "settings.hardwareDecoder.label" = "Donanımsal çözücü";
 "settings.loadIccProfile.desc" = "Videoyu RGB’den ekran çıktısına çevirebilmek için kullanılan ekrana gerekli olan ICC profilini yükle ve kullan (yalnızca SDR kipi)";
 "settings.loadIccProfile.label" = "ICC profili yükle";
@@ -761,7 +1024,7 @@
 "settings.volumeScrollAmount.label" = "Ses düzeyi hassasiyeti";
 
 // Settings - Key Binding
-"settings.displayKeyBindingRawValues.label" = "Ham değerleri göster";
+"settings.displayKeyBindingRawValues.label" = "Ham değerleri görüntüle";
 "settings.useMediaKeys.label" = "Sistem ortam denetim tuşlarını kullan";
 
 // Settings - Network
@@ -781,16 +1044,16 @@
 "settings.transportRTSPThrough.items.0" = "Otomatik";
 "settings.transportRTSPThrough.label" = "RTSP akışını şu yolla taşı";
 "settings.userAgent.label" = "Kullanıcı aracısı";
-"settings.ytdlEnabled.label" = "Enable mpv's youtube-dl script";
-"settings.ytdlRawOptions.desc" = "Format <key>=<value>[,<key>=<value>[,…]]";
+"settings.ytdlEnabled.label" = "mpv’nin youtube-dl betiğini etkinleştir";
+"settings.ytdlRawOptions.desc" = "Biçim: <key>=<value>[,<key>=<value>[,...]]";
 "settings.ytdlRawOptions.label" = "Ham seçenekler";
 "settings.ytdlSearchPath.desc" = "IINA bu klasörde youtube-dl’i arayacak. Yeniden başlatma gerekir.";
 "settings.ytdlSearchPath.label" = "Özel youtube-dl yolu";
 
 // Settings - Subtitles
 "settings.autoSearchOnlineSub.desc" = "Etkinleştirildiğinde IINA, yalnızca yüklü alt yazısı bulunmayan ve 20 dakikadan uzun videolar için otomatik olarak çevrim içi alt yazı araması yapacaktır.";
-"settings.autoSearchOnlineSub.label" = "Çevrimiçi altyazıları otomatik olarak ara";
-"settings.displayInLetterBox.label" = "Tam ekranda altyazıları çerçeve içinde görüntüle";
+"settings.autoSearchOnlineSub.label" = "Çevrim içi alt yazıları otomatik olarak ara";
+"settings.displayInLetterBox.label" = "Tam ekranda alt yazıları çerçeve içinde görüntüle";
 "settings.subAlignX.items.0" = "Sol";
 "settings.subAlignX.items.1" = "Merkez";
 "settings.subAlignX.items.2" = "Sağ";
@@ -798,19 +1061,19 @@
 "settings.subAlignY.items.1" = "Ortala";
 "settings.subAlignY.items.2" = "Alt";
 "settings.subAutoLoadIINA.items.0" = "Devre dışı";
-"settings.subAutoLoadIINA.items.1" = "Ortam dosya adını içeren altyazılar";
+"settings.subAutoLoadIINA.items.1" = "Ortam dosyası adını içeren alt yazılar";
 "settings.subAutoLoadIINA.items.2" = "IINA akıllıca seçsin";
-"settings.subAutoLoadIINA.label" = "Altyazıyı otomatik yükle";
+"settings.subAutoLoadIINA.label" = "Alt yazıyı otomatik yükle";
 "settings.subAutoLoadPriorityString.desc" = "Lütfen listedeki maddeleri virgül ile ayırın.";
-"settings.subAutoLoadPriorityString.label" = "Dosya adında şunlar varsa altyazılara öncelik tanı";
+"settings.subAutoLoadPriorityString.label" = "Dosya adında şunlar varsa alt yazılara öncelik tanı";
 "settings.subAutoLoadSearchPath.desc" = "Dizinler iki nokta üst üste ile ayrılır (:). Göreceli dizin yolları ve adres sonunda joker (*) kullanımı serbesttir.";
-"settings.subAutoLoadSearchPath.label" = "Ayrıca şu dizinlerde altyazı ara";
+"settings.subAutoLoadSearchPath.label" = "Ayrıca şu dizinlerde alt yazı ara";
 "settings.subBlur.label" = "Bulanıklık";
-"settings.subBold.desc" = "serifsiz";
+"settings.subBold.desc" = "sans-serif";
 "settings.subBorderStyle.items.1" = "Dış Hat ve Gölge";
 "settings.subBorderStyle.items.3" = "Mat Kutu";
 "settings.subBorderStyle.items.4" = "Arka Plan Kutusu";
-"settings.subBorderStyle.label" = "Kenarlık Biçemi";
+"settings.subBorderStyle.label" = "Kenarlık Stili";
 "settings.subBold.label" = "Kalın";
 "settings.subItalic.label" = "Yatık";
 "settings.subLang.desc" = "Bu seçenek ISO 639-2 dil kodu olarak saklanır ve hem mpv hem de OpenSubtitles için çalışır.";
@@ -823,20 +1086,20 @@
 "settings.subOverrideLevel.items.3" = "ölçekle";
 "settings.subOverrideLevel.items.3.desc" = "Bu bölümdeki stil ayarlarına ek olarak ölçek ayarını uygulayın.";
 "settings.subOverrideLevel.items.4" = "hayır";
-"settings.subOverrideLevel.items.4.desc" = "Alt yazıları, alt yazı betiğinde belirtildiği gibi gösterin, zorlama olmadan.";
+"settings.subOverrideLevel.items.4.desc" = "Alt yazıları, alt yazı betiğinde belirtildiği gibi gösterin, geçersiz kılma olmadan.";
 "settings.subPos.label" = "Dikey konum";
-"settings.subScaleWithWindow.label" = "Altyazıları pencere boyutu ile ölçeklendir";
+"settings.subScaleWithWindow.label" = "Alt yazıları pencere boyutu ile ölçeklendir";
 "settings.subSpacing.label" = "Font boşluklandırması";
 
 // Settings - UI
-"settings.more_ui_settings" = "More User Interface settings are available in the Layout sidebar.";
+"settings.more_ui_settings" = "Daha fazla kullanıcı arayüzü ayarını, Yerleşim kenar çubuğunda bulabilirsiniz.";
 "settings.alwaysFloatOnTop.label" = "Oynatırken her zaman en üstte ol";
 "settings.alwaysShowOnTopIcon.label" = "Pencere başlığında her zaman ön plana alma pinini göster";
 "settings.arrowBtnAction.items.0" = "Hız";
 "settings.arrowBtnAction.items.1" = "Önceki/Sonraki Ortam";
 "settings.arrowBtnAction.items.2" = "Hızlı İleri/Geri Sar";
 "settings.arrowBtnAction.label" = "Sağ/Sol okları şunun için kullan";
-"settings.controlBarAutoHideTimeout.label" = "Auto hide after";
+"settings.controlBarAutoHideTimeout.label" = "Şu süreden sonra kendiliğinden gizle:";
 "settings.controlBarStickToCenter.label" = "Sürüklerken merkeze hizala";
 "settings.disableAnimations.desc" = "macOS’in Hareketi Azalt erişilebilirlik ayarı etkinleştirildiğinde IINA, vestibüler bozukluğu olanlar için sorunlara neden olduğu bilinen kullanıcı arayüzü animasyonlarını azaltacaktır. Bunun yetersiz olması durumunda, bu ayar kullanıcı arayüzü animasyonlarını ortadan kaldırarak hareketi daha da azaltmak için kullanılabilir.";
 "settings.disableAnimations.label" = "Animasyonları devre dışı bırak";
@@ -871,8 +1134,8 @@
 "settings.themeMaterial.items.2" = "Açık";
 "settings.themeMaterial.items.4" = "Sistem Görünüşüyle Eşleştir";
 "settings.themeMaterial.label" = "Görünüş";
-"settings.thumbnailWidth.desc" = "Modifying the width clears the current thumbnail cache and regenerates all thumbnails at the selected size.";
-"settings.thumbnailWidth.label" = "Thumbnail width";
+"settings.thumbnailWidth.desc" = "Genişlikte değişiklik yapmak, şu anki küçük görsel önbelliğini temizler ve tüm küçük görselleri belirtilen boyut ile yeniden üretir.";
+"settings.thumbnailWidth.label" = "Küçük görsel genişliği";
 "settings.togglePipByMinimizingWindow.label" = "Pencereyi küçülterek/büyüterek Resim İçinde Resim’i aç/kapat";
 "settings.togglePipByMinimizingWindowForVideoOnly.label" = "Yalnızca video dosyaları için";
 "settings.usePhysicalResolution.label" = "Retina ekranlarda fiziksel çözünürlüğü kullan";
@@ -885,7 +1148,7 @@
 "settings.enableAdvancedSettings.desc" = "Bu ayarların etkinleştirilmesi için IINA’nın yeniden başlatılması gerekecektir.";
 "settings.enableAdvancedSettings.label" = "Gelişmiş ayarları etkinleştir";
 "settings.enableLogging.label" = "Günlük kaydını etkinleştir";
-"settings.logLevel.desc" = "View logs by choosing Window - Log Viewer from the menu.";
+"settings.logLevel.desc" = "Günlükleri görüntülemek için menüden “Pencere → Günlük Görüntüleyicisi” seçeneğini kullanın.";
 "settings.logLevel.items.0" = "Ayrıntılı";
 "settings.logLevel.items.1" = "Hata ayıkla";
 "settings.logLevel.items.2" = "Uyarı";
@@ -895,26 +1158,26 @@
 "settings.useUserDefinedConfDir.label" = "Şu yapılandırma dizinini kullan";
 
 // Settings - Inline labels
-"settings.$ASSSubtitles" = "ASS alt yazıları";
+"settings.$ASSSubtitles" = "ASS Alt Yazıları";
 "settings.$About" = "Hakkında";
 "settings.$Accessibility" = "Erişilebilirlik";
 "settings.$AdditionalMpvOptions" = "Ek mpv seçenekleri";
-"settings.$AdditionalMpvOptions.desc" = "Paste an option in the key=value format to fill in both fields automatically.";
+"settings.$AdditionalMpvOptions.desc" = "Her iki alanı da otomatik olarak doldurmak için anahtar=değer biçiminde bir seçenek yapıştırın.";
 "settings.$Advanced" = "Gelişmiş";
 "settings.$Align" = "Hizala";
-"settings.$AlwaysWhenPlaying" = "Always when playing a new file";
+"settings.$AlwaysWhenPlaying" = "Yeni bir dosya oynatırken her zaman";
 "settings.$Appearance" = "Görünüş";
 "settings.$AssrtAPIToken" = "Assrt API jetonu";
 "settings.$Author" = "Yazar";
-"settings.$AutoLoad" = "Alt yazıyı otomatik yükle";
-"settings.$Background" = "Arka plan";
+"settings.$AutoLoad" = "Otomatik Yükle";
+"settings.$Background" = "Arka Plan";
 "settings.$Behavior" = "Davranış";
 "settings.$Border" = "Kenarlık";
 "settings.$BrowserExtensions" = "Tarayıcı Genişletmeleri";
 "settings.$Cache" = "Önbellek";
 "settings.$Cancel" = "Vazgeç";
 "settings.$CheckForUpdates" = "Güncellemeleri denetle";
-"settings.$CheckForUpdates.items.3600" = "Her Saat";
+"settings.$CheckForUpdates.items.3600" = "Her saat";
 "settings.$CheckForUpdates.items.86400" = "Günlük";
 "settings.$CheckForUpdates.items.604800" = "Haftalık";
 "settings.$CheckForUpdates.items.2629800" = "Aylık";
@@ -922,7 +1185,7 @@
 "settings.$ClearCache" = "Önbelleği Temizle";
 "settings.$ClearPlaybackHistory" = "Oynatma Geçmişini Temizle";
 "settings.$ClearSavedPlaybackProgress" = "Kayıtlı Oynatma İlerlemesini Temizle";
-"settings.$ClearThumbnailCache" = "Küçük Resim Önbelleğini Temizle";
+"settings.$ClearThumbnailCache" = "Küçük Görsel Önbelleğini Temizle";
 "settings.$Color" = "Renk";
 "settings.$ColorHDR" = "Renk ve HDR";
 "settings.$CommunityPlugins" = "Topluluk Eklentileri";
@@ -931,29 +1194,29 @@
 "settings.$Decoding" = "Kod Çözme";
 "settings.$DefaultApplication" = "Saptanmış Uygulama";
 "settings.$DefaultEncoding" = "Saptanmış kodlama";
-"settings.$DeleteAllPlaybackHistories" = "Delete all playback histories and entries in \"Open Recent\".";
-"settings.$DeleteAllWatchLater" = "Delete all files in the \"watch later\" folder. These files contain all saved playback progress and settings applied during playback.";
-"settings.$DoNotResize" = "Do not resize";
-"settings.$DuplicateCurrentSet" = "Duplicate current set…";
+"settings.$DeleteAllPlaybackHistories" = "“Son Kullanılanları Aç” menüsündeki tüm oynatma geçmişini ve girdilerini silin.";
+"settings.$DeleteAllWatchLater" = "“Daha sonra izle” klasöründeki tüm dosyaları silin. Bu dosyalar, tüm kaydedilmiş oynatma geçmişini ve oynatma sırasında uygulanan ayarları içerirler.";
+"settings.$DoNotResize" = "Yeniden boyutlandırma";
+"settings.$DuplicateCurrentSet" = "Geçerli kümeyi çoğalt…";
 "settings.$FailedToLoadThePage" = "Sayfa yüklenemedi.";
 "settings.$Firefox" = "Firefox";
 "settings.$Font" = "Font";
 "settings.$GetBrowserExtensionsForIINA" = "IINA Tarayıcı Eklentisi’ni Edin";
-"settings.$GetPlugins" = "Get Plugins…";
-"settings.$Hardware" = "Hardware";
+"settings.$GetPlugins" = "Eklentiler Al…";
+"settings.$Hardware" = "Donanım";
 "settings.$Height" = "Yükseklik";
 "settings.$Help" = "Yardım";
 "settings.$History" = "Geçmiş";
 "settings.$Identifier" = "Tanımlayıcı";
 "settings.$ImportAnExistingConfigFile" = "Bir var olan yapılandırma dosyası içe aktar";
-"settings.$InitialWindowPosition" = "Başlangıç pencere boyutu";
+"settings.$InitialWindowPosition" = "Başlangıç pencere konumu";
 "settings.$InitialWindowSize" = "Başlangıç pencere boyutu";
 "settings.$InputGithubURL" = "Bir Github URL’si girin";
 "settings.$Install" = "Yükle";
-"settings.$InstallLocalPackage" = "Install Local Package…";
+"settings.$InstallLocalPackage" = "Yerel Paket Yükle…";
 "settings.$Installed" = "Yüklendi";
-"settings.$Installing" = "Kuruluyor";
-"settings.$KeyBindingSet" = "Düğme bağıntısı seti";
+"settings.$Installing" = "Yükleniyor";
+"settings.$KeyBindingSet" = "Tuş bağıntısı kümesi";
 "settings.$Layout" = "Yerleşim";
 "settings.$LegacyOpenSubAlert" = "⚠️ Eski OpenSubtitles desteği artık kullanılmıyor. Lütfen yerine OpenSubtitles eklentisini kullanın. Oturum açmanız gerekirse buna eski Ayarlar penceresinden ulaşabilirsiniz.";
 "settings.$LiveText" = "Canlı Metin";
@@ -964,14 +1227,14 @@
 "settings.$Margin" = "Kenar Boşluğu";
 "settings.$Mouse" = "Fare";
 "settings.$Network" = "Ağ";
-"settings.$NewKeyBindingSet" = "Yeni düğme bağıntısı seti";
+"settings.$NewKeyBindingSet" = "Yeni tuş bağıntısı kümesi";
 "settings.$NoSelection" = "Seçim Yok";
-"settings.$NotLoggedIn" = "Giriş yapılmadı";
+"settings.$NotLoggedIn" = "Oturum açılmadı";
 "settings.$OK" = "Tamam";
 "settings.$OfficialPlugins" = "Resmî Eklentiler";
 "settings.$Offset" = "Ofset";
 "settings.$OnScreenController" = "Ekran Üzeri Denetleyici";
-"settings.$OnScreenDisplay" = "Ekran Üzeri Görüntü (OSD)";
+"settings.$OnScreenDisplay" = "Ekran Üzeri Görüntü";
 "settings.$OnlineSubtitles" = "Çevrim İçi Alt Yazılar";
 "settings.$OpenLinksOrCurrentWebpage" = "Bağlantıları veya geçerli web sayfasını IINA’da tek bir tıklama ile açın. Web sitesi youtube-dl tarafından desteklenmelidir.";
 "settings.$OpenLogDirectory" = "Günlük Dizinini Aç";
@@ -982,17 +1245,17 @@
 "settings.$OverrideLevel" = "Geçersiz kılma düzeyi";
 "settings.$Percent" = "%";
 "settings.$PictureinnPicture" = "Resim İçinde Resim";
-"settings.$Playlist" = "Oynatma listesi";
+"settings.$Playlist" = "Oynatma Listesi";
 "settings.$PleaseSelectTheMediaTypes" = "Lütfen IINA’yı saptanmış uygulama olarak ayarlamak istediğiniz ortam türlerini seçin.";
 "settings.$Position" = "Konum";
 "settings.$PreferredLanguage" = "Tercih edilen dil";
 "settings.$RestoreAlerts" = "İkazları Geri Yükle";
-"settings.$RestoreAllAlertsThat" = "Restore all alerts that have been suppressed using the \"Do not show this message again\" checkbox.";
+"settings.$RestoreAllAlertsThat" = "“Bu iletiyi bir daha gösterme” onay kutusu ile susturulan tüm ikazları geri yükler.";
 "settings.$RestoreSuppressedAlerts" = "Susturulan Uyarıları Geri Yükle";
 "settings.$SPDIFOutput" = "S/PDIF çıktısı";
-"settings.$SPDIFOutputWarning" = "List of codecs for which compressed audio passthrough should be used.\n\nWarning: There is not much reason to use this setting. HDMI supports uncompressed multichannel PCM, and lossless DTS-HD decoding is supported via FFmpeg's DCA decoder. Playback may not start if the output device does not support S/PDIF and this setting is enabled.";
+"settings.$SPDIFOutputWarning" = "Sıkıştırılmış ses aktarımının kullanılması gereken kodlayıcıların listesi.\n\nUyarı: Bu ayarı kullanmak için pek bir neden yoktur. HDMI, sıkıştırılmamış çok kanallı PCM biçimini destekler; ayrıca kayıpsız DTS-HD kod çözme işlemi, FFmpeg’in DCA kod çözücüsü aracılığıyla gerçekleştirilebilir. Eğer çıkış aygıtı S/PDIF desteklemiyorsa ve bu ayar etkinleştirilmişse, oynatma başlamayabilir.";
 "settings.$Safari" = "Safari";
-"settings.$Screenshots" = "Ekran resimleri";
+"settings.$Screenshots" = "Ekran Resimleri";
 "settings.$SetIINAAsTheDefault" = "IINA’yı Saptanmış Uygulama Yap";
 "settings.$Settings" = "Ayarlar";
 "settings.$Shadow" = "Gölge";
@@ -1001,16 +1264,16 @@
 "settings.$Size" = "Boyut";
 "settings.$Source" = "Kaynak";
 "settings.$SubtitleSource" = "Alt yazı kaynağı";
-"settings.$SubtitleSource.desc" = "Bu, alt yazı aramak için öntanımlı kaynaktır. Menüden oynatma sırasında, başka kaynaklardan elle alt yazı aramayı seçebilirsiniz.";
+"settings.$SubtitleSource.desc" = "Bu, alt yazı aramak için saptanmış kaynaktır. Menüden oynatma sırasında, başka kaynaklardan elle alt yazı aramayı seçebilirsiniz.";
 "settings.$SubtitleSourcePluginDesc" = "Bu kaynak, bir eklenti tarafından sağlanmaktadır. Yapılandırma için lütfen eklentinin ayarlar sayfasına gidin.";
-"settings.$SuppressMessagesFor" = "Şu iletileri sustur";
-"settings.$TextSubtitles" = "Alt yazı dosyaları";
+"settings.$SuppressMessagesFor" = "Şu iletileri sustur:";
+"settings.$TextSubtitles" = "Alt Yazı Dosyaları";
 "settings.$ThisPluginIsNot" = "Bu eklenti, Github üzerinde barındırılmamaktadır. Lütfen indirmek için web sitesine gidin.";
-"settings.$ThumbnailPreview" = "Küçük resim önizlemesi";
-"settings.$Toolbar" = "Araç çubuğu";
+"settings.$ThumbnailPreview" = "Küçük Görsel Önizlemesi";
+"settings.$Toolbar" = "Araç Çubuğu";
 "settings.$Trackpad" = "İzleme Dörtgeni";
 "settings.$Uninstall" = "Yüklemeyi Kaldır";
-"settings.$Volume" = "Ses düzeyi";
+"settings.$Volume" = "Ses Düzeyi";
 "settings.$Website" = "Web Sitesi";
 "settings.$WhenEnteringPIP" = "Resim İçinde Resim’e girerken";
 "settings.$WhenMediaIsOpened" = "Ortam açıldığında";
@@ -1018,10 +1281,10 @@
 "settings.$Width" = "Genişlik";
 "settings.$Window" = "Pencere";
 "settings.$X" = "X";
-"settings.$XOffset" = "Kenardan X uzaklığı";
+"settings.$XOffset" = "X ofseti";
 "settings.$Y" = "Y";
 "settings.$YOffset" = "Y ofseti";
-"settings.$YTDL" = "Online Videos (yt-dlp)";
+"settings.$YTDL" = "Çevrim İçi Videolar (yt-dlp)";
 "settings.$YouCanInstallANew" = "Yeni bir eklentiyi GitHub’dan veya yerel bir .iinaplgz paketinden yükleyebilirsiniz. GitHub’dan yüklenen eklentiler otomatik olarak güncellenebilir.";
 "settings.$bottom" = "alt";
 "settings.$dB" = "dB";
@@ -1033,7 +1296,7 @@
 "settings.$pt" = "pnt";
 "settings.$right" = "sağ";
 "settings.$s" = "sn";
-"settings.$sideOfTheScreen" = "ekranın kenarı";
+"settings.$sideOfTheScreen" = "kenarına";
 "settings.$toThe" = "ekranın";
 "settings.$top" = "üst";
 "settings.$ytdlWarning" = "Çevrim İçi Ortam eklentisi; kalite değiştirme ve video indirme gibi ek özellikler sunar. IINA, eklenti kurulu ve etkinleştirilmiş durumdaysa onu kullanacaktır. Aşağıdaki ayarlar ise yalnızca eklenti kullanılabilir değilse işlevseldir.";

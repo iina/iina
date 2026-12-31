@@ -18,6 +18,18 @@
     "id": "com.yorkyang2333.AnimeEnhancer"
   },
   {
+    "name": "AudioBoost",
+    "url": "https://github.com/Mo-Shakib/iina-audioboost",
+    "desc": "Offline dialogue clarity, dynamic compression, volume gain, bass adjustment, and peak limiting.",
+    "id": "org.audioboost.iina"
+  },
+  {
+    "name": "Auto Crop",
+    "url": "https://github.com/roody102/iina-auto-crop",
+    "desc": "Remove top and bottom black bars in local videos for ultrawide viewing, with optional manual Forced Crop; requires FFmpeg/FFprobe.",
+    "id": "pl.roody102.iina.autocrop-ultrawide"
+  },
+  {
     "name": "Auto Skip",
     "url": "https://github.com/pangziqiang/iina-auto-skip",
     "desc": "Automatically skip intro and outro sections with visual drag-to-set overlay.",
@@ -30,15 +42,9 @@
     "id": "com.bilingual-audio.iina-plugin"
   },
   {
-    "name": "Bookmarks",
-    "url": "https://github.com/wyattowalsh/iina-plugin-bookmarks",
-    "desc": "Save and manage video timestamps.",
-    "id": "com.wyattowalsh.iina-plugin-bookmarks"
-  },
-  {
     "name": "Bookmarks Pro",
     "url": "https://github.com/aminozuur/iina-bookmarks-pro",
-    "desc": "Bookmark moments with thumbs, browse them in a library, and save 5, 10 or 30 second clips.",
+    "desc": "Bookmark moments with thumbs, browse them in a library, and save 10 second, 30 second or 1 minute clips.",
     "id": "com.amin.bookmarks"
   },
   {
@@ -46,6 +52,12 @@
     "url": "https://github.com/D0CA/iina-cinemode",
     "desc": "Fullscreen pause overlay and skip intro; optional Stremio next-episode shortcut.",
     "id": "com.doca.iina-cinemode"
+  },
+  {
+    "name": "ClearVoice",
+    "url": "https://github.com/janvier-s/clearvoice-iina",
+    "desc": "Analyzes speech locally and applies a tailored voice-clarity chain (EQ, hum removal, denoise, dynamics, loudness) with IINA's FFmpeg filters. Works out of the box; with ffmpeg installed, analysis is instant.",
+    "id": "io.github.janvier-s.clearvoice"
   },
   {
     "name": "Clickable Subtitles",
@@ -58,6 +70,12 @@
     "url": "https://github.com/Arnav12S/iina-contentplay",
     "desc": "Search movies/series, resolve instant Real-Debrid streams via Stremio, then play a whole season as a playlist.",
     "id": "com.arnav.contentplay"
+  },
+  {
+    "name": "CueJump",
+    "url": "https://github.com/HomerHm/iina-cuejump",
+    "desc": "List every subtitle line in a sidebar: search it, click to jump.",
+    "id": "io.github.homerhm.iina-cuejump"
   },
   {
     "name": "Danmaku",
@@ -78,6 +96,12 @@
     "id": "com.fxd0h.detached-playlist"
   },
   {
+    "name": "Discord Rich Presence",
+    "url": "https://github.com/someconfusednoises/iina-discord-rpc",
+    "desc": "Show what you're watching or listening to in IINA on your Discord profile.",
+    "id": "io.github.someconfusednoises.discord-rpc"
+  },
+  {
     "name": "Emby Browser",
     "url": "https://github.com/fjkfwz/iina-emby",
     "desc": "Browse and play media from Emby servers with subtitle and playback progress sync.",
@@ -96,6 +120,12 @@
     "id": "com.qkong.iina-plugin-file-viewer"
   },
   {
+    "name": "Hanzi Lens",
+    "url": "https://github.com/zollans/hanzi-lens-iina",
+    "desc": "Interactive Chinese subtitles: Pinyin or Jyutping over each character, click-to-look-up dictionary cards, and an English line from the file's English track or on-device translation.",
+    "id": "io.github.hanzilens"
+  },
+  {
     "name": "HDR Screenshot",
     "url": "https://github.com/bbeny123/iina-hdr-screenshot",
     "desc": "FFmpeg-powered HDR to SDR screenshot capture.",
@@ -112,6 +142,18 @@
     "url": "https://github.com/RedShadow0111/iina-cast",
     "desc": "Send the file IINA is playing to an Apple TV, a Chromecast, or a DLNA television.",
     "id": "dev.redshadow.iina-cast"
+  },
+  {
+    "name": "IINA Marks",
+    "url": "https://github.com/VailElla/iina-marks",
+    "desc": "Mark points and ranges, add notes, and export the current video’s marks as JSON or CSV.",
+    "id": "io.github.vailella.marks"
+  },
+  {
+    "name": "IINA-MediaHub",
+    "url": "https://github.com/ztygalaxy/IINA-MediaHub",
+    "desc": "Browse local movies and TV shows by poster, pick episodes by season, and resume where you left off.",
+    "id": "top.tyzhang.plugin.iinamediahub"
   },
   {
     "name": "Interactive Zoom",
@@ -138,10 +180,22 @@
     "id": "io.github.lenadweb.keystone"
   },
   {
+    "name": "last.fm Scrobbler",
+    "url": "https://github.com/tueksta/iina-lastfm-scrobbler-plugin",
+    "desc": "Scrobble your music to last.fm.",
+    "id": "io.github.tueksta.iina-lastfm"
+  },
+  {
     "name": "ListenBrainz Scrobbler",
     "url": "https://git.notfire.cc/notfire/iina-listenbrainz",
     "desc": "Scrobble your music to ListenBrainz.",
     "id": "cc.notfire.iina-listenbrainz"
+  },
+  {
+    "name": "LocalSub for IINA",
+    "url": "https://github.com/junghyukhan/iina-localsub",
+    "desc": "Generate subtitles locally without interrupting playback.",
+    "id": "io.localsub.iina"
   },
   {
     "name": "MarkIINA",
@@ -222,10 +276,22 @@
     "id": "com.florinungur.sleep-timer"
   },
   {
+    "name": "Smart Caption for IINA",
+    "url": "https://github.com/Ledyce-Lee/IINA-Smart-Caption",
+    "desc": "Search and translate subtitles, jump to generated chapters, and turn video frames into illustrated notes.",
+    "id": "com.ledyce.iina.subtitle-ai"
+  },
+  {
     "name": "SubTandem",
     "url": "https://github.com/janwee-sha/SubTandem",
     "desc": "A powerful plugin for real-time AI-powered bilingual subtitle translation.",
     "id": "io.subtandem.iina"
+  },
+  {
+    "name": "Subtitle Sync",
+    "url": "https://github.com/evgeniy-shamaev/iina-subtitle-sync",
+    "desc": "Automatically synchronize external subtitles to embedded tracks or audio locally; requires FFmpeg and FFsubsync.",
+    "id": "org.iina-subtitle-sync.local"
   },
   {
     "name": "Thumbnails",
@@ -238,6 +304,12 @@
     "url": "https://github.com/i3p9/iina-trakt-scrobbler",
     "desc": "Trakt.tv scrobbler plugin for IINA.",
     "id": "io.github.fahim.iinatraktscrobbler"
+  },
+  {
+    "name": "Twin Subs",
+    "url": "https://github.com/mtdrabek/iina-twin-subs",
+    "desc": "Makes the top (secondary) subtitles look like the bottom ones.",
+    "id": "dev.mtdrabek.iina-twin-subs"
   },
   {
     "name": "Verba Connect",

@@ -8,6 +8,16 @@
 
 import Cocoa
 
+fileprivate extension NSImage.SymbolConfiguration {
+  static let playIconConfig = {
+    if #available(macOS 26.0, *) {
+      NSImage.SymbolConfiguration(pointSize: 24, weight: .bold)
+    } else {
+      NSImage.SymbolConfiguration(pointSize: 24, weight: .regular)
+    }
+  }()
+}
+
 class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
   unowned var player: PlayerCore
@@ -31,12 +41,22 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     self.player = playerCore
     subsystem = Logger.makeSubsystem("window\(player.playerNumber)", ["macwindow"])
     super.init(window: nil)
+    window = makeWindow()
+  }
+
+  func makeWindow() -> NSWindow {
+    fatalError("Subclasses must override makeWindow()")
+  }
+
+  func setUpWindowIfNeeded() {
+    guard !loaded else { return }
+    setUpWindow()
   }
 
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
   }
-  
+
   // Cached user defaults values
   internal lazy var followGlobalSeekTypeWhenAdjustSlider: Bool = Preference.bool(for: .followGlobalSeekTypeWhenAdjustSlider)
   internal lazy var useExactSeek: Preference.SeekOption = Preference.enum(for: .useExactSeek)
@@ -182,8 +202,8 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
 
   // MARK: - Initialization
 
-  override func windowDidLoad() {
-    super.windowDidLoad()
+  /// Builds the window's contents. Subclasses must call `super.setUpWindow()`.
+  func setUpWindow() {
     loaded = true
     // Issue #5319 seemed to be triggered by the window not loading. Need to know when the window
     // has loaded to be able to debug such issues.
@@ -206,8 +226,8 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
         self.updateTitle()
     }
 
-    self.playButton = NSButton(image: .play, target: self, action: #selector(playButtonAction))
-    playButton.alternateImage = .pause
+    self.playButton = NSButton(image: .sf("play.fill", withConfiguration: .playIconConfig)!,
+                               target: self, action: #selector(playButtonAction))
 
     self.muteButton = VolumeButton(player: player, target: self, action: #selector(muteButtonAction))
     muteButton.size(width: 24, height: 24)
@@ -299,12 +319,22 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       }
     } else {
       // - mpv command
+      guard let command = keyBinding.action.first else { return false }
       let returnValue: Int32
       // execute the command
-      switch keyBinding.action.first! {
+      switch command {
 
       case MPVCommand.abLoop.rawValue:
         abLoop()
+        returnValue = 0
+
+      // we only handle playlist-next and platlist-prev without arguments
+      case MPVCommand.playlistNext.rawValue where keyBinding.action.count == 1:
+        player.navigateInPlaylist(nextMedia: true)
+        returnValue = 0
+
+      case MPVCommand.playlistPrev.rawValue where keyBinding.action.count == 1:
+        player.navigateInPlaylist(nextMedia: false)
         returnValue = 0
 
       case MPVCommand.quit.rawValue:
@@ -369,36 +399,66 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   }
 
   override func keyDown(with event: NSEvent) {
-    let keyCode = KeyCodeHelper.mpvKeyCode(from: event)
-    let normalizedKeyCode = KeyCodeHelper.normalizeMpv(keyCode)
-    
-    PluginInputManager.handle(
-      input: normalizedKeyCode, event: .keyDown, player: player,
-      arguments: keyEventArgs(event), handler: {
-      if let kb = PlayerCore.keyBindings[normalizedKeyCode] {
-        self.handleKeyBinding(kb)
-        return true
-      }
-      return false
-    }, defaultHandler: {
+    guard let press = KeyPress(event) else {
       super.keyDown(with: event)
-    })
-  }
-  
-  override func keyUp(with event: NSEvent) {
-    let keyCode = KeyCodeHelper.mpvKeyCode(from: event)
-    let normalizedKeyCode = KeyCodeHelper.normalizeMpv(keyCode)
-    
+      return
+    }
     PluginInputManager.handle(
-      input: normalizedKeyCode, event: .keyUp, player: player,
-      arguments: keyEventArgs(event)
+      input: .key(press.stroke), event: .keyDown, player: player, arguments: keyEventArgs(event),
+      handler: { self.handleKeyPress(press) },
+      defaultHandler: { super.keyDown(with: event) }
     )
   }
-  
-  
+
+  func hasKeypadBinding(for stroke: KeyStroke) -> Bool {
+    guard stroke.isKeypad, !AppDelegate.shared.menuController.isDisabled else { return false }
+    return PlayerCore.keyBindings[stroke] != nil || pluginKeypadBinding(for: stroke) != nil
+  }
+
+  private func pluginKeypadBinding(for stroke: KeyStroke) -> JavascriptPluginMenuItem? {
+    guard IINA_ENABLE_PLUGIN_SYSTEM else { return nil }
+    func find(in items: [JavascriptPluginMenuItem]) -> JavascriptPluginMenuItem? {
+      for item in items {
+        if item.mpvKey?.stroke == stroke, item.action != nil { return item }
+        if item.enabled, let match = find(in: item.items) { return match }
+      }
+      return nil
+    }
+    for plugin in player.plugins {
+      if let item = find(in: plugin.allMenuItems) { return item }
+    }
+    return nil
+  }
+
+  private func handleKeyPress(_ press: KeyPress) -> Bool {
+    let stroke = press.stroke
+    if stroke.isKeypad, AppDelegate.shared.menuController.isDisabled { return false }
+    if let binding = PlayerCore.keyBindings[stroke] {
+      return handleKeyBinding(binding)
+    }
+    if stroke.isKeypad, let item = pluginKeypadBinding(for: stroke) {
+      if item.enabled, !item.callAction() {
+        log("Action of the menu item \"\(item.title)\" is not a function", level: .error)
+      }
+      return true
+    }
+    guard let fallback = press.keypadFallbackStroke, let binding = PlayerCore.keyBindings[fallback] else { return false }
+    return handleKeyBinding(binding)
+  }
+
+  override func keyUp(with event: NSEvent) {
+    guard let press = KeyPress(event) else {
+      super.keyUp(with: event)
+      return
+    }
+    PluginInputManager.handle(
+      input: .key(press.stroke), event: .keyUp, player: player, arguments: keyEventArgs(event)
+    )
+  }
+
   override func mouseDown(with event: NSEvent) {
     PluginInputManager.handle(
-      input: PluginInputManager.Input.mouse, event: .mouseDown,
+      input: .button(.left), event: .mouseDown,
       player: player, arguments: mouseEventArgs(event)
     )
     // we don't call super here because before adding the plugin system,
@@ -409,7 +469,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     guard !event.inAnyOf(mouseActionDisabledViews) else { return }
 
     PluginInputManager.handle(
-      input: PluginInputManager.Input.mouse, event: .mouseUp, player: player,
+      input: .button(.left), event: .mouseUp, player: player,
       arguments: mouseEventArgs(event), defaultHandler: { [self] in
       // default handler
       if event.clickCount == 1 {
@@ -432,14 +492,14 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   /// This method is provided soly for invoking plugin input handlers.
   func informPluginMouseDragged(with event: NSEvent) {
     PluginInputManager.handle(
-      input: PluginInputManager.Input.mouse, event: .mouseDrag, player: player,
+      input: .button(.left), event: .mouseDrag, player: player,
       arguments: mouseEventArgs(event)
     )
   }
 
   override func rightMouseDown(with event: NSEvent) {
     PluginInputManager.handle(
-      input: PluginInputManager.Input.rightMouse, event: .mouseDown,
+      input: .button(.right), event: .mouseDown,
       player: player, arguments: mouseEventArgs(event)
     )
   }
@@ -448,7 +508,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     guard !event.inAnyOf(mouseActionDisabledViews) else { return }
 
     PluginInputManager.handle(
-      input: PluginInputManager.Input.rightMouse, event: .mouseUp, player: player,
+      input: .button(.right), event: .mouseUp, player: player,
       arguments: mouseEventArgs(event), defaultHandler: {
       self.performMouseAction(Preference.enum(for: .rightClickAction))
     })
@@ -458,7 +518,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     guard !event.inAnyOf(mouseActionDisabledViews) else { return }
     
     PluginInputManager.handle(
-      input: PluginInputManager.Input.otherMouse, event: .mouseUp, player: player,
+      input: .button(.other), event: .mouseUp, player: player,
       arguments: mouseEventArgs(event), defaultHandler: {
       if event.type == .otherMouseUp {
         self.performMouseAction(Preference.enum(for: .middleClickAction))
@@ -583,7 +643,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   func windowDidBecomeMain(_ notification: Notification) {
     PlayerCore.lastActive = player
     NowPlayingInfoManager.shared.updateInfo(withTitle: true)
-    AppDelegate.shared.menuController?.updatePluginMenu()
+    AppDelegate.shared.menuController.updatePluginMenu()
 
     NotificationCenter.default.post(name: .iinaMainWindowChanged, object: true)
   }
@@ -656,7 +716,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   
   func updatePlayButtonState(paused: Bool) {
     guard loaded else { return }
-    playButton.image = NSImage(named: paused ? "play" : "pause")
+    playButton.image = .sf(paused ? "play.fill" : "pause.fill", withConfiguration: .playIconConfig)
   }
 
   /** This method will not set `isOntop`! */
@@ -720,10 +780,22 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       AppDelegate.shared.openFile(self)
     case .openURL:
       AppDelegate.shared.openURL(self)
+    case .saveCurrentPlaylist:
+      menuActionHandler.menuSavePlaylist()
+    case .showCurrentFileInFinder:
+      menuActionHandler.menuShowCurrentFileInFinder()
     case .deleteCurrentFile:
-      menuActionHandler.menuDeleteCurrentFile(.dummy)
+      menuActionHandler.menuDeleteCurrentFile()
     case .deleteCurrentFileHard:
-      menuActionHandler.menuDeleteCurrentFileHard(.dummy)
+      menuActionHandler.menuDeleteCurrentFileHard()
+    case .flip:
+      menuActionHandler.menuToggleFlip()
+    case .mirror:
+      menuActionHandler.menuToggleMirror()
+    case .findOnlineSubs:
+      menuActionHandler.menuFindOnlineSub()
+    case .saveDownloadedSub:
+      menuActionHandler.saveDownloadedSub()
     default:
       break
     }

@@ -29,13 +29,10 @@ class MainWindow: CommonWindow {
     /// AppKit by default will prioritize menu item key equivalents over arrow key navigation
     /// (although for some reason it is the opposite for `ESC`, `TAB`, `ENTER` or `RETURN`).
     /// Need to add an explicit check here for arrow keys to ensure that they always work when desired.
-    if let responder = firstResponder, shouldFavorArrowKeyNavigation(for: responder) {
-
-      let keyCode = KeyCodeHelper.mpvKeyCode(from: event)
-      let normalizedKeyCode = KeyCodeHelper.normalizeMpv(keyCode)
-
-      switch normalizedKeyCode {
-      case "UP", "DOWN", "LEFT", "RIGHT":
+    if let responder = firstResponder, shouldFavorArrowKeyNavigation(for: responder),
+       let stroke = KeyPress(event)?.stroke, stroke.modifiers.isEmpty {
+      switch stroke.key {
+      case .named(.upArrow), .named(.downArrow), .named(.leftArrow), .named(.rightArrow):
         // Send arrow keys to view to enable key navigation
         responder.keyDown(with: event)
         return true
@@ -62,8 +59,8 @@ class MainWindow: CommonWindow {
 class MainWindowContentView: NSView {
   override func resetCursorRects() {
     guard let controller = window?.windowController as? MainWindowController else { return }
-    for side in [SidebarController.Side.leading, .trailing] where controller.sidebars.sideBar(for: side).status != .hidden {
-      addCursorRect(controller.sidebars.resizeHandleRect(for: side), cursor: .resizeLeftRight)
+    for panel in controller.sidebars.panels where panel.isShowing {
+      addCursorRect(controller.sidebars.resizeHandleRect(for: panel.side), cursor: .resizeLeftRight)
     }
   }
 

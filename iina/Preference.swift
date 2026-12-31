@@ -341,12 +341,8 @@ struct Preference {
     static let savedVideoFilters = Key("savedVideoFilters")
     static let savedAudioFilters = Key("savedAudioFilters")
 
-    static let iinaLastPlayedFilePath = Key("iinaLastPlayedFilePath")
-    static let iinaLastPlayedFilePosition = Key("iinaLastPlayedFilePosition")
-
     /** Internal */
     static let iinaEnablePluginSystem = Key("iinaEnablePluginSystem")
-    static let enableNewSettings = Key("enableNewSettings")
 
     /// Workaround for issue [#4688](https://github.com/iina/iina/issues/4688)
     /// - Note: This workaround can cause significant slowdown at startup if the list of recent documents contains files on a mounted
@@ -447,6 +443,7 @@ struct Preference {
     case floating = 0
     case top
     case bottom
+    case minimal
 
     static var defaultValue = OSCPosition.floating
 
@@ -459,6 +456,7 @@ struct Preference {
       case .floating: "floating"
       case .top: "top"
       case .bottom: "bottom"
+      case .minimal: "minimal"
       }
     }
   }
@@ -1041,15 +1039,9 @@ struct Preference {
     guard isLiveTextAvailable else { return false }
     return Preference.bool(for: .enableLiveText)
   }
-  
-  // Expected to be removed later when the new settings window is stable
-  static var enableNewSettings: Bool {
-    set {
-      Preference.set(newValue, for: .enableNewSettings)
-    }
-    get {
-      Preference.bool(for: .enableNewSettings)
-    }
+
+  static var oscToolbarButtons: [ToolBarButton] {
+    (Preference.array(for: .controlBarToolbarButtons) as? [Int] ?? []).compactMap(Preference.ToolBarButton.init(rawValue:))
   }
 
   // MARK: - Defaults
@@ -1236,7 +1228,6 @@ struct Preference {
     .useUserDefinedConfDir: false,
     .userDefinedConfDir: "~/.config/mpv/",
     .iinaEnablePluginSystem: false,
-    .enableNewSettings: true,
 
     .keepOpenOnFileEnd: true,
     .quitWhenNoOpenedWindow: false,

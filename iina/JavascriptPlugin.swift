@@ -114,7 +114,7 @@ class JavascriptPlugin: NSObject {
     guard IINA_ENABLE_PLUGIN_SYSTEM else { return [] }
 
     guard let contents = try?
-      FileManager.default.contentsOfDirectory(at: Utility.pluginsURL,
+      FileManager.default.contentsOfDirectory(at: Utility.pluginsURL.resolvingSymlinksInPath(),
                                               includingPropertiesForKeys: [.isDirectoryKey],
                                               options: [.skipsHiddenFiles, .skipsPackageDescendants])
     else {

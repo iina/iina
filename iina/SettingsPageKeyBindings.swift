@@ -46,7 +46,8 @@ class SettingsPageKeyBindings: SettingsPage {
 
   static var userConfigs: [String: String] {
     do {
-      let files = try FileManager.default.contentsOfDirectory(at: Utility.userInputConfDirURL, includingPropertiesForKeys: nil)
+      let directory = Utility.userInputConfDirURL.resolvingSymlinksInPath()
+      let files = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
       let configFiles = files.filter { $0.pathExtension == "conf" }
       return Dictionary(uniqueKeysWithValues: configFiles.map { ($0.deletingPathExtension().lastPathComponent, $0.path) })
     } catch {
@@ -129,16 +130,6 @@ fileprivate class ConfigEditor: SettingsAccessory.Base {
     }
     return configs
   }()
-
-  static var userConfigs: [String: String] {
-    do {
-      let files = try FileManager.default.contentsOfDirectory(at: Utility.userInputConfDirURL, includingPropertiesForKeys: nil)
-      let configFiles = files.filter { $0.pathExtension == "conf" }
-      return Dictionary(uniqueKeysWithValues: configFiles.map { ($0.deletingPathExtension().lastPathComponent, $0.path) })
-    } catch {
-      Logger.fatal("Cannot get user config file!")
-    }
-  }
 
   var configNames: [String] {
     return KC.defaultConfigMap.map { $0.key } + Array(KC.userConfigs.keys).sorted()

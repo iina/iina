@@ -2045,7 +2045,8 @@ class MainWindowController: PlayerWindowController {
       if Preference.bool(for: .useLegacyFullScreen) {
         window?.title = player.info.currentURL?.lastPathComponent ?? ""
       } else {
-        window?.setTitleWithRepresentedFilename(player.info.currentURL?.path ?? "")
+        // setTitleWithRepresentedFilename can leave the fullscreen title one file behind (#6511).
+        window?.title = player.info.currentURL.map { FileManager.default.displayName(atPath: $0.path) } ?? ""
       }
     }
     titleBarView?.updateTitle()

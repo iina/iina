@@ -25,7 +25,12 @@ class InteractiveModeController: NSObject {
     return "(\(cropx), \(cropy)) (\(cropw)\u{d7}\(croph))"
   }
 
-  var isActive: Bool = false
+  private(set) var isActive = false {
+    didSet {
+      // Hide the container itself so it cannot intercept clicks on the controls.
+      mainWindow.pluginOverlayViewContainer?.isHidden = isActive
+    }
+  }
   var currentMode: Mode?
   private var isPausedPriorToInteractiveMode = false
 

@@ -89,11 +89,19 @@ class JavascriptMessageHub {
     }
   }
 
-  func callListener(forEvent name: String, withDataObject dataObject: Any?, userInfo: Any? = nil) {
-    guard let callback = listeners[name] else { return }
-    let data = JSValue(object: dataObject, in: callback.value.context) ?? NSNull()
-    let userInfo = userInfo ?? NSNull()
-    callback.value.call(withArguments: [data, userInfo])
+  func callListener(
+    forEvent name: String,
+    withDataObject dataObject: Any?,
+    userInfo: Any? = nil
+  ) {
+    DispatchQueue.main.async { [weak self] in
+      guard let self,
+            self.reference?.pluginInstance?.plugin != nil,
+            let callback = self.listeners[name]?.value else { return }
+
+      let data = JSValue(object: dataObject, in: callback.context) ?? NSNull()
+      callback.call(withArguments: [data, userInfo ?? NSNull()])
+    }
   }
 
   func receiveMessageFromUserContentController(_ message: WKScriptMessage) {

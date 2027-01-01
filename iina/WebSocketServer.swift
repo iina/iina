@@ -11,7 +11,7 @@ import Network
 
 
 protocol WebSocketServerDelegate {
-  func stateUpdated(_ state: NWListener.State)
+  func stateUpdated(_ server: WebSocketServer, state: NWListener.State)
   func newConnection(_ conn: NWConnection, connID: String)
   func connection(_ conn: String, stateUpdated state: NWConnection.State)
   func connection(_ conn: String, receivedData data: Data, context: NWConnection.ContentContext)
@@ -19,12 +19,20 @@ protocol WebSocketServerDelegate {
 
 
 class WebSocketServer {
+  enum SendResult {
+    case success
+    case noConnection
+    case failure(NWError)
+  }
+
   let label: String
   var delegate: WebSocketServerDelegate?
 
   var listener: NWListener
-  var connections: [String: NWConnection] = [:]
+  private var connections: [String: NWConnection] = [:]
   var timer: Timer?
+
+  private var isStopped = false
 
   lazy var serverQueue = DispatchQueue(label: "IINAWebSocketServer.\(self.label)")
   let subsystem: Logger.Subsystem
@@ -55,14 +63,52 @@ class WebSocketServer {
   }
 
   func start() {
-    listener.newConnectionHandler = handleNewConnection(_:)
-    listener.stateUpdateHandler = handleStateUpdate(_:)
+    listener.newConnectionHandler = { [weak self] connection in
+      guard let self, !self.isStopped else {
+        connection.cancel()
+        return
+      }
+      self.handleNewConnection(connection)
+    }
+    listener.stateUpdateHandler = { [weak self] state in
+      guard let self, !self.isStopped else { return }
+      self.handleStateUpdate(state)
+    }
     // No error will be thrown here. If the port is in use, the server will fail immediately
     listener.start(queue: serverQueue)
   }
 
-  func stop() {
+  func stop(notify: Bool = true) {
+    serverQueue.async { [self] in
+      stopOnQueue(state: .cancelled, notify: notify)
+    }
+  }
+
+  private func stopOnQueue(state: NWListener.State, notify: Bool) {
+    guard !isStopped else { return }
+    isStopped = true
+
+    let delegate = self.delegate
+    self.delegate = nil
+    listener.newConnectionHandler = nil
+    listener.stateUpdateHandler = nil
     listener.cancel()
+
+    let remaining = connections
+    connections.removeAll()
+    for connection in remaining.values {
+      connection.stateUpdateHandler = nil
+      connection.cancel()
+    }
+
+    // Notify once at logical removal, rather than retaining the server until
+    // Network.framework finishes cancelling. Plugin unload stays silent.
+    if notify {
+      delegate?.stateUpdated(self, state: state)
+      for connID in remaining.keys {
+        delegate?.connection(connID, stateUpdated: .cancelled)
+      }
+    }
   }
 
   private func handleNewConnection(_ connection: NWConnection) {
@@ -73,7 +119,8 @@ class WebSocketServer {
     connections[connID] = connection
     delegate?.newConnection(connection, connID: connID)
 
-    connection.stateUpdateHandler = { [unowned self] state in
+    connection.stateUpdateHandler = { [weak self] state in
+      guard let self, !isStopped else { return }
       Logger.log("Connection \(state) (\(connID))", subsystem: subsystem)
       self.delegate?.connection(connID, stateUpdated: state)
       switch state {
@@ -90,7 +137,9 @@ class WebSocketServer {
     connection.start(queue: serverQueue)
 
     func receive() {
-       connection.receiveMessage { [unowned self] (data, context, isComplete, error) in
+      connection.receiveMessage { [weak self] (data, context, isComplete, error) in
+        guard let self, !isStopped else { return }
+
         if let data, let context {
           // handle ping frames
           if let metadata = context.protocolMetadata as? [NWProtocolWebSocket.Metadata],
@@ -116,16 +165,30 @@ class WebSocketServer {
 
   private func handleStateUpdate(_ state: NWListener.State) {
     Logger.log("Server \(state)", subsystem: subsystem)
-    delegate?.stateUpdated(state)
+    switch state {
+    case .failed, .cancelled:
+      stopOnQueue(state: state, notify: true)
+    default:
+      delegate?.stateUpdated(self, state: state)
+    }
   }
 
-  func send(data: Data, to connection: NWConnection, callback: ((NWError?) -> Void)?) throws {
-    // do we need a separate send(text:to:) method to send text frames?
-    let metadata = NWProtocolWebSocket.Metadata(opcode: .binary)
-    let context = NWConnection.ContentContext(identifier: "message", metadata: [metadata])
-    connection.send(content: data, contentContext: context, isComplete: true, completion: .contentProcessed({ error in
-      callback?(error)
-    }))
+  func send(data: Data, to connectionID: String, callback: @escaping (SendResult) -> Void) {
+    serverQueue.async { [self] in
+      guard !isStopped, let connection = connections[connectionID] else {
+        callback(.noConnection)
+        return
+      }
+      let metadata = NWProtocolWebSocket.Metadata(opcode: .binary)
+      let context = NWConnection.ContentContext(identifier: "message", metadata: [metadata])
+      connection.send(content: data, contentContext: context, isComplete: true, completion: .contentProcessed { error in
+        if let error {
+          callback(.failure(error))
+        } else {
+          callback(.success)
+        }
+      })
+    }
   }
 }
 

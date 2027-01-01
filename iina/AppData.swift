@@ -171,6 +171,7 @@ extension Notification.Name {
   static let iinaPIPStatusChanged = Notification.Name("iinaPIPStatusChanged")
   static let iinaFullscreenChanged = Notification.Name("iinaFullscreenChanged")
   static let iinaSidebarStatusChanged = Notification.Name("iinaSidebarStatusChanged")
+  static let iinaAudioDevicesChanged = Notification.Name("iinaAudioDevicesChanged")
   static let iinaLogAppended = Notification.Name("iinaLogAppended")
 }
 

@@ -11,6 +11,7 @@ fileprivate let ui = SettingsUIHelper.sharedUI
 
 class SettingsPageAudio: SettingsPage {
   private lazy var audioOutputDeviceView: AudioOutputDeviceView = AudioOutputDeviceView()
+  private lazy var multiOutputDeviceView: MultiOutputDeviceView = MultiOutputDeviceView()
 
   override var identifier: String {
     "audio"
@@ -63,6 +64,10 @@ class SettingsPageAudio: SettingsPage {
         SettingsItem.General(title: .preferredAudioDeviceLabel)
           .image(name: "hifispeaker.and.homepod")
           .withDetailView(audioOutputDeviceView)
+        SettingsItem.General(title: .multiOutputDeviceLabel)
+          .image(name: "hifispeaker.2")
+          .hasDescription(content: .multiOutputDeviceDesc)
+          .withDetailView(multiOutputDeviceView)
         SettingsItem.General(title: .text_SPDIFOutput)
           .image(name: "audio.jack.stereo")
           .hasDescription(content: .text_SPDIFOutputWarning)  // For why warning, see issue #6251.
@@ -185,7 +190,9 @@ fileprivate class AudioOutputDeviceView: SettingsContainer {
     audioDevicePopUp.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
     audioDevicePopUp.removeAllItems()
 
-    let audioDevices = PlayerCore.active.getAudioDevices()
+    let audioDevices = PlayerCore.active.getAudioDevices().filter {
+      !MultiOutputDeviceManager.shared.isMultiOutputDeviceName($0.name)
+    }
     let audioDevice = Preference.string(for: .audioDevice)!
 
     var selected = false
@@ -246,5 +253,77 @@ fileprivate class AudioOutputDeviceView: SettingsContainer {
     let device = audioDevicePopUp.selectedItem!.representedObject as! MPVAudioDevice
     Preference.set(device.name, for: .audioDevice)
     Preference.set(device.desc, for: .audioDeviceDesc)
+  }
+}
+
+
+/// A list of checkboxes allowing the user to select several audio output devices to play audio
+/// simultaneously. Selecting two or more devices makes IINA create a private multi-output
+/// aggregate device combining them.
+fileprivate class MultiOutputDeviceView: SettingsContainer {
+  lazy var itemID = SettingsContainerUUID.next()
+
+  let view: NSView
+  private let stackView: NSStackView
+  private var observer: NSObjectProtocol?
+
+  init() {
+    view = NSView()
+    stackView = NSStackView()
+    stackView.translatesAutoresizingMaskIntoConstraints = false
+    stackView.orientation = .vertical
+    stackView.alignment = .leading
+    stackView.spacing = 6
+    view.addSubview(stackView)
+    stackView.padding(.top(topConstraintOffset), .bottom(8), .leading(SettingsSubList.indent), .trailing(8))
+    observer = NotificationCenter.default.addObserver(
+      forName: .iinaAudioDevicesChanged, object: nil, queue: .main
+    ) { [weak self] _ in
+      // Rebuilding the checkboxes removes the clicked checkbox, so defer the update until the
+      // button action has finished.
+      DispatchQueue.main.async {
+        self?.reloadDevices()
+      }
+    }
+  }
+
+  deinit {
+    if let observer {
+      NotificationCenter.default.removeObserver(observer)
+    }
+  }
+
+  func makeView() -> NSView {
+    reloadDevices()
+    return view
+  }
+
+  private func reloadDevices() {
+    stackView.arrangedSubviews.forEach {
+      stackView.removeArrangedSubview($0)
+      $0.removeFromSuperview()
+    }
+    let selectedUIDs = Set(Preference.stringArray(for: .multiOutputDeviceUIDs) ?? [])
+    for device in MultiOutputDeviceManager.shared.availableOutputDevices() {
+      let checkbox = NSButton(checkboxWithTitle: device.name,
+                              target: self, action: #selector(deviceCheckboxChanged(_:)))
+      checkbox.translatesAutoresizingMaskIntoConstraints = false
+      checkbox.state = selectedUIDs.contains(device.uid) ? .on : .off
+      checkbox.identifier = NSUserInterfaceItemIdentifier(device.uid)
+      stackView.addArrangedSubview(checkbox)
+    }
+  }
+
+  @objc private func deviceCheckboxChanged(_ sender: NSButton) {
+    guard let uid = sender.identifier?.rawValue else { return }
+    var selectedUIDs = Preference.stringArray(for: .multiOutputDeviceUIDs) ?? []
+    if sender.state == .on {
+      if !selectedUIDs.contains(uid) {
+        selectedUIDs.append(uid)
+      }
+    } else {
+      selectedUIDs.removeAll { $0 == uid }
+    }
+    MultiOutputDeviceManager.shared.setSelectedUIDs(selectedUIDs)
   }
 }

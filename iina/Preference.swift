@@ -208,6 +208,8 @@ struct Preference {
 
     static let audioDevice = Key("audioDevice")
     static let audioDeviceDesc = Key("audioDeviceDesc")
+    /** UIDs of the CoreAudio output devices used for simultaneous multi-output playback. */
+    static let multiOutputDeviceUIDs = Key("multiOutputDeviceUIDs")
 
     static let enableInitialVolume = Key("enableInitialVolume")
     static let initialVolume = Key("initialVolume")
@@ -1161,6 +1163,7 @@ struct Preference {
     .spdifTRUEHD: false,
     .audioDevice: "auto",
     .audioDeviceDesc: "Autoselect device",
+    .multiOutputDeviceUIDs: [String](),
     .enableInitialVolume: false,
     .initialVolume: 100,
     .replayGain: ReplayGainOption.no.rawValue,
@@ -1363,7 +1366,7 @@ struct Preference {
     let doNotLog: [Key] = [.assrtToken, .controlBarPositionHorizontal, .controlBarPositionVertical,
       .musicModeShowAlbumArt, .musicModeShowPlaylist, .openSubUsername, .leadingSidebarWidth,
       .trailingSidebarWidth, .recentDocuments, .savedAudioFilters,
-      .savedVideoFilters, .softVolume, .watchProperties]
+      .savedVideoFilters, .softVolume, .watchProperties, .multiOutputDeviceUIDs]
     // There isn't an enumeration of the settings, so we use the keys in the dictionary containing
     // the defaults. Filter the list to remove the keys we do not want to log and then sort the keys
     // so the log messages are ordered for easier reading.

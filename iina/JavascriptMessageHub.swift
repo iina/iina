@@ -19,24 +19,25 @@ class JavascriptMessageHub {
   }
 
   func postMessage(to webView: WKWebView, name: String, data: JSValue) {
-    DispatchQueue.main.async {
-      var arg: String?
+    // The JSValue must be read on the calling thread, while the plugin's JS is still executing.
+    var arg: String?
 
-      if data.isNumber {
-        arg = "`\(data.toNumber()!)`"
-      } else if data.isString {
-        arg = "`\"\(data.toString()!)\"`"
-      } else if data.isBoolean {
-        arg = data.toBool() ? "`true`" : "`false`"
-      } else {
-        if let object = data.toObject(),
-           JSONSerialization.isValidJSONObject(object),
-           let data = try? JSONSerialization.data(withJSONObject: object),
-           let dataString = String(data: data, encoding: .utf8) {
-          arg = "String.raw`\(dataString)`"
-        }
+    if data.isNumber {
+      arg = "`\(data.toNumber()!)`"
+    } else if data.isString {
+      arg = "`\"\(data.toString()!)\"`"
+    } else if data.isBoolean {
+      arg = data.toBool() ? "`true`" : "`false`"
+    } else {
+      if let object = data.toObject(),
+         JSONSerialization.isValidJSONObject(object),
+         let data = try? JSONSerialization.data(withJSONObject: object),
+         let dataString = String(data: data, encoding: .utf8) {
+        arg = "String.raw`\(dataString)`"
       }
+    }
 
+    DispatchQueue.main.async {
       if let arg {
         webView.evaluateJavaScript("window.iina._emit(`\(name)`, \(arg))")
       } else {

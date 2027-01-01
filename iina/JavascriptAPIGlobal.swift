@@ -96,19 +96,27 @@ class JavascriptAPIGlobalController: JavascriptAPI, JavascriptAPIGlobalControlle
   }
 
   func postMessage(_ target: JSValue, _ name: String, _ data: JSValue) {
+    var receivers: [JavascriptAPIGlobalChild] = []
     if target.isNull {
-      childAPIs.values.forEach {
-        $0.messageHub.callListener(forEvent: name, withDataObject: data.toObject())
-      }
+      receivers = Array(childAPIs.values)
     } else if target.isNumber {
       let id = target.toNumber()!.intValue
-      childAPIs[id]?.messageHub.callListener(forEvent: name, withDataObject: data.toObject())
+      if let childAPI = childAPIs[id] {
+        receivers = [childAPI]
+      }
     } else if target.isString {
       let label = target.toString()
       if let pc = PlayerCore.playerCores.first(where: { $0.label == label }) {
         let childPluginInstance = pc.plugins.first { $0.plugin == pluginInstance.plugin }!
-        let childAPI = childPluginInstance.apis["global"] as! JavascriptAPIGlobalChild
-        childAPI.messageHub.callListener(forEvent: name, withDataObject: data.toObject())
+        receivers = [childPluginInstance.apis["global"] as! JavascriptAPIGlobalChild]
+      }
+    }
+    guard !receivers.isEmpty else { return }
+    let object = data.toObject()
+    // Calling into another JSContext while this one is executing corrupts the JavaScriptCore heap.
+    DispatchQueue.main.async {
+      receivers.forEach {
+        $0.messageHub.callListener(forEvent: name, withDataObject: object)
       }
     }
   }
@@ -128,7 +136,12 @@ class JavascriptAPIGlobalChild: JavascriptAPI, JavascriptAPIGlobalChildExportabl
   }
 
   func postMessage(_ name: String, _ data: JSValue) {
-    parentAPI?.messageHub.callListener(forEvent: name, withDataObject: data.toObject(), userInfo: player?.label)
+    guard let parentAPI else { return }
+    let object = data.toObject()
+    let label = player?.label
+    DispatchQueue.main.async { [weak parentAPI] in
+      parentAPI?.messageHub.callListener(forEvent: name, withDataObject: object, userInfo: label)
+    }
   }
 
   func onMessage(_ name: String, _ callback: JSValue) {

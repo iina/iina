@@ -288,6 +288,12 @@
     "id": "com.ledyce.iina.subtitle-ai"
   },
   {
+    "name": "Stream Chat",
+    "url": "https://github.com/Fogucoco/iina-stream-chat",
+    "desc": "Live Twitch and Kick chat in the sidebar, with 7TV, BTTV and FFZ emotes.",
+    "id": "app.iina-stream-chat"
+  },
+  {
     "name": "SubTandem",
     "url": "https://github.com/janwee-sha/SubTandem",
     "desc": "A powerful plugin for real-time AI-powered bilingual subtitle translation.",

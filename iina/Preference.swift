@@ -256,6 +256,7 @@ struct Preference {
     static let defaultEncoding = Key("defaultEncoding")
     static let autoSearchOnlineSub = Key("autoSearchOnlineSub")
     static let autoSearchThreshold = Key("autoSearchThreshold")
+    static let autoReloadSubFiles = Key("autoReloadSubFiles")
 
     // Network
 
@@ -1202,6 +1203,7 @@ struct Preference {
     .defaultEncoding: "auto",
     .autoSearchOnlineSub: false,
     .autoSearchThreshold: 20,
+    .autoReloadSubFiles: false,
 
     .enableCache: true,
     .defaultCacheSize: 153600,
@@ -1423,6 +1425,7 @@ struct Preference {
            .alwaysOpenInNewWindow,
            .alwaysShowOnTopIcon,
            .audioDriverEnableAVFoundation,
+           .autoReloadSubFiles,
            .autoRepeat,
            .autoSearchOnlineSub,
            .autoSwitchToMusicMode,

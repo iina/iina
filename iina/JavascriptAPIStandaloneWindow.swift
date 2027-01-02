@@ -124,6 +124,10 @@ class JavascriptAPIStandaloneWindow: JavascriptAPI, JavascriptAPIStandaloneWindo
         Utility.executeOnMainThread {
           setStyleMask(.resizable, value)
         }
+      case "miniaturizable":
+        Utility.executeOnMainThread {
+          setStyleMask(.miniaturizable, value)
+        }
       case "fullSizeContentView":
         Utility.executeOnMainThread {
           setStyleMask(.fullSizeContentView, value)

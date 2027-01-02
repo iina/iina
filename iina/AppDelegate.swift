@@ -71,6 +71,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
 
   // Windows
 
+  lazy var initialWindow: InitialWindowController = InitialWindowController()
   lazy var openURLWindow: OpenURLWindowController = OpenURLWindowController()
   lazy var aboutWindow: AboutWindowController = AboutWindowController()
   lazy var fontPicker: FontPickerWindowController = FontPickerWindowController()
@@ -456,10 +457,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     let action: Preference.ActionAfterLaunch = Preference.ActionAfterLaunch(rawValue: actionRawValue) ?? .welcomeWindow
     switch action {
     case .welcomeWindow:
-      let window = PlayerCore.first.initialWindow!
-      window.showWindow(nil)
+      initialWindow.showWindow(nil)
       if checkingForUpdatedData {
-        window.reloadData()
+        initialWindow.reloadData()
       }
     case .openPanel:
       openFile(self)
@@ -488,7 +488,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     guard Preference.bool(for: .quitWhenNoOpenedWindow) else { return false }
     let player = PlayerCore.active
     guard !player.info.state.active else { return false }
-    guard player.mainWindow.loaded || player.initialWindow.loaded else { return false }
+    guard player.mainWindow.loaded || initialWindow.loaded else { return false }
     return !player.mainWindow.isWindowHidden
   }
 
@@ -962,7 +962,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   }
 
   @IBAction func menuNewWindow(_ sender: Any) {
-    PlayerCore.newPlayerCore.initialWindow.showWindow(nil)
+    initialWindow.showWindow(nil)
   }
 
   @IBAction func menuOpenScreenshotFolder(_ sender: NSMenuItem) {

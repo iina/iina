@@ -47,7 +47,8 @@ class AdditionalInfoView: TranslucentView {
     separator.boxType = .separator
     separator.size(width: 2, height: 16)
 
-    let batteryImage = NSImageView(image: .battery)
+    let config = NSImage.SymbolConfiguration(pointSize: 36, weight: .light)
+    let batteryImage = NSImageView(image: .sf("battery.0percent", "battery.0", withConfiguration: config)!)
     batteryImage.translatesAutoresizingMaskIntoConstraints = false
 
     self.batteryLabel = NSTextField(labelWithString: "")
@@ -60,7 +61,7 @@ class AdditionalInfoView: TranslucentView {
     batteryView.addSubview(batteryImage)
     batteryView.addSubview(batteryLabel)
     batteryImage.padding(.all(0))
-    batteryLabel.center()
+    batteryLabel.center([.y]).center([.x], offset: -3)
 
     super.init(liquidGlassCornerRadius: 16, vevCornerRadius: 10, padding: (16, 8))
 

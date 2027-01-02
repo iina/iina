@@ -16,15 +16,14 @@ class OSDView: TranslucentView {
   var secondaryLabel: NSTextField
   var progressBar: FixedProgressBar
 
-  weak var mainWindow: MainWindowController!
-
+  private weak var mainWindow: MainWindowController?
   private var accessoryView: NSView?
-  private lazy var trailingSidebarConstraint = trailingAnchor.constraint(
-    lessThanOrEqualTo: mainWindow.sidebars.trailing.view.leadingAnchor, constant: -8)
+  private lazy var trailingSidebarConstraint: NSLayoutConstraint? = mainWindow.map {
+    trailingAnchor.constraint(lessThanOrEqualTo: $0.sidebars.trailing.view.leadingAnchor, constant: -8)
+  }
 
-  init(mainWindow: MainWindowController) {
+  init(mainWindow: MainWindowController? = nil) {
     self.mainWindow = mainWindow
-
     self.stackView = NSStackView()
     stackView.translatesAutoresizingMaskIntoConstraints = false
     stackView.orientation = .vertical
@@ -88,10 +87,10 @@ class OSDView: TranslucentView {
 
     // Keep the explanation readable in the narrow space beside the remaining sidebar.
     if case .cannotFitTwoSidebars = message {
-      trailingSidebarConstraint.isActive = true
+      trailingSidebarConstraint?.isActive = true
       label.lineBreakMode = .byWordWrapping
     } else {
-      trailingSidebarConstraint.isActive = false
+      trailingSidebarConstraint?.isActive = false
       label.lineBreakMode = .byTruncatingMiddle
     }
 

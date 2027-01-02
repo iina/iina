@@ -39,6 +39,9 @@ class OSCController {
   var rightArrowButton: NSButton!
   private var playButtonSizeConstraints: [NSLayoutConstraint] = []
   private var arrowButtonSizeConstraints: [NSLayoutConstraint] = []
+  private var volumeWidthConstraint: NSLayoutConstraint!
+  private var sliderTopConstraint: NSLayoutConstraint!
+  private var sliderBottomConstraint: NSLayoutConstraint!
   var speedLabelLeftContainer: NSView!
   var speedLabelRightContainer: NSView!
   var speedLabelLeft: NSTextField!
@@ -70,7 +73,9 @@ class OSCController {
     volumeView.addSubview(muteButton)
     volumeView.addSubview(volumeSlider)
     muteButton.padding(.vertical, .leading(4)).spacing(.trailing(4), to: volumeSlider)
-    volumeSlider.size(width: 70).center(.y).padding(.trailing(6))
+    volumeWidthConstraint = volumeSlider.widthAnchor.constraint(equalToConstant: 70)
+    volumeWidthConstraint.isActive = true
+    volumeSlider.center(.y).padding(.trailing(6))
 
     self.playControlView = NSStackView()
     playControlView.translatesAutoresizingMaskIntoConstraints = false
@@ -78,11 +83,11 @@ class OSCController {
     playControlView.alignment = .centerY
     playControlView.spacing = 0
 
-    self.leftArrowButton = NSButton(image: .sf("backward.fill", withConfiguration: .arrowIconConfig)!,
+    self.leftArrowButton = OSCButton(image: .sf("backward.fill", withConfiguration: .arrowIconConfig)!,
                                     target: mainWindow, action: #selector(MainWindowController.leftButtonAction))
     leftArrowButton.maxAcceleratorLevel = 5
 
-    self.rightArrowButton = NSButton(image: .sf("forward.fill", withConfiguration: .arrowIconConfig)!,
+    self.rightArrowButton = OSCButton(image: .sf("forward.fill", withConfiguration: .arrowIconConfig)!,
                                      target: mainWindow, action: #selector(MainWindowController.rightButtonAction))
     rightArrowButton.maxAcceleratorLevel = 5
 
@@ -92,7 +97,7 @@ class OSCController {
       button!.isBordered = false
       button!.contentTintColor = .labelColor
     }
-    muteButton.imageView.contentTintColor = .labelColor
+    muteButton.contentTintColor = .labelColor
 
     playButtonSizeConstraints = [
       mainWindow.playButton.widthAnchor.constraint(equalToConstant: 24),
@@ -156,7 +161,10 @@ class OSCController {
       .center(.y, with: mainWindow.playSlider)
     mainWindow.rightLabel.padding(.trailing(2)).spacing(.leading(2), to: mainWindow.playSlider)
       .center(.y, with: mainWindow.playSlider)
-    mainWindow.playSlider.padding(.vertical(6))
+    mainWindow.leftLabel.widthAnchor.constraint(equalTo: mainWindow.rightLabel.widthAnchor).isActive = true
+    sliderTopConstraint = mainWindow.playSlider.topAnchor.constraint(equalTo: sliderView.topAnchor, constant: 6)
+    sliderBottomConstraint = sliderView.bottomAnchor.constraint(equalTo: mainWindow.playSlider.bottomAnchor, constant: 6)
+    NSLayoutConstraint.activate([sliderTopConstraint, sliderBottomConstraint])
 
     playControlView.addView(speedLabelLeftContainer, in: .center)
     playControlView.addView(playControlMiddleView, in: .center)
@@ -186,15 +194,18 @@ class OSCController {
     }
 
     // match minimal OSC's container size
-    let playButtonSize: CGFloat = newPosition == .minimal ? 64 : 24
-    let arrowButtonSize: CGFloat = newPosition == .minimal ? 48 : 24
+    let playButtonSize: CGFloat = newPosition == .minimal ? 64 : (newPosition == .floating ? 48 : 24)
+    let arrowButtonSize: CGFloat = newPosition == .minimal ? 48 : (newPosition == .floating ? 32 : 24)
     playButtonSizeConstraints.forEach { $0.constant = playButtonSize }
     arrowButtonSizeConstraints.forEach { $0.constant = arrowButtonSize }
 
     playControlMiddleView.setViews(
       [leftArrowButton, mainWindow.playButton, rightArrowButton], in: .leading)
 
-    playControlMiddleView.spacing = newPosition == .floating ? 20 : 16
+    volumeWidthConstraint.constant = newPosition == .floating ? 80 : 70
+    sliderTopConstraint.constant = newPosition == .floating ? 4 : 6
+    sliderBottomConstraint.constant = newPosition == .floating ? 4 : 6
+    playControlMiddleView.spacing = newPosition == .floating ? 10 : 16
     for (pos, view) in oscViews {
       view.setup(osc: self, isActive: newPosition == pos)
     }

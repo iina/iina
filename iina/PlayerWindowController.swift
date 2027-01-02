@@ -226,7 +226,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
         self.updateTitle()
     }
 
-    self.playButton = NSButton(image: .sf("play.fill", withConfiguration: .playIconConfig)!,
+    self.playButton = OSCButton(image: .sf("play.fill", withConfiguration: .playIconConfig)!,
                                target: self, action: #selector(playButtonAction))
 
     self.muteButton = VolumeButton(player: player, target: self, action: #selector(muteButtonAction))

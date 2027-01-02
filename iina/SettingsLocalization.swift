@@ -82,6 +82,8 @@ extension SettingsLocalization.Key {
   static let videoThreadsLabel = SettingsLocalization.Key("videoThreads.label")
   static let videoThreadsDesc = SettingsLocalization.Key("videoThreads.desc")
   static let text_nits = SettingsLocalization.Key("$nits")
+  static let text_GraphicsLib = SettingsLocalization.Key("$GraphicsLib")
+  static let graphicsApiEnableOpenGLLabel = SettingsLocalization.Key("graphicsApiEnableOpenGL.label")
 
   // Audio
   static let audioDriverEnableAVFoundationLabel = SettingsLocalization.Key("audioDriverEnableAVFoundation.label")

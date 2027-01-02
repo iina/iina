@@ -22,6 +22,9 @@
 "settings.toneMappingAlgorithm.items.6" = "gamma";
 "settings.toneMappingAlgorithm.items.7" = "linear";
 
+"settings.graphicsApiEnableOpenGL.items.0" = "Vulkan";
+"settings.graphicsApiEnableOpenGL.items.1" = "OpenGL";
+
 "settings.spdifAC3.label" = "AC3";
 "settings.spdifDTS.label" = "DTS";
 "settings.spdifDTSHD.label" = "DTS-HD";

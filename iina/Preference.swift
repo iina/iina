@@ -194,6 +194,7 @@ struct Preference {
     static let toneMappingAlgorithm = Key("toneMappingAlgorithm")
     static let enableToneMappingParamOverride = Key("enableToneMappingParamOverride")
     static let toneMappingParamOverride = Key("toneMappingParamOverride")
+    static let graphicsApiEnableOpenGL = Key("graphicsApiEnableOpenGL")
 
     static let audioDriverEnableAVFoundation = Key("audioDriverEnableAVFoundation")
     static let audioThreads = Key("audioThreads")
@@ -1150,6 +1151,7 @@ struct Preference {
     .toneMappingAlgorithm: ToneMappingAlgorithmOption.defaultValue.rawValue,
     .enableToneMappingParamOverride: false,
     .toneMappingParamOverride: Float(1), // Most common default for tone mapping algorithms.
+    .graphicsApiEnableOpenGL: false,
     .audioDriverEnableAVFoundation: false,
     .audioThreads: 0,
     .audioLanguage: "",
@@ -1464,6 +1466,7 @@ struct Preference {
            .followGlobalSeekTypeWhenAdjustSlider,
            .forceDedicatedGPU,
            .fullScreenWhenOpen,
+           .graphicsApiEnableOpenGL,
            .groupSimultaneousOpensInPlaylist,
            .ignoreAssStyles,
            .iinaEnablePluginSystem,

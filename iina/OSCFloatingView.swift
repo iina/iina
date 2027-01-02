@@ -28,6 +28,13 @@ class OSCFloatingView: TranslucentView {
 
   var isDragging: Bool = false
 
+  /// Minimum clearance (in points) kept between the top of the floating OSC and the top of
+  /// the video area, so the bar can never be placed underneath the title bar. In full screen
+  /// the title bar does not overlap the video area, so only a small margin is required.
+  private var topClearance: CGFloat {
+    mainWindow.fsState.isFullscreen ? 8 : max(mainWindow.titleBarView.frame.height, 8)
+  }
+
   private var isAlignFeedbackSent = false
 
   init(mainWindow: MainWindowController) {
@@ -96,13 +103,14 @@ class OSCFloatingView: TranslucentView {
     setHorizontalPosition(CGFloat(cph))
 
     var yPos = windowHeight * CGFloat(cpv)
-    let oscHeight: CGFloat = 67
-    let yMargin: CGFloat = 25
+    // Use the bar's real height. The bar is taller than the hard-coded 67 previously used
+    // here, which allowed the clamp to place the top of the bar inside the title bar area.
+    let oscHeight = frame.height
 
     if yPos < 0 {
       yPos = 0
-    } else if yPos + oscHeight + yMargin > windowHeight {
-      yPos = windowHeight - oscHeight - yMargin
+    } else if yPos + oscHeight + topClearance > windowHeight {
+      yPos = max(0, windowHeight - oscHeight - topClearance)
     }
 
     yConstraint.constant = yPos
@@ -146,7 +154,8 @@ class OSCFloatingView: TranslucentView {
     }
     // bound to window frame
     let xMax = windowFrame.width - frame.width - 10
-    let yMax = windowFrame.height - frame.height - 25
+    // Reserve the title bar area at the top instead of a fixed 25pt.
+    let yMax = max(0, windowFrame.height - frame.height - topClearance)
     newOrigin = newOrigin.constrained(to: NSRect(x: 10, y: 0, width: xMax, height: yMax))
     // apply position
     let newCenterX = newOrigin.x + frame.width / 2
@@ -159,6 +168,9 @@ class OSCFloatingView: TranslucentView {
   override func mouseUp(with event: NSEvent) {
     isDragging = false
     let windowFrame = mainWindow.videoViewContainer.frame
+    // Do not store a position that cannot be displayed at other window sizes.
+    let yMax = max(0, windowFrame.height - frame.height - topClearance)
+    yConstraint.constant = yConstraint.constant.clamped(to: 0...yMax)
     // save final position
     if let xConstraint {
       Preference.set(xConstraint.multiplier, for: .controlBarPositionHorizontal)

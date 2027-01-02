@@ -67,6 +67,9 @@ class MainWindowController: PlayerWindowController {
   var hideControlTimer: Timer?
   var hideOSDTimer: Timer?
 
+  /// For keeping the cursor hidden while scrolling.
+  private var scrollCursorTimer: Timer?
+
   /// For blacking out other screens.
   var screens: [NSScreen] = []
   var blackWindows: [NSWindow] = []
@@ -944,6 +947,29 @@ class MainWindowController: PlayerWindowController {
     NSCursor.setHiddenUntilMouseMoves(true)
   }
 
+  /// Workaround for issue #6759, Cursor stays visible after two-finger scroll volume change
+  ///
+  /// Every scroll event shows the cursor again, so calling `workaroundCursorDefect` each time would make it flicker.
+  private func keepCursorHiddenWhileScrolling() {
+    guard animationState == .hidden, sidebars.resizingSide == nil, !liveText.isActive else { return }
+    if let scrollCursorTimer {
+      scrollCursorTimer.invalidate()
+    } else {
+      NSCursor.hide()
+    }
+    scrollCursorTimer = Timer.scheduledTimerInCommonMode(withTimeInterval: 1, repeats: false) { _ in
+      self.workaroundCursorDefect()
+      self.stopHidingCursorForScroll()
+    }
+  }
+
+  private func stopHidingCursorForScroll() {
+    guard let scrollCursorTimer else { return }
+    scrollCursorTimer.invalidate()
+    self.scrollCursorTimer = nil
+    NSCursor.unhide()
+  }
+
   override func mouseDown(with event: NSEvent) {
     if Logger.isEmitting(.verbose) {
       log("MainWindow mouseDown @ \(event.locationInWindow)", level: .verbose)
@@ -1058,6 +1084,7 @@ class MainWindowController: PlayerWindowController {
 
   override func scrollWheel(with event: NSEvent) {
     guard !interactiveMode.isActive else { return }
+    keepCursorHiddenWhileScrolling()
     if !isMomentumScrollingAllowed && !event.momentumPhase.isEmpty {
       // ignore delta caused by abrupt momentum phases
       return
@@ -1114,6 +1141,7 @@ class MainWindowController: PlayerWindowController {
   }
 
   override func mouseExited(with event: NSEvent) {
+    stopHidingCursorForScroll()
     guard !interactiveMode.isActive else { return }
     guard let obj = event.trackingArea?.userInfo?["obj"] as? Int else {
       log("No data for tracking area", level: .warning)
@@ -1135,6 +1163,7 @@ class MainWindowController: PlayerWindowController {
   }
 
   override func mouseMoved(with event: NSEvent) {
+    stopHidingCursorForScroll()
     guard !interactiveMode.isActive else { return }
 
     refreshSeekTimeAndThumbnail(from: event)

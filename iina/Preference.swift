@@ -65,6 +65,9 @@ struct Preference {
 
     static let useLegacyFullScreen = Key("useLegacyFullScreen")
 
+    /** Vertical alignment of the video while in full screen mode (int, see FullScreenVideoAlignment) */
+    static let fullScreenVideoAlignment = Key("fullScreenVideoAlignment")
+
     /** Black out other monitors while fullscreen (bool) */
     static let blackOutMonitor = Key("blackOutMonitor")
 
@@ -691,6 +694,35 @@ struct Preference {
     }
   }
 
+  enum FullScreenVideoAlignment: Int, InitializingFromKey, CaseIterable {
+    case top = 0
+    case center
+    case bottom
+
+    static var defaultValue = FullScreenVideoAlignment.center
+
+    init?(key: Key) {
+      self.init(rawValue: Preference.integer(for: key))
+    }
+
+    var description: String {
+      switch self {
+      case .top: "top"
+      case .center: "center"
+      case .bottom: "bottom"
+      }
+    }
+
+    /// Value for mpv's `video-align-y` property.
+    var mpvAlignY: Double {
+      switch self {
+      case .top: -1
+      case .center: 0
+      case .bottom: 1
+      }
+    }
+  }
+
   enum RTSPTransportation: Int, InitializingFromKey, CaseIterable {
     case lavf = 0
     case tcp
@@ -1084,6 +1116,7 @@ struct Preference {
     .pauseWhenOpen: false,
     .fullScreenWhenOpen: false,
     .useLegacyFullScreen: false,
+    .fullScreenVideoAlignment: FullScreenVideoAlignment.center.rawValue,
     .showChapterPos: false,
     .resumeLastPosition: true,
     .preventScreenSaver: true,
@@ -1513,6 +1546,7 @@ struct Preference {
            .trackAllFilesInRecentOpenMenu,
            .useAppleRemote,
            .useLegacyFullScreen,
+           .fullScreenVideoAlignment,
            .useLiquidGlassOSC,
            .useLiquidGlassOSD,
            .useLiquidGlassSidebar,

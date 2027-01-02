@@ -83,6 +83,18 @@ IINA uses mpv for media playback. To build IINA, you can either fetch copies of 
 
 8. Build the project.
 
+### Evaluating DMG compression
+
+[`other/generate_dmg.sh`](other/generate_dmg.sh) creates a disk image from a universal build. To compare compression options, write to separate files so the original installer stays unchanged:
+
+```sh
+hdiutil convert IINA.v1.5.2.dmg -format ULMO -o IINA-native.dmg
+dmg-optimizer IINA.v1.5.2.dmg IINA-quick.dmg --quick --jobs 4
+hdiutil verify IINA-quick.dmg
+```
+
+On the official v1.5.2 image, macOS `hdiutil` produced a 96.78 MB image in 5.64 seconds and [DMGOptimizer](https://github.com/RightFS/DMGOptimizer) v0.1.1 produced a 92.75 MB image in 37.15 seconds, compared with the original 112.44 MB. The optimized image decoded to the same bytes as the original on the test Mac. These are local comparison commands, not release steps: before publishing a recompressed DMG, verify compatibility and preserve the Finder icon, and regenerate the image signature and notarization as applicable.
+
 ## Contributing
 
 IINA is always looking for contributions, whether it's through bug reports, code, or new translations.
